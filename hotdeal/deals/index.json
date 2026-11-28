@@ -1,6 +1,18 @@
 {
- "updated": "2026-11-28 16:38:51",
+ "updated": "2026-11-29 07:21:38",
  "items": [
+  {
+   "id": "ge546702",
+   "row": 0,
+   "created": "2026-11-29 07:21:38",
+   "kind": "일반",
+   "shop": "coupang",
+   "name": "쿠팡 골드박스 오늘 하루 특가",
+   "priceLine": "생필품·먹거리 등 인기상품 특가 모음",
+   "pair": null,
+   "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
+   "partners": null
+  },
   {
    "id": "n15c34c9",
    "row": 2224,
@@ -11,18 +23,6 @@
    "priceLine": "원래 가격 79,000원 → 34,900원",
    "pair": null,
    "disclosure": "*네이버 쇼핑 커넥트 활동으로 수수료를 제공받습니다.",
-   "partners": null
-  },
-  {
-   "id": "g57abf3d",
-   "row": 0,
-   "created": "2026-11-28 07:21:35",
-   "kind": "일반",
-   "shop": "coupang",
-   "name": "쿠팡 골드박스 오늘 하루 특가",
-   "priceLine": "생필품·먹거리 등 인기상품 특가 모음",
-   "pair": null,
-   "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
    "partners": null
   },
   {
