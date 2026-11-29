@@ -1,7 +1,28 @@
 {
- "updated": "2026-11-29 08:18:30",
+ "updated": "2026-11-29 10:15:25",
  "date": "2026-11-29",
  "items": [
+  {
+   "id": "r2415",
+   "row": 2415,
+   "at": "2026-11-29 10:15",
+   "name": "하이트진로 블랙보리콜라, 210ml, 24개",
+   "price": 13480,
+   "disc": null,
+   "link": "https://link.coupang.com/a/i3Ubl8ei3o",
+   "tier": "역전",
+   "pid": "9643994048",
+   "pair": "7개 10,270원 → 24개 13,480원",
+   "pct": 62,
+   "unit": "개당 562원",
+   "ua": "개",
+   "per_a": 1467,
+   "per_b": 562,
+   "grade": "초특가",
+   "list_price": 19960,
+   "list_pct": 32,
+   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/9643994048.jpg"
+  },
   {
    "id": "r2089",
    "row": 2089,
