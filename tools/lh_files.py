@@ -230,6 +230,82 @@ def save_images(key, page, s):
             "photos": sum(1 for im in idx["images"] if im.get("photo")), "by_cat": cats, "warnings": warn[:10]}
 
 
+PAMP_ZIP = re.compile(r"팜플렛|팸플렛|팸플릿|팜플릿|카탈로그|브로슈어")
+
+
+def save_pamphlet_zip(key, atts, s):
+    """--images: 첨부의 '[팸플릿]….zip' 안 그림(평면도·단지배치도·조감도 등)을 photos/site/<key>/에 더 받는다
+    (2026-11-30 사용자 요청 "릴스 사진이 부족하면 더 수집" — 이천갈산3은 조감도·동호배치도 2장뿐인데 zip에 평면 2·배치 1이 있었다).
+    zip 안 파일 이름은 cp949 → cp437로 깨져 들어 있어 되돌려 읽는다. 이름의 글자로 분류, 모르면 건너뜀."""
+    import io
+    import zipfile
+    sys.path.insert(0, str(ROOT / "tools"))
+    import site_photos as sp
+    folder = ROOT / "photos" / "site" / key
+    idx_path = folder / "index.json"
+    if not idx_path.exists():
+        return {"pamphlet_zip": 0}
+    idx = json.loads(idx_path.read_text())
+    have = {im["src"] for im in idx["images"]}
+    used = {Path(im["file"]).name for im in idx["images"]}
+    new, warn = 0, []
+    for a in atts:
+        if not a["name"].lower().endswith(".zip") or not PAMP_ZIP.search(a["name"].replace(" ", "")):
+            continue
+        try:
+            r = s.get(DL.format(a["fileid"]), timeout=120)
+            z = zipfile.ZipFile(io.BytesIO(r.content))
+        except Exception as e:  # noqa: BLE001
+            warn.append(f"{a['name'][:20]}: {str(e)[:60]}")
+            continue
+        for zi in z.infolist():
+            try:
+                nm = zi.filename.encode("cp437").decode("cp949")
+            except Exception:  # noqa: BLE001
+                nm = zi.filename
+            if not re.search(r"\.(jpe?g|png)$", nm, re.I):
+                continue
+            src = f"{DL.format(a['fileid'])}#{nm}"
+            if src in have:
+                continue
+            n = nm.replace(" ", "")
+            m = re.search(r"(\d{2,3}[A-Za-z]?)\s*(?:형|타입|type)", n)
+            if re.search(r"평면", n):
+                cat, kind, hty = "plan", "평면도", (m.group(1) if m else "")
+            elif re.search(r"배치", n):
+                cat, kind, hty = ("dongho", "동호배치도", "") if re.search(r"동호", n) else ("siteplan", "단지배치도", "")
+            elif re.search(r"조감", n):
+                cat, kind, hty = "birdseye", "조감도", ""
+            elif re.search(r"투시|인테리어|내부", n):
+                cat, kind, hty = "interior", "인테리어", ""
+            elif re.search(r"커뮤니티|시설", n):
+                cat, kind, hty = "community", "커뮤니티", ""
+            else:
+                continue
+            base = f"{cat}-pamphlet" + (f"-{sp.slug(hty)}" if hty and sp.slug(hty) else "")
+            name, k = f"{base}.jpg", 2
+            while name in used:
+                name, k = f"{base}-{k}.jpg", k + 1
+            try:
+                data = z.read(zi)
+                w, h = sp.save(data, folder / name, sp.KINDS.get(kind, (cat, 2400))[1])
+            except Exception as e:  # noqa: BLE001
+                warn.append(f"{nm[:20]}: {str(e)[:60]}")
+                continue
+            used.add(name)
+            rec = {"cat": cat, "kind": kind, "label": f"팸플릿 {kind}" + (f" {hty}" if hty else ""),
+                   "file": f"photos/site/{key}/{name}", "src": src, "crop": "", "w": w, "h": h,
+                   "md5": hashlib.md5(data).hexdigest(), "block": "", "lh_tab": "팸플릿 zip", "desc": nm[:80]}
+            rec["photo"] = sp.photo_like(folder / name) and cat in ("birdseye", "interior", "community")
+            idx["images"].append(rec)
+            new += 1
+    if new:
+        idx["updated"] = time.strftime("%Y-%m-%d %H:%M")
+        idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=1))
+        sp.contact(folder, idx["images"])
+    return {"pamphlet_zip": new, "warnings": warn[:5]}
+
+
 def run(key, s, pamphlet=False, url=None, images=False):
     if url is None:   # 사이트 공고 json의 source_url (아직 페이지가 없는 새 공고는 --url로 — ① 조사 API가 씀, 2026-11-05)
         f = APT / f"{key}.json"
@@ -242,6 +318,8 @@ def run(key, s, pamphlet=False, url=None, images=False):
         return {"key": key, "skip": f"공고 페이지 {r.status_code} · 첨부 목록 없음 (우회하지 않음)"}
     imgs = save_images(key, r.text, s) if images else None
     atts = attachments(r.text)
+    if imgs is not None:
+        imgs["pamphlet_zip"] = save_pamphlet_zip(key, atts, s)
     old_p = OUT_F / f"{key}.json"
     old = json.loads(old_p.read_text()) if old_p.exists() else {}
     old_md5 = {a["fileid"]: a.get("md5") for a in old.get("files", [])}

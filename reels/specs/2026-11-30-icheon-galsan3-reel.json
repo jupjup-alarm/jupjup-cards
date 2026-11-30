@@ -50,7 +50,12 @@
      "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
      "pos": "70% 30%"
     }
-   ]
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021124/siteplan-pamphlet.jpg",
+    "credit": "이미지: LH 공고 팸플릿 · 실제와 다를 수 있음"
+   }
   },
   {
    "type": "story",
@@ -89,7 +94,12 @@
      "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
      "pos": "center 75%"
     }
-   ]
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021124/plan-pamphlet-46.jpg",
+    "credit": "이미지: LH 공고 팸플릿 · 실제와 다를 수 있음"
+   }
   },
   {
    "type": "story",

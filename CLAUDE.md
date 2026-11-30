@@ -62,7 +62,7 @@
 ## 렌더링
 - 실행 환경 (2026-11-14): 클라우드 세션 기본 python3는 3.11 — reel.py·render.py는 3.11에서도 돌게 유지할 것 (f-string 안에 따옴표·역슬래시 금지, 3.12 전용 문법 쓰지 않기). Playwright가 "Executable doesn't exist … chromium_headless_shell-NNNN"으로 멈추면 설치된 Playwright와 /opt/pw-browsers의 크로미움 버전이 다른 것 — 임시 폴더에 /opt/pw-browsers/* 를 링크하고 없는 번호 이름을 설치된 번호로 링크한 뒤 `PLAYWRIGHT_BROWSERS_PATH=<그 폴더>`로 실행 (`playwright install` 금지).
 ```bash
-pip install --break-system-packages playwright pillow  # 없을 때만
+source tools/setup_env.sh   # 2026-11-30: 환경 자동 정리 (pip는 python3.13용이라 `python3 -m pip`로 깔고, Playwright 크로미움 번호 링크까지). reel.py는 SETUP_TORCH=1 을 앞에 붙여서. Bash 호출마다 셸이 새로 뜨면 PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb 를 명령 앞에 붙인다
 python3 render.py specs/<slug>.json
 ```
 출력 첫 줄의 `warnings`에 `OVERFLOW`나 `cover text overlaps character`가 있으면 원고를 줄 나눔·행 정리로 고쳐 다시 렌더링한다.
