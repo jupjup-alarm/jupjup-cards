@@ -1,6 +1,6 @@
 {
  "slug": "2026-11-28-uijeongbu-reel",
- "status": "예약됨",
+ "status": "게시됨",
  "created": "2026-11-29 12:05",
  "row": 49,
  "date": "2026-11-28",
@@ -23,5 +23,7 @@
  "publish_at": "2026-11-29T19:30+09:00",
  "url": "https://www.youtube.com/shorts/7mronoXT_rw",
  "video_id": "7mronoXT_rw",
- "updated": "2026-11-29 12:05"
+ "updated": "2026-11-30 12:05",
+ "channel_ok": true,
+ "commented": "2026-11-30 12:05"
 }
