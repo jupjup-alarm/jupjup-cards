@@ -1,6 +1,6 @@
 {
- "updated": "2026-11-29 12:33:47",
- "date": "2026-11-29",
+ "updated": "2026-11-30 10:17:09",
+ "date": "2026-11-30",
  "items": [
   {
    "id": "r2452",
@@ -14,27 +14,6 @@
    "pid": "6683028094",
    "grade": "초특가",
    "img": "https://ads-partners.coupang.com/image1/d5bFyaiQOM8azj_nd96HR85fifGbS_oXh6_DbeIlVOb_OCFecjrZ_0Ips9HvYNg8WOiusSZ3GUEPNGzV6ORudXWY1BJDvmheTXpq37rzrOoI8sVdhGxrFT03u3fe1r-Xz_QdpKMew3S3lx9aJcSORMbnLcp7g0lnzJK1DULZ-VZweNE6-bVM_naCcKxmcTfjcOOu9VDoIKVVJt8fvLhYEOw8YmGu_MrwQJORK1fpcihoc--Z0GYQIMGB253p8fo2ks1YjuDrwWC4MwGDy6EZU0gbqkvH4toAtU69_uo78ZHtMePCv7RBoRBkPyVzS_teilAUFwkU1gP1IrscPUuNWmKJAjRMQsJPOBK26gJ56MVsu-IxeM_LujPyy-G0c8usu0ZhCTEYAX2FY-eCJBxEFfLzCqUZoqhbawlTGILsRXb75szwD3pmF1PibW9fiQRtHyrO9de1tY5pazizdhxUXG-SL-YFSHaIKvyRPy_q29_D0zuiuURsVgV7KISKJhvi4ozjVl1H-wo_Pu_NTYf_1NGcu4JSuPpGeBzTe9XrHpqDjFKyuxFeZnmLeeXieXl90a8="
-  },
-  {
-   "id": "r2415",
-   "row": 2415,
-   "at": "2026-11-29 10:15",
-   "name": "하이트진로 블랙보리콜라, 210ml, 24개",
-   "price": 13480,
-   "disc": null,
-   "link": "https://link.coupang.com/a/i3Ubl8ei3o",
-   "tier": "역전",
-   "pid": "9643994048",
-   "pair": "7개 10,270원 → 24개 13,480원",
-   "pct": 62,
-   "unit": "개당 562원",
-   "ua": "개",
-   "per_a": 1467,
-   "per_b": 562,
-   "grade": "초특가",
-   "list_price": 19960,
-   "list_pct": 32,
-   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/9643994048.jpg"
   }
  ]
 }
