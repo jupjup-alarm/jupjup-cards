@@ -1,0 +1,139 @@
+{
+ "slug": "2026-11-30-icheon-galsan3-reel",
+ "title": "이천 국민임대 추가 모집 22세대",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/0b53731bb93c/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "이천 월 18만원대",
+   "국민임대 22세대"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021124/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "20% 30%"
+  },
+  {
+   "img": "photos/site/lh2015122300021124/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "80% 70%"
+  },
+  {
+   "img": "photos/site/lh2015122300021124/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 85%"
+  },
+  {
+   "img": "photos/sat/bf636d7f265e.png",
+   "credit": "위성사진 © NAVER Corp.",
+   "pos": "center 90%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "이천에 월 18만원대 국민임대가 나왔대요. 추가 모집은 딱 22세대뿐이래요.",
+   "word": "월 18만원대",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021124/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021124/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "70% 30%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 보증금도 2,750만원대부터래요.",
+   "word": "2,750만원",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021124/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 60%"
+    },
+    {
+     "img": "photos/site/lh2015122300021124/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 20%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021124/dongho-b1.jpg",
+    "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/sat/bf636d7f265e.png",
+     "credit": "위성사진 © NAVER Corp.",
+     "pos": "center 85%"
+    },
+    {
+     "img": "photos/site/lh2015122300021124/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 75%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "공고문 임대조건 표를 보면요. 46㎡는 월 18만7,910원, 51㎡는 월 23만2,850원이라고 합니다.",
+   "word": "월 18만7,910원",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021124/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "80% 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021124/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "20% 60%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021124/notice-mark.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.11.24)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "무주택세대구성원이고 소득·자산 기준에 맞으면 되고, 접수는 12월 2일부터 4일까지래요. 단지 이름이랑 공고 정리는, 댓글에 '이천'(이)라고 남겨 주세요.",
+   "word": "12월 2일",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021124/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "60% 20%"
+    },
+    {
+     "img": "photos/sat/bf636d7f265e.png",
+     "credit": "위성사진 © NAVER Corp.",
+     "pos": "center 10%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021124/notice-sched-mark.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.11.24)"
+   }
+  }
+ ]
+}

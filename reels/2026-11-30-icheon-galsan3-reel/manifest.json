@@ -1,0 +1,18 @@
+{
+ "slug": "2026-11-30-icheon-galsan3-reel",
+ "duration": 31.18,
+ "voiced": true,
+ "narration_s": 28.6,
+ "mean_db": -18.0,
+ "voice": "voices/0b53731bb93c/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-11-30-icheon-galsan3-reel/2026-11-30-icheon-galsan3-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-11-30-icheon-galsan3-reel/2026-11-30-icheon-galsan3-reel_thumb.jpg",
+ "size_mb": 13.3,
+ "warnings": [
+  "확대(Real-ESRGAN x4): 1장 — birdseye-b1.jpg",
+  "호흡: 장면 4 대본에 없는 곳에서 0.30초 쉼 (③ 대본 쉼표 위치 확인)",
+  "사진: 컷 15개 · 서로 다른 사진 2장",
+  "사진 반복: birdseye-b1-x4.jpg 10번 — 단지 그림을 shots·pool에 더 넣을 것",
+  "사진 반복: bf636d7f265e.png 5번 — 단지 그림을 shots·pool에 더 넣을 것"
+ ]
+}

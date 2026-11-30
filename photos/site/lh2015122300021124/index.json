@@ -90,12 +90,29 @@
    "full": false,
    "page": 1,
    "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 형광펜 (p.5)",
+   "file": "photos/site/lh2015122300021124/notice-mark.jpg",
+   "src": "69567782.pdf#p5",
+   "crop": "",
+   "w": 1175,
+   "h": 560,
+   "md5": "6fc8809c4d44f1b2c441f2c4f6810709",
+   "photo": false,
+   "full": false,
+   "page": 5,
+   "marked": [
+    "187,910"
+   ]
   }
  ],
  "links": [],
  "owner": "LH",
  "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
- "updated": "2026-11-30 11:42",
+ "updated": "2026-11-30 05:16",
  "name": "이천갈산3 국민임대주택 추가 모집 22세대 (선계약 후검증)",
  "row": 211,
  "lh_checked": "2026-11-30"
