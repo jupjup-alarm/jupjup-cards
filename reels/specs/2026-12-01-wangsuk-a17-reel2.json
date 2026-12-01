@@ -1,0 +1,175 @@
+{
+ "slug": "2026-12-01-wangsuk-a17-reel2",
+ "title": "왕숙 59㎡ 6억대",
+ "series": "줍줍알람",
+ "style": "story",
+ "voice": "voices/e4cbed2a7b11/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "남양주 신축 59㎡",
+   "옆보다 2억6천 싸게"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/2026000575/birdseye.jpg",
+   "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "center 30%"
+  },
+  {
+   "img": "photos/site/2026000575/birdseye-2.jpg",
+   "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "center 40%"
+  },
+  {
+   "img": "photos/site/2026000575/birdseye-3.jpg",
+   "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "30% 50%"
+  },
+  {
+   "img": "photos/site/2026000575/birdseye-3.jpg",
+   "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "75% 50%"
+  },
+  {
+   "img": "photos/site/2026000575/community.jpg",
+   "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000575/community-main.jpg",
+   "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000575/front-dusk-crop.jpg",
+   "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000575/garden-crop.jpg",
+   "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000575/entrance-crop.jpg",
+   "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000575/playground-crop.jpg",
+   "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000575/birdseye.jpg",
+   "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "center 70%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "남양주 왕숙에 59㎡ 새 아파트가 6억대로 나왔는데 옆 단지보다 2억 6천만 원 싸대요. 내일이 마지막 접수니까 집중하세요!",
+   "word": "6억대",
+   "shots": [
+    {
+     "img": "photos/site/2026000575/birdseye-3.jpg",
+     "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/site/2026000575/birdseye.jpg",
+     "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+    }
+   ],
+   "proof": {
+    "kind": "compare",
+    "head": "59㎡ 비교 (추정)",
+    "items": [
+     {
+      "label": "남양주 신축 59A 분양가(최고)",
+      "value": "6억750만원"
+     },
+     {
+      "label": "옆 다산푸르지오 59㎡ 실거래",
+      "value": "8억7,000만원"
+     }
+    ],
+    "src": "국토부 실거래 2026.11 · 추정"
+   }
+  },
+  {
+   "type": "story",
+   "say": "심지어, 3기 신도시 아파트래요.",
+   "word": "3기 신도시",
+   "shots": [
+    {
+     "img": "photos/site/2026000575/birdseye-2.jpg",
+     "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/site/2026000575/community.jpg",
+     "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/2026000575/community-main.jpg",
+     "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/site/2026000575/front-dusk-crop.jpg",
+     "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/2026000575/siteplan.jpg",
+    "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "이 단지 59A 최고 분양가는 6억 750만 원인데, 옆 다산푸르지오 59㎡ 실거래는 8억 7,000만 원이에요. 국토부 실거래 기준 추정이래요.",
+   "word": "6억 750만 원",
+   "shots": [
+    {
+     "img": "photos/site/2026000575/birdseye.jpg",
+     "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "70% 60%"
+    },
+    {
+     "img": "photos/site/2026000575/birdseye-3.jpg",
+     "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "20% 50%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/2026000575/plan-59a.jpg",
+    "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "수도권 무주택세대구성원이 청약통장으로 넓을 수 있고, 접수는 내일 12월 2일까지예요. 단지 이름이랑 공고 정리는, 댓글에 '남양주'(이)라고 남겨 주세요.",
+   "word": "12월 2일",
+   "shots": [
+    {
+     "img": "photos/site/2026000575/garden-crop.jpg",
+     "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/site/2026000575/entrance-crop.jpg",
+     "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/2026000575/dongho-1701-1704.jpg",
+    "credit": "이미지: 한신공영 분양 홈페이지 · 실제와 다를 수 있음"
+   }
+  }
+ ]
+}

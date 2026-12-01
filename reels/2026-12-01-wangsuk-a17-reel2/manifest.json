@@ -1,0 +1,19 @@
+{
+ "slug": "2026-12-01-wangsuk-a17-reel2",
+ "duration": 34.55,
+ "voiced": true,
+ "narration_s": 31.9,
+ "mean_db": -17.9,
+ "voice": "voices/e4cbed2a7b11/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-01-wangsuk-a17-reel2/2026-12-01-wangsuk-a17-reel2.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-01-wangsuk-a17-reel2/2026-12-01-wangsuk-a17-reel2_thumb.jpg",
+ "size_mb": 15.41,
+ "warnings": [
+  "확대(Real-ESRGAN x4): 9장 — birdseye.jpg, birdseye-2.jpg, birdseye-3.jpg, community.jpg, community-main.jpg, front-dusk-crop.jpg, garden-crop.jpg, entrance-crop.jpg …",
+  "full.mp3 장면 경계가 장면별 음성과 어긋남(장면 [2, 3, 4]) → 장면별 파일 사용",
+  "호흡: 장면 1 대본에 없는 곳에서 0.52초 쉼 (③ 대본 쉼표 위치 확인)",
+  "호흡: 장면 4 대본에 없는 곳에서 0.42초 쉼 (③ 대본 쉼표 위치 확인)",
+  "호흡: 장면 5 대본에 없는 곳에서 0.25초 쉼 (③ 대본 쉼표 위치 확인)",
+  "사진: 컷 18개 · 서로 다른 사진 9장"
+ ]
+}

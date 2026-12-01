@@ -1,0 +1,165 @@
+{
+ "slug": "2026-12-01-cheongnyangni-reel",
+ "title": "청량리 무순위 1세대",
+ "series": "줍줍알람",
+ "style": "story",
+ "voice": "voices/ce521175dfed/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "청량리 새 아파트",
+   "딱 1채, 8억대"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/2026930047/birdseye-auto-1.jpg",
+   "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "20% 40%"
+  },
+  {
+   "img": "photos/site/2026930047/birdseye-auto-2.jpg",
+   "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "70% 40%"
+  },
+  {
+   "img": "photos/site/2026930047/birdseye-auto-3.jpg",
+   "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "30% 50%"
+  },
+  {
+   "img": "photos/site/2026930047/birdseye-auto-4.jpg",
+   "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "60% 50%"
+  },
+  {
+   "img": "photos/site/2026930047/birdseye-auto-5.jpg",
+   "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "40% 40%"
+  },
+  {
+   "img": "photos/site/2026930047/overview-auto-1.jpg",
+   "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "30% 50%"
+  },
+  {
+   "img": "photos/site/2026930047/birdseye-auto-1.jpg",
+   "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "80% 70%"
+  },
+  {
+   "img": "photos/site/2026930047/birdseye-auto-3.jpg",
+   "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "80% 40%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "서울 청량리에 새 아파트가 딱 1채 남았는데 8억대로 나왔대요. 내일 하루만 접수받으니까 집중하세요!",
+   "word": "딱 1채",
+   "shots": [
+    {
+     "img": "photos/site/2026930047/birdseye-auto-1.jpg",
+     "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/site/2026930047/birdseye-auto-2.jpg",
+     "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음"
+    }
+   ],
+   "proof": {
+    "kind": "doc",
+    "head": "무순위 잔여 1세대",
+    "lines": [
+     "서울 동대문구 청량리",
+     "59㎡ 1세대 · 최고 분양가 8억2,383만원",
+     "접수 12/2 하루"
+    ],
+    "mark": 1,
+    "src": "출처: 청약홈 공고(2026.11.26)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "심지어, 입주가 올해 12월이래요.",
+   "word": "12월",
+   "shots": [
+    {
+     "img": "photos/site/2026930047/overview-auto-1.jpg",
+     "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/site/2026930047/birdseye-auto-3.jpg",
+     "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 60%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/2026930047/birdseye-auto-4.jpg",
+     "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/site/2026930047/birdseye-auto-5.jpg",
+     "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "사실은요 재개발로 지은 청량리 단지의 59㎡ 무순위 1세대예요. 최고 분양가는 8억 2,383만 원이라고 합니다.",
+   "word": "8억 2,383만 원",
+   "shots": [
+    {
+     "img": "photos/site/2026930047/birdseye-auto-2.jpg",
+     "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "40% 60%"
+    },
+    {
+     "img": "photos/site/2026930047/birdseye-auto-1.jpg",
+     "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "60% 30%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/2026930047/plan-auto-2.jpg",
+    "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "무주택세대구성원이어야 하고, 접수는 12월 2일 하루뿐이래요. 단지 이름이랑 공고 정리는, 댓글에 '청량리'(이)라고 남겨 주세요.",
+   "word": "12월 2일",
+   "shots": [
+    {
+     "img": "photos/site/2026930047/birdseye-auto-5.jpg",
+     "credit": "이미지: 롯데건설 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "60% 50%"
+    },
+    {
+     "img": "maps/5c60805b558d.png",
+     "credit": "© NAVER Corp."
+    }
+   ],
+   "proof": {
+    "kind": "doc",
+    "head": "접수 일정",
+    "lines": [
+     "접수 12/2 하루",
+     "당첨자 발표 12/7",
+     "계약 12/10"
+    ],
+    "mark": 0,
+    "src": "출처: 청약홈 공고(2026.11.26)"
+   }
+  }
+ ]
+}

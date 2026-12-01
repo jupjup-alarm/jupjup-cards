@@ -1,0 +1,19 @@
+{
+ "slug": "2026-12-01-cheongnyangni-reel",
+ "duration": 30.31,
+ "voiced": true,
+ "narration_s": 27.7,
+ "mean_db": -18.3,
+ "voice": "voices/ce521175dfed/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-01-cheongnyangni-reel/2026-12-01-cheongnyangni-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-01-cheongnyangni-reel/2026-12-01-cheongnyangni-reel_thumb.jpg",
+ "size_mb": 11.44,
+ "warnings": [
+  "확대(Real-ESRGAN x4): 5장 — birdseye-auto-1.jpg, birdseye-auto-2.jpg, birdseye-auto-3.jpg, birdseye-auto-4.jpg, birdseye-auto-5.jpg",
+  "full.mp3 장면 경계가 장면별 음성과 어긋남(장면 [2, 3, 4, 5]) → 장면별 파일 사용",
+  "호흡: 장면 1 대본에 없는 곳에서 0.29초 쉼 (③ 대본 쉼표 위치 확인)",
+  "호흡: 장면 4 대본에 없는 곳에서 0.35초 쉼 (③ 대본 쉼표 위치 확인)",
+  "호흡: 장면 5 대본에 없는 곳에서 0.39초 쉼 (③ 대본 쉼표 위치 확인)",
+  "사진: 컷 16개 · 서로 다른 사진 7장"
+ ]
+}
