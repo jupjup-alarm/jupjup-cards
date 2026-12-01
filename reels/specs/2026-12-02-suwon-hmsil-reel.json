@@ -1,0 +1,138 @@
+{
+ "slug": "2026-12-02-suwon-hmsil-reel",
+ "title": "수원 월 30만원대 행복주택 51호",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/cced3eead71f/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "수원 월 30만원대",
+   "소득 150%도 된다"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021130/birdseye-a-7.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "20% 30%"
+  },
+  {
+   "img": "photos/site/lh2015122300021130/birdseye-c1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "70% 60%"
+  },
+  {
+   "img": "photos/site/lh2015122300021130/location-a-7.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "80% 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021130/location-c1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "30% 70%"
+  },
+  {
+   "img": "photos/site/lh2015122300021130/location-c1-2.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 30%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "수원에 월세 30만 원대 아파트가 나왔대요. 딱 51호래요.",
+   "word": "30만 원대",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021130/birdseye-a-7.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021130/birdseye-c1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 보증금도 6천만 원대부터래요.",
+   "word": "6천만 원대",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021130/location-a-7.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021130/location-c1-2.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 60%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021130/location-c1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021130/birdseye-a-7.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "70% 70%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "LH 행복주택 입주자격 완화 모집이거든요. 수원 호매실과 고등 두 곳에서, 청년이랑 신혼부부를 뽑는대요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021130/birdseye-c1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 30%"
+    },
+    {
+     "img": "photos/site/lh2015122300021130/location-a-7.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "20% 60%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021130/notice-mark.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.11.23)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "소득이 기준의 150퍼센트여도 넣을 수 있고, 접수는 12월 3일부터 이틀이래요. 단지 이름이랑 공고 정리는, 댓글에 '수원'(이)라고 남겨 주세요.",
+   "word": "150퍼센트",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021130/location-c1-2.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "20% 20%"
+    },
+    {
+     "img": "photos/site/lh2015122300021130/birdseye-a-7.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "80% 20%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021130/notice-sched-mark.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.11.23)"
+   }
+  }
+ ]
+}
