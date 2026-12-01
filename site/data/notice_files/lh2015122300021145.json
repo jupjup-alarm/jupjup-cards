@@ -1,7 +1,7 @@
 {
  "key": "lh2015122300021145",
  "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021145&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
- "checked": "2026-12-01 18:54",
+ "checked": "2026-12-01 21:48",
  "files": [
   {
    "fileid": "69619483",
@@ -12,19 +12,28 @@
    "fileid": "69619489",
    "name": "서울가좌.휘경행복주택_예비자모집(261130공고).pdf",
    "kind": "notice",
-   "got": "실패 200"
+   "got": "ok",
+   "md5": "c9000256f73baf7a0cc2bc45be18fe6d",
+   "pages": 31,
+   "bytes": 625458
   },
   {
    "fileid": "69602786",
    "name": "서울가좌행복주택팸플릿.pdf",
    "kind": "pamphlet",
-   "got": "실패 200"
+   "got": "ok",
+   "md5": "7fe850445c68e4c18f1d15bec1e017de",
+   "pages": 12,
+   "bytes": 9023661
   },
   {
    "fileid": "69602816",
    "name": "서울휘경행복주택팜플렛.pdf",
    "kind": "pamphlet",
-   "got": "실패 200"
+   "got": "ok",
+   "md5": "1173c9ebaa2acc632fe23fe7144bfc3c",
+   "pages": 8,
+   "bytes": 10373030
   },
   {
    "fileid": "69602879",
