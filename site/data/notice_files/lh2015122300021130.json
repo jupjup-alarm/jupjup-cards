@@ -1,7 +1,7 @@
 {
  "key": "lh2015122300021130",
  "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021130&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
- "checked": "2026-11-30 11:42",
+ "checked": "2026-12-01 18:54",
  "files": [
   {
    "fileid": "69527406",
@@ -12,28 +12,19 @@
    "fileid": "69527404",
    "name": "★261123수원시지역행복주택입주자격완화모집공고문.pdf",
    "kind": "notice",
-   "got": "ok",
-   "md5": "87ba94a320b2cd72a35d40a43a2e6458",
-   "pages": 31,
-   "bytes": 668915
+   "got": "실패 200"
   },
   {
    "fileid": "69527420",
    "name": "팸플릿_수원고등2단지(C-1블록)행복주택.pdf",
    "kind": "pamphlet",
-   "got": "ok",
-   "md5": "7803af593f8ffc835103b21836a7a21c",
-   "pages": 22,
-   "bytes": 29857978
+   "got": "실패 200"
   },
   {
    "fileid": "69527425",
    "name": "팸플릿_수원호매실21단지(A-7블록)행복주택.pdf",
    "kind": "pamphlet",
-   "got": "ok",
-   "md5": "888eea126a6c58dbe12cd9d4bbae201c",
-   "pages": 20,
-   "bytes": 57414923
+   "got": "실패 200"
   },
   {
    "fileid": "69527412",

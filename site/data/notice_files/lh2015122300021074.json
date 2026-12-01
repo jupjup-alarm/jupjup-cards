@@ -1,7 +1,7 @@
 {
  "key": "lh2015122300021074",
  "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021074&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
- "checked": "2026-11-30 11:42",
+ "checked": "2026-12-01 18:54",
  "files": [
   {
    "fileid": "69481315",
@@ -12,10 +12,7 @@
    "fileid": "69481317",
    "name": "(261119)경기북부신혼·신생아매입임대Ⅱ(전세형)예비입주자모집공고문.pdf",
    "kind": "notice",
-   "got": "ok",
-   "md5": "43bf97fd83cf6d3a6aedabbf8bdf44a9",
-   "pages": 29,
-   "bytes": 891542
+   "got": "실패 200"
   },
   {
    "fileid": "69481318",

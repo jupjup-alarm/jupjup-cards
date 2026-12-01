@@ -1,0 +1,192 @@
+{
+ "key": "2026940266",
+ "images": [
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "조감도 CG",
+   "file": "photos/site/2026940266/birdseye-auto-1.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/sub/overview_img01.jpg",
+   "w": 1200,
+   "h": 730,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "조감도 CG",
+   "file": "photos/site/2026940266/birdseye-auto-2.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/sub/overview_img03.jpg",
+   "w": 1200,
+   "h": 730,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "조감도 CG",
+   "file": "photos/site/2026940266/birdseye-auto-3.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/sub/overview_img02.jpg",
+   "w": 1200,
+   "h": 730,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026940266/overview-auto-1.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/main/main_visual_bg1.jpg",
+   "w": 2000,
+   "h": 961,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026940266/overview-auto-2.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/sub/sub1_visual_bg.jpg",
+   "w": 2000,
+   "h": 499,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026940266/overview-auto-3.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/main/m_main_visual_bg1.jpg",
+   "w": 640,
+   "h": 968,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026940266/location-auto-1.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/main/section_img1.jpg",
+   "w": 758,
+   "h": 530,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026940266/location-auto-2.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/main/section_img2.jpg",
+   "w": 758,
+   "h": 530,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026940266/location-auto-3.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/main/section_img3.jpg",
+   "w": 758,
+   "h": 530,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026940266/siteplan-auto-1.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/sub/iot_img.jpg",
+   "w": 1200,
+   "h": 1540,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026940266/plan-auto-1.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/sub/plan_img.jpg",
+   "w": 1200,
+   "h": 1700,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026940266/plan-auto-2.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/sub/72a.jpg",
+   "w": 1200,
+   "h": 1532,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026940266/plan-auto-3.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/sub/81.jpg",
+   "w": 1200,
+   "h": 1532,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026940266/plan-auto-4.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/sub/84a.jpg",
+   "w": 1200,
+   "h": 1532,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026940266/plan-auto-5.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/sub/84b.jpg",
+   "w": 1200,
+   "h": 1532,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026940266/plan-auto-6.jpg",
+   "src": "https://xn--h49ao0kn4enskhzf.kr/html/images/sub/84c.jpg",
+   "w": 1200,
+   "h": 1532,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "금정역 개성로니엘(5차) 임의공급 52세대",
+ "row": 218,
+ "homepage": "http://개성로니엘.kr",
+ "auto_site": {
+  "date": "2026-12-01",
+  "url": "http://개성로니엘.kr",
+  "tries": 1,
+  "result": "16장 (birdseye 3, overview 3, siteplan 1, plan 6, location 3)"
+ },
+ "updated": "2026-12-01 18:54"
+}

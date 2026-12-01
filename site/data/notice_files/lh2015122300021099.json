@@ -1,7 +1,7 @@
 {
  "key": "lh2015122300021099",
  "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021099&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
- "checked": "2026-11-30 11:42",
+ "checked": "2026-12-01 18:54",
  "files": [
   {
    "fileid": "69446669",
@@ -12,37 +12,25 @@
    "fileid": "69446670",
    "name": "26.11.19인천남동구행복주택예비입주자모집(자격완화).pdf",
    "kind": "notice",
-   "got": "ok",
-   "md5": "b297c8eaecbbc11b30bbae6b8a7344c7",
-   "pages": 34,
-   "bytes": 745385
+   "got": "실패 200"
   },
   {
    "fileid": "69446692",
    "name": "논현15팸플릿.pdf",
    "kind": "pamphlet",
-   "got": "ok",
-   "md5": "b7768e952d98c995141b76eaf599c3b2",
-   "pages": 22,
-   "bytes": 4959209
+   "got": "실패 200"
   },
   {
    "fileid": "69446691",
    "name": "논현4팸플릿.pdf",
    "kind": "pamphlet",
-   "got": "ok",
-   "md5": "9ff3e6d6f967d3bfe5fd9659e39115e8",
-   "pages": 13,
-   "bytes": 4864240
+   "got": "실패 200"
   },
   {
    "fileid": "69446694",
    "name": "서창14팸플릿.pdf",
    "kind": "pamphlet",
-   "got": "ok",
-   "md5": "610a79a009f17b6efb9462fa56c36f1d",
-   "pages": 13,
-   "bytes": 8972652
+   "got": "실패 200"
   },
   {
    "fileid": "69446727",

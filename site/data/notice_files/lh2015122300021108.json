@@ -1,7 +1,7 @@
 {
  "key": "lh2015122300021108",
  "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021108&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
- "checked": "2026-11-30 11:42",
+ "checked": "2026-12-01 18:54",
  "files": [
   {
    "fileid": "69482021",
@@ -12,10 +12,7 @@
    "fileid": "69482022",
    "name": "수원당수1,2단지행복주택입주자격완화동호지정입주자모집공고문.pdf",
    "kind": "notice",
-   "got": "ok",
-   "md5": "175e2f2bd19fe44add0b5a44efded507",
-   "pages": 25,
-   "bytes": 583299
+   "got": "실패 200"
   },
   {
    "fileid": "69475598",
