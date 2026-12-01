@@ -1,0 +1,16 @@
+{
+ "slug": "2026-12-02-seoul-gajwa-reel",
+ "duration": 25.49,
+ "voiced": true,
+ "narration_s": 22.9,
+ "mean_db": -18.7,
+ "voice": "voices/2f5c48b820ba/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-02-seoul-gajwa-reel/2026-12-02-seoul-gajwa-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-02-seoul-gajwa-reel/2026-12-02-seoul-gajwa-reel_thumb.jpg",
+ "size_mb": 13.44,
+ "warnings": [
+  "확대(Real-ESRGAN x4): 5장 — birdseye-b1.jpg, birdseye-b2.jpg, location-b1.jpg, location-b2.jpg, siteplan-b1.jpg",
+  "full.mp3 장면 경계가 장면별 음성과 어긋남(장면 [3, 4]) → 장면별 파일 사용",
+  "사진: 컷 12개 · 서로 다른 사진 5장"
+ ]
+}
