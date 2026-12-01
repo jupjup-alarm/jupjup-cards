@@ -1,6 +1,6 @@
 {
  "tab": "유튜브",
- "dumped_at": "2026-12-01 13:13",
+ "dumped_at": "2026-12-01 19:57",
  "rows": [
   {
    "_row": 2,
@@ -1029,9 +1029,14 @@
    "고정 댓글": "월세 18만원대 국민임대, 나도 자격 될까요? 소득·자산 기준 해당되면 댓글로 알려주세요\n공고별 자격·일정 정리는 jupjupalarm.com",
    "영상 파일": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-11-30-icheon-galsan3-reel/2026-11-30-icheon-galsan3-reel.mp4",
    "표지(썸네일)": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-11-30-icheon-galsan3-reel/2026-11-30-icheon-galsan3-reel_thumb.jpg",
-   "상태": "대기",
+   "상태": "게시됨",
+   "유튜브 링크": "https://www.youtube.com/shorts/O7Hh-kgN9lg",
    "길이": "31초",
+   "조회수(7일)": "0",
    "훅 유형": "[훅:금액]",
+   "좋아요": "0",
+   "댓글": "0",
+   "수치 기준일": "2026-12-01 (공개 수치)",
    "접수 마감": "2026-12-04",
    "목표 검색어 3개": "이천갈산3 국민임대 / 이천 국민임대 추가모집 / 이천 임대아파트 월세"
   }
