@@ -1,7 +1,28 @@
 {
- "updated": "2026-12-01 08:34:03",
+ "updated": "2026-12-01 10:37:43",
  "date": "2026-12-01",
  "items": [
+  {
+   "id": "r3293",
+   "row": 3293,
+   "at": "2026-12-01 10:37",
+   "name": "아토앤오투 시그니처 주방세제 무향 리필, 480g, 6개",
+   "price": 29900,
+   "disc": null,
+   "link": "https://link.coupang.com/a/i7fA9fZauq",
+   "tier": "역전",
+   "pid": "7215037506",
+   "pair": "4개 29,900원 → 6개 29,900원",
+   "pct": 33,
+   "unit": "개당 4,983원",
+   "ua": "개",
+   "per_a": 7475,
+   "per_b": 4983,
+   "grade": "초특가",
+   "list_price": 38310,
+   "list_pct": 22,
+   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/7215037506.jpg"
+  },
   {
    "id": "mmustard-93e0d821",
    "row": 0,
