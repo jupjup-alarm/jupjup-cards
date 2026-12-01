@@ -61,18 +61,22 @@ def num(s):
         return None
 
 
+RETRIES = 20
+
+
 def fetch(kind, lawd, ym, k):
     rows, page = [], 1
     while True:
         q = urllib.parse.urlencode({"serviceKey": k, "LAWD_CD": lawd, "DEAL_YMD": ym, "numOfRows": "1000", "pageNo": str(page)})
-        for t in range(6):
+        # 2026-12-01: 클라우드 출구에서 apis.data.go.kr 연결이 6번 중 5번 끊김(TLS 직후 reset) → 짧은 타임아웃으로 자주 재시도
+        for t in range(RETRIES):
             try:
-                raw = urllib.request.urlopen(BASE + EP[kind] + "?" + q, timeout=30).read()
+                raw = urllib.request.urlopen(BASE + EP[kind] + "?" + q, timeout=15).read()
                 break
             except Exception as ex:  # 일시 오류는 다시
-                if t == 5:
+                if t == RETRIES - 1:
                     raise SystemExit(f"API 요청 실패 ({kind} {lawd} {ym}): {type(ex).__name__}")
-                time.sleep(2 + 3 * t)
+                time.sleep(min(1 + t, 4))
         root = ET.fromstring(raw)
         code = root.findtext(".//resultCode") or ""
         if code not in ("00", "000"):
