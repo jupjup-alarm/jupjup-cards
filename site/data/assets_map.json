@@ -769,5 +769,14 @@
   "usable": 16,
   "photos": 10,
   "checked": 0
+ },
+ "화성 향남 롯데캐슬 시그니처 무순위(잔여 37세대)": {
+  "key": "2026910308",
+  "row": 223,
+  "count": 0,
+  "usable": 0,
+  "photos": 0,
+  "checked": 0,
+  "why": "실패                                 ║\n║ <3 Playwright Team                       "
  }
 }

@@ -345,11 +345,14 @@
    "crop": "",
    "w": 1072,
    "h": 701,
-   "md5": "06684048061a0187edb5c11669f72680",
+   "md5": "052995b6fd5b9478c44afe0d006abeef",
    "photo": false,
    "full": false,
    "page": 2,
-   "marked": []
+   "marked": [
+    "인터넷 (‘26.12.8∼10)",
+    "현 장 (‘26.12.8)"
+   ]
   },
   {
    "cat": "notice",
@@ -365,10 +368,28 @@
    "full": false,
    "page": 1,
    "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 형광펜 (p.2)",
+   "file": "photos/site/lh2015122300021137/notice-mark.jpg",
+   "src": "69558849.pdf#p2",
+   "crop": "",
+   "w": 1116,
+   "h": 531,
+   "md5": "d6ff241b936b7e0cbe5fa021d42e4206",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": [
+    "인터넷 (‘26.12.8∼10)",
+    "현 장 (‘26.12.8)"
+   ]
   }
  ],
  "links": [],
  "owner": "LH",
  "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
- "updated": "2026-11-25 23:45"
+ "updated": "2026-12-02 23:22"
 }
