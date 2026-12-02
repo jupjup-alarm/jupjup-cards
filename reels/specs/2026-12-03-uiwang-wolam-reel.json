@@ -1,0 +1,164 @@
+{
+ "slug": "2026-12-03-uiwang-wolam-reel",
+ "title": "의왕 신혼 전용 새 아파트 442호",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/b7ffd25c936a/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "신혼 전용 새 아파트",
+   "의왕 442호"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021137/birdseye-a-1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "70% 60%"
+  },
+  {
+   "img": "photos/site/lh2015122300021137/birdseye-a-3.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "20% 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021137/location-a-1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 30%"
+  },
+  {
+   "img": "photos/site/lh2015122300021137/location-a-3.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 60%"
+  },
+  {
+   "img": "photos/site/lh2015122300021137/interior-a-1-55a.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021137/interior-a-1-55as.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021137/interior-a-3-55a-h.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021137/interior-a-3-55a1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021137/siteplan-a-1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 30%"
+  },
+  {
+   "img": "photos/site/lh2015122300021137/siteplan-a-3.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 60%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "의왕에 신혼 전용 새 아파트가 442호 나왔대요. 접수는 12월 8일부터래요.",
+   "word": "442호",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021137/birdseye-a-1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021137/birdseye-a-3.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 2027년 11월부터 입주하는 새 아파트래요.",
+   "word": "2027년",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021137/birdseye-a-3.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 30%"
+    },
+    {
+     "img": "photos/site/lh2015122300021137/interior-a-1-55a.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021137/location-a-1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 30%"
+    },
+    {
+     "img": "photos/site/lh2015122300021137/birdseye-a-1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "80% 70%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "LH 신혼희망타운 행복주택이거든요. 보증금은 1억 3천만 원대에, 월 임대료는 56만 원대부터래요.",
+   "word": "56만 원대",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021137/birdseye-a-1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "20% 30%"
+    },
+    {
+     "img": "photos/site/lh2015122300021137/interior-a-3-55a1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021137/notice-mark.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.11.25)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "신혼부부나 예비신혼부부나 한부모가족이면 되고, 단지 이름이랑 공고 정리는, 댓글에 '의왕'이라고 남겨 주세요.",
+   "word": "신혼부부",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021137/birdseye-a-3.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "70% 70%"
+    },
+    {
+     "img": "photos/site/lh2015122300021137/location-a-3.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021137/notice-sched-mark.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.11.25)"
+   }
+  }
+ ]
+}
