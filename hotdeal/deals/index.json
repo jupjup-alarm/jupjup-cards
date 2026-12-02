@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-02 07:20:59",
+ "updated": "2026-12-03 07:18:08",
  "items": [
   {
-   "id": "g4499ab9",
+   "id": "g4c6432d",
    "row": 0,
-   "created": "2026-12-02 07:20:58",
+   "created": "2026-12-03 07:18:06",
    "kind": "일반",
    "shop": "coupang",
    "name": "쿠팡 골드박스 오늘 하루 특가",
@@ -72,18 +72,6 @@
    "pair": "4개 9,500원 → 6개 9,670원",
    "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
    "partners": "https://link.coupang.com/a/i62LJmGfv2"
-  },
-  {
-   "id": "naf61829",
-   "row": 2892,
-   "created": "2026-11-30 15:53:33",
-   "kind": "일반",
-   "shop": "naver",
-   "name": "르젠 퓨어드롭 2L",
-   "priceLine": "원래 가격 165,000원 → 69,800원",
-   "pair": null,
-   "disclosure": "*네이버 쇼핑 커넥트 활동으로 수수료를 제공받습니다.",
-   "partners": null
   }
  ]
 }
