@@ -1,0 +1,129 @@
+{
+ "slug": "2026-12-03-hyangnam-lottecastle-reel",
+ "title": "향남 새 아파트 5억3천만원대 37채",
+ "series": "줍줍알람",
+ "style": "story",
+ "voice": "voices/06aaa1584221/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "향남 새 아파트",
+   "5억3천만원대 37채"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/2026910308/birdseye-1.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "10% 50%"
+  },
+  {
+   "img": "photos/site/2026910308/community-1.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "50% 50%"
+  },
+  {
+   "img": "photos/site/2026910308/interior-1.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "50% 50%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "화성 향남에 84㎡ 새 아파트가 5억 3천만 원대로 나왔대요. 딱 37채 남았고 화요일 하루만 접수받아요.",
+   "shots": [
+    {
+     "img": "photos/site/2026910308/birdseye-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/2026910308/birdseye-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "80% 50%"
+    }
+   ],
+   "word": "5억 3천만 원대"
+  },
+  {
+   "type": "story",
+   "say": "심지어, 2029년 12월에 입주하는 새 아파트래요.",
+   "shots": [
+    {
+     "img": "photos/site/2026910308/interior-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/2026910308/community-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    }
+   ],
+   "word": "2029년",
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/2026910308/plan-84a.jpg",
+    "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "shots": [
+    {
+     "img": "photos/site/2026910308/birdseye-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "60% 50%"
+    },
+    {
+     "img": "photos/site/2026910308/interior-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "70% 50%"
+    }
+   ],
+   "dim": true
+  },
+  {
+   "type": "story",
+   "say": "처음 분양 때 남은 집을 다시 파는 무순위 청약이거든요. 지난달 1순위에는 1,465세대에 354건만 접수됐대요.",
+   "shots": [
+    {
+     "img": "photos/site/2026910308/community-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "30% 50%"
+    },
+    {
+     "img": "photos/site/2026910308/birdseye-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    }
+   ],
+   "word": "354건",
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/2026910308/siteplan-1.jpg",
+    "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "무주택이면 넣을 수 있고, 단지 이름이랑 공고 정리는, 댓글에 '향남'이라고 남겨 주세요.",
+   "shots": [
+    {
+     "img": "photos/site/2026910308/interior-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "30% 50%"
+    },
+    {
+     "img": "photos/site/2026910308/birdseye-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "40% 50%"
+    }
+   ],
+   "word": "무주택"
+  }
+ ]
+}

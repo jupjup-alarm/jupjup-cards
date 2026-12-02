@@ -1,0 +1,19 @@
+{
+ "slug": "2026-12-03-hyangnam-lottecastle-reel",
+ "duration": 27.65,
+ "voiced": true,
+ "narration_s": 25.0,
+ "mean_db": -18.2,
+ "voice": "voices/06aaa1584221/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-03-hyangnam-lottecastle-reel/2026-12-03-hyangnam-lottecastle-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-03-hyangnam-lottecastle-reel/2026-12-03-hyangnam-lottecastle-reel_thumb.jpg",
+ "size_mb": 5.7,
+ "warnings": [
+  "호흡: 장면 1 대본에 없는 곳에서 0.39초 쉼 (③ 대본 쉼표 위치 확인)",
+  "호흡: 장면 4 대본에 없는 곳에서 0.29초 쉼 (③ 대본 쉼표 위치 확인)",
+  "사진: 컷 15개 · 서로 다른 사진 3장",
+  "사진 반복: interior-1.jpg 5번 — 단지 그림을 shots·pool에 더 넣을 것",
+  "사진 반복: community-1.jpg 5번 — 단지 그림을 shots·pool에 더 넣을 것",
+  "사진 반복: birdseye-1.jpg 5번 — 단지 그림을 shots·pool에 더 넣을 것"
+ ]
+}
