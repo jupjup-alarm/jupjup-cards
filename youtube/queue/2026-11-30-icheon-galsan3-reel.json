@@ -1,6 +1,6 @@
 {
  "slug": "2026-11-30-icheon-galsan3-reel",
- "status": "예약됨",
+ "status": "게시됨",
  "created": "2026-12-01 12:05",
  "row": 50,
  "date": "2026-11-30",
@@ -24,5 +24,7 @@
  "publish_at": "2026-12-01T19:30+09:00",
  "url": "https://www.youtube.com/shorts/O7Hh-kgN9lg",
  "video_id": "O7Hh-kgN9lg",
- "updated": "2026-12-01 12:05"
+ "updated": "2026-12-02 12:05",
+ "channel_ok": true,
+ "commented": "2026-12-02 12:05"
 }
