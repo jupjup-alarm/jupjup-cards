@@ -1,0 +1,99 @@
+{
+ "slug": "2026-12-04-seoul-youth-maeip-reel",
+ "title": "서울 청년 매입임대 보증금 100만원부터",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/57ccf194b11b/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "서울 청년 보증금",
+   "100만원부터"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021160/seoul-map.jpg",
+   "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+   "pos": "20% 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021160/seoul-map.jpg",
+   "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+   "pos": "80% 60%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "서울에 보증금 100만 원부터인 청년 임대가 나왔대요. 임대료는 시세의 절반 이하래요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021160/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 40%"
+    }
+   ],
+   "word": "100만 원"
+  },
+  {
+   "type": "story",
+   "say": "심지어, 서울 20개 구에서 모집한대요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021160/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 55%"
+    }
+   ],
+   "word": "20개 구"
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021160/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 45%"
+    }
+   ],
+   "dim": true
+  },
+  {
+   "type": "story",
+   "say": "LH가 서울 곣곣의 집을 사서 빌려주는 청년 매입임대거든요. 보증금을 올리면 월 임대료도 낮출 수 있대요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021160/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 35%"
+    }
+   ],
+   "word": "월 임대료",
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021160/notice-price.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.12.03)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "만 19세부터 39세 무주택 미혼 청년이면 되고, 접수는 12월 14일부터래요. 단지 이름이랑 공고 정리는, 댓글에 '서울'이라고 남겨 주세요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021160/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 50%"
+    }
+   ],
+   "word": "12월 14일",
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021160/notice-schedule.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.12.03)"
+   }
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "slug": "2026-12-04-seoul-newlywed-maeip-reel",
+ "title": "서울 신혼 매입임대 시세의 30~40%",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/339e6366a54f/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "서울 신혼 임대료",
+   "시세의 30~40%"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021156/seoul-map.jpg",
+   "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+   "pos": "20% 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021156/seoul-map.jpg",
+   "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+   "pos": "80% 60%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "서울에 시세의 30에서 40퍼센트만 내는 신혼 임대가 나왔대요. 접수는 12월 14일부터 3일 동안이래요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021156/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 40%"
+    }
+   ],
+   "word": "30에서 40퍼센트"
+  },
+  {
+   "type": "story",
+   "say": "심지어, 자격을 유지하면 최장 20년까지 살 수 있대요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021156/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 55%"
+    }
+   ],
+   "word": "20년"
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021156/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 45%"
+    }
+   ],
+   "dim": true
+  },
+  {
+   "type": "story",
+   "say": "LH가 서울 곣곣의 집을 사서 빌려주는 신혼·신생아 매입임대거든요. 2년 계약을 9번까지 다시 할 수 있대요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021156/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 35%"
+    }
+   ],
+   "word": "9번",
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021156/notice-price.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.12.03)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "혼인 7년 이내 신혼부부나 예비신혼부부면 되고, 서울 18개 구에서 모집해요. 단지 이름이랑 공고 정리는, 댓글에 '신혼'이라고 남겨 주세요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021156/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 50%"
+    }
+   ],
+   "word": "18개 구",
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021156/notice-schedule.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.12.03)"
+   }
+  }
+ ]
+}

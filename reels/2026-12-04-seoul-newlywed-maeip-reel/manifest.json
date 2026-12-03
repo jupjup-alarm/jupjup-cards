@@ -1,0 +1,16 @@
+{
+ "slug": "2026-12-04-seoul-newlywed-maeip-reel",
+ "duration": 28.09,
+ "voiced": true,
+ "narration_s": 25.5,
+ "mean_db": -17.8,
+ "voice": "voices/339e6366a54f/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-04-seoul-newlywed-maeip-reel/2026-12-04-seoul-newlywed-maeip-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-04-seoul-newlywed-maeip-reel/2026-12-04-seoul-newlywed-maeip-reel_thumb.jpg",
+ "size_mb": 5.52,
+ "warnings": [
+  "full.mp3 장면 경계가 장면별 음성과 어긋남(장면 [1, 2, 3, 4]) → 장면별 파일 사용",
+  "사진: 컷 13개 · 서로 다른 사진 1장",
+  "사진 반복: seoul-map.jpg 13번 — 단지 그림을 shots·pool에 더 넣을 것"
+ ]
+}
