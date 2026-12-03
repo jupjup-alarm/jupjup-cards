@@ -1,0 +1,32 @@
+{
+ "key": "lh2015122300021156",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021156&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+ "checked": "2026-12-04 08:01",
+ "files": [
+  {
+   "fileid": "69740011",
+   "name": "26년4차신혼·신생아매입임대Ⅰ입주자모집공고문(서울지역본부).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69739673",
+   "name": "26년4차신혼·신생아매입임대Ⅰ입주자모집공고문(서울지역본부).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "3525e38950bd4e5e57056cecb3447de9",
+   "pages": 26,
+   "bytes": 849325
+  },
+  {
+   "fileid": "69735832",
+   "name": "26년4차_신혼·신생아매입임대Ⅰ_공급주택목록(서울지역본부).xlsx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69718006",
+   "name": "신혼·신생아매입임대Ⅰ_QnA.hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

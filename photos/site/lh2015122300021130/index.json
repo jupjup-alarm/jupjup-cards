@@ -244,6 +244,23 @@
   {
    "cat": "notice",
    "kind": "공고문",
+   "label": "공고문 형광펜 (p.2)",
+   "file": "photos/site/lh2015122300021130/notice-mark.jpg",
+   "src": "69527404.pdf#p2",
+   "crop": "",
+   "w": 1400,
+   "h": 666,
+   "md5": "2576b7aa44e0e24f6fecc1b1f181b83c",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": [
+    "(‘26.12.03∼04)"
+   ]
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
    "label": "공고문 공급금액 (p.2)",
    "file": "photos/site/lh2015122300021130/notice-price.jpg",
    "src": "69527404.pdf#p2",
@@ -265,13 +282,11 @@
    "crop": "",
    "w": 1062,
    "h": 701,
-   "md5": "23554d6f1a5d51af220d9710c71d693c",
+   "md5": "5fea58f30236722c45b6d29d0ea94434",
    "photo": false,
    "full": false,
    "page": 2,
-   "marked": [
-    "(‘26.12.03∼04)"
-   ]
+   "marked": []
   },
   {
    "cat": "notice",
@@ -287,30 +302,13 @@
    "full": false,
    "page": 1,
    "marked": []
-  },
-  {
-   "cat": "notice",
-   "kind": "공고문",
-   "label": "공고문 형광펜 (p.2)",
-   "file": "photos/site/lh2015122300021130/notice-mark.jpg",
-   "src": "69527404.pdf#p2",
-   "crop": "",
-   "w": 1400,
-   "h": 666,
-   "md5": "2576b7aa44e0e24f6fecc1b1f181b83c",
-   "photo": false,
-   "full": false,
-   "page": 2,
-   "marked": [
-    "(‘26.12.03∼04)"
-   ]
   }
  ],
  "links": [],
  "owner": "LH",
  "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
- "updated": "2026-12-01 23:22",
+ "updated": "2026-12-04 08:13",
  "name": "수원 호매실21·고등2단지 행복주택 입주자격완화 51호 (선계약 후검증)",
  "row": 203,
- "lh_checked": "2026-12-01"
+ "lh_checked": "2026-12-04"
 }

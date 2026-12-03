@@ -1,0 +1,302 @@
+{
+ "key": "2026910313",
+ "images": [
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026910313/overview-auto-1.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/planning01.jpg",
+   "w": 1242,
+   "h": 666,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026910313/overview-auto-2.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/planning02.jpg",
+   "w": 1242,
+   "h": 666,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026910313/overview-auto-3.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/planning03.jpg",
+   "w": 1242,
+   "h": 666,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "인피니티 프리미엄 세라믹 타일",
+   "file": "photos/site/2026910313/location-auto-1.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/special17/item01.jpg?ver=20261019",
+   "w": 750,
+   "h": 1000,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026910313/location-auto-2.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/location_map.jpg",
+   "w": 2000,
+   "h": 1537,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026910313/location-auto-3.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/location_leaf.png",
+   "w": 464,
+   "h": 556,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026910313/community-auto-1.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/community95_261026.jpg",
+   "w": 904,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026910313/community-auto-2.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/m/community95_261026.jpg",
+   "w": 364,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026910313/community-auto-3.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/community99_261022.jpg",
+   "w": 869,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026910313/community-auto-4.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/m/community99_261022.jpg",
+   "w": 318,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026910313/interior-auto-1.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/special/special3_img.jpg",
+   "w": 763,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026910313/interior-auto-2.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/special/special4_img.jpg",
+   "w": 905,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026910313/interior-auto-3.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/special/special5_img.jpg",
+   "w": 347,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026910313/interior-auto-4.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/magam84a.jpg",
+   "w": 204,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026910313/interior-auto-5.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/magam84c.jpg",
+   "w": 195,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026910313/interior-auto-6.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/magam116a.jpg",
+   "w": 185,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026910313/siteplan-auto-1.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/complex95.jpg",
+   "w": 1300,
+   "h": 1607,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026910313/siteplan-auto-2.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/complex99.jpg",
+   "w": 1300,
+   "h": 1607,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "dongho",
+   "file": "photos/site/2026910313/dongho-auto-1.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/dh95.jpg",
+   "w": 1300,
+   "h": 1609,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "dongho",
+   "file": "photos/site/2026910313/dongho-auto-2.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/m/dh95.jpg",
+   "w": 306,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026910313/plan-auto-1.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/img/unit_bg.png",
+   "w": 1920,
+   "h": 1000,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026910313/plan-auto-2.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/unit/95/84c.jpg",
+   "w": 1300,
+   "h": 1400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026910313/plan-auto-3.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/unit/95/84f.jpg",
+   "w": 1300,
+   "h": 1397,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026910313/plan-auto-4.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/unit/95/116a.jpg",
+   "w": 1300,
+   "h": 1397,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026910313/plan-auto-5.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/unit/95/116b.jpg",
+   "w": 1300,
+   "h": 1397,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026910313/plan-auto-6.jpg",
+   "src": "https://xn--2q1b89hgtam35a9rngpa.kr/sub/unit/95/128a.jpg",
+   "w": 1300,
+   "h": 1397,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "아크메르 동탄 99 무순위(잔여 371세대)",
+ "row": 221,
+ "homepage": "https://아크메르동탄.kr",
+ "auto_site": {
+  "date": "2026-12-04",
+  "url": "https://아크메르동탄.kr",
+  "tries": 1,
+  "result": "26장 (overview 3, siteplan 2, dongho 2, plan 6, community 4, interior 6, location 3)"
+ },
+ "updated": "2026-12-04 08:12"
+}

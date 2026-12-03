@@ -1,0 +1,57 @@
+{
+ "key": "lh2015122300021160",
+ "images": [
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 공급금액 (p.2)",
+   "file": "photos/site/lh2015122300021160/notice-price.jpg",
+   "src": "69762607.pdf#p2",
+   "crop": "",
+   "w": 1133,
+   "h": 701,
+   "md5": "a2855344a8c95f373c73afdcf75721fc",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청일정 (p.1)",
+   "file": "photos/site/lh2015122300021160/notice-schedule.jpg",
+   "src": "69762607.pdf#p1",
+   "crop": "",
+   "w": 1092,
+   "h": 701,
+   "md5": "e99d50e26c09770a7530fc18130a4c22",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청자격 (p.1)",
+   "file": "photos/site/lh2015122300021160/notice-qual.jpg",
+   "src": "69762607.pdf#p1",
+   "crop": "",
+   "w": 1092,
+   "h": 701,
+   "md5": "17db3a7a6eb9150eeb7759e370099788",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  }
+ ],
+ "links": [],
+ "owner": "LH",
+ "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
+ "updated": "2026-12-04 08:01",
+ "name": "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집 (서울 20개 구 · 12/14~16 인터넷·모바일 접수)",
+ "row": 229,
+ "lh_checked": "2026-12-04"
+}

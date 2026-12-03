@@ -1,0 +1,57 @@
+{
+ "key": "lh2015122300021156",
+ "images": [
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 공급금액 (p.2)",
+   "file": "photos/site/lh2015122300021156/notice-price.jpg",
+   "src": "69739673.pdf#p2",
+   "crop": "",
+   "w": 1132,
+   "h": 701,
+   "md5": "5012b86b6b81997b11d277a60270ccb4",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청일정 (p.1)",
+   "file": "photos/site/lh2015122300021156/notice-schedule.jpg",
+   "src": "69739673.pdf#p1",
+   "crop": "",
+   "w": 1132,
+   "h": 701,
+   "md5": "1fab57ebe9afcd26361c37fdb11f62cb",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청자격 (p.1)",
+   "file": "photos/site/lh2015122300021156/notice-qual.jpg",
+   "src": "69739673.pdf#p1",
+   "crop": "",
+   "w": 1092,
+   "h": 701,
+   "md5": "f18098b9ee9adef52691d29aa5a4a550",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  }
+ ],
+ "links": [],
+ "owner": "LH",
+ "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
+ "updated": "2026-12-04 08:01",
+ "name": "[서울지역본부] 26년 4차 신혼·신생아 매입임대주택Ⅰ 예비입주자 모집 (서울 18개 구 · 12/14~16 접수)",
+ "row": 230,
+ "lh_checked": "2026-12-04"
+}

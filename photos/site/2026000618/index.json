@@ -1,0 +1,225 @@
+{
+ "key": "2026000618",
+ "images": [
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "의왕역 한신더휴 광역도",
+   "file": "photos/site/2026000618/location-auto-1.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/section1.jpg",
+   "w": 1920,
+   "h": 996,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "광역도 배경",
+   "file": "photos/site/2026000618/location-auto-2.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/section5_bg.jpg",
+   "w": 1920,
+   "h": 882,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "현장 이미지 약도",
+   "file": "photos/site/2026000618/location-auto-3.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/minimap2.jpg",
+   "w": 1000,
+   "h": 629,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026000618/community-auto-1.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/sub3_3_01.jpg",
+   "w": 1200,
+   "h": 1722,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026000618/community-auto-2.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/sub3_3_02.jpg",
+   "w": 1200,
+   "h": 1561,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000618/interior-auto-1.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/magam_1-01.jpg",
+   "w": 702,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000618/interior-auto-2.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/magam_1-02.jpg",
+   "w": 728,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000618/interior-auto-3.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/magam_1-03.jpg",
+   "w": 787,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000618/interior-auto-4.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/magam_1-04.jpg",
+   "w": 666,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000618/interior-auto-5.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/magam_1-05.jpg",
+   "w": 658,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000618/interior-auto-6.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/magam_1-06.jpg",
+   "w": 607,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026000618/siteplan-auto-1.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/sub3_1_01.jpg",
+   "w": 1200,
+   "h": 938,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "dongho",
+   "file": "photos/site/2026000618/dongho-auto-1.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/sub3_1_02.jpg",
+   "w": 2000,
+   "h": 1341,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "d6c49a9de8b54a1d00db6f120f8a1582_1796171",
+   "file": "photos/site/2026000618/plan-auto-1.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/data/editor/2612/d6c49a9de8b54a1d00db6f120f8a1582_1796171505_196.jpg",
+   "w": 400,
+   "h": 578,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000618/plan-auto-2.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/t1.jpg",
+   "w": 1176,
+   "h": 1798,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000618/plan-auto-3.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/t2.jpg",
+   "w": 1176,
+   "h": 1798,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000618/plan-auto-4.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/t3.jpg",
+   "w": 1176,
+   "h": 1798,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000618/plan-auto-5.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/t4.jpg",
+   "w": 1176,
+   "h": 1798,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000618/plan-auto-6.jpg",
+   "src": "https://xn--9m1bv80a6ic4lx5bf49bq4c.kr/theme/theme06/img/t5.jpg",
+   "w": 1176,
+   "h": 1798,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "의왕역 한신더휴(조합원 취소분) 16세대",
+ "row": 224,
+ "homepage": "https://의왕역한신더휴.kr",
+ "auto_site": {
+  "date": "2026-12-04",
+  "url": "https://의왕역한신더휴.kr",
+  "tries": 1,
+  "result": "19장 (siteplan 1, dongho 1, plan 6, community 2, interior 6, location 3)"
+ },
+ "updated": "2026-12-04 08:06"
+}

@@ -1,7 +1,7 @@
 {
  "key": "lh2015122300021055",
  "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021055&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
- "checked": "2026-12-01 18:54",
+ "checked": "2026-12-04 08:13",
  "files": [
   {
    "fileid": "69386325",
@@ -12,7 +12,10 @@
    "fileid": "69386326",
    "name": "옹진백령영구임대(마을정비형)예비입주자모집공고문.pdf",
    "kind": "notice",
-   "got": "실패 200"
+   "got": "ok",
+   "md5": "2667f50af04e8e4317cc70bfb3858e5e",
+   "pages": 36,
+   "bytes": 835883
   },
   {
    "fileid": "69386318",
@@ -50,5 +53,5 @@
    "kind": "other"
   }
  ],
- "changed": false
+ "changed": true
 }

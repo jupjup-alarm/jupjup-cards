@@ -1,0 +1,37 @@
+{
+ "key": "lh2015122300021160",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021160&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+ "checked": "2026-12-04 08:01",
+ "files": [
+  {
+   "fileid": "69762606",
+   "name": "26년_4차_청년매입임대_예비입주자_모집공고문(서울지역본부).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69762607",
+   "name": "26년_4차_청년매입임대_예비입주자_모집공고문(서울지역본부).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "3e83653b038cd21cae756be50cbb1346",
+   "pages": 26,
+   "bytes": 835828
+  },
+  {
+   "fileid": "69762610",
+   "name": "(필독)_서울지역본부_청년매입임대_신청시_유의사항.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69762645",
+   "name": "26년_4차_청년매입임대_QnA(서울지역본부).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69762643",
+   "name": "26년_4차_청년매입임대_공급주택목록(서울지역본부).xlsx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

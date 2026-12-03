@@ -1,0 +1,60 @@
+{
+ "key": "2026000547",
+ "images": [
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000547/overview-auto-1.jpg",
+   "src": "https://www.lottecastle.co.kr/files/etc/2025/2/202502050412371180.jpg",
+   "w": 800,
+   "h": 400,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000547/overview-auto-2.jpg",
+   "src": "https://www.lottecastle.co.kr/files/etc/2024/11/202411190320244470.jpg",
+   "w": 800,
+   "h": 444,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000547/overview-auto-3.jpg",
+   "src": "https://www.lottecastle.co.kr/files/etc/2024/9/202409101003239750.jpg",
+   "w": 800,
+   "h": 444,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026000547/siteplan-auto-1.jpg",
+   "src": "https://www.lottecastle.co.kr/common/images/complex-info-bg.jpg",
+   "w": 1920,
+   "h": 656,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "서초 롯데캐슬 아트팰리스",
+ "row": 47,
+ "homepage": "https://www.lottecastle.co.kr",
+ "auto_site": {
+  "date": "2026-12-04",
+  "url": "https://www.lottecastle.co.kr",
+  "tries": 1,
+  "result": "4장 (overview 3, siteplan 1)"
+ },
+ "updated": "2026-12-04 08:21"
+}

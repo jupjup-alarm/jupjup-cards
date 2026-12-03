@@ -1,15 +1,38 @@
 {
  "key": "2026910308",
- "images": [],
+ "images": [
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-01",
+   "file": "pamphlets/2026910308/notice/cand-01.jpg",
+   "src": "pamphlet:notice/cand-01.jpg",
+   "w": 1600,
+   "h": 543,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-02",
+   "file": "pamphlets/2026910308/notice/cand-02.jpg",
+   "src": "pamphlet:notice/cand-02.jpg",
+   "w": 1600,
+   "h": 497,
+   "photo": false,
+   "from": "pamphlet"
+  }
+ ],
  "links": [],
  "name": "화성 향남 롯데캐슬 시그니처 무순위(잔여 37세대)",
  "row": 223,
  "auto_site": {
-  "date": "2026-12-02",
+  "date": "2026-12-04",
   "url": "https://www.hwaseong-lottecastlesignature.com",
-  "tries": 1,
-  "result": "실패                                 ║\n║ <3 Playwright Team                                         ║\n╚════════════════════════════════════════════════════════════╝\n"
+  "tries": 9,
+  "result": "홈페이지 차단: 403 https://www.hwaseong-lottecastlesignature.com"
  },
- "updated": "2026-12-02 23:23",
+ "updated": "2026-12-04 08:06",
  "commons_checked": "화성 향남 롯데캐슬 시그니처 무순위(잔여 37세대)"
 }
