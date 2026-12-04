@@ -1,0 +1,18 @@
+{
+ "key": "2026000618",
+ "source": "ego lite (사용자 브라우저)",
+ "files": [
+  {
+   "name": "2026000618.pdf",
+   "kind": "notice",
+   "md5": "503b56134e25368ac21edab58f2c9858",
+   "bytes": 1105131,
+   "got": "ok",
+   "text_by": "pypdf",
+   "cands": 3
+  }
+ ],
+ "pamphlet_none": "2026-12-04",
+ "checked": "2026-12-04 19:07",
+ "changed": true
+}
