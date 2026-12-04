@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-04 09:45:37",
+ "updated": "2026-12-04 11:57:55",
  "items": [
+  {
+   "id": "nfab2e8e",
+   "row": 4649,
+   "created": "2026-12-04 11:57:54",
+   "kind": "일반",
+   "shop": "naver",
+   "name": "국내산 햇 부사사과 가정용 2kg",
+   "priceLine": "원래 가격 18,000원 → 5,400원",
+   "pair": null,
+   "disclosure": "*네이버 쇼핑 커넥트 활동으로 수수료를 제공받습니다.",
+   "partners": null
+  },
   {
    "id": "r46166eacc7",
    "row": 4616,
