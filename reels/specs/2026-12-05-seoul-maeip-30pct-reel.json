@@ -1,0 +1,134 @@
+{
+ "slug": "2026-12-05-seoul-maeip-30pct-reel",
+ "title": "서울 매입임대 시중임대료 30% 수준",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/9e5b1aa75323/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "서울 임대료가",
+   "시중의 30% 수준"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/sat/f35936f56b49.png",
+   "credit": "위성사진 © NAVER Corp.",
+   "pos": "20% 30%"
+  },
+  {
+   "img": "photos/site/lh2015122300021086/seoul-map.jpg",
+   "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+   "pos": "20% 40%"
+  },
+  {
+   "img": "photos/sat/f35936f56b49.png",
+   "credit": "위성사진 © NAVER Corp.",
+   "pos": "80% 70%"
+  },
+  {
+   "img": "photos/site/lh2015122300021086/seoul-map.jpg",
+   "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+   "pos": "80% 60%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "서울에 월세가 시중임대료의 30퍼센트 수준인 집이 나왔대요. 접수는 12월 21일부터예요.",
+   "shots": [
+    {
+     "img": "photos/sat/f35936f56b49.png",
+     "credit": "위성사진 © NAVER Corp.",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021086/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 50%"
+    }
+   ],
+   "word": "30퍼센트"
+  },
+  {
+   "type": "story",
+   "say": "심지어, 최장 30년까지 살 수 있대요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021086/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/sat/f35936f56b49.png",
+     "credit": "위성사진 © NAVER Corp.",
+     "pos": "center 20%"
+    }
+   ],
+   "word": "최장 30년"
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "shots": [
+    {
+     "img": "photos/sat/f35936f56b49.png",
+     "credit": "위성사진 © NAVER Corp.",
+     "pos": "center 75%"
+    },
+    {
+     "img": "photos/site/lh2015122300021086/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 60%"
+    }
+   ],
+   "dim": true
+  },
+  {
+   "type": "story",
+   "say": "LH가 서울 시내 주택을 사들여 임대로 내놓는 매입임대라서 그렇대요. 강서, 강동, 노원, 서초 등 9개 구에서 모집한다고 합니다.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021086/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 45%"
+    },
+    {
+     "img": "photos/sat/f35936f56b49.png",
+     "credit": "위성사진 © NAVER Corp.",
+     "pos": "center 35%"
+    }
+   ],
+   "word": "9개 구",
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021086/notice-price.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.11.24)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "해당 구에 주민등록된 무주택 세대구성원이 대상이고, 접수는 12월 21일부터 23일까지 주민센터에서 받는대요. 단지 이름이랑 공고 정리는, 댓글에 '강서'라고 남겨 주세요.",
+   "shots": [
+    {
+     "img": "photos/sat/f35936f56b49.png",
+     "credit": "위성사진 © NAVER Corp.",
+     "pos": "center 60%"
+    },
+    {
+     "img": "photos/site/lh2015122300021086/seoul-map.jpg",
+     "credit": "지도: 통계청 SGIS 행정구역 경계 · 공공누리 1유형",
+     "pos": "center 55%"
+    }
+   ],
+   "word": "12월 21일",
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021086/notice-schedule.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.11.24)"
+   }
+  }
+ ]
+}
