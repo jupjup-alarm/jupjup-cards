@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-04 12:47:47",
+ "updated": "2026-12-05 07:22:12",
  "items": [
+  {
+   "id": "g68a0a88",
+   "row": 0,
+   "created": "2026-12-05 07:22:11",
+   "kind": "일반",
+   "shop": "coupang",
+   "name": "쿠팡 골드박스 오늘 하루 특가",
+   "priceLine": "생필품·먹거리 등 인기상품 특가 모음",
+   "pair": null,
+   "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
+   "partners": null
+  },
   {
    "id": "r8287385271027fe",
    "row": 828738527,
@@ -36,18 +48,6 @@
    "pair": "8개 8,990원 → 20개 12,570원",
    "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
    "partners": "https://link.coupang.com/a/jcaCbp6jKK"
-  },
-  {
-   "id": "g44918ff",
-   "row": 0,
-   "created": "2026-12-04 07:19:29",
-   "kind": "일반",
-   "shop": "coupang",
-   "name": "쿠팡 골드박스 오늘 하루 특가",
-   "priceLine": "생필품·먹거리 등 인기상품 특가 모음",
-   "pair": null,
-   "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
-   "partners": null
   }
  ]
 }
