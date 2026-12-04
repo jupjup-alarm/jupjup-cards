@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-04 13:00:22",
- "date": "2026-12-04",
+ "updated": "2026-12-05 08:57:02",
+ "date": "2026-12-05",
  "items": [
   {
    "id": "r4710",
@@ -45,8 +45,6 @@
    "per_a": 1124,
    "per_b": 628,
    "grade": "초특가",
-   "list_price": 19600,
-   "list_pct": 36,
    "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/8544933292.jpg"
   }
  ]
