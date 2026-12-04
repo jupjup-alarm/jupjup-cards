@@ -1,6 +1,6 @@
 {
  "slug": "2026-12-03-hyangnam-lottecastle-reel",
- "status": "예약됨",
+ "status": "게시됨",
  "created": "2026-12-03 12:05",
  "row": 52,
  "date": "2026-12-03",
@@ -23,5 +23,7 @@
  "publish_at": "2026-12-03T17:00+09:00",
  "url": "https://www.youtube.com/shorts/I1Zg0sJk77Q",
  "video_id": "I1Zg0sJk77Q",
- "updated": "2026-12-03 12:05"
+ "updated": "2026-12-04 12:05",
+ "channel_ok": true,
+ "commented": "2026-12-04 12:05"
 }

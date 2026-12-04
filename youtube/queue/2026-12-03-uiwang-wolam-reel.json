@@ -1,6 +1,6 @@
 {
  "slug": "2026-12-03-uiwang-wolam-reel",
- "status": "예약됨",
+ "status": "게시됨",
  "created": "2026-12-03 12:05",
  "row": 51,
  "date": "2026-12-03",
@@ -24,5 +24,6 @@
  "publish_at": "2026-12-03T13:00+09:00",
  "url": "https://www.youtube.com/shorts/9J6ZUNLChM0",
  "video_id": "9J6ZUNLChM0",
- "updated": "2026-12-03 12:06"
+ "updated": "2026-12-03 12:06",
+ "channel_ok": true
 }
