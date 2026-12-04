@@ -1,4 +1,113 @@
 {
  "how": "ego lite: need에 notice가 있으면 url(청약홈)에서 '모집공고문' PDF → ~/줍줍알람/공고문/<save_as>, pamphlet이 있으면 청약홈·homepage(분양 홈페이지)에서 팸플릿·카탈로그 PDF → ~/줍줍알람/공고문/<pamphlet_as>(여러 개면 -pamphlet2.pdf…), 어디에도 없으면 notice_import.py --no-pamphlet <key>. site가 있으면 homepage에서 평면도·단지배치도·동호배치도·조감도·커뮤니티·단지 둘러보기 그림의 원본 주소(가장 큰 것)를 AI열 형식으로 ~/줍줍알람/공고문/<site_as>에 적고 notice_import.py --site로 받음(그림이 없으면 --no-site <key>). 캡차·차단 화면이면 멈추고 건너뜀(우회 금지).",
- "items": []
+ "items": [
+  {
+   "key": "2026910312",
+   "title": "아크메르 동탄 95 무순위 (잔여 182세대)",
+   "rcpt": [
+    "2026-12-07",
+    "2026-12-07"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910312&pblancNo=2026910312",
+   "homepage": "https://아크메르동탄.kr",
+   "need": [
+    "notice",
+    "pamphlet"
+   ],
+   "save_as": "2026910312.pdf",
+   "pamphlet_as": "2026910312-pamphlet.pdf",
+   "site_as": "2026910312-site.txt",
+   "owner": "케이비부동산신탁(주)"
+  },
+  {
+   "key": "2026910313",
+   "title": "아크메르 동탄 99 무순위 (잔여 371세대)",
+   "rcpt": [
+    "2026-12-07",
+    "2026-12-07"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910313&pblancNo=2026910313",
+   "homepage": "https://아크메르동탄.kr",
+   "need": [
+    "notice",
+    "pamphlet"
+   ],
+   "save_as": "2026910313.pdf",
+   "pamphlet_as": "2026910313-pamphlet.pdf",
+   "site_as": "2026910313-site.txt",
+   "owner": "케이비부동산신탁(주)"
+  },
+  {
+   "key": "2026930049",
+   "title": "e편한세상 시흥장현 퍼스트베뉴 무순위 (1세대)",
+   "rcpt": [
+    "2026-12-07",
+    "2026-12-07"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930049&pblancNo=2026930049",
+   "homepage": "",
+   "need": [
+    "notice",
+    "pamphlet"
+   ],
+   "save_as": "2026930049.pdf",
+   "pamphlet_as": "2026930049-pamphlet.pdf",
+   "site_as": "2026930049-site.txt",
+   "owner": "시흥도시공사"
+  },
+  {
+   "key": "2026000547",
+   "title": "서초 롯데캐슬 아트팰리스",
+   "rcpt": [
+    "2026-12-14",
+    "2026-12-17"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000547&pblancNo=2026000547",
+   "homepage": "https://www.lottecastle.co.kr",
+   "need": [
+    "notice",
+    "pamphlet"
+   ],
+   "save_as": "2026000547.pdf",
+   "pamphlet_as": "2026000547-pamphlet.pdf",
+   "site_as": "2026000547-site.txt",
+   "owner": "주식회사 하나자산신탁"
+  },
+  {
+   "key": "2026000618",
+   "title": "의왕역 한신더휴 조합원 취소분 16세대",
+   "rcpt": [
+    "2026-12-14",
+    "2026-12-17"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000618&pblancNo=2026000618",
+   "homepage": "https://의왕역한신더휴.kr",
+   "need": [
+    "notice",
+    "pamphlet"
+   ],
+   "save_as": "2026000618.pdf",
+   "pamphlet_as": "2026000618-pamphlet.pdf",
+   "site_as": "2026000618-site.txt",
+   "owner": "우성4차아파트 및 주변가로주택정비사업조합"
+  },
+  {
+   "key": "2026000619",
+   "title": "용인 양지 서희스타힐스 하이뷰 조합원 취소분 2회차",
+   "rcpt": [
+    "2026-12-14",
+    "2026-12-15"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000619&pblancNo=2026000619",
+   "homepage": "https://www.starhills-yg.co.kr",
+   "need": [
+    "notice",
+    "pamphlet"
+   ],
+   "save_as": "2026000619.pdf",
+   "pamphlet_as": "2026000619-pamphlet.pdf",
+   "site_as": "2026000619-site.txt",
+   "owner": "양지지구 2블럭 지역주택조합"
+  }
+ ]
 }
