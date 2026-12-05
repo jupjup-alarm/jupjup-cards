@@ -1,0 +1,129 @@
+{
+ "key": "2026000617",
+ "images": [
+  {
+   "cat": "birdseye",
+   "kind": "조감도",
+   "label": "전경",
+   "file": "photos/site/2026000617/birdseye.jpg",
+   "src": "/Users/den/줍줍알람/공고문/2026000617-site/birdseye.jpg",
+   "crop": "",
+   "w": 1920,
+   "h": 1799,
+   "md5": "660de056f56917a9c0f06454e0bf1cc6",
+   "photo": true
+  },
+  {
+   "cat": "siteplan",
+   "kind": "단지배치도",
+   "label": "",
+   "file": "photos/site/2026000617/siteplan.jpg",
+   "src": "/Users/den/줍줍알람/공고문/2026000617-site/layout.jpg",
+   "crop": "",
+   "w": 1920,
+   "h": 2172,
+   "md5": "d846bc7fef6d88e1388a753ab94f6b63",
+   "photo": true
+  },
+  {
+   "cat": "dongho",
+   "kind": "동호배치도",
+   "label": "",
+   "file": "photos/site/2026000617/dongho.jpg",
+   "src": "/Users/den/줍줍알람/공고문/2026000617-site/dong.jpg",
+   "crop": "",
+   "w": 1920,
+   "h": 2452,
+   "md5": "39247f97451f339f764dd672c5f8b216",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "59A",
+   "file": "photos/site/2026000617/plan-59a.jpg",
+   "src": "/Users/den/줍줍알람/공고문/2026000617-site/unit_59A.jpg",
+   "crop": "",
+   "w": 1400,
+   "h": 1368,
+   "md5": "60c9c94d348be7524a1b2d5caeed87ad",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "59B",
+   "file": "photos/site/2026000617/plan-59b.jpg",
+   "src": "/Users/den/줍줍알람/공고문/2026000617-site/unit_59B.jpg",
+   "crop": "",
+   "w": 1400,
+   "h": 1381,
+   "md5": "d0213de510b848619895fc8365f2f365",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "81A",
+   "file": "photos/site/2026000617/plan-81a.jpg",
+   "src": "/Users/den/줍줍알람/공고문/2026000617-site/unit_81A.jpg",
+   "crop": "",
+   "w": 1400,
+   "h": 1375,
+   "md5": "2b2e52afe9cbb7aeb62784f4c2afd379",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "81B",
+   "file": "photos/site/2026000617/plan-81b.jpg",
+   "src": "/Users/den/줍줍알람/공고문/2026000617-site/unit_81B.jpg",
+   "crop": "",
+   "w": 1400,
+   "h": 1380,
+   "md5": "3003e8678520d4f303a9a4055bf6fbfd",
+   "photo": false
+  },
+  {
+   "cat": "community",
+   "kind": "커뮤니티",
+   "label": "편의시설",
+   "file": "photos/site/2026000617/community.jpg",
+   "src": "/Users/den/줍줍알람/공고문/2026000617-site/community.jpg",
+   "crop": "",
+   "w": 1920,
+   "h": 2054,
+   "md5": "99bf850936d672a6569528e24823f4a2",
+   "photo": false
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "거실",
+   "file": "photos/site/2026000617/interior.jpg",
+   "src": "/Users/den/줍줍알람/공고문/2026000617-site/living.jpg",
+   "crop": "",
+   "w": 1400,
+   "h": 923,
+   "md5": "c7eb3110145a82569ba0930f3615f61e",
+   "photo": true
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "주방",
+   "file": "photos/site/2026000617/interior-2.jpg",
+   "src": "/Users/den/줍줍알람/공고문/2026000617-site/kitchen.jpg",
+   "crop": "",
+   "w": 1400,
+   "h": 745,
+   "md5": "b2c730ff70bdde9e1ce46ff86318ef4d",
+   "photo": true
+  }
+ ],
+ "links": [],
+ "homepage": "https://lhui-s3.co.kr/",
+ "owner": "한국토지주택공사 경기북부지역본부",
+ "updated": "2026-12-05 19:14"
+}
