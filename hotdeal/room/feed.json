@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05 08:57:02",
+ "updated": "2026-12-05 09:46:19",
  "date": "2026-12-05",
  "items": [
   {
@@ -27,25 +27,6 @@
    "pid": "7742219003",
    "grade": "초특가",
    "img": "https://ads-partners.coupang.com/image1/LKFlmBH-dSdi0FuHLFhax-rjEEVimGmlTIXHpuwCSycVhIKH32lIeQrwe3ffPWu2X5a8Z_9IU127PJmHGd8NzB4UWfDIc9qyXViSypSEUr-P-fpv9y68kbG3QD82ujVqarXGFjy-W4PyiFXRpZWQM01ed6XF67MSsbmo8wbfQQ2s17S28_RCb8atIXyDJiiTWL6k0fR3NY6wj9qpH7eptYMAH8QiZBXIt0QXctGcGNzKV6ybV1XL3ZHZFaDnuRSL_78_EtRYUCe8eArVz5gC4P1MxWcvRgudogquN8ms4lx-J6F5fkuHbZhuKQQvCks8URl0DQ3e_KD22J7hefKzJImcACgCx1Q-BJHh8vN6er5yE8zVmUhJd8a5851RRRiUZxgGYxhYZRPa-CPn2cSMTy_1yXGZOKMZcoAh0Kg8RwkJmgxgP52pM1OOxKUX2_sCu1J5YR0sqQ2eW4aQyHgNMk34xl1-yPBCfNN_ZtC0jhDZzOu94BM6X9KxsQFQFZbdIDClQlY1lwtz6Bi5uSjfIUmpSTIMjcxOEPAwMvwChha35DDklnVWDpdfRxJo39A8vF6026wnxQ=="
-  },
-  {
-   "id": "r4616",
-   "row": 4616,
-   "at": "2026-12-04 09:46",
-   "name": "포카리스웨트 무라벨, 340ml, 20개",
-   "price": 12570,
-   "disc": 36,
-   "link": "https://link.coupang.com/a/jcaCbp6jKK",
-   "tier": "역전",
-   "pid": "8544933292",
-   "pair": "8개 8,990원 → 20개 12,570원",
-   "pct": 44,
-   "unit": "개당 628원",
-   "ua": "개",
-   "per_a": 1124,
-   "per_b": 628,
-   "grade": "초특가",
-   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/8544933292.jpg"
   }
  ]
 }
