@@ -1,0 +1,105 @@
+{
+ "key": "lh2015122300021161",
+ "images": [
+  {
+   "cat": "birdseye",
+   "kind": "조감도",
+   "label": "블록1 단지조감도",
+   "file": "photos/site/lh2015122300021161/birdseye-b1.jpg",
+   "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=24546485",
+   "crop": "",
+   "w": 666,
+   "h": 497,
+   "md5": "8f536236c73eb46bf59c5f071e67e40f",
+   "block": "블록1",
+   "lh_tab": "단지조감도",
+   "desc": "단지조감도",
+   "photo": true
+  },
+  {
+   "cat": "location",
+   "kind": "입지",
+   "label": "블록1 지구조감도",
+   "file": "photos/site/lh2015122300021161/location-b1.jpg",
+   "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=24546612",
+   "crop": "",
+   "w": 650,
+   "h": 497,
+   "md5": "a76a25ff0116a9961a5a6dc2e37ead9c",
+   "block": "블록1",
+   "lh_tab": "지구조감도",
+   "desc": "지구조감도",
+   "photo": true
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 공급금액 (p.4)",
+   "file": "photos/site/lh2015122300021161/notice-price.jpg",
+   "src": "69763955.pdf#p4",
+   "crop": "",
+   "w": 1156,
+   "h": 701,
+   "md5": "957cd11ceb12fd8bd644b9c9d1a66eea",
+   "photo": false,
+   "full": false,
+   "page": 4,
+   "marked": [
+    "25,688,000",
+    "219,760"
+   ]
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청일정 (p.12)",
+   "file": "photos/site/lh2015122300021161/notice-schedule.jpg",
+   "src": "69763955.pdf#p12",
+   "crop": "",
+   "w": 1156,
+   "h": 701,
+   "md5": "38bb8424b641809b598dbdfa232a5680",
+   "photo": false,
+   "full": false,
+   "page": 12,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청자격 (p.1)",
+   "file": "photos/site/lh2015122300021161/notice-qual.jpg",
+   "src": "69763955.pdf#p1",
+   "crop": "",
+   "w": 1149,
+   "h": 701,
+   "md5": "a4aaab45b494ff47b142b2f2e980aa50",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 형광펜 (p.4)",
+   "file": "photos/site/lh2015122300021161/notice-mark.jpg",
+   "src": "69763955.pdf#p4",
+   "crop": "",
+   "w": 1400,
+   "h": 667,
+   "md5": "c1863d8849470117fefa9df3744bad16",
+   "photo": false,
+   "full": false,
+   "page": 4,
+   "marked": [
+    "25,688,000",
+    "219,760"
+   ]
+  }
+ ],
+ "links": [],
+ "owner": "LH",
+ "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
+ "updated": "2026-12-05 23:21"
+}

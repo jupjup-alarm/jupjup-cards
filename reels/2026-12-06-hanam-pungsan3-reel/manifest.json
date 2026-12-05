@@ -1,0 +1,18 @@
+{
+ "slug": "2026-12-06-hanam-pungsan3-reel",
+ "duration": 26.56,
+ "voiced": true,
+ "narration_s": 23.9,
+ "mean_db": -18.3,
+ "voice": "voices/508d1ef36725/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-06-hanam-pungsan3-reel/2026-12-06-hanam-pungsan3-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-06-hanam-pungsan3-reel/2026-12-06-hanam-pungsan3-reel_thumb.jpg",
+ "size_mb": 12.52,
+ "warnings": [
+  "확대(Real-ESRGAN x4): 2장 — birdseye-b1.jpg, location-b1.jpg",
+  "호흡: 장면 1 대본에 없는 곳에서 0.32초 쉼 (③ 대본 쉼표 위치 확인)",
+  "호흡: 장면 5 대본에 없는 곳에서 0.27초 쉼 (③ 대본 쉼표 위치 확인)",
+  "사진: 컷 12개 · 서로 다른 사진 4장",
+  "사진 반복: birdseye-b1-x4.jpg 4번 — 단지 그림을 shots·pool에 더 넣을 것"
+ ]
+}

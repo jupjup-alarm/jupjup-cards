@@ -1,0 +1,144 @@
+{
+ "slug": "2026-12-06-hanam-pungsan3-reel",
+ "title": "하남풍산3단지 국민임대 월 21만원대",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/508d1ef36725/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "하남 월 21만원대",
+   "예비입주자 20명"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021161/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "20% 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021161/location-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "70% 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021161/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "80% 60%"
+  },
+  {
+   "img": "photos/sat/ba0b77477f6c.png",
+   "credit": "위성사진 © NAVER Corp.",
+   "pos": "30% 30%"
+  },
+  {
+   "img": "maps/153a7eea264a.png",
+   "credit": "© NAVER Corp.",
+   "pos": "center 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021161/location-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "20% 60%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "하남에 월 21만 원대 국민임대가 나왔대요. 예비입주자를 20명 모집한다고 합니다.",
+   "word": "21만 원대",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021161/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021161/location-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 보증금은 2,568만 원이래요.",
+   "word": "2,568만 원",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021161/location-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "60% 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021161/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 50%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021161/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "70% 40%"
+    },
+    {
+     "img": "photos/sat/ba0b77477f6c.png",
+     "credit": "위성사진 © NAVER Corp.",
+     "pos": "center 50%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이 집은 LH가 공급하는 국민임대인데요. 이번엔 예비입주자를 뽑는다고 합니다.",
+   "word": "20명",
+   "shots": [
+    {
+     "img": "photos/sat/ba0b77477f6c.png",
+     "credit": "위성사진 © NAVER Corp.",
+     "pos": "center 30%"
+    },
+    {
+     "img": "photos/site/lh2015122300021161/location-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 40%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021161/notice-mark.jpg",
+    "credit": "자료: LH 예비입주자 모집공고(2026.12.04)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "무주택에 소득과 자산 기준만 맞으면 되고, 접수는 12월 15일부터 16일까지라고 합니다. 단지 이름이랑 공고 정리는, 댓글에 '하남'이라고 남겨 주세요.",
+   "word": "12월 15일",
+   "shots": [
+    {
+     "img": "maps/153a7eea264a.png",
+     "credit": "© NAVER Corp.",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021161/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 30%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021161/notice-schedule.jpg",
+    "credit": "자료: LH 예비입주자 모집공고(2026.12.04)"
+   }
+  }
+ ]
+}
