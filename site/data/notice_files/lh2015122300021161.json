@@ -1,0 +1,22 @@
+{
+ "key": "lh2015122300021161",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021161&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=07&mi=1026",
+ "checked": "2026-12-05 23:20",
+ "files": [
+  {
+   "fileid": "69763954",
+   "name": "첨부1.국민임대예비입주자모집공고문하남풍산3.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69763955",
+   "name": "첨부2.국민임대예비입주자모집공고문하남풍산3.pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "bb6f760062f246c685fec40adbf2ab19",
+   "pages": 55,
+   "bytes": 5712628
+  }
+ ],
+ "changed": true
+}
