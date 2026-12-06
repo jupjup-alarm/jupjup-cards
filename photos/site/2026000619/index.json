@@ -132,6 +132,50 @@
    "h": 2400,
    "photo": false,
    "from": "auto"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-01",
+   "file": "pamphlets/2026000619/notice/cand-01.jpg",
+   "src": "pamphlet:notice/cand-01.jpg",
+   "w": 1184,
+   "h": 448,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-02",
+   "file": "pamphlets/2026000619/notice/cand-02.jpg",
+   "src": "pamphlet:notice/cand-02.jpg",
+   "w": 1132,
+   "h": 1600,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-03",
+   "file": "pamphlets/2026000619/notice/cand-03.jpg",
+   "src": "pamphlet:notice/cand-03.jpg",
+   "w": 1130,
+   "h": 1600,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-04",
+   "file": "pamphlets/2026000619/notice/cand-04.jpg",
+   "src": "pamphlet:notice/cand-04.jpg",
+   "w": 1130,
+   "h": 1600,
+   "photo": false,
+   "from": "pamphlet"
   }
  ],
  "links": [],
@@ -144,5 +188,5 @@
   "tries": 1,
   "result": "12장 (overview 3, siteplan 2, plan 2, community 1, interior 2, location 2)"
  },
- "updated": "2026-12-04 08:01"
+ "updated": "2026-12-06 14:11"
 }

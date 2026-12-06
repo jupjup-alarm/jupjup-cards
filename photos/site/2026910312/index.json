@@ -286,6 +286,28 @@
    "h": 1397,
    "photo": false,
    "from": "auto"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-01",
+   "file": "pamphlets/2026910312/notice/cand-01.jpg",
+   "src": "pamphlet:notice/cand-01.jpg",
+   "w": 1184,
+   "h": 448,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-02",
+   "file": "pamphlets/2026910312/notice/cand-02.jpg",
+   "src": "pamphlet:notice/cand-02.jpg",
+   "w": 1592,
+   "h": 1113,
+   "photo": false,
+   "from": "pamphlet"
   }
  ],
  "links": [],
@@ -298,5 +320,5 @@
   "tries": 1,
   "result": "26장 (overview 3, siteplan 2, dongho 2, plan 6, community 4, interior 6, location 3)"
  },
- "updated": "2026-12-04 08:09"
+ "updated": "2026-12-06 14:11"
 }

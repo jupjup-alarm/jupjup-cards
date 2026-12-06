@@ -209,6 +209,39 @@
    "h": 1798,
    "photo": false,
    "from": "auto"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-01",
+   "file": "pamphlets/2026000618/notice/cand-01.jpg",
+   "src": "pamphlet:notice/cand-01.jpg",
+   "w": 795,
+   "h": 1157,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-02",
+   "file": "pamphlets/2026000618/notice/cand-02.jpg",
+   "src": "pamphlet:notice/cand-02.jpg",
+   "w": 794,
+   "h": 1123,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-03",
+   "file": "pamphlets/2026000618/notice/cand-03.jpg",
+   "src": "pamphlet:notice/cand-03.jpg",
+   "w": 1000,
+   "h": 629,
+   "photo": false,
+   "from": "pamphlet"
   }
  ],
  "links": [],
@@ -221,5 +254,5 @@
   "tries": 1,
   "result": "19장 (siteplan 1, dongho 1, plan 6, community 2, interior 6, location 3)"
  },
- "updated": "2026-12-04 08:06"
+ "updated": "2026-12-06 14:11"
 }

@@ -44,13 +44,13 @@
   {
    "cat": "notice",
    "kind": "공고문",
-   "label": "공고문 공급금액 (p.4)",
-   "file": "photos/site/lh2015122300021161/notice-price.jpg",
+   "label": "공고문 형광펜 (p.4)",
+   "file": "photos/site/lh2015122300021161/notice-mark.jpg",
    "src": "69763955.pdf#p4",
    "crop": "",
-   "w": 1156,
-   "h": 701,
-   "md5": "957cd11ceb12fd8bd644b9c9d1a66eea",
+   "w": 1400,
+   "h": 667,
+   "md5": "c1863d8849470117fefa9df3744bad16",
    "photo": false,
    "full": false,
    "page": 4,
@@ -58,6 +58,21 @@
     "25,688,000",
     "219,760"
    ]
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 공급금액 (p.4)",
+   "file": "photos/site/lh2015122300021161/notice-price.jpg",
+   "src": "69763955.pdf#p4",
+   "crop": "",
+   "w": 1156,
+   "h": 701,
+   "md5": "256b7e21652c51b737f9ea953c47149e",
+   "photo": false,
+   "full": false,
+   "page": 4,
+   "marked": []
   },
   {
    "cat": "notice",
@@ -90,26 +105,26 @@
    "marked": []
   },
   {
-   "cat": "notice",
-   "kind": "공고문",
-   "label": "공고문 형광펜 (p.4)",
-   "file": "photos/site/lh2015122300021161/notice-mark.jpg",
-   "src": "69763955.pdf#p4",
-   "crop": "",
-   "w": 1400,
-   "h": 667,
-   "md5": "c1863d8849470117fefa9df3744bad16",
-   "photo": false,
-   "full": false,
-   "page": 4,
-   "marked": [
-    "25,688,000",
-    "219,760"
-   ]
+   "cat": "aerial",
+   "kind": "위성사진",
+   "label": "위성사진",
+   "file": "photos/sat/ba0b77477f6c.png",
+   "src": "NAVER 위성 지도",
+   "w": 1080,
+   "h": 1920,
+   "photo": true,
+   "full": true,
+   "ok": true,
+   "checked": true,
+   "from": "satellite",
+   "credit": "위성사진 © NAVER Corp."
   }
  ],
  "links": [],
  "owner": "LH",
  "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
- "updated": "2026-12-05 23:21"
+ "updated": "2026-12-06 14:00",
+ "name": "하남풍산3단지 국민임대 예비입주자 모집 (현장접수 12/15)",
+ "row": 235,
+ "lh_checked": "2026-12-06"
 }
