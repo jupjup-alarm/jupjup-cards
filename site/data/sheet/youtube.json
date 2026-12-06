@@ -1,6 +1,6 @@
 {
  "tab": "유튜브",
- "dumped_at": "2026-12-06 06:30",
+ "dumped_at": "2026-12-06 19:55",
  "rows": [
   {
    "_row": 2,
@@ -1098,9 +1098,14 @@
    "고정 댓글": "최장 30년 살 수 있다면 서울 임대, 해보시겠어요? (예/아니오로 남겨 주세요)\n공고별 자격·일정 정리는 jupjupalarm.com",
    "영상 파일": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-05-seoul-maeip-30pct-reel/2026-12-05-seoul-maeip-30pct-reel.mp4",
    "표지(썸네일)": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-05-seoul-maeip-30pct-reel/2026-12-05-seoul-maeip-30pct-reel_thumb.jpg",
-   "상태": "대기",
+   "상태": "게시됨",
+   "유튜브 링크": "https://www.youtube.com/shorts/DO_X5xCE4C4",
    "길이": "33초",
+   "조회수(7일)": "0",
    "훅 유형": "금액",
+   "좋아요": "0",
+   "댓글": "0",
+   "수치 기준일": "2026-12-06 (공개 수치)",
    "접수 마감": "2026-12-23",
    "목표 검색어 3개": "서울 매입임대 신청 자격 / LH 매입임대 예비입주자 모집 / 서울 임대주택 12월"
   }
