@@ -1,0 +1,37 @@
+{
+ "key": "lh2015122300021172",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021172&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+ "checked": "2026-12-07 05:30",
+ "files": [
+  {
+   "fileid": "69791410",
+   "name": "붙임_부천시행복주택예비자모집공고(20261207).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69791421",
+   "name": "붙임_부천시행복주택예비자모집공고(20261207).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "80d29421265feef7bcbe8904048177f0",
+   "pages": 33,
+   "bytes": 737987
+  },
+  {
+   "fileid": "69791439",
+   "name": "[양식1]공통제출서류(예비자중복선정,개인정보수집,자산보유,금융정보)_전원필수제출.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69791445",
+   "name": "[양식2]추가제출서류(예비신혼부부_신청시).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69791448",
+   "name": "[양식3]위임장(현장대리인_신청시).hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}
