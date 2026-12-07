@@ -60,6 +60,21 @@
    ]
   },
   {
+   "cat": "aerial",
+   "kind": "위성사진",
+   "label": "위성사진",
+   "file": "photos/sat/ba0b77477f6c.png",
+   "src": "NAVER 위성 지도",
+   "w": 1080,
+   "h": 1920,
+   "photo": true,
+   "full": true,
+   "ok": true,
+   "checked": true,
+   "from": "satellite",
+   "credit": "위성사진 © NAVER Corp."
+  },
+  {
    "cat": "notice",
    "kind": "공고문",
    "label": "공고문 공급금액 (p.4)",
@@ -103,28 +118,13 @@
    "full": false,
    "page": 1,
    "marked": []
-  },
-  {
-   "cat": "aerial",
-   "kind": "위성사진",
-   "label": "위성사진",
-   "file": "photos/sat/ba0b77477f6c.png",
-   "src": "NAVER 위성 지도",
-   "w": 1080,
-   "h": 1920,
-   "photo": true,
-   "full": true,
-   "ok": true,
-   "checked": true,
-   "from": "satellite",
-   "credit": "위성사진 © NAVER Corp."
   }
  ],
  "links": [],
  "owner": "LH",
  "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
- "updated": "2026-12-06 14:00",
+ "updated": "2026-12-07 11:36",
  "name": "하남풍산3단지 국민임대 예비입주자 모집 (현장접수 12/15)",
  "row": 235,
- "lh_checked": "2026-12-06"
+ "lh_checked": "2026-12-07"
 }
