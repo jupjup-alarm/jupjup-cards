@@ -1,5 +1,25 @@
 {
- "updated": "2026-12-07 08:36:18",
+ "updated": "2026-12-07 11:08:19",
  "date": "2026-12-07",
- "items": []
+ "items": [
+  {
+   "id": "r6076",
+   "row": 6076,
+   "at": "2026-12-07 11:08",
+   "name": "오뚜기 진라면 매운맛 120g, 5개",
+   "price": 33770,
+   "disc": 31,
+   "link": "https://link.coupang.com/a/jhfaA3qPzE",
+   "tier": "역전",
+   "pid": "14111627",
+   "pair": "4팩 27,000원 → 8팩 33,770원",
+   "pct": 37,
+   "unit": "팩당 4,221원",
+   "ua": "팩",
+   "per_a": 6750,
+   "per_b": 4221,
+   "grade": "초특가",
+   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/14111627.jpg"
+  }
+ ]
 }
