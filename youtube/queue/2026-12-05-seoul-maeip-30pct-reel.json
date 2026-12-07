@@ -1,6 +1,6 @@
 {
  "slug": "2026-12-05-seoul-maeip-30pct-reel",
- "status": "예약됨",
+ "status": "게시됨",
  "created": "2026-12-06 12:05",
  "row": 53,
  "date": "2026-12-05",
@@ -23,5 +23,7 @@
  "publish_at": "2026-12-06T19:30+09:00",
  "url": "https://www.youtube.com/shorts/DO_X5xCE4C4",
  "video_id": "DO_X5xCE4C4",
- "updated": "2026-12-06 12:05"
+ "updated": "2026-12-07 12:05",
+ "channel_ok": true,
+ "commented": "2026-12-07 12:05"
 }
