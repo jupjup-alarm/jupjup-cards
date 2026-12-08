@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-08 09:09:50",
+ "updated": "2026-12-09 07:20:06",
  "items": [
+  {
+   "id": "g6477ecb",
+   "row": 0,
+   "created": "2026-12-09 07:20:05",
+   "kind": "일반",
+   "shop": "coupang",
+   "name": "쿠팡 골드박스 오늘 하루 특가",
+   "priceLine": "생필품·먹거리 등 인기상품 특가 모음",
+   "pair": null,
+   "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
+   "partners": null
+  },
   {
    "id": "r65941a05ec",
    "row": 6594,
@@ -12,18 +24,6 @@
    "pair": "3개 9,980원 → 4개 9,700원",
    "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
    "partners": "https://link.coupang.com/a/jiLGl20mGW"
-  },
-  {
-   "id": "g74363f4",
-   "row": 0,
-   "created": "2026-12-08 07:17:17",
-   "kind": "일반",
-   "shop": "coupang",
-   "name": "쿠팡 골드박스 오늘 하루 특가",
-   "priceLine": "생필품·먹거리 등 인기상품 특가 모음",
-   "pair": null,
-   "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
-   "partners": null
   },
   {
    "id": "n82a3b9a",
@@ -57,18 +57,6 @@
    "shop": "naver",
    "name": "국내산 전라도식 총각김치 2kg",
    "priceLine": "원래 가격 26,000원 → 9,400원",
-   "pair": null,
-   "disclosure": "*네이버 쇼핑 커넥트 활동으로 수수료를 제공받습니다.",
-   "partners": null
-  },
-  {
-   "id": "ncc01f6a",
-   "row": 5542,
-   "created": "2026-12-06 09:27:21",
-   "kind": "일반",
-   "shop": "naver",
-   "name": "네이버 긱스타 G27U144CM 27인치 4K 144Hz",
-   "priceLine": "원래 가격 799,000원 → 324,570원",
    "pair": null,
    "disclosure": "*네이버 쇼핑 커넥트 활동으로 수수료를 제공받습니다.",
    "partners": null
