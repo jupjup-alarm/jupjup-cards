@@ -1,6 +1,6 @@
 {
  "tab": "유튜브",
- "dumped_at": "2026-12-08 12:11",
+ "dumped_at": "2026-12-08 21:20",
  "rows": [
   {
    "_row": 2,
@@ -1121,9 +1121,14 @@
    "고정 댓글": "부천 행복주택, 몇 순위로 넣을 거야? (대학생·청년·신혼)\n공고별 자격·일정 정리는 jupjupalarm.com",
    "영상 파일": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-07-bucheon-happyhouse-reel/2026-12-07-bucheon-happyhouse-reel.mp4",
    "표지(썸네일)": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-07-bucheon-happyhouse-reel/2026-12-07-bucheon-happyhouse-reel_thumb.jpg",
-   "상태": "대기",
+   "상태": "게시됨",
+   "유튜브 링크": "https://www.youtube.com/shorts/r-JWeUuwDY0",
    "길이": "35초",
+   "조회수(7일)": "0",
    "훅 유형": "금액",
+   "좋아요": "0",
+   "댓글": "0",
+   "수치 기준일": "2026-12-08 (공개 수치)",
    "접수 마감": "12/23",
    "목표 검색어 3개": "부천 행복주택 청약 / 부천 행복주택 월 임대료 / LH 행복주택 12월 접수"
   }
