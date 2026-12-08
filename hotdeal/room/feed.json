@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-08 21:03:30",
- "date": "2026-12-08",
+ "updated": "2026-12-09 08:21:59",
+ "date": "2026-12-09",
  "items": [
   {
    "id": "r6860",
@@ -61,19 +61,6 @@
    "list_price": 10900,
    "list_pct": 11,
    "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/256658696.jpg"
-  },
-  {
-   "id": "r6559",
-   "row": 6559,
-   "at": "2026-12-08 08:20",
-   "name": "AHC 마스터즈 아쿠아 리치 선크림 SPF50+ PA++++",
-   "price": 12800,
-   "disc": 71,
-   "link": "https://link.coupang.com/a/jiIatkIb00",
-   "tier": "단독",
-   "pid": "7232503577",
-   "grade": "초특가",
-   "img": "https://ads-partners.coupang.com/image1/xs_qzF90md6oyOWlxkbVw4ZYt6pxCdtSwQa1CbxjBBNdTKDvLsrPxEQk3QxgoNxejY1D567PfFznRWiq-0jHAFf7Lolhv0YG7W8Nx_x6VqxzjkH1Sd6kxCGiKozRm0TAhtdvC55Qatnuz2sizcRrEgcB_srIJCzDotS85oSUBE1AJatVhS2ghv3vn5PNS9wRX6pFrR5W8HCEf-SY1WWgrf3Cwvs1DOJVhXfCZqNiWkroOo_Q5-5pUXEKHxTxryurQ_y84dMfQ9VLFvtiOzAB3U9zNz-V0oq5QJIa5s4KKE03q3958CtBvQKQAMT0MXcLT8l0wGX6pP7MPbF2QrUUU34erzBWEjoLaYZj2T3zb6WljfEsq8SDq2K-bVv_tyMFIZMMFl4suzJMKHeskF4stJ1HCY0Gr9Bb9FLjMTpej6WMQEJcYPvLmaZAf0GnM5ArsRYgensUbBLTtvOx78c4JWisMrYbNvIGMg0znB_8l404b011lRWBBTVoaEhwAUrJFMfMzJGkdqVwrVypziaaXgS9tomcR-bL0SZQSon1540zVrYe6a1DAgMEJXoecLG0uCoYuRf73mYmD7sjMSc1C75870MvPy5II0jJkuQQjvhTCLoFNWRvvX1q"
   }
  ]
 }
