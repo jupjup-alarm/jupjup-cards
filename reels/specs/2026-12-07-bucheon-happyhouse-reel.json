@@ -3,7 +3,7 @@
  "title": "부천 행복주택 예비입주자 420호 월 10만원대",
  "series": "임대알람",
  "style": "story",
- "voice": "voices/PLACEHOLDER/",
+ "voice": "voices/79781d6360f0/",
  "voice_speed": 1.0,
  "bgm": "music/beat-one.mp3",
  "thumb": {
@@ -19,7 +19,7 @@
    "pos": "30% 50%"
   },
   {
-   "img": "photos/site/lh2015122300021172/location-b5.jpg",
+   "img": "photos/site/lh2015122300021172/birdseye-b1.jpg",
    "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
    "pos": "center 40%"
   },
@@ -175,7 +175,7 @@
    "word": "다섯 동네",
    "shots": [
     {
-     "img": "photos/site/lh2015122300021172/location-b5.jpg",
+     "img": "photos/site/lh2015122300021172/siteplan-b1.jpg",
      "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
      "pos": "center 40%"
     },
