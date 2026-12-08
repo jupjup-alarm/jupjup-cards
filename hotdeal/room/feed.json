@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08 09:10:21",
+ "updated": "2026-12-08 11:09:58",
  "date": "2026-12-08",
  "items": [
   {
@@ -74,25 +74,6 @@
    "pid": "32087607",
    "grade": "초특가",
    "img": "https://ads-partners.coupang.com/image1/HaA0hpvLNp5a3GgPHaSzQywwPZDMTTXo5H71mP1Kv8WKJ5RRt0A00zGbakwvVU5d-TUilY1N24vg9uj_ZDr7ftwhragdXsxWBZjRW1rZJJBTVWKxROE_JC87KnP9bzGbPZYheDXKlLxUT9S3l1JLZS86L6cg1FqlToI3IyPhsebpLu0qzkyIGnP5WY6TTpuq2SkNyduK4cYU3MpAXzI-HeJWHC7cftXlHrhuTltqS8gddcxfn6FtLbnNY2YT2Vf4-m6yPTO9szB_x9B_FcZ9TkwUklWegpF6x4aybYMTnTSzFwVFh0wrgoUvNLxBjvb5f1bQf9k7Gfr6xyB6NHWbfR2ipLfLBxGXnt2_86I35AblsdZzXQ8hYCdLzPoOC2YxBmJFSetOndU8fghJgHYeAfxVrqhci3JR3r2X1MSBP4Q7jCxz6KGjsKwRMbRECo4tIze1J-XOMKIJ79nY62wAx1__tDVsmAvyX7dmMDR5sw0qkRH9wR5ys_kg0OcFYGTJTA1mgqyt3otVDepdCH5wIAAw30CbnXxj1oIovCXxUlJe-CtTtuCaPenrieq2qzTcOA=="
-  },
-  {
-   "id": "r6076",
-   "row": 6076,
-   "at": "2026-12-07 11:08",
-   "name": "오뚜기 진라면 매운맛 120g, 5개",
-   "price": 33770,
-   "disc": 31,
-   "link": "https://link.coupang.com/a/jhfaA3qPzE",
-   "tier": "역전",
-   "pid": "14111627",
-   "pair": "4팩 27,000원 → 8팩 33,770원",
-   "pct": 37,
-   "unit": "팩당 4,221원",
-   "ua": "팩",
-   "per_a": 6750,
-   "per_b": 4221,
-   "grade": "초특가",
-   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/14111627.jpg"
   }
  ]
 }
