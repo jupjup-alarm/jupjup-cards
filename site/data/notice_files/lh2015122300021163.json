@@ -1,0 +1,32 @@
+{
+ "key": "lh2015122300021163",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021163&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+ "checked": "2026-12-08 16:12",
+ "files": [
+  {
+   "fileid": "69742188",
+   "name": "26년_4차_기숙사형_청년주택_예비입주자_모집공고문(서울지역본부).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69742189",
+   "name": "26년_4차_기숙사형_청년주택_예비입주자_모집공고문(서울지역본부).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "81161f9ca0914a1c1977f2180ae45c1d",
+   "pages": 19,
+   "bytes": 625765
+  },
+  {
+   "fileid": "69742190",
+   "name": "26년_4차_기숙사형청년주택_QnA(서울지역본부).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69742191",
+   "name": "26년_4차_기숙사형청년주택_공급주택목록(서울지역본부).xlsx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

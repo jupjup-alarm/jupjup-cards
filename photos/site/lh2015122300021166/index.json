@@ -1,0 +1,57 @@
+{
+ "key": "lh2015122300021166",
+ "images": [
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 공급금액 (p.2)",
+   "file": "photos/site/lh2015122300021166/notice-price.jpg",
+   "src": "69761239.pdf#p2",
+   "crop": "",
+   "w": 1077,
+   "h": 701,
+   "md5": "28d3edf7c35161362562f4e02f79ba63",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청일정 (p.5)",
+   "file": "photos/site/lh2015122300021166/notice-schedule.jpg",
+   "src": "69761239.pdf#p5",
+   "crop": "",
+   "w": 1097,
+   "h": 701,
+   "md5": "bda2a8b43414fdb2a62e33c1a1f7b4dc",
+   "photo": false,
+   "full": false,
+   "page": 5,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청자격 (p.4)",
+   "file": "photos/site/lh2015122300021166/notice-qual.jpg",
+   "src": "69761239.pdf#p4",
+   "crop": "",
+   "w": 1058,
+   "h": 701,
+   "md5": "12777fe8b7f10fe789601533aadf3bd5",
+   "photo": false,
+   "full": false,
+   "page": 4,
+   "marked": []
+  }
+ ],
+ "links": [],
+ "owner": "LH",
+ "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
+ "updated": "2026-12-08 16:12",
+ "name": "[경기남부] 집주인 임대주택 예비입주자 모집 (수원·시흥·안산·안성·용인 66명 · 12/21~22 접수)",
+ "row": 240,
+ "lh_checked": "2026-12-08"
+}

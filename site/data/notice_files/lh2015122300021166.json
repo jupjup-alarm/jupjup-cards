@@ -1,0 +1,22 @@
+{
+ "key": "lh2015122300021166",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021166&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=36&mi=1026",
+ "checked": "2026-12-08 16:12",
+ "files": [
+  {
+   "fileid": "69761237",
+   "name": "경기남부집주인임대주택입주자모집공고문(2026.12.04).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69761239",
+   "name": "경기남부집주인임대주택입주자모집공고문(2026.12.04).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "c916144c620fbfc73ba4c99c0de3e4cd",
+   "pages": 14,
+   "bytes": 610171
+  }
+ ],
+ "changed": true
+}
