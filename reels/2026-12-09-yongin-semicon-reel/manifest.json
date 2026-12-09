@@ -1,0 +1,18 @@
+{
+ "slug": "2026-12-09-yongin-semicon-reel",
+ "duration": 38.65,
+ "voiced": true,
+ "narration_s": 34.9,
+ "mean_db": -18.3,
+ "voice": "voices/8689add6c6d2/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-09-yongin-semicon-reel/2026-12-09-yongin-semicon-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-09-yongin-semicon-reel/2026-12-09-yongin-semicon-reel_thumb.jpg",
+ "size_mb": 15.15,
+ "warnings": [
+  "확대(Real-ESRGAN x4): 9장 — community-1.jpg, community-2.jpg, community-3.jpg, community-4.jpg, community-5.jpg, complex-1.jpg, birdseye-2.jpg, complex-3.jpg …",
+  "full.mp3 장면 경계가 장면별 음성과 어긋남(장면 [5]) → 장면별 파일 사용",
+  "호흡: 장면 4 대본에 없는 곳에서 0.30초 쉼 (③ 대본 쉼표 위치 확인)",
+  "호흡: 장면 5 대본에 없는 곳에서 0.46초 쉼 (③ 대본 쉼표 위치 확인)",
+  "사진: 컷 16개 · 서로 다른 사진 9장"
+ ]
+}
