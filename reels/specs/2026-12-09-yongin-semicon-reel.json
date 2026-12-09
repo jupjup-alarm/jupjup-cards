@@ -1,0 +1,195 @@
+{
+ "slug": "2026-12-09-yongin-semicon-reel",
+ "title": "용인 반도체 옆 59㎡ 4억대",
+ "series": "줍줍알람",
+ "style": "story",
+ "voice": "voices/8689add6c6d2/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "용인 반도체 옆",
+   "59㎡ 4억대"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/2026000612/community-1.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/2026000612/community-2.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/2026000612/community-3.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/2026000612/community-4.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/2026000612/community-5.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/2026000612/overview-1.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "20% 50%"
+  },
+  {
+   "img": "photos/site/2026000612/complex-1.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "30% 50%"
+  },
+  {
+   "img": "photos/site/2026000612/community-13.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "60% 50%"
+  },
+  {
+   "img": "photos/site/2026000612/location-auto-2.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000612/location-auto-1.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "용인 반도체 옆에 59㎡ 아파트가 4억대에 나왔대요. 일반공급이 89세대뿐이라 금방 끝난대요.",
+   "word": "4억대",
+   "shots": [
+    {
+     "img": "photos/site/2026000612/birdseye-3.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/2026000612/overview-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 2029년 5월에 입주하는 새 아파트래요.",
+   "word": "2029년",
+   "shots": [
+    {
+     "img": "photos/site/2026000612/birdseye-2.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/2026000612/overview-2.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 60%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/2026000612/complex-3.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/2026000612/community-13.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "사실 661세대짜리 큰 단지인데요. 그중 일반공급이 89세대고, 59㎡ 최고 분양가는 4억 4,300만 원 이하라고 합니다.",
+   "word": "89세대",
+   "shots": [
+    {
+     "img": "photos/site/2026000612/complex-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/2026000612/birdseye-3.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "70% 40%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/2026000612/plan-59A.jpg",
+    "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "근데 여기 위치가 진짜 놀랍습니다.",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/2026000612/birdseye-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "70% 50%"
+    },
+    {
+     "img": "photos/site/2026000612/overview-2.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 70%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "용인 처인구 원삼면, 반도체 클러스터 산업단지 안이라고 합니다.",
+   "word": "반도체",
+   "shots": [
+    {
+     "img": "photos/site/2026000612/birdseye-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "20% 50%"
+    },
+    {
+     "img": "photos/site/2026000612/birdseye-2.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "30% 40%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "접수는 청약홈에서 12월 10일 목요일까지 받는다고 합니다.",
+   "word": "12월 10일",
+   "shots": [
+    {
+     "img": "photos/site/2026000612/complex-4.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/2026000612/overview-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "60% 40%"
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "say": "단지 이름이랑 공고 정리는, 댓글에 '용인'이라고 남겨 주세요."
+  }
+ ]
+}
