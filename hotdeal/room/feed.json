@@ -1,7 +1,20 @@
 {
- "updated": "2026-12-09 09:35:46",
+ "updated": "2026-12-09 12:02:08",
  "date": "2026-12-09",
  "items": [
+  {
+   "id": "r7104",
+   "row": 7104,
+   "at": "2026-12-09 12:02",
+   "name": "퀘이커 마시는 오트밀 단백질",
+   "price": 13800,
+   "disc": 54,
+   "link": "https://link.coupang.com/a/jklHe9TiYC",
+   "tier": "TOP3",
+   "pid": "6241431716",
+   "grade": "초특가",
+   "img": "https://ads-partners.coupang.com/image1/Zl0S4IAqp-ENrF2uZnGAm5PZqHxLugxcnw2-slwNc82L02R8FEztrkm3_5LIlbTb0_VcEu9SKx3ZiuDwEOrEoo-3NQ-jOMNKSPRn2ehyaysQTCVfPv1ObuQ7HqnnJf_ADcEgEeJPydX0ATTN4SwnLpKnoNeg8Ezf_ndgwCDqiv1Zdb43hlRauXSNuQxvC_LigSr_Qe3ZC1xQC3NMG4foO4qXqwf3lOKqA3OI7SQMqzpSWiwc9TEWv6ZyQ_TVTnSUfiZrtniexiC_-kJacOLUVxdZozSjbaNVMncJjACVqLVeC5doSMiXA3HYaK9lf0RT8rw7VnopXzXPVCxS2eql6Y6BdFAGD3hq9doNYRxoavZ0AAhA5Rqk9zPYxQrWBy83yLSxPT6AcCSeL9Tisd92ISZBKGxveMpmq0pP8WS150ns4vtweD-FCOpesqrWxN6F0PBofqBmtBWwq74txNkjyPWwOBkcDcrkziu-SiPi_97fBMwltp8gZ2QVQUHmskYwM5rpqHPGuoX5uNVHKpPO7q242pUXBY89B1Pd9sRAKRma8LwwaynnflPQnBELnlxEcU5VO1uUoLV1rKKYlw=="
+  },
   {
    "id": "r7146",
    "row": 7146,
@@ -53,19 +66,6 @@
    "pid": "9624518016",
    "grade": "초특가",
    "img": "https://ads-partners.coupang.com/image1/tOWuZq1HDlx3L8NttBOUC-wRFhy67D5KAJ5Vwrx5YLb9eElM9g0bq0tFBqUTeozLm_O2xAPneWkPZo5HfP0-g502pzWK18onhmyLsnTpwrXAr4E5lf9Vf8YPeVTieKgMIfWVYkjRirXfMzpBbx5SroQIirg16uaMTgUcFBdXoayktwDS5hD8NiIAXYLTyh0pQob4gTCkuDSxNg3nMi2IwSYePOafGVrODYCuswBN3aRtKm-3gv7pLTCnp5TEM5RyqZomZypUgFOKzkBHkGjlE7_Q-2kNexXsN6QSmDzJSeuQtNtVupzOnlQrZmDZyzaEd8ShHpbnbP3mptzc_zG8iHrlDPzPwir3l-khQ0TmEWrsTL4sRPCCSFzmyOkapj-jFibBucGTRuqNbZLomTtqVT-B5bYdbFwhKFf9omuKX5SNqnkkOzbv_vnHDAVm2qporpKel7ttReuJW_i8uiw_1nNZfPLu4rskhMdoJNO9D2DADy0XzslyXge20qVholgdSbTSB754SxQb0qo23wQd8bDZGdsf3QmcWyyaBITmrU-CcOjx_YHJTrb_66A5deygaKQKLRq_"
-  },
-  {
-   "id": "r6562",
-   "row": 6562,
-   "at": "2026-12-08 12:02",
-   "name": "켈로그 그래놀라 2종 + 브롤스타즈 쿠폰 랜덤발송 세트 700g",
-   "price": 6930,
-   "disc": 51,
-   "link": "https://link.coupang.com/a/jiGHvRYdrw",
-   "tier": "TOP3",
-   "pid": "9766887503",
-   "grade": "초특가",
-   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/9766887503.jpg"
   }
  ]
 }
