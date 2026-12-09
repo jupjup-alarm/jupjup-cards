@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09 08:52:38",
+ "updated": "2026-12-09 09:23:08",
  "date": "2026-12-09",
  "items": [
   {
@@ -53,27 +53,6 @@
    "pid": "9766887503",
    "grade": "초특가",
    "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/9766887503.jpg"
-  },
-  {
-   "id": "r6594",
-   "row": 6594,
-   "at": "2026-12-08 09:10",
-   "name": "디벨라 토마토 퓨레, 680g, 4개",
-   "price": 9700,
-   "disc": 11,
-   "link": "https://link.coupang.com/a/jiLGl20mGW",
-   "tier": "역전",
-   "pid": "256658696",
-   "pair": "3개 9,980원 → 4개 9,700원",
-   "pct": 27,
-   "unit": "개당 2,425원",
-   "ua": "개",
-   "per_a": 3327,
-   "per_b": 2425,
-   "grade": "초특가",
-   "list_price": 10900,
-   "list_pct": 11,
-   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/256658696.jpg"
   }
  ]
 }
