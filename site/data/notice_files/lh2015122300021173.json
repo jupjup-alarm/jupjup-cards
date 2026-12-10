@@ -1,0 +1,27 @@
+{
+ "key": "lh2015122300021173",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021173&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=11&mi=1026",
+ "checked": "2026-12-10 19:53",
+ "files": [
+  {
+   "fileid": "69857862",
+   "name": "하남권장기전세공고문(26.12.10.공고).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69857863",
+   "name": "하남권장기전세공고문(26.12.10.공고).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "0d3097d6af1053fcb54732238cc703fb",
+   "pages": 28,
+   "bytes": 546367
+  },
+  {
+   "fileid": "69840968",
+   "name": "제출서류양식.zip",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}
