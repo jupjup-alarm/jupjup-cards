@@ -39,7 +39,7 @@
         <p class="np-kick">{{ a.tag }} · <span class="num">{{ a.published|replace('-', '.') }}</span></p>
         <h2 id="h-ft"><a href="{{ a.url }}">{{ a.title }}</a></h2>
         {% if a.dek %}<p class="hv-dek">{{ a.dek|truncate(220) }}</p>{% endif %}
-        <p class="np-byl">줍줍알람 편집팀 · 공식 통계·청약홈 데이터로 직접 분석 · <a href="{{ a.url }}">칼럼 읽기 →</a></p>
+        <p class="np-byl">{{ editor.team }} {{ editor.name }} · 공식 통계·청약홈 데이터로 직접 분석 · <a href="{{ a.url }}">칼럼 읽기 →</a></p>
       </div>
     </article>
   </section>

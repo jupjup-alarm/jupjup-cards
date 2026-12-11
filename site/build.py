@@ -732,12 +732,28 @@ def seo_of(n):
     return {"vol": v, "words": words, "names": names, "has": has}
 
 
+def rcpt_short(n):
+    """제목용 접수일 '12.14' · '12.14~17' · '12.30~1.2' — 2주 넘게 받는 공고(상시 임대 등)는 빈 값."""
+    a, b = (n.get("rcpt") or [None, None])[:2]
+    if not a:
+        return ""
+    da, db = dt.date.fromisoformat(a[:10]), dt.date.fromisoformat((b or a)[:10])
+    if (db - da).days > 14:
+        return ""
+    if da == db:
+        return f"{da.month}.{da.day}"
+    return f"{da.month}.{da.day}~{db.day}" if da.month == db.month else f"{da.month}.{da.day}~{db.month}.{db.day}"
+
+
 def kw_title(n, seo, required=None, default=()):
     base = n["title"]
     words = list(seo["words"]) if seo else []
-    if "줍줍" in words and base.endswith("무순위"):
-        base += "(줍줍)"
+    # 2026-12-11 사용자 결정: 무순위 제목엔 늘 '줍줍', 접수 중·예정 공고 제목엔 접수일 (홈두부식 검색 제목)
+    if n.get("kind") == "mujeonwi" and "줍줍" not in base:
+        base = base.replace("무순위", "무순위(줍줍)", 1) if "무순위" in base else base + " (줍줍)"
+    if "줍줍" in words:
         words.remove("줍줍")
+    rc_ = rcpt_short(n) if n.get("status") in ("open", "upcoming") and not n.get("is_pre") else ""
     words = [w for w in words if w not in base]
     if n["is_pre"]:
         words = ["예상 분양가" if w == "분양가" else w for w in words]
@@ -749,7 +765,7 @@ def kw_title(n, seo, required=None, default=()):
             pick.append(w)
     # H1도 같은 검색 문장으로 (2026-11-02 SEO 전략 v2 — 단지명 + 작은 글씨 검색어)
     n["h1_base"], n["h1_kw"] = base, "·".join(pick)
-    return f"{base} {'·'.join(pick)} · 줍줍알람"
+    return f"{base}{f' {rc_} 접수' if rc_ else ''} {'·'.join(pick)} · 줍줍알람"
 
 
 def brand_h2(n, h2):
@@ -1625,7 +1641,7 @@ def env():
         return out if len(out) >= 2 else []
     def days_to(iso):
         return (dt.date.fromisoformat(iso) - TODAY).days if iso else None
-    e.globals.update(AFFILIATE_OFF=AFFILIATE_OFF, NP_ADS=NP_ADS, steps4=steps4, days_to=days_to, HAS_GUIDES=bool(GUIDES.load()), RENTAL_EXPLAIN=RENTAL_EXPLAIN, BASE=BASE, IG=IG, THREADS=THREADS, KAKAO=KAKAO, BLOG=BLOG, YOUTUBE=YOUTUBE, COUPANG=COUPANG, COUPANG_NOTE=COUPANG_NOTE, GOODS_API=GOODS_API, ADSENSE=ADSENSE, GA=GA, STATUS=STATUS, KINDS=KINDS, crumb_ld=crumb_ld, items_ld=items_ld, GUIDE_TOOLS=TOOLS_PAGES.guide_tools(),
+    e.globals.update(editor=EDITOR, alarm_levels=ALARM_LEVELS, AUTHOR_LD=AUTHOR_LD, AFFILIATE_OFF=AFFILIATE_OFF, NP_ADS=NP_ADS, steps4=steps4, days_to=days_to, HAS_GUIDES=bool(GUIDES.load()), RENTAL_EXPLAIN=RENTAL_EXPLAIN, BASE=BASE, IG=IG, THREADS=THREADS, KAKAO=KAKAO, BLOG=BLOG, YOUTUBE=YOUTUBE, COUPANG=COUPANG, COUPANG_NOTE=COUPANG_NOTE, GOODS_API=GOODS_API, ADSENSE=ADSENSE, GA=GA, STATUS=STATUS, KINDS=KINDS, crumb_ld=crumb_ld, items_ld=items_ld, GUIDE_TOOLS=TOOLS_PAGES.guide_tools(),
                      logo=Markup((SITE / "static/favicon.svg").read_text().replace('<svg xmlns="http://www.w3.org/2000/svg" ', '<svg class="mark" aria-hidden="true" focusable="false" ')))
     return e
 
@@ -1697,6 +1713,7 @@ FIXED_META = {
     "/competition/": ("청약 경쟁률 — 청약홈 공식 경쟁률 모음", "최근 접수가 끝난 아파트 분양·무순위(줍줍) 단지의 청약홈 공식 경쟁률을 공급·접수 건수와 함께 정리해요."),
     "/mujeonwi-watch/": ("줍줍 나올 수 있는 단지 — 1순위 미달 주택형 모음", "청약홈 공식 경쟁률에서 1순위 미달이 난 최근 단지와 주택형, 계약 일정, 다시 올라온 무순위 공고를 모았어요."),
     "/lotto/": ("로또 청약 — 시세보다 싸게 나온 공고", "주변 실거래보다 분양가가 낮게 나온 청약 공고를 비교 단지, 거래 시점과 함께 모았어요."),
+    "/cheongyak/": ("청약 한눈에 — 접수 중 공고·계약금 정리", "지금 접수 중이거나 곧 열리는 아파트 분양·줍줍 공고의 마감일, 최고 분양가, 계약 때 드는 돈을 매일 정리해요."),
     "/schedule/this-week/": ("이번 주 청약 일정 — 아파트 분양·줍줍", "이번 주와 다음 주에 접수하는 아파트 분양, 줍줍(무순위), 공공분양, 임대 공고를 날짜순으로 정리해요."),
 }
 
@@ -1839,6 +1856,15 @@ def card(n):
     return n  # 템플릿 매크로가 그대로 씀
 
 
+# 줍줍알람 판단 (2026-12-11 사용자 결정 — 공고 페이지 맨 위, 작성자 '줍줍알람 편집팀 최수빈')
+# site/data/verdicts.json {key: {level 1~5, head, reasons[], made}} · 단계 뜻은 /about/#alarm
+EDITOR = {"name": "최수빈", "team": "줍줍알람 편집팀", "url": "/editor/"}
+ALARM_LEVELS = {5: "먼저 챙겨 볼 공고", 4: "조건 맞으면 챙겨 볼 공고", 3: "일부에게 맞는 공고",
+                2: "꼼꼼히 따져 볼 공고", 1: "대부분 넘겨도 되는 공고"}
+AUTHOR_LD = {"@type": "Person", "name": EDITOR["name"], "description": EDITOR["team"], "url": BASE + EDITOR["url"],
+             "worksFor": {"@type": "Organization", "name": "줍줍알람", "url": BASE + "/"}}
+
+
 def main():
     global TODAY, DATA_FETCHED
     ap = argparse.ArgumentParser()
@@ -1857,6 +1883,8 @@ def main():
         if n:
             notices.append(n)
     byk = {n["key"]: n for n in notices}
+    vf_ = DATA / "verdicts.json"
+    VERDICTS = {k: v for k, v in json.loads(vf_.read_text()).items() if not k.startswith("_")} if vf_.exists() else {}
     # 당첨 가점 (2026-11-20) — site/tools/scores.py 가 받은 site/data/scores.json. 없으면 아무것도 안 나옴
     sp_ = DATA / "scores.json"
     SCORES = json.loads(sp_.read_text()) if sp_.exists() else {}
@@ -1883,7 +1911,8 @@ def main():
         # np_tl·nearby.reading은 화면용 파생값(2026-11-23 신문형) — 넣으면 디자인만 바꿔도 모든 공고 수정일이 바뀜
         h = content_hash({k: v for k, v in n.items() if k not in ("status", "dday", "moved", "pre_page", "np_tl", "nearby")}
                          | ({"nearby": {k: v for k, v in n["nearby"].items() if k != "reading"} if n["nearby"] else n["nearby"]} if "nearby" in n else {})
-                         | {"_moved": (n.get("moved") or {}).get("key"), "_pre": (n.get("pre_page") or {}).get("key")})
+                         | {"_moved": (n.get("moved") or {}).get("key"), "_pre": (n.get("pre_page") or {}).get("key")}
+                         | ({"_vd": VERDICTS[n["key"]]} if n["key"] in VERDICTS else {}))  # 판단이 붙거나 바뀌면 최종 수정일도
         st = state.get(n["key"], {})
         if st.get("hash") != h:
             st["modified"] = now.isoformat(timespec="seconds")
@@ -2127,6 +2156,9 @@ def main():
         tk = (n.get("take") or "").strip()
         m_ = re.search(r"(?<=[.!?])\s+", tk)
         n["take_head"], n["take_rest"] = (tk[:m_.start()], tk[m_.end():]) if m_ and m_.start() >= 20 else (tk, "")
+        vd_ = VERDICTS.get(n["key"])
+        if vd_ and not n.get("moved") and vd_.get("level") in ALARM_LEVELS:
+            n["vd"] = {**vd_, "label": ALARM_LEVELS[vd_["level"]]}
         # 첫 화면 '다음 할 일' (2026-11-03 사용자 결정 — 접수 끝난 공고로 들어온 사람을 지금 넣을 수 있는 공고로)
         n["next_alts"] = []
         if n["status"] in ("waiting", "announced"):
@@ -2758,6 +2790,32 @@ def main():
             **common)
         write("/competition/", h, title, desc, "list", max(r["n"]["modified"] for r in crow))
 
+    # 청약 한눈에 고정 허브 (2026-12-11 사용자 결정 — 홈두부 '청약 한눈에'·'필요자금 목록' 참고).
+    #   주소·제목·설명은 고정(FIXED_META), 본문(접수 중·예정 표, 오늘 바뀐 것, 최근 경쟁률)만 매일 바뀜.
+    def _cash(x):
+        c = next((c for c in ((x.get("dz") or {}).get("cards") or []) if c.get("k") == "필요한 돈"), None)
+        return c["head"].replace("계약금 ", "") if c else ""
+    _sale = ("mujeonwi", "private", "public", "newlywed")
+    live_ = [x for x in notices if x["kind"] in _sale and not x["is_pre"] and not x.get("moved") and x["status"] in ("open", "upcoming")]
+    hub_open = sorted([x for x in live_ if x["status"] == "open"], key=lambda x: (x["rcpt"][1] or "", x["title"]))
+    hub_up = sorted([x for x in live_ if x["status"] == "upcoming"], key=lambda x: (x["rcpt"][0] or "", x["title"]))
+    for x in live_:
+        x["hub_cash"] = _cash(x)
+    rent_live_ = [x for x in notices if x["is_rental"] and x["status"] in ("open", "upcoming")]
+    t_iso = TODAY.isoformat()
+    changes_ = [("새로 올린 공고", [x for x in notices if (x.get("published") or "")[:10] == t_iso and x["status"] in ("open", "upcoming")]),
+                ("오늘 접수 시작", [x for x in live_ if x["rcpt"][0] == t_iso]),
+                ("오늘 마감", [x for x in hub_open if x["rcpt"][1] == t_iso])]
+    changes_ = [(k, v) for k, v in changes_ if v]
+    comp_recent = [r for r in (crow or [])][:6]
+    hub_url = "/cheongyak/"
+    t_, ds_ = FIXED_META[hub_url]
+    h = E.get_template("cheongyak.html").render(
+        h1="청약 한눈에", page_url=hub_url, title=t_ + " · 줍줍알람", desc=ds_, crumb=[("홈", "/"), ("청약 한눈에", None)],
+        hub_open=hub_open, hub_up=hub_up, rent_n=len(rent_live_), changes=changes_, comp_recent=comp_recent,
+        n_vd=sum(1 for x in live_ if x.get("vd")), og="/og-default.jpg", nav="schedule", **common)
+    write(hub_url, h, t_ + " · 줍줍알람", ds_, "list", TODAY.isoformat())
+
     # 월간 청약 결산 (2026-11-20 사용자 요청)
     REPORTS = REPORT.build(E, notices, write, common, BASE, TODAY, won, KINDS, d)
     WEEKS = REPORT.build_weeks(E, notices, write, common, TODAY, d)        # /week/ — 주간 정리
@@ -2788,7 +2846,8 @@ def main():
     # 기본 페이지
     pg = E.get_template("page.html")
     for slug, (h1, desc) in BASIC.items():
-        body = E.get_template(f"pages/{slug}.html").render(**common, n_count=len(notices))
+        vds_ = sorted([n for n in notices if n.get("vd")], key=lambda n: (n["vd"].get("made", ""), n["rcpt"][0] or ""), reverse=True)
+        body = E.get_template(f"pages/{slug}.html").render(**common, n_count=len(notices), verdicts=vds_)
         title = f"{h1} · 줍줍알람"
         h = pg.render(h1=h1, body=Markup(body), page_url=f"/{slug}/", title=title, desc=desc, og="/og-default.jpg",
                       crumb=[("홈", "/"), (h1, None)], **common)
@@ -2904,6 +2963,7 @@ def main():
 
 
 BASIC = {
+    "editor": ("줍줍알람 편집팀 최수빈", "줍줍알람 공고 페이지의 '줍줍알람 판단'과 한마디를 쓰는 편집팀 최수빈 소개. 무엇을 확인하고 어떤 기준으로 판단하는지, 최근에 쓴 판단 목록."),
     "about": ("소개·작성 원칙", "줍줍알람이 누구이고 어떤 공식 데이터로 청약 공고·경쟁률·당첨 가점을 정리하는지, 시세 차이와 좋음·보통·주의 판정, 계산기·월간 결산을 어떻게 만드는지 설명해요."),
     "sources": ("데이터 출처", "청약홈·LH·마이홈 공공데이터, 국토부 실거래가, 지도, 단지 이미지 등 줍줍알람이 쓰는 자료의 출처와 이용 조건."),
     "privacy": ("개인정보 처리방침", "줍줍알람 사이트의 개인정보 처리방침. 수집하는 정보, 쿠키, 방문 통계, 문의 방법."),

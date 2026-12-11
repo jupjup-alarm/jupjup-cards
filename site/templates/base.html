@@ -46,7 +46,7 @@
 {% if np %}
 {# 2026-11-23 신문형 리디자인 (칼럼·공고 상세): 날짜 줄 + 가운데 제호 + 두 줄 선 섹션 메뉴. 스크롤하면 얇은 상단바.
    모바일 하단 탭(2026-11-20 사용자 결정)은 그대로 둔다. 제호는 h1이 아님 — 페이지 h1은 글 제목 하나 #}
-{% set np_links = [('청약 일정', '/schedule/this-week/', '/schedule/'), ('줍줍·무순위', '/type/mujeonwi/', '/type/mujeonwi/'), ('공공분양', '/type/public/', '/type/public/'), ('임대', '/type/rental/', '/type/rental/'), ('지역', '/region/', '/region/'), ('경쟁률', '/competition/', '/competition/'), ('분석', '/analysis/', '/analysis/'), ('가이드', '/guide/', '/guide/'), ('계산기', '/tools/', '/tools/')] %}
+{% set np_links = [('청약 한눈에', '/cheongyak/', '/cheongyak/'), ('청약 일정', '/schedule/this-week/', '/schedule/'), ('줍줍·무순위', '/type/mujeonwi/', '/type/mujeonwi/'), ('공공분양', '/type/public/', '/type/public/'), ('임대', '/type/rental/', '/type/rental/'), ('지역', '/region/', '/region/'), ('경쟁률', '/competition/', '/competition/'), ('분석', '/analysis/', '/analysis/'), ('가이드', '/guide/', '/guide/'), ('계산기', '/tools/', '/tools/')] %}
 <div class="np-bar" id="npbar" aria-hidden="true">
   <div class="np-bar-in">
     <a class="np-wm-s" href="/" tabindex="-1">줍줍알람<span class="np-dot">.</span></a>
@@ -100,7 +100,7 @@
   <div class="np-foot-in">
     <a class="np-foot-wm" href="/">줍줍알람<span class="np-dot">.</span></a>
     <p class="np-foot-tag">청약 공고를 공식 데이터로 정리해요 · 정보 제공 목적이며 투자 권유가 아니에요</p>
-    <nav aria-label="사이트 정보"><a href="/search/">단지 검색</a><a href="/info/">청약 정보</a><a href="/tools/">청약·부동산 계산기</a><a href="/week/">주간 청약 정리</a><a href="/report/">월간 청약 결산</a><a href="/about/">소개</a><a href="/sources/">데이터 출처</a><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a><a href="/contact/">문의·정정 요청</a><a href="/advertise/">광고 문의</a></nav>
+    <nav aria-label="사이트 정보"><a href="/cheongyak/">청약 한눈에</a><a href="/search/">단지 검색</a><a href="/info/">청약 정보</a><a href="/tools/">청약·부동산 계산기</a><a href="/week/">주간 청약 정리</a><a href="/report/">월간 청약 결산</a><a href="/about/">소개</a><a href="/editor/">편집자</a><a href="/sources/">데이터 출처</a><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a><a href="/contact/">문의·정정 요청</a><a href="/advertise/">광고 문의</a></nav>
     <p class="np-foot-ch"><a href="{{ KAKAO }}" target="_blank" rel="noopener">카톡 알림방</a>{% if not AFFILIATE_OFF %}<a href="https://autodm.jupjupalarm.com/room?from=jj">핫딜방</a>{% endif %}<a href="{{ IG }}" target="_blank" rel="noopener">인스타그램</a>{% if THREADS %}<a href="{{ THREADS }}" target="_blank" rel="noopener">스레드</a>{% endif %}{% if BLOG %}<a href="{{ BLOG }}" target="_blank" rel="noopener">청약노트 블로그</a>{% endif %}{% if YOUTUBE %}<a href="{{ YOUTUBE }}" target="_blank" rel="noopener">유튜브</a>{% endif %}</p>
     <address class="np-foot-biz">상호 98컴퍼니 · 대표자 최수빈 · 사업자등록번호 440-22-01650<br>서울시 서초구 사임당로8길 13, 4층 402-732A호 (우편번호 06640)<br>이메일 <a href="mailto:contact@jupjupalarm.com">contact@jupjupalarm.com</a></address>
   </div>
@@ -109,7 +109,7 @@
 <footer>
   <div class="wrap">
     <span>줍줍알람 · 청약 공고를 공식 데이터로 정리해요 · 정보 제공 목적이며 투자 권유가 아니에요</span>
-    <nav aria-label="사이트 정보"><a href="/info/">청약 정보</a><a href="/tools/">청약·부동산 계산기</a><a href="/week/">주간 청약 정리</a><a href="/report/">월간 청약 결산</a><a href="/about/">소개</a><a href="/sources/">데이터 출처</a><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a><a href="/contact/">문의</a><a href="/advertise/">광고 문의</a><a href="{{ IG }}" rel="noopener">인스타그램</a></nav>
+    <nav aria-label="사이트 정보"><a href="/cheongyak/">청약 한눈에</a><a href="/info/">청약 정보</a><a href="/tools/">청약·부동산 계산기</a><a href="/week/">주간 청약 정리</a><a href="/report/">월간 청약 결산</a><a href="/about/">소개</a><a href="/editor/">편집자</a><a href="/sources/">데이터 출처</a><a href="/privacy/">개인정보 처리방침</a><a href="/terms/">이용약관</a><a href="/contact/">문의</a><a href="/advertise/">광고 문의</a><a href="{{ IG }}" rel="noopener">인스타그램</a></nav>
     <span>{{ COUPANG_NOTE }}</span>
     <address class="biz">상호 98컴퍼니 · 대표자 최수빈 · 사업자등록번호 440-22-01650<br>서울시 서초구 사임당로8길 13, 4층 402-732A호 (우편번호 06640)<br>이메일 <a href="mailto:contact@jupjupalarm.com">contact@jupjupalarm.com</a></address>{# 2026-11-23 사용자 결정: 연락처(전화) 뺌 #}
   </div>

@@ -9,7 +9,7 @@
       <span class="g-eyebrow"><i></i>줍줍 분석 · {{ g.tag }}</span>
       <h1 class="g-h1">{{ g.title }}</h1>
       <p class="g-dek">{{ g.dek }}</p>
-      <p class="g-meta"><b>줍줍알람 편집팀</b><span><time datetime="{{ g.published }}">{{ g.published|replace('-', '.') }} 발행</time></span><span>{{ g.basis }}</span></p>
+      <p class="g-meta"><b><a href="{{ editor.url }}">{{ editor.team }} {{ editor.name }}</a></b><span><time datetime="{{ g.published }}">{{ g.published|replace('-', '.') }} 발행</time></span><span>{{ g.basis }}</span></p>
     </header>
     <div class="an-big"><b class="num">{{ g.stat.big }}</b><span>{{ g.stat.label }}</span></div>
     {% if g.answer %}
@@ -58,7 +58,7 @@ if(!secs.length||!('IntersectionObserver' in window))return;var io=new Intersect
   crumb_ld(crumb, g.title, page_url),
   {"@type": "Article", "headline": g.title, "description": desc, "inLanguage": "ko", "datePublished": g.published, "dateModified": g.updated or g.published,
    "image": BASE ~ og, "mainEntityOfPage": BASE ~ page_url,
-   "author": {"@type": "Organization", "name": "줍줍알람 편집팀", "url": BASE ~ "/about/"},
+   "author": AUTHOR_LD,
    "publisher": {"@type": "Organization", "name": "줍줍알람", "logo": {"@type": "ImageObject", "url": BASE ~ "/icon-512.png"}}}]
   + ([{"@type": "FAQPage", "mainEntity": g.faq_ld}] if g.faq else [])}|jsonld }}
 </script>

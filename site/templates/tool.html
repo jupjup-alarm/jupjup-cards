@@ -10,7 +10,7 @@
       <h1 class="g-h1">{{ t.h1 }}</h1>
       {% if t.sub %}<p class="t-sub">{{ t.sub }}</p>{% endif %}
       <p class="g-dek">{{ t.dek }}</p>
-      <p class="g-meta"><b>줍줍알람 편집팀</b><span>{{ checked|replace('-', '.') }} 기준 법령·공식 안내 확인</span><span>입력값은 저장하지 않아요</span></p>
+      <p class="g-meta"><b><a href="{{ editor.url }}">{{ editor.team }} {{ editor.name }}</a></b><span>{{ checked|replace('-', '.') }} 기준 법령·공식 안내 확인</span><span>입력값은 저장하지 않아요</span></p>
     </header>
 
     <div class="g-tool t-tool" data-tool="{{ t.slug }}"{% if picks %} data-picks='{{ picks }}'{% endif %}{% if recent %} data-recent='{{ recent }}'{% endif %} data-rate="{{ base_rate }}">
@@ -79,7 +79,7 @@
    "isPartOf": {"@type": "WebSite", "name": "줍줍알람", "url": BASE ~ "/"}, "primaryImageOfPage": BASE ~ og},
   {"@type": "WebApplication", "name": t.name, "url": BASE ~ page_url, "description": desc, "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "ko",
    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"},
-   "author": {"@type": "Organization", "name": "줍줍알람 편집팀", "url": BASE ~ "/about/"}},
+   "author": AUTHOR_LD},
   {"@type": "FAQPage", "mainEntity": faq_ld}]}|jsonld }}
 </script>
 <script src="{{ js_url }}" defer></script>
