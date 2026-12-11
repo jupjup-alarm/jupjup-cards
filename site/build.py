@@ -1329,7 +1329,7 @@ def site_assets(n):
         else:
             # 2026-11-13 "오늘 마감 공고에 실사가 없는 게 많음": 분양 홈페이지 수집기는 조감도를 'overview'로 분류해서
             # 위 조건(birdseye)에 안 걸렸음. ⓪ 검수를 통과(ok: true)한 사진만 — 단지 전경(overview) 먼저, 없으면 커뮤니티 투시도.
-            okp = [im for im in ims if im.get("ok") is True and im.get("photo") and im["w"] >= 1000 and im["w"] >= im["h"] * 1.05]
+            okp = [im for im in ims if im.get("ok") is True and im.get("photo") and im["w"] >= 960 and im["w"] >= im["h"] * 1.05]  # 960: 대표 사진은 960px로 줄여 씀 (2026-12-11)
             alt = next((im for c in ("overview", "community") for im in okp if im["cat"] == c), None)
             com = next((im for im in ims if im["cat"] == "commons" and im["w"] >= 1000), None)
             if not alt and com:   # 공개 라이선스 실사(위키미디어 커먼즈) — 작가·라이선스 표기 그대로
@@ -2087,6 +2087,19 @@ def main():
         for x in grp:
             x["history"] = {"rows": [dict(r, cur=r["n"] is x) for r in rows_], "text": " ".join(sent)}
 
+    # 2026-12-11 사용자 요청(사진 없는 공고 보강): 사진은 공고 key별(photos/site/<key>/)이라 같은 단지의 새 차수 공고엔 안 따라옴.
+    # 대표 사진이 없는 공고는 같은 단지(complex 같음) 다른 공고의 대표 사진을 출처 문구 그대로 빌려 쓴다. 평면도·배치도는 차수마다 다를 수 있어 안 빌림.
+    for n in notices:
+        site_assets(n)
+        sheet_assets(n)
+    for n in notices:
+        if n.get("photo") or not n.get("complex"):
+            continue
+        sib = [x for x in by_cx.get(re.sub(r"\s+", "", n["complex"]), []) if x is not n and x.get("photo") and (REPO / x["photo"]["image"]).exists()]
+        if sib:
+            src = max(sib, key=lambda x: x["rcpt"][0] or x.get("announce") or "")
+            n["photo"] = dict(src["photo"], alt=f"{n.get('complex') or n['title']} {'조감도' if '조감도' in src['photo'].get('credit', '') else '사진'}")
+            n["_photo_from"] = src["key"]
     for n in notices:
         n["imgs"] = notice_images(n)
         same = [x for x in notices if x is not n and x["sido"] == n["sido"] and x["status"] in ("open", "upcoming")]
