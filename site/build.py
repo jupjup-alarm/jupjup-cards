@@ -1814,6 +1814,7 @@ _VOID = {"br", "img", "input", "meta", "link", "hr", "source", "wbr", "col", "ar
 
 
 def nowrap_units(html_text):
+    html_text = fill(html_text)  # 편집 문장에 남은 {d:…}·{r:…} 날짜 표기를 마지막에 한 번 더 치환
     """바로 바깥 태그가 글이 흐르는 칸(문단·표 칸·목록 항목·강조 글자·class 없는 span 등)일 때만 묶음.
     제목(h1~h6)·링크(a)·div·dt·button처럼 가로 배치(flex·grid)로 짜일 수 있는 칸 안은 건드리지 않음 — 묶음이 따로 놓여 칸이 넘쳤음(2026-11-23)."""
     parts = _NW_SKIP.split(html_text)
