@@ -1881,3 +1881,25 @@ footer .biz{font-style:normal;line-height:1.6;opacity:.85}   /* 사업자 정보
 /* 2026-12-11: 검색 제외 공고로 가는 줄은 링크를 뺌 — 눌러지는 것처럼 보이지 않게 */
 a[data-past]{cursor:default}
 a[data-past]:hover{background:inherit;text-decoration:none}
+/* 2026-12-11 줍줍알람 판단 (공고 맨 위) · 편집자 페이지 목록 */
+.vd-card{margin:18px 0 14px;border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:var(--r);padding:16px 18px;background:var(--card)}
+.vd-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin:0 0 8px;font-size:13px}
+.vd-tag{font-weight:800;letter-spacing:.02em;color:var(--ink)}
+.vd-lv{display:inline-flex;align-items:center;gap:8px;color:var(--ink-sub)}
+.vd-lv b{font-weight:700}
+.vd-dots{display:inline-flex;gap:3px}
+.vd-dots i{width:14px;height:6px;border-radius:2px;background:var(--line)}
+.vd-dots i.on{background:var(--ink)}
+.vd-card h2{font-size:20px;line-height:1.45;font-weight:850;letter-spacing:-.03em;color:var(--ink);margin:0 0 10px}
+.vd-why{margin:0 0 10px;padding-left:1.1em}
+.vd-why li{margin:4px 0;line-height:1.6}
+.vd-by{margin:0;font-size:13px;color:var(--ink-sub)}
+.vd-by a{color:inherit;text-decoration:underline}
+.vd-list{list-style:none;padding:0}
+.vd-list li{padding:10px 0;border-top:1px solid var(--line)}
+.vd-list li a{font-weight:700;display:block}
+.vd-list li span{display:block;color:var(--ink-sub);font-size:14px}
+.hub-upd{font-size:13px;color:var(--ink-sub)}
+.hub-chg{padding-left:1.1em}
+.hub-chg li{margin:6px 0;line-height:1.6}
+.hub-sub{display:block;font-weight:400;font-size:12px;color:var(--ink-sub)}
