@@ -2772,6 +2772,8 @@ def main():
     # 404
     h = E.get_template("404.html").render(page_url="/404.html", title="페이지를 찾을 수 없어요 · 줍줍알람",
                                           desc="", og="/og-default.jpg", groups=home_groups[:2], **common)
+    # 2026-12-11 404는 검색 제외(콘텐츠 없음) → 애드센스 코드 빼기
+    h = _ADS_INS.sub("", _ADS_PUSH.sub("", _ADS_SCRIPT.sub("", h)))
     (PUB / "404.html").write_text(h)
 
     # 단지 이름 → 페이지 주소 (시트 스크립트가 스레드 링크·DM에 씀). 공개는 되지만 사이트맵에는 넣지 않음.
@@ -2819,6 +2821,7 @@ def main():
     write("/cp/", h, "추천 상품 · 줍줍알람", "", "page", index=False)
 
     # 사이트맵·RSS·robots·헤더
+    finalize_pages()   # 2026-12-11 애드센스 재심사 구조 개선 ①②
     write_sitemaps(now)
     write_rss(notices, now)
     (PUB / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /data/\nDisallow: /drafts/\n\nSitemap: {BASE}/sitemap.xml\n")
@@ -2903,11 +2906,55 @@ HEADERS = """/*
 """
 
 
+# 2026-12-11 사용자 결정(애드센스 재심사 구조 개선 ①②):
+#   ① 검색 제외(noindex) 페이지에는 애드센스 코드를 넣지 않는다 — 분석 없는 얇은 페이지를 심사 대상에서 뺌.
+#   ② 색인 페이지에서 검색 제외 공고(/apt/…)로 가는 링크는 걸지 않는다(줄은 그대로 보이고 링크만 뺌).
+#      지난 공고는 월별 청약 일정(/schedule/YYYY-MM/) 한곳에서만 링크로 연다. 공고 페이지 자체는 그대로 열림.
+_ADS_SCRIPT = re.compile(r'<script async src="https://pagead2\.googlesyndication\.com/pagead/js/adsbygoogle\.js[^"]*"[^>]*></script>\n?')
+_ADS_PUSH = re.compile(r"<script>document\.querySelectorAll\('ins\.adsbygoogle'\)[^<]*</script>\n?")
+_ADS_INS = re.compile(r'<div class="[^"]*\bad-g\b[^"]*"><ins class="adsbygoogle"[^>]*></ins></div>|<div class="np-ad-s"><ins class="adsbygoogle[^>]*></ins></div>')
+_APT_A = re.compile(r'<a\b([^>]*?)\shref="(/apt/[^"#?]+/)(#[^"]*)?"')
+
+
+def finalize_pages():
+    noidx = {u for u, p in PAGES.items() if not p["index"]}
+    cut_links = cut_ads = 0
+    for url, p in PAGES.items():
+        h0 = h = p["html"]
+        if not p["index"] or 'name="robots" content="noindex"' in h:
+            h = _ADS_INS.sub("", _ADS_PUSH.sub("", _ADS_SCRIPT.sub("", h)))
+            cut_ads += h != h0
+        elif not re.fullmatch(r"/schedule/\d{4}-\d{2}/", url):
+            def un(m):
+                nonlocal cut_links
+                if m.group(2) in noidx:
+                    cut_links += 1
+                    return f'<a{m.group(1)} data-past="1"'
+                return m.group(0)
+            h = _APT_A.sub(un, h)
+        if h != h0:
+            p["html"] = h
+            f = PUB / url.lstrip("/") / "index.html" if url.endswith("/") else PUB / url.lstrip("/")
+            f.write_text(nowrap_units(h))
+    print(f"finalize: 광고 코드 뺀 검색 제외 페이지 {cut_ads}쪽 · 뺀 링크 {cut_links}개")
+
+
 def write_sitemaps(now):
     groups = {"apt": [], "list": [], "page": []}
+    # 2026-12-11: 수정 날짜가 없는 페이지(소개·약관·허브)는 본문(<main>) 해시가 바뀐 날을 lastmod로 (data/page_lastmod.json)
+    lmf = DATA / "page_lastmod.json"
+    seen = json.loads(lmf.read_text()) if lmf.exists() else {}
     for url, p in PAGES.items():
         if p["index"]:
-            groups[p["kind"]].append((url, p["lastmod"]))
+            lm = p["lastmod"]
+            if not lm:
+                m = re.search(r"(?is)<main\b[^>]*>(.*)</main>", p["html"])
+                hsh = hashlib.sha1((m.group(1) if m else p["html"]).encode()).hexdigest()[:12]
+                if url not in seen or seen[url][0] != hsh:
+                    seen[url] = [hsh, now.date().isoformat()]
+                lm = seen[url][1]
+            groups[p["kind"]].append((url, lm))
+    lmf.write_text(json.dumps(seen, ensure_ascii=False, indent=1, sort_keys=True))
     files = {"apt": "sitemap-apt.xml", "list": "sitemap-list.xml", "page": "sitemap-guide.xml"}
     latest = {}
     for k, f in files.items():

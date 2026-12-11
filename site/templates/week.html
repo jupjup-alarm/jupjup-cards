@@ -51,4 +51,10 @@
     </section>
   </div>
 </main>
+{% set ld_items = [] %}{% for n in start + ann %}{% if not n.noindex and n not in ld_items %}{% set _ = ld_items.append(n) %}{% endif %}{% endfor %}
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@graph": [crumb_ld(crumb, label ~ " 청약 정리", page_url),
+  {"@type": "CollectionPage", "@id": BASE ~ page_url, "url": BASE ~ page_url, "name": label ~ " 청약 정리", "description": desc, "inLanguage": "ko",
+   "mainEntity": {"@type": "ItemList", "name": label ~ " 청약 정리", "itemListElement": items_ld(ld_items)}}]}|jsonld }}
+</script>
 {% endblock %}

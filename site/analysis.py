@@ -52,7 +52,7 @@ def build(E, write, common, today):
     tpl = E.get_template("analysis.html")
     for i, g in enumerate(posts):
         more = [x for x in posts if x is not g][:4]
-        title = f"{g['title']} | 줍줍 분석 · 줍줍알람"
+        title = f"{g['title']} · 줍줍알람"   # 2026-12-11 꼬리 줄임 (검색 결과에서 잘림)
         h = tpl.render(g=g, more=more, **common, page_url=g["url"], title=title, desc=g["dek"], og="/og-default.jpg",
                        crumb=[("홈", "/"), ("줍줍 분석", "/analysis/"), (g["card"], "")], nav="analysis")
         write(g["url"], h, title, g["dek"], "page", g.get("updated") or g["published"])

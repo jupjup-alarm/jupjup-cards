@@ -1877,3 +1877,7 @@ footer .biz{font-style:normal;line-height:1.6;opacity:.85}   /* 사업자 정보
 @media (prefers-reduced-motion:reduce){.kktip{animation:none}}
 /* 2026-11-24 사용자 요청 "툴팁과 카톡 CTA가 겹쳐 보임": 공고 상세의 아래 CTA 바가 떠 있는 동안엔 핫딜방 툴팁을 잠깐 숨김 (바가 내려가면 다시 보임) */
 @media (max-width:1023px){.kktip{transition:opacity .18s ease,visibility 0s linear 0s}body:has(.bar:not(.hide)) .kktip{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease,visibility 0s linear .12s}}
+
+/* 2026-12-11: 검색 제외 공고로 가는 줄은 링크를 뺌 — 눌러지는 것처럼 보이지 않게 */
+a[data-past]{cursor:default}
+a[data-past]:hover{background:inherit;text-decoration:none}

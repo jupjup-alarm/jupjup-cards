@@ -154,6 +154,11 @@
   "image": "photos/f8fc2f4eb166-bldg.jpg",
   "pos": "center 40%"
  },
+ "/region/seoul/jung/": {
+  "credit": "이미지: 분양 홈페이지 조감도 · 실제와 다를 수 있음",
+  "image": "photos/site/2026910290/overview-crop-1.jpg",
+  "pos": "center 50%"
+ },
  "/region/seoul/mujeonwi/": {
   "credit": "이미지: 서울빌라가로주택정비사업조합 제공 조감도 · 실제와 다를 수 있음",
   "image": "photos/f8fc2f4eb166-bldg.jpg",
