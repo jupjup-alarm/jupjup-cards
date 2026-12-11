@@ -2381,6 +2381,29 @@ def main():
     home_takes = _pick(week_end.isoformat())[:3]
     if len(home_takes) < 3:
         home_takes += [x for x in _pick(nxt_end.isoformat()) if x not in home_takes][:3 - len(home_takes)]
+    # 홈 개편 v5 (2026-12-11 사용자 요청 — 애드센스 재심사: 첫 화면을 직접 쓴 판단·칼럼 중심으로)
+    #  ① 이번 주 꼭 볼 공고 5곳(한마디가 있는 공고, 한 줄 판단) ② 이번 주 칼럼 1편 크게 ③ 분석·칼럼 6편 ④ 처음 청약 가이드 6편 ⑤ 계산기 4개 ⑥ 전체 일정 보기
+    def _one(t, lim=96):
+        t = re.sub(r"\s+", " ", (t or "").strip())
+        m = re.match(r"(.+?[.!?])(\s|$)", t)
+        t = m.group(1) if m else t
+        return t if len(t) <= lim else t[:lim - 1].rstrip() + "…"
+    #  '분석이 있는 공고' = 주변 시세 비교(nearby.cmp)까지 한 공고. 수시모집처럼 접수가 한 달 넘게 열린 건 빼고,
+    #  분양(줍줍·민간·공공·신혼희망) → 사진 있는 것 → 접수 빠른 순. 이번 주에 5곳이 안 되면 다음 주까지.
+    _SALE = ("mujeonwi", "private", "public", "newlywed")
+    def _pick5(lim):
+        c = [x for x in live if (x.get("take") or "").strip() and ((x.get("nearby") or {}).get("cmp"))
+             and x["rcpt"][0] and x["rcpt"][0] <= lim
+             and (dt.date.fromisoformat(x["rcpt"][1] or x["rcpt"][0]) - dt.date.fromisoformat(x["rcpt"][0])).days <= 31]
+        return sorted(c, key=lambda x: (x["kind"] not in _SALE, not (x.get("imgs") or {}).get("hero"), x["rcpt"][0], x["rcpt"][1] or x["rcpt"][0], x["title"]))
+    home_picks = _pick5(week_end.isoformat())[:5]
+    if len(home_picks) < 5:
+        home_picks += [x for x in _pick5(nxt_end.isoformat()) if x not in home_picks][:5 - len(home_picks)]
+    home_picks = [dict(x, one=_one(x.get("take"))) for x in home_picks]
+    _an = ANALYSIS.load(TODAY)
+    home_feature, home_cols = (_an[0] if _an else None), _an[1:7]
+    _gby = {g["slug"]: g for g in hg}
+    home_starter = [_gby[k] for k in ("homeless-criteria", "cheongyak-account", "first-priority", "cheongyak-gajeom", "applyhome-guide", "mujeonwi") if k in _gby]
     # 홈 리디자인 v4 (2026-11-22 사용자 결정 — 시안 '공고 앱' 홈): 숫자 칸 3개(접수 중·이번 주 시작·발표 대기)
     #  → 7일 띠(그날 접수 시작 수, 주말이면 다음 주) → 날짜별 카드(마감·시작, 가격은 '5.8억'). 아래 목록·표는 그대로.
     v_w0 = wk0 + dt.timedelta(days=7) if TODAY.weekday() >= 5 else wk0
@@ -2419,7 +2442,7 @@ def main():
         c = len([x for x in live_s if x["rcpt"][0] == di])
         v_week.append({"iso": di, "dow": "월화수목금토일"[dt.date.fromisoformat(di).weekday()], "day": int(di[8:]), "n": c,
                        "past": di < t0, "today": di == t0, "href": f"#d-{di}" if di in have else "/schedule/this-week/"})
-    h = home_tpl.render(home_an=ANALYSIS.load(TODAY)[:4], tiles=tiles, v_dates=v_dates, v_week=v_week, home_takes=home_takes, home_guides=home_guides, n_guides=n_guides, groups=home_groups, page_url="/", title=title, desc=desc, og=home_og, due=due, home_week=home_week, n_week=n_week,
+    h = home_tpl.render(home_picks=home_picks, home_feature=home_feature, home_cols=home_cols, home_starter=home_starter, n_cols=len(_an), home_an=ANALYSIS.load(TODAY)[:4], tiles=tiles, v_dates=v_dates, v_week=v_week, home_takes=home_takes, home_guides=home_guides, n_guides=n_guides, groups=home_groups, page_url="/", title=title, desc=desc, og=home_og, due=due, home_week=home_week, n_week=n_week,
                         week_label=f"{d(wk0.isoformat())} ~ {d(week_end.isoformat())}", t1=t1,
                         regions_used=regions_used, region_slug=regions["sido"], sido_map=sido_map, hub_quick=hub_quick, n_open=n_open, n_up=n_up,
                         tbl=home_tbl, tbl_cap=f"청약 공고 접수 중·예정 {n_open + n_up}곳 중 {len(home_tbl)}곳 — {d(TODAY.isoformat())} 기준 · 청약홈·LH·마이홈 공식 데이터", **common)
@@ -2462,10 +2485,12 @@ def main():
     for label, lst in ((f"이번 주 {d(wk_start.isoformat())} ~ {d(week_end.isoformat())}", this_wk),
                        (f"다음 주 {d((week_end + dt.timedelta(days=1)).isoformat())} ~ {d(nxt_end.isoformat())}", next_wk)):
         groups.append((label, sorted(lst, key=lambda x: (x["rcpt"][0], x["title"]))))
+    # 2026-12-11 홈 개편 v5: 홈에 있던 접수 중·다가오는 접수·공고 예정·발표 대기·최근 발표 목록을 이 페이지로 옮김
+    groups += [g for g in home_groups if g[0] != "이번 주 접수"]
     links = [(f"{int(k[5:])}월 전체 일정", f"/schedule/{k}/") for k in mkeys]
     list_page("/schedule/this-week/", "이번 주 청약 일정", f"이번 주 청약 일정 — 아파트 분양·줍줍 {len(this_wk)}곳 · 줍줍알람",
               f"이번 주({drange(wk_start.isoformat(), week_end.isoformat())}) 청약 일정과 다음 주 아파트 분양 일정 미리보기. 줍줍(무순위)·민간분양·공공분양·임대 {len(this_wk)}곳의 접수일·분양가·자격을 한눈에.",
-              groups, "월요일부터 일요일까지 접수를 시작하는 공고예요. 다음 주 공고도 미리 확인하세요.",
+              groups, "월요일부터 일요일까지 접수를 시작하는 공고예요. 다음 주 공고도 미리 확인하세요. 아래에는 지금 접수 중인 공고, 그 뒤에 접수할 공고, 당첨자 발표를 기다리는 공고까지 모았어요.",
               [("홈", "/"), ("청약 일정", None)], links, empty="이번 주에 접수를 시작하는 공고가 없어요.", tbl_label="이번 주·다음 주",
               og_t=("청약 일정", "이번 주", "청약 일정", "접수일 · 분양가 · 자격 한눈에"))
 
