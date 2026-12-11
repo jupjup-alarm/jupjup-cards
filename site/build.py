@@ -81,6 +81,9 @@ NP_ADS = {"home_top": "cp:home:home_mo", "home_ajd": "ajd", "home_end": "cp::hom
           "guide_mid": "ajd", "guide_mid2": "cp:home:home_mo", "guide_mid3": "ajd_board", "guide_end": "cp:home:home_end_mo",
           # 공고 상세: 모바일은 기존 아정당 비즈보드·롤링 배너·입주 준비물 카드를 그대로 두고, PC에 아정당 2칸·쿠팡을 더함. apt_top(애드센스 자리)은 승인 뒤 "adsense"로
           "apt_ajd": "ajd", "apt_mid": "cp:home:", "apt_end": "cp:home:apt_end_mo"}
+# 2026-12-11 사용자 요청(애드센스 '가치가 별로 없는 콘텐츠' 재심사 대응): 심사 기간에는 제휴 광고(쿠팡 배너·아정당·입주 준비물 카드)와
+# 핫딜방 링크를 모든 페이지에서 끈다. 승인 뒤 False로 되돌리고 NP_ADS 자리 이름을 "adsense"로 바꾼다. /cp/(noindex 쿠팡 전용 페이지)는 그대로.
+AFFILIATE_OFF = True
 # 애드센스 (승인 전이라 비어 있음 — client에 ca-pub-…, slots에 광고 단위 ID를 넣으면 그 자리에 나옴)
 ADSENSE = {"client": "ca-pub-1196853150959268", "slots": {"apt_top": "5439503161", "guide_mid": "5439503161"}}  # 2026-11-03 사이트 연결 + 광고 단위 '사각형_반응형' (공고 3초 판단 카드 아래 — 11/3 한마디 아래에서 올림 · 가이드 본문 중간)
 # 구글 애널리틱스 4 — 측정 ID(G-XXXXXXXXXX)를 넣으면 모든 페이지에 붙음 (사용자 요청 2026-10-29). 비우면 아무것도 안 붙음
@@ -1622,7 +1625,7 @@ def env():
         return out if len(out) >= 2 else []
     def days_to(iso):
         return (dt.date.fromisoformat(iso) - TODAY).days if iso else None
-    e.globals.update(NP_ADS=NP_ADS, steps4=steps4, days_to=days_to, HAS_GUIDES=bool(GUIDES.load()), RENTAL_EXPLAIN=RENTAL_EXPLAIN, BASE=BASE, IG=IG, THREADS=THREADS, KAKAO=KAKAO, BLOG=BLOG, YOUTUBE=YOUTUBE, COUPANG=COUPANG, COUPANG_NOTE=COUPANG_NOTE, GOODS_API=GOODS_API, ADSENSE=ADSENSE, GA=GA, STATUS=STATUS, KINDS=KINDS, crumb_ld=crumb_ld, items_ld=items_ld, GUIDE_TOOLS=TOOLS_PAGES.guide_tools(),
+    e.globals.update(AFFILIATE_OFF=AFFILIATE_OFF, NP_ADS=NP_ADS, steps4=steps4, days_to=days_to, HAS_GUIDES=bool(GUIDES.load()), RENTAL_EXPLAIN=RENTAL_EXPLAIN, BASE=BASE, IG=IG, THREADS=THREADS, KAKAO=KAKAO, BLOG=BLOG, YOUTUBE=YOUTUBE, COUPANG=COUPANG, COUPANG_NOTE=COUPANG_NOTE, GOODS_API=GOODS_API, ADSENSE=ADSENSE, GA=GA, STATUS=STATUS, KINDS=KINDS, crumb_ld=crumb_ld, items_ld=items_ld, GUIDE_TOOLS=TOOLS_PAGES.guide_tools(),
                      logo=Markup((SITE / "static/favicon.svg").read_text().replace('<svg xmlns="http://www.w3.org/2000/svg" ', '<svg class="mark" aria-hidden="true" focusable="false" ')))
     return e
 
@@ -1750,12 +1753,31 @@ def no_estimate(s):
     return s
 
 
+THIN_HUB = re.compile(r"/(region|type|week|report|schedule)/")
+
+
+def main_text_len(html_text):
+    """본문(<main>)의 글자 수 — 스크립트·스타일·SVG·태그·공백 제외 (얇은 허브 판정용)."""
+    t = re.sub(r"(?is)<(script|style|noscript|svg)\b.*?</\1>", " ", html_text)
+    m = re.search(r"(?is)<main\b[^>]*>(.*)</main>", t)
+    t = re.sub(r"(?s)<[^>]+>", " ", m.group(1) if m else t)
+    return len(re.sub(r"\s+", " ", html.unescape(t)).strip())
+
+
 def write(url, html_text, title, desc, kind, lastmod=None, index=True):
     html_text, title, desc = no_estimate(html_text), no_estimate(title), no_estimate(desc)
     fm = fixed_meta(url, html_text) if kind == "list" or url == "/" else None
     if fm:
         title, desc = fm
         html_text = _set_meta(html_text, title, desc)
+    # 2026-12-11 사용자 요청(애드센스 재심사 계획 1단계 ④): 목록·허브(지역·유형·주간·월간·일정)는 본문 글이 1,500자 미만이면
+    #   얇은 페이지로 보고 검색 제외(noindex·사이트맵 제외). 페이지는 그대로 열림. 글이 늘면 다음 빌드에서 자동으로 다시 색인.
+    if index and THIN_HUB.match(url) and url != "/schedule/this-week/" and main_text_len(html_text) < 1500:
+        index = False
+        if 'name="robots"' in html_text:
+            html_text = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex">', html_text, count=1)
+        else:
+            html_text = html_text.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1)
     PAGES[url] = {"title": title, "desc": desc, "kind": kind, "lastmod": lastmod, "index": index, "html": html_text}
     p = PUB / url.lstrip("/") / "index.html" if url.endswith("/") else PUB / url.lstrip("/")
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -2151,8 +2173,10 @@ def main():
         # 2026-11-22 (서치콘솔 '크롤링됨 - 현재 색인 생성되지 않음' 153곳 · 사용자 결정): 당첨자 발표까지 끝났는데 결과·분석·공고 이력이
         #   하나도 없는 공고는 청약홈 요약만 남은 얇은 페이지 → 검색 제외(noindex·사이트맵 제외). 페이지는 그대로 열림.
         #   결과(경쟁률·가점)가 들어오면 다음 빌드에서 자동으로 다시 색인 대상.
-        thin_apt = (n["status"] == "announced" and not n.get("is_pre") and not n.get("moved")
-                    and not n.get("result") and not n.get("analysis") and not n.get("history"))
+        # 2026-12-11 사용자 요청(애드센스 재심사 계획 1단계 ③): 발표 대기·완료 공고는 '줍줍알람 분석'이나 공고 이력이 없으면
+        #   결과가 있어도 검색 제외. 색인되는 공고를 이 사이트만의 분석이 있는 곳 중심으로 좁힘. 페이지·공고 파일은 그대로.
+        thin_apt = (n["status"] in ("waiting", "announced") and not n.get("is_pre") and not n.get("moved")
+                    and not n.get("analysis") and not n.get("history"))
         n["noindex"] = thin_apt
         h = apt_tpl.render(n=n, **common, page_url=n["url"], title=title, desc=desc, og=n["imgs"]["og"], noindex=thin_apt)
         h = chipnav(h, n)
