@@ -1,0 +1,175 @@
+{
+ "slug": "2026-12-11-uiwang-hanshin-reel",
+ "title": "의왕 새 아파트 16채 남았다",
+ "series": "줍줍알람",
+ "style": "story",
+ "voice": "voices/deb499f8e024/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "의왕 새 아파트",
+   "16채 남았다"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/2026000618/location-bldg.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000618/siteplan-auto-1.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000618/community-crop-golf.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000618/community-crop-fitness.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000618/community-crop-gx.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000618/community-crop-library.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000618/community-crop-lounge.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000618/community-crop-storage.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "maps/98ba9bf79cc3.png"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "의왕에 새 아파트가 딱 16채 남았대요. 월요일부터 접수가 시작된대요!",
+   "word": "16채",
+   "shots": [
+    {
+     "img": "photos/site/2026000618/location-bldg.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/2026000618/siteplan-auto-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 49㎡는 최고 5억5,700만원이래요.",
+   "word": "5억5,700만원",
+   "shots": [
+    {
+     "img": "photos/site/2026000618/community-crop-lounge.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/site/2026000618/community-crop-library.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/2026000618/siteplan-auto-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "30% 40%"
+    },
+    {
+     "img": "photos/site/2026000618/community-crop-gx.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "사실은요 조합원 취소분이라 남은 집인데요. 49㎡부터 84㎡까지 16세대가 나왔다고 합니다.",
+   "word": "16세대",
+   "shots": [
+    {
+     "img": "photos/site/2026000618/community-crop-fitness.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/site/2026000618/community-crop-golf.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/2026000618/plan-auto-2.jpg",
+    "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "근데 여기서 중요한 건 위치예요.",
+   "dim": true,
+   "shots": [
+    {
+     "img": "maps/98ba9bf79cc3.png"
+    },
+    {
+     "img": "photos/site/2026000618/location-bldg.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "30% 50%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "의왕 삼동에 있고 시공은 한신공영이라고 합니다.",
+   "word": "의왕",
+   "shots": [
+    {
+     "img": "photos/site/2026000618/community-crop-storage.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "maps/98ba9bf79cc3.png"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/2026000618/location-auto-2.jpg",
+    "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "특별공급은 12월 14일, 일반공급 1순위는 15일부터 접수라고 합니다.",
+   "word": "12월 14일",
+   "shots": [
+    {
+     "img": "photos/site/2026000618/community-crop-library.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/site/2026000618/community-crop-lounge.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+    }
+   ]
+  },
+  {
+   "type": "end",
+   "say": "단지 이름이랑 공고 정리는, 댓글에 '의왕'이라고 남겨 주세요."
+  }
+ ]
+}
