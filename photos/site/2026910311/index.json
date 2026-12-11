@@ -260,24 +260,30 @@
   {
    "cat": "overview",
    "kind": "overview",
-   "label": "overview",
+   "label": "단지 조감도",
    "file": "photos/site/2026910311/overview-auto-1.jpg",
    "src": "https://xn--q20b245acmc65au2puno.com/img/main.jpg",
    "w": 1920,
    "h": 1000,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-11",
+   "ok": true,
+   "full": true,
+   "name_shown": false
   },
   {
    "cat": "overview",
    "kind": "overview",
-   "label": "overview",
+   "label": "스톡 인물 사진",
    "file": "photos/site/2026910311/overview-auto-2.jpg",
    "src": "https://xn--q20b245acmc65au2puno.com/sub/system/main01.jpg",
    "w": 1317,
    "h": 880,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-11",
+   "ok": false
   },
   {
    "cat": "overview",

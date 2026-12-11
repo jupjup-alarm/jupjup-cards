@@ -208,6 +208,22 @@
    "name_shown": false,
    "full": false,
    "checked_by": "정기 작업"
+  },
+  {
+   "cat": "birdseye",
+   "kind": "overview",
+   "label": "단지 항공 조감도 (아래 표 잘라냄)",
+   "file": "photos/site/2026940249/overview-crop-1.jpg",
+   "src": "https://www.xn--2i0bs4kloch9d4zkhlca439cd3a150f0iqomae.com/img/sub/business_n4.png",
+   "w": 1085,
+   "h": 715,
+   "photo": true,
+   "from": "auto",
+   "checked": "2026-12-11",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   }
  ],
  "links": [],
