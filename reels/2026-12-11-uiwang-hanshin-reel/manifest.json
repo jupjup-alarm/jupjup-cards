@@ -1,0 +1,16 @@
+{
+ "slug": "2026-12-11-uiwang-hanshin-reel",
+ "duration": 32.12,
+ "voiced": true,
+ "narration_s": 28.4,
+ "mean_db": -18.3,
+ "voice": "voices/deb499f8e024/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-11-uiwang-hanshin-reel/2026-12-11-uiwang-hanshin-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-11-uiwang-hanshin-reel/2026-12-11-uiwang-hanshin-reel_thumb.jpg",
+ "size_mb": 9.85,
+ "warnings": [
+  "확대(Real-ESRGAN x4): 8장 — location-bldg.jpg, siteplan-auto-1.jpg, community-crop-golf.jpg, community-crop-fitness.jpg, community-crop-gx.jpg, community-crop-library.jpg, community-crop-lounge.jpg, community-crop-storage.jpg",
+  "호흡: 장면 4 대본에 없는 곳에서 0.28초 쉼 (③ 대본 쉼표 위치 확인)",
+  "사진: 컷 13개 · 서로 다른 사진 9장"
+ ]
+}
