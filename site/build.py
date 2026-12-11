@@ -2223,6 +2223,10 @@ def main():
         #   결과가 있어도 검색 제외. 색인되는 공고를 이 사이트만의 분석이 있는 곳 중심으로 좁힘. 페이지·공고 파일은 그대로.
         thin_apt = (n["status"] in ("waiting", "announced") and not n.get("is_pre") and not n.get("moved")
                     and not n.get("analysis") and not n.get("history"))
+        # 2026-12-11 사용자 결정(서치콘솔 '크롤링됨 - 색인 안 됨' 163쪽, "같이 올려"): 당첨자 발표까지 끝난 공고는 분석이 있어도
+        #   공고 이력·줍줍알람 판단이 없으면 검색 제외(noindex·사이트맵 제외). 페이지·분석 글은 그대로 열림.
+        if (n["status"] == "announced" and not n.get("moved") and not n.get("history") and not n.get("vd")):
+            thin_apt = True
         n["noindex"] = thin_apt
         h = apt_tpl.render(n=n, **common, page_url=n["url"], title=title, desc=desc, og=n["imgs"]["og"], noindex=thin_apt)
         h = chipnav(h, n)
