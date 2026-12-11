@@ -6,8 +6,8 @@
   <div class="lwrap">
     <div class="lhead">
       {{ crumbs(crumb) }}
-      <h1>{{ h1 }} <small>접수 중·예정 공고와 계약금</small></h1>
-      <p>지금 접수 중이거나 곧 접수하는 아파트 분양·줍줍(무순위) 공고를 한 표에 모았어요. 마감일, 최고 분양가, 계약 때 드는 돈을 먼저 보고, 자세한 자격과 일정은 공고 페이지에서 확인하세요. 임대 공고는 <a href="/type/rental/">임대 모집 공고</a>에 따로 모았어요{% if rent_n %}(지금 {{ rent_n }}곳){% endif %}.</p>
+      <h1>{{ h1 }} <small>접수 중·예정 분양 공고</small></h1>
+      <p>지금 접수 중이거나 곧 접수하는 아파트 분양·줍줍(무순위) 공고를 한 표에 모았어요. 마감일, 최고 분양가, 공급 세대를 먼저 보고, 자세한 자격과 일정은 공고 페이지에서 확인하세요. 임대 공고는 <a href="/type/rental/">임대 모집 공고</a>에 따로 모았어요{% if rent_n %}(지금 {{ rent_n }}곳){% endif %}.</p>
       <p class="hub-upd">마지막 업데이트 <time datetime="{{ today.isoformat() }}">{{ today.isoformat()|d }}</time> · 매일 아침 청약홈 공식 데이터로 다시 만들어요 · <a href="{{ editor.url }}">{{ editor.team }} {{ editor.name }}</a></p>
     </div>
     <section class="lsec lbox" aria-labelledby="h-chg">
@@ -24,10 +24,10 @@
       {% if rows %}
       <div class="tbl ntbl">
         <table class="num">
-          <caption>{{ label }} 분양 공고 — {{ '마감 빠른 순' if sid == 'h-open' else '접수 시작 빠른 순' }} · 계약금은 최고 분양가 기준</caption>
-          <thead><tr><th scope="col" style="text-align:left">공고</th><th scope="col">접수</th><th scope="col">최고 분양가</th><th scope="col">계약금</th><th scope="col">줍줍알람 판단</th></tr></thead>
+          <caption>{{ label }} 분양 공고 — {{ '마감 빠른 순' if sid == 'h-open' else '접수 시작 빠른 순' }}</caption>
+          <thead><tr><th scope="col" style="text-align:left">공고</th><th scope="col">접수</th><th scope="col">최고 분양가</th><th scope="col">공급</th><th scope="col">줍줍알람 판단</th></tr></thead>
           <tbody>
-          {% for x in rows %}<tr><th scope="row"><a href="{{ x.url }}">{{ x.title }}</a><small class="hub-sub">{{ x.kind_label }} · {{ x.sido }} {{ x.sigungu or '' }}</small></th><td>{{ x.rcpt[0]|tdate }}{% if x.rcpt[1] and x.rcpt[1] != x.rcpt[0] %} ~ {{ x.rcpt[1]|tdate }}{% endif %}</td><td>{{ x.max_price|won if x.max_price else '공고문 확인' }}</td><td>{{ x.hub_cash or '—' }}</td><td>{% if x.vd %}<a href="{{ x.url }}#h-vd">{{ x.vd.level }}단계</a>{% else %}—{% endif %}</td></tr>
+          {% for x in rows %}<tr><th scope="row"><a href="{{ x.url }}">{{ x.title }}</a><small class="hub-sub">{{ x.kind_label }} · {{ x.sido }} {{ x.sigungu or '' }}</small></th><td>{{ x.rcpt[0]|tdate }}{% if x.rcpt[1] and x.rcpt[1] != x.rcpt[0] %} ~ {{ x.rcpt[1]|tdate }}{% endif %}</td><td>{{ x.max_price|won if x.max_price else '공고문 확인' }}{% if x.hub_cash %}<small class="hub-sub">계약금 {{ x.hub_cash }}</small>{% endif %}</td><td>{{ '{:,}'.format(x.units) ~ x.unit_word if x.units else '—' }}</td><td>{% if x.vd %}<a href="{{ x.url }}#h-vd">{{ x.vd.level }}단계</a>{% else %}—{% endif %}</td></tr>
           {% endfor %}
           </tbody>
         </table>
@@ -35,11 +35,11 @@
       {% else %}<p>{{ empty }}</p>{% endif %}
     </section>
     {% endfor %}
-    <p class="note">계약금은 공고문의 계약금 비율로 최고 분양가 타입을 계산한 값이에요. ‘줍줍알람 판단’ 단계는 <a href="/about/#alarm">단계 기준</a>대로 {{ editor.team }}이 붙여요. 정보 제공 목적이며 투자 권유가 아니에요.</p>
+    <p class="note">계약금은 공고문의 계약금 비율이 확인된 공고만 최고 분양가 타입으로 계산해 적어요. ‘줍줍알람 판단’ 단계는 <a href="/about/#alarm">단계 기준</a>대로 {{ editor.team }}이 붙여요. 정보 제공 목적이며 투자 권유가 아니에요.</p>
     {% if comp_recent %}
     <section class="lsec lbox" aria-labelledby="h-comp">
       <h2 id="h-comp">최근 발표된 경쟁률 <small>청약홈 공식</small></h2>
-      <ul class="hub-chg">{% for r in comp_recent %}<li><a href="{{ r.n.url }}">{{ r.n.title }}</a> · 평균 {{ r.avg }}, 최고 {{ r.top }}</li>{% endfor %}</ul>
+      <ul class="hub-chg">{% for r in comp_recent %}<li><a href="{{ r.n.url }}">{{ r.n.title }}</a> · 평균 {{ r.avg }}{% if r.top != '—' %}, 최고 {{ r.top }}{% endif %}</li>{% endfor %}</ul>
       <p class="tbl-more"><a href="/competition/">청약 경쟁률 전체 보기 →</a></p>
     </section>
     {% endif %}
