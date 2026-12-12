@@ -26,6 +26,96 @@
    "photo": true
   },
   {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "평택 고덕 우미 린 더 프리미어 사업개요",
+   "file": "photos/site/2026910320/overview-auto-1.jpg",
+   "src": "https://pg2.lynn.co.kr/upload/editor/bdc6aaae97594641b90996881530aa1a.png",
+   "w": 1100,
+   "h": 1590,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "평택 고덕 우미 린 더 프리미어 사업지안내",
+   "file": "photos/site/2026910320/overview-auto-2.jpg",
+   "src": "https://pg2.lynn.co.kr/upload/editor/269737e1b7194ed3927234d0044556e9.png",
+   "w": 490,
+   "h": 2400,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026910320/location-auto-1.jpg",
+   "src": "https://pg2.lynn.co.kr/upload/editor/7a5e54fa7c7c495daca690a946e812a9.png",
+   "w": 1920,
+   "h": 1012,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026910320/location-auto-2.jpg",
+   "src": "https://pg2.lynn.co.kr/upload/editor/fe37133b27554ff48a384b2c41db16f3.png",
+   "w": 1920,
+   "h": 1012,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "커뮤니티",
+   "label": "",
+   "file": "photos/site/2026910320/community.jpg",
+   "src": "https://pg2.lynn.co.kr/upload/editor/23d7be00a9c94c779af157223f289318.png",
+   "crop": "",
+   "w": 1100,
+   "h": 1461,
+   "md5": "a60cb4c6ddf339cb92b6b6263f2cc653",
+   "photo": false
+  },
+  {
+   "cat": "community",
+   "kind": "커뮤니티",
+   "label": "커뮤니티 시설",
+   "file": "photos/site/2026910320/community-2.jpg",
+   "src": "https://pg2.lynn.co.kr/upload/editor/23d7be00a9c94c779af157223f289318.png",
+   "crop": "0,0.12,1,0.62",
+   "w": 1100,
+   "h": 731,
+   "md5": "a60cb4c6ddf339cb92b6b6263f2cc653",
+   "photo": false
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026910320/community-auto-1.jpg",
+   "src": "https://pg2.lynn.co.kr/resources/assets/v4/images/main/sec_community_img01.jpg",
+   "w": 1536,
+   "h": 729,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026910320/community-auto-2.jpg",
+   "src": "https://pg2.lynn.co.kr/resources/assets/v4/images/main/sec_community_pattern.jpg",
+   "w": 1536,
+   "h": 729,
+   "photo": false,
+   "from": "auto"
+  },
+  {
    "cat": "siteplan",
    "kind": "단지배치도",
    "label": "",
@@ -48,6 +138,28 @@
    "h": 840,
    "md5": "169cf621d566ffd99feee26a81ae984c",
    "photo": true
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026910320/siteplan-auto-1.jpg",
+   "src": "https://pg2.lynn.co.kr/upload/editor/dabc82f1ff9149ddad577374ac00c3ee.png",
+   "w": 1100,
+   "h": 836,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "평택 고덕 우미 린 더 프리미어 에어클린시스템",
+   "file": "photos/site/2026910320/siteplan-auto-2.jpg",
+   "src": "https://pg2.lynn.co.kr/upload/editor/b34c25be07dd457d805c550908eeeb03.png",
+   "w": 729,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
   },
   {
    "cat": "dongho",
@@ -302,32 +414,87 @@
    "photo": false
   },
   {
-   "cat": "community",
-   "kind": "커뮤니티",
-   "label": "",
-   "file": "photos/site/2026910320/community.jpg",
-   "src": "https://pg2.lynn.co.kr/upload/editor/23d7be00a9c94c779af157223f289318.png",
-   "crop": "",
-   "w": 1100,
-   "h": 1461,
-   "md5": "a60cb4c6ddf339cb92b6b6263f2cc653",
-   "photo": false
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026910320/plan-auto-1.jpg",
+   "src": "https://pg2.lynn.co.kr/upload/popup/5eb4914b10184239911693fafdc99a1a.jpg",
+   "w": 680,
+   "h": 1000,
+   "photo": false,
+   "from": "auto"
   },
   {
-   "cat": "community",
-   "kind": "커뮤니티",
-   "label": "커뮤니티 시설",
-   "file": "photos/site/2026910320/community-2.jpg",
-   "src": "https://pg2.lynn.co.kr/upload/editor/23d7be00a9c94c779af157223f289318.png",
-   "crop": "0,0.12,1,0.62",
-   "w": 1100,
-   "h": 731,
-   "md5": "a60cb4c6ddf339cb92b6b6263f2cc653",
-   "photo": false
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026910320/plan-auto-2.jpg",
+   "src": "https://pg2.lynn.co.kr/upload/editor/4321f218a95b44669d102c4b7fb763dd.png",
+   "w": 1920,
+   "h": 1012,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026910320/plan-auto-3.jpg",
+   "src": "https://pg2.lynn.co.kr/resources/assets/v4/images/main/unitplan_bg.jpg",
+   "w": 1536,
+   "h": 729,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "전시품목",
+   "file": "photos/site/2026910320/plan-auto-4.jpg",
+   "src": "https://pg2.lynn.co.kr/upload/editor/6efbda32b8d449cf958772c4a50bc656.png",
+   "w": 949,
+   "h": 2400,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "전시품목",
+   "file": "photos/site/2026910320/plan-auto-5.jpg",
+   "src": "https://pg2.lynn.co.kr/upload/editor/379da579d103429a8f2f90d201d7d747.png",
+   "w": 233,
+   "h": 2400,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "전시품목",
+   "file": "photos/site/2026910320/plan-auto-6.jpg",
+   "src": "https://pg2.lynn.co.kr/upload/editor/858d09c7a2d0493cac5a7098f80c8b29.png",
+   "w": 261,
+   "h": 2400,
+   "photo": true,
+   "from": "auto"
   }
  ],
  "links": [],
  "homepage": "https://pg2.lynn.co.kr/",
  "owner": "우미건설(주),지에스건설(주),이에스아이주식회사",
- "updated": "2026-12-10 07:08"
+ "updated": "2026-12-12 20:15",
+ "name": "평택 고덕 우미 린 더 프리미어 무순위(5세대)",
+ "row": 243,
+ "hp_pdf": {
+  "url": "https://pg2.lynn.co.kr/fileview/1906/평택고덕2차_우미린더프리미어_분양안내.pdf",
+  "date": "2026-12-12",
+  "result": "0장"
+ },
+ "auto_site": {
+  "date": "2026-12-12",
+  "url": "https://pg2.lynn.co.kr/",
+  "tries": 1,
+  "result": "14장 (overview 2, siteplan 2, plan 6, community 2, location 2)"
+ }
 }

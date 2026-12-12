@@ -1,0 +1,225 @@
+{
+ "key": "2026940272",
+ "images": [
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026940272/overview-auto-1.jpg",
+   "src": "https://su-raon.com/resources/img/sub/overview01.jpg",
+   "w": 1580,
+   "h": 543,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026940272/location-auto-1.jpg",
+   "src": "https://su-raon.com/resources/img/main/img_premium01.jpg",
+   "w": 590,
+   "h": 740,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026940272/location-auto-2.jpg",
+   "src": "https://su-raon.com/resources/img/main/img_premium02.jpg",
+   "w": 590,
+   "h": 740,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026940272/location-auto-3.jpg",
+   "src": "https://su-raon.com/resources/img/main/img_premium03.jpg",
+   "w": 590,
+   "h": 740,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026940272/community-auto-1.jpg",
+   "src": "https://su-raon.com/resources/img/main/img_community01.png",
+   "w": 480,
+   "h": 1080,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026940272/community-auto-2.jpg",
+   "src": "https://su-raon.com/resources/img/main/img_community02.png",
+   "w": 480,
+   "h": 1080,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026940272/community-auto-3.jpg",
+   "src": "https://su-raon.com/resources/img/main/img_community03.png",
+   "w": 480,
+   "h": 1080,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026940272/community-auto-4.jpg",
+   "src": "https://su-raon.com/resources/img/main/img_community04.png",
+   "w": 480,
+   "h": 1080,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026940272/community-auto-5.jpg",
+   "src": "https://su-raon.com/resources/img/main/bg_community.png",
+   "w": 480,
+   "h": 1080,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026940272/community-auto-6.jpg",
+   "src": "https://su-raon.com/resources/img/sub/visual_sub03.jpg",
+   "w": 1920,
+   "h": 1020,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026940272/community-auto-7.jpg",
+   "src": "https://su-raon.com/resources/img/sub/community.jpg",
+   "w": 1049,
+   "h": 2139,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026940272/interior-auto-1.jpg",
+   "src": "https://su-raon.com/resources/img/sub/interior01.jpg",
+   "w": 726,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026940272/interior-auto-2.jpg",
+   "src": "https://su-raon.com/resources/img/sub/interior02.jpg",
+   "w": 733,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026940272/plan-auto-1.jpg",
+   "src": "https://su-raon.com/resources/img/main/img_unit01_02.jpg",
+   "w": 570,
+   "h": 1080,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026940272/plan-auto-2.jpg",
+   "src": "https://su-raon.com/resources/img/main/img_unit01_03.jpg",
+   "w": 569,
+   "h": 1080,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026940272/plan-auto-3.jpg",
+   "src": "https://su-raon.com/resources/img/main/img_unit02_02.jpg",
+   "w": 570,
+   "h": 1080,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026940272/plan-auto-4.jpg",
+   "src": "https://su-raon.com/resources/img/main/img_unit02_03.jpg",
+   "w": 570,
+   "h": 1080,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026940272/plan-auto-5.jpg",
+   "src": "https://su-raon.com/resources/img/sub/visual_sub04.jpg",
+   "w": 1920,
+   "h": 1020,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026940272/plan-auto-6.jpg",
+   "src": "https://su-raon.com/resources/img/sub/unit01.jpg",
+   "w": 1100,
+   "h": 1704,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "숭의역 라온프라이빗 스카이브(2차) 임의공급 5세대",
+ "row": 249,
+ "homepage": "https://su-raon.com/",
+ "auto_site": {
+  "date": "2026-12-12",
+  "url": "https://su-raon.com/",
+  "tries": 1,
+  "result": "19장 (overview 1, plan 6, community 7, interior 2, location 3)"
+ },
+ "updated": "2026-12-12 20:09"
+}

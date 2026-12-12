@@ -1,0 +1,236 @@
+{
+ "key": "2026000610",
+ "images": [
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "문주 투시도",
+   "file": "photos/site/2026000610/birdseye-auto-1.jpg",
+   "src": "https://arc-thehue.com/img/main/land_gate.jpg",
+   "w": 740,
+   "h": 448,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "중앙광장 투시도",
+   "file": "photos/site/2026000610/birdseye-auto-2.jpg",
+   "src": "https://arc-thehue.com/img/main/land_plaza.jpg",
+   "w": 770,
+   "h": 462,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "어린이 놀이터 투시도",
+   "file": "photos/site/2026000610/birdseye-auto-3.jpg",
+   "src": "https://arc-thehue.com/img/main/land_play.jpg",
+   "w": 770,
+   "h": 467,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "창원 한신더휴 메가센텀 투시도",
+   "file": "photos/site/2026000610/birdseye-auto-4.jpg",
+   "src": "https://arc-thehue.com/img/main/bv_changwon.jpg?v=2",
+   "w": 812,
+   "h": 414,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "평택 브레인시티 한신더휴 투시도",
+   "file": "photos/site/2026000610/birdseye-auto-5.jpg",
+   "src": "https://arc-thehue.com/img/main/bv_pyeongtaek.jpg?v=2",
+   "w": 812,
+   "h": 414,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "송도역 한신더휴 프레스턴 투시도",
+   "file": "photos/site/2026000610/birdseye-auto-6.jpg",
+   "src": "https://arc-thehue.com/img/main/bv_songdo.jpg?v=2",
+   "w": 812,
+   "h": 414,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "구내용 이동통신설비의 설치에 관한 상호 협의결과서 (신청접수번호 m-RA",
+   "file": "photos/site/2026000610/overview-auto-1.jpg",
+   "src": "https://arc-thehue.com/img/sub/pdf/telecom_01.jpg?v=1",
+   "w": 1696,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "상세 협의 결과 : 옥외안테나 설치 위치 해당사항없음, 중계장치 설치 위",
+   "file": "photos/site/2026000610/overview-auto-2.jpg",
+   "src": "https://arc-thehue.com/img/sub/pdf/telecom_02.jpg?v=1",
+   "w": 1696,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026000610/location-auto-1.jpg",
+   "src": "https://arc-thehue.com/img/m/m_loc_map_1119_3x.png?v=1",
+   "w": 2400,
+   "h": 1618,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "남한산성입구역 한신더휴 아르크엘 광역 입지도",
+   "file": "photos/site/2026000610/location-auto-2.jpg",
+   "src": "https://arc-thehue.com/img/main/loc_map_1119_3x.png?v=1",
+   "w": 2400,
+   "h": 1617,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026000610/location-auto-3.jpg",
+   "src": "https://arc-thehue.com/img/main/loc_map_inset_1119b_3x.png?v=1",
+   "w": 1353,
+   "h": 1032,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "매일의 순간이 특별한 가치로 완성되는 고품격 커뮤니티 : 지하 1F 북클",
+   "file": "photos/site/2026000610/community-auto-1.jpg",
+   "src": "https://arc-thehue.com/img/sub/pdf/sup_p09.jpg?v=3",
+   "w": 2082,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "단지 배치도 : 101동·102동·103동, 단지 출입구, 지하주차장 출",
+   "file": "photos/site/2026000610/siteplan-auto-1.jpg",
+   "src": "https://arc-thehue.com/img/sub/pdf/sup_p07.jpg?v=4",
+   "w": 2400,
+   "h": 1888,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "동·호수 배치도 : 101동·102동·103동 1F~20F 호수별 타입(",
+   "file": "photos/site/2026000610/dongho-auto-1.jpg",
+   "src": "https://arc-thehue.com/img/sub/pdf/sup_p08.jpg?v=4",
+   "w": 2400,
+   "h": 1888,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000610/plan-auto-1.jpg",
+   "src": "https://arc-thehue.com/img/main/unit_p01_2x.jpg",
+   "w": 898,
+   "h": 412,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000610/plan-auto-2.jpg",
+   "src": "https://arc-thehue.com/img/main/unit_p02_2x.jpg",
+   "w": 878,
+   "h": 412,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000610/plan-auto-3.jpg",
+   "src": "https://arc-thehue.com/img/main/unit_p03_2x.jpg",
+   "w": 898,
+   "h": 412,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "15㎡ 평면 : 총 4세대 중 일반분양 1세대, 주거전용면적 15.990",
+   "file": "photos/site/2026000610/plan-auto-4.jpg",
+   "src": "https://arc-thehue.com/img/sub/pdf/sup_p10.jpg?v=4",
+   "w": 2400,
+   "h": 1354,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "59㎡ 평면 : 총 56세대 중 일반분양 21세대, 주거전용면적 59.9",
+   "file": "photos/site/2026000610/plan-auto-5.jpg",
+   "src": "https://arc-thehue.com/img/sub/pdf/sup_p11.jpg?v=3",
+   "w": 2023,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "75A㎡ 평면 : 총 40세대 중 일반분양 17세대, 주거전용면적 75.",
+   "file": "photos/site/2026000610/plan-auto-6.jpg",
+   "src": "https://arc-thehue.com/img/sub/pdf/sup_p12.jpg?v=3",
+   "w": 2023,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "남한산성입구역 한신더휴 아르크엘",
+ "row": 259,
+ "homepage": "https://arc-thehue.com",
+ "auto_site": {
+  "date": "2026-12-12",
+  "url": "https://arc-thehue.com",
+  "tries": 1,
+  "result": "20장 (birdseye 6, overview 2, siteplan 1, dongho 1, plan 6, community 1, location 3)"
+ },
+ "updated": "2026-12-12 20:08"
+}

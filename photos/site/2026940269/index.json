@@ -1,0 +1,203 @@
+{
+ "key": "2026940269",
+ "images": [
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026940269/overview-auto-1.jpg",
+   "src": "https://www.sujain-pm2.co.kr/img/main.jpg",
+   "w": 1920,
+   "h": 1000,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026940269/overview-auto-2.jpg",
+   "src": "https://www.sujain-pm2.co.kr/sub/planning.jpg",
+   "w": 1920,
+   "h": 1000,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026940269/overview-auto-3.jpg",
+   "src": "https://www.sujain-pm2.co.kr/img/main_circle2.png",
+   "w": 783,
+   "h": 783,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026940269/location-auto-1.jpg",
+   "src": "https://www.sujain-pm2.co.kr/img/common/site_map_img01.jpg",
+   "w": 793,
+   "h": 884,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026940269/location-auto-2.jpg",
+   "src": "https://www.sujain-pm2.co.kr/img/common/site_map_ov.png",
+   "w": 793,
+   "h": 884,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026940269/location-auto-3.jpg",
+   "src": "https://www.sujain-pm2.co.kr/img/location_map.jpg",
+   "w": 2000,
+   "h": 1409,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026940269/community-auto-1.jpg",
+   "src": "https://www.sujain-pm2.co.kr/sub/community.jpg",
+   "w": 1300,
+   "h": 1838,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026940269/interior-auto-1.jpg",
+   "src": "https://www.sujain-pm2.co.kr/sub/interior01.jpg",
+   "w": 511,
+   "h": 2400,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026940269/interior-auto-2.jpg",
+   "src": "https://www.sujain-pm2.co.kr/sub/interior02.jpg",
+   "w": 504,
+   "h": 2400,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026940269/interior-auto-3.jpg",
+   "src": "https://www.sujain-pm2.co.kr/sub/magam01.jpg",
+   "w": 191,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026940269/interior-auto-4.jpg",
+   "src": "https://www.sujain-pm2.co.kr/sub/magam02.jpg",
+   "w": 416,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026940269/interior-auto-5.jpg",
+   "src": "https://www.sujain-pm2.co.kr/sub/magam03.jpg",
+   "w": 755,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026940269/interior-auto-6.jpg",
+   "src": "https://www.sujain-pm2.co.kr/sub/gy_option.jpg",
+   "w": 1100,
+   "h": 1589,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026940269/siteplan-auto-1.jpg",
+   "src": "https://www.sujain-pm2.co.kr/img/complex_bg.jpg",
+   "w": 958,
+   "h": 882,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026940269/siteplan-auto-2.jpg",
+   "src": "https://www.sujain-pm2.co.kr/sub/complex.jpg",
+   "w": 1300,
+   "h": 1748,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "dongho",
+   "file": "photos/site/2026940269/dongho-auto-1.jpg",
+   "src": "https://www.sujain-pm2.co.kr/sub/dh.jpg",
+   "w": 1300,
+   "h": 1803,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026940269/plan-auto-1.jpg",
+   "src": "https://www.sujain-pm2.co.kr/img/unit_bg.jpg",
+   "w": 1920,
+   "h": 1000,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "풍무역세권 수자인 그라센트 2차(6차) 임의공급 6세대",
+ "row": 247,
+ "homepage": "https://www.sujain-pm2.co.kr",
+ "auto_site": {
+  "date": "2026-12-12",
+  "url": "https://www.sujain-pm2.co.kr",
+  "tries": 1,
+  "result": "17장 (overview 3, siteplan 2, dongho 1, plan 1, community 1, interior 6, location 3)"
+ },
+ "updated": "2026-12-12 20:10"
+}

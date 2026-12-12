@@ -1,0 +1,137 @@
+{
+ "key": "2026000635",
+ "images": [
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "메인 비주얼",
+   "file": "photos/site/2026000635/overview-auto-1.jpg",
+   "src": "http://efete-eungye.com/asset/mainvisual01.png",
+   "w": 2400,
+   "h": 1212,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "EFETE 시흥 은계",
+   "file": "photos/site/2026000635/overview-auto-2.jpg",
+   "src": "http://efete-eungye.com/asset/sub/overview_img.png",
+   "w": 1950,
+   "h": 1080,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "합리적인 분양가",
+   "file": "photos/site/2026000635/location-auto-1.jpg",
+   "src": "http://efete-eungye.com/asset/premium01.png",
+   "w": 1230,
+   "h": 780,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "주거환경 개선",
+   "file": "photos/site/2026000635/location-auto-2.jpg",
+   "src": "http://efete-eungye.com/asset/premium02.png",
+   "w": 1230,
+   "h": 780,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "남다른 무한 혜택",
+   "file": "photos/site/2026000635/location-auto-3.jpg",
+   "src": "http://efete-eungye.com/asset/premium03.png",
+   "w": 1230,
+   "h": 780,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "UNIT PLAN",
+   "file": "photos/site/2026000635/plan-auto-1.jpg",
+   "src": "http://efete-eungye.com/asset/sec_unit_tit.png",
+   "w": 942,
+   "h": 586,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "39㎡ TYPE",
+   "file": "photos/site/2026000635/plan-auto-2.jpg",
+   "src": "http://efete-eungye.com/asset/unit01.png",
+   "w": 630,
+   "h": 566,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000635/plan-auto-3.jpg",
+   "src": "http://efete-eungye.com/asset/sec_unit_bg.png",
+   "w": 2400,
+   "h": 1212,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "에피트 시흥 은계 39㎡",
+   "file": "photos/site/2026000635/plan-auto-4.jpg",
+   "src": "http://efete-eungye.com/asset/sub/unit_39.png",
+   "w": 2062,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "에피트 시흥 은계 48㎡",
+   "file": "photos/site/2026000635/plan-auto-5.jpg",
+   "src": "http://efete-eungye.com/asset/sub/unit_48.png",
+   "w": 1300,
+   "h": 1567,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "에피트 시흥 은계 52㎡A",
+   "file": "photos/site/2026000635/plan-auto-6.jpg",
+   "src": "http://efete-eungye.com/asset/sub/unit_52a.png",
+   "w": 1300,
+   "h": 1522,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "시흥 은계 에피트(조합원 취소분) 2회차 3세대",
+ "row": 260,
+ "homepage": "http://efete-eungye.com/",
+ "auto_site": {
+  "date": "2026-12-12",
+  "url": "http://efete-eungye.com/",
+  "tries": 1,
+  "result": "11장 (overview 2, plan 6, location 3)"
+ },
+ "updated": "2026-12-12 20:07"
+}

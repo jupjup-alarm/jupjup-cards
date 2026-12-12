@@ -1,0 +1,115 @@
+{
+ "key": "2026910314",
+ "images": [
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026910314/overview-auto-1.jpg",
+   "src": "https://xn--o39a51ut4bcye6zlnzaeep8ah72bb1o.net/sub/planning01.jpg",
+   "w": 1100,
+   "h": 732,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026910314/location-auto-1.jpg",
+   "src": "https://xn--o39a51ut4bcye6zlnzaeep8ah72bb1o.net/sub/location.jpg",
+   "w": 1100,
+   "h": 970,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026910314/community-auto-1.jpg",
+   "src": "https://xn--o39a51ut4bcye6zlnzaeep8ah72bb1o.net/sub/community.jpg",
+   "w": 799,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026910314/siteplan-auto-1.jpg",
+   "src": "https://xn--o39a51ut4bcye6zlnzaeep8ah72bb1o.net/img/complex_img.jpg",
+   "w": 1237,
+   "h": 875,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026910314/siteplan-auto-2.jpg",
+   "src": "https://xn--o39a51ut4bcye6zlnzaeep8ah72bb1o.net/img/complex_leaf.png",
+   "w": 467,
+   "h": 653,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "dongho",
+   "file": "photos/site/2026910314/dongho-auto-1.jpg",
+   "src": "https://xn--o39a51ut4bcye6zlnzaeep8ah72bb1o.net/sub/dh.jpg",
+   "w": 2127,
+   "h": 1136,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026910314/plan-auto-1.jpg",
+   "src": "https://xn--o39a51ut4bcye6zlnzaeep8ah72bb1o.net/img/unit_bg.jpg",
+   "w": 1920,
+   "h": 1000,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026910314/plan-auto-2.jpg",
+   "src": "https://xn--o39a51ut4bcye6zlnzaeep8ah72bb1o.net/sub/unit01.jpg",
+   "w": 1100,
+   "h": 1759,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026910314/plan-auto-3.jpg",
+   "src": "https://xn--o39a51ut4bcye6zlnzaeep8ah72bb1o.net/sub/unit02.jpg",
+   "w": 1100,
+   "h": 1759,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "천왕역 모아엘가 트레뷰(12차) 무순위(잔여 18세대)",
+ "row": 245,
+ "homepage": "https://천왕역모아엘가트레뷰.net",
+ "auto_site": {
+  "date": "2026-12-12",
+  "url": "https://천왕역모아엘가트레뷰.net",
+  "tries": 1,
+  "result": "9장 (overview 1, siteplan 2, dongho 1, plan 3, community 1, location 1)"
+ },
+ "updated": "2026-12-12 20:14"
+}

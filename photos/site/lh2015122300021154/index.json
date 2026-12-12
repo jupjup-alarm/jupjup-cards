@@ -1,0 +1,57 @@
+{
+ "key": "lh2015122300021154",
+ "images": [
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 공급금액 (p.2)",
+   "file": "photos/site/lh2015122300021154/notice-price.jpg",
+   "src": "69849211.pdf#p2",
+   "crop": "",
+   "w": 1132,
+   "h": 701,
+   "md5": "4572f3d762421fcbbbbfc54e8f2a99bf",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청일정 (p.2)",
+   "file": "photos/site/lh2015122300021154/notice-schedule.jpg",
+   "src": "69849211.pdf#p2",
+   "crop": "",
+   "w": 1132,
+   "h": 701,
+   "md5": "33539245b6b2abf029ef3a7f88f7e739",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청자격 (p.1)",
+   "file": "photos/site/lh2015122300021154/notice-qual.jpg",
+   "src": "69849211.pdf#p1",
+   "crop": "",
+   "w": 1091,
+   "h": 701,
+   "md5": "c10bb8780dbb75708dd2a26fa6bde32e",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  }
+ ],
+ "links": [],
+ "owner": "LH",
+ "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
+ "updated": "2026-12-12 20:08",
+ "name": "[경기북부] 2026년 3차 청년 매입임대주택 예비입주자 모집공고 (고양·구리·김포·남양주·동두천·파주·하남 77호)",
+ "row": 252,
+ "lh_checked": "2026-12-12"
+}
