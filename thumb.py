@@ -16,9 +16,8 @@
   "lines": ["3기 신도시", "국평 7억대"]     # 큰 글자 2줄, 둘째 줄은 노란색
 }
 """
-import base64, json, sys
+import base64, json, os, sys
 from pathlib import Path
-from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent
 FONTS = ROOT / "fonts"
@@ -90,6 +89,18 @@ for (const el of document.querySelectorAll('.l,.basis')) {{
 
 def make(items):
     """items: 원고 dict 목록 → 썸네일 파일 경로 목록."""
+    e = os.environ.get("REEL_ENGINE", "").strip().lower()
+    if e != "browser":   # 2026-12-12: 크롬 없는 세션은 Pillow 판 (thumb_pil.py)
+        try:
+            from playwright.sync_api import sync_playwright
+            with sync_playwright() as p:
+                has = Path(p.chromium.executable_path).exists()
+        except Exception:  # noqa: BLE001
+            has = False
+        if e == "pil" or not has:
+            import thumb_pil
+            return thumb_pil.make(items)
+    from playwright.sync_api import sync_playwright
     outs = []
     with sync_playwright() as p:
         b = p.chromium.launch()

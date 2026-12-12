@@ -1229,6 +1229,19 @@ def upscale_spec(spec):
         WARN.append(f"확대 못 함: {', '.join(fail[:6])}")
 
 
+def engine():
+    """REEL_ENGINE=pil|browser. 비어 있으면 크롬(Playwright)이 있으면 browser, 없으면 pil."""
+    e = os.environ.get("REEL_ENGINE", "").strip().lower()
+    if e in ("pil", "browser"):
+        return e
+    try:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            return "browser" if Path(p.chromium.executable_path).exists() else "pil"
+    except Exception:  # noqa: BLE001
+        return "pil"
+
+
 def main(path):
     spec = json.loads(Path(path).read_text())
     slug = spec["slug"]
@@ -1245,29 +1258,35 @@ def main(path):
         sys.exit(f"내레이션 빠짐: 장면 {', '.join(miss)}에 음성이 없어요 ({spec.get('voice')})")
     (out / "reel.html").write_text(page)  # 작업용 (저장소에 올리지 않음)
 
-    from playwright.sync_api import sync_playwright
     n = int(round(total * FPS))
     stills = []
     starts = []
     acc = 0.0
     for t0, d, _ in tl:
         starts.append(t0 + (1.0 if t0 == 0 else min(d - 0.3, 2.6)))
-    with sync_playwright() as p:
-        b = p.chromium.launch()
-        pg = b.new_page(viewport={"width": W, "height": H})
-        pg.set_content(page)
-        pg.evaluate("document.fonts.ready")
-        pg.wait_for_timeout(300)
-        pg.evaluate(FIT_JS)   # 내용이 아래 캐릭터·캡션 자리까지 내려가면 글자를 조금씩 줄임
-        for f in range(n):
-            pg.evaluate(f"renderAt({f / FPS:.4f})")
-            pg.screenshot(path=str(frames / f"{f:05d}.jpg"), type="jpeg", quality=92)
-        for i, s in enumerate(starts):
-            pg.evaluate(f"renderAt({s:.3f})")
-            fp = out / f"_still{i}.jpg"
-            pg.screenshot(path=str(fp), type="jpeg", quality=90)
-            stills.append(fp)
-        b.close()
+    if engine() == "pil":   # 2026-12-12: 크롬 없는 세션(백업)용 — Pillow로 같은 시각표를 그림 (이야기형만)
+        import reel_pil
+        th = THEMES.get(spec.get("series", "줍줍알람"), THEMES["줍줍알람"])
+        stills = reel_pil.capture(page, total, n, frames, starts, out, th["accent"])
+        WARN.append("렌더: 브라우저 없이(Pillow)")
+    else:
+      from playwright.sync_api import sync_playwright
+      with sync_playwright() as p:
+          b = p.chromium.launch()
+          pg = b.new_page(viewport={"width": W, "height": H})
+          pg.set_content(page)
+          pg.evaluate("document.fonts.ready")
+          pg.wait_for_timeout(300)
+          pg.evaluate(FIT_JS)   # 내용이 아래 캐릭터·캡션 자리까지 내려가면 글자를 조금씩 줄임
+          for f in range(n):
+              pg.evaluate(f"renderAt({f / FPS:.4f})")
+              pg.screenshot(path=str(frames / f"{f:05d}.jpg"), type="jpeg", quality=92)
+          for i, s in enumerate(starts):
+              pg.evaluate(f"renderAt({s:.3f})")
+              fp = out / f"_still{i}.jpg"
+              pg.screenshot(path=str(fp), type="jpeg", quality=90)
+              stills.append(fp)
+          b.close()
 
     mp4 = out / "reel.mp4"
     voices = [(t0 + lead(i), g["file"], g["s0"], g["s1"]) for i, (t0, _, g) in enumerate(tl) if g]
