@@ -1,0 +1,16 @@
+{
+ "slug": "2026-12-14-seoul-gajwa-deadline-reel",
+ "duration": 20.89,
+ "voiced": true,
+ "narration_s": 18.3,
+ "mean_db": -18.4,
+ "voice": "voices/4d7fa47b8bd9/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-14-seoul-gajwa-deadline-reel/2026-12-14-seoul-gajwa-deadline-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-14-seoul-gajwa-deadline-reel/2026-12-14-seoul-gajwa-deadline-reel_thumb.jpg",
+ "size_mb": 6.59,
+ "warnings": [
+  "확대 못 함: birdseye-b1.jpg(torch 없음), birdseye-b2.jpg(torch 없음), location-b1.jpg(torch 없음), location-b2.jpg(torch 없음), siteplan-b1.jpg(torch 없음)",
+  "사진: 컷 8개 · 서로 다른 사진 5장",
+  "렌더: 브라우저 없이(Pillow)"
+ ]
+}

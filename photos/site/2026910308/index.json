@@ -4,24 +4,34 @@
   {
    "cat": "pamphlet",
    "kind": "팸플릿",
-   "label": "팸플릿 cand-01",
+   "label": "못 씀(다른 단지·장식·글자·인증서·스톡)",
    "file": "pamphlets/2026910308/notice/cand-01.jpg",
    "src": "pamphlet:notice/cand-01.jpg",
    "w": 1600,
    "h": 543,
    "photo": false,
-   "from": "pamphlet"
+   "from": "pamphlet",
+   "checked": "2026-12-14",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "pamphlet",
    "kind": "팸플릿",
-   "label": "팸플릿 cand-02",
+   "label": "못 씀(다른 단지·장식·글자·인증서·스톡)",
    "file": "pamphlets/2026910308/notice/cand-02.jpg",
    "src": "pamphlet:notice/cand-02.jpg",
    "w": 1600,
    "h": 497,
    "photo": false,
-   "from": "pamphlet"
+   "from": "pamphlet",
+   "checked": "2026-12-14",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   }
  ],
  "links": [],

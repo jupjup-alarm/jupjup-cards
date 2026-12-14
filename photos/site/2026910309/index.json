@@ -4,122 +4,172 @@
   {
    "cat": "birdseye",
    "kind": "조감도",
-   "label": "전경",
+   "label": "전경 조감도",
    "file": "photos/site/2026910309/birdseye.jpg",
    "src": "https://www.gy-bando.com/apt/image/sub/about/about_img02.jpg",
    "crop": "",
    "w": 1440,
    "h": 788,
    "md5": "a5e6d35041ac4e0730d694200a896ca0",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
    "kind": "단지배치도",
-   "label": "",
+   "label": "단지배치도",
    "file": "photos/site/2026910309/siteplan.jpg",
    "src": "https://www.gy-bando.com/apt/image/sub/danji/design_img02.jpg",
    "crop": "",
    "w": 1440,
    "h": 850,
    "md5": "88106ea428641e565d6954ba36080a22",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "dongho",
    "kind": "동호배치도",
-   "label": "",
+   "label": "동호배치도",
    "file": "photos/site/2026910309/dongho.jpg",
    "src": "https://www.gy-bando.com/apt/image/sub/danji/dong_img04.jpg",
    "crop": "",
    "w": 1440,
    "h": 1010,
    "md5": "53c8dd17db64d5b6bf19c9cd49637f09",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "84A",
+   "label": "84A 평면",
    "file": "photos/site/2026910309/plan-84a.jpg",
    "src": "https://www.gy-bando.com/apt/image/sub/unit/unit_84a_img01.jpg",
    "crop": "0.39,0.01,0.98,0.339",
    "w": 849,
    "h": 557,
    "md5": "fc6ef7e5e764db9e9f2e53f8ee04146f",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "84B",
+   "label": "84B 평면",
    "file": "photos/site/2026910309/plan-84b.jpg",
    "src": "https://www.gy-bando.com/apt/image/sub/unit/unit_84b_img01.jpg",
    "crop": "0.39,0.01,0.98,0.367",
    "w": 849,
    "h": 621,
    "md5": "b1ef88fff93ac14b34e02b7c756e1330",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "84C",
+   "label": "84C 평면",
    "file": "photos/site/2026910309/plan-84c.jpg",
    "src": "https://www.gy-bando.com/apt/image/sub/unit/unit_84c_img01.jpg",
    "crop": "0.39,0.01,0.98,0.362",
    "w": 849,
    "h": 622,
    "md5": "a7f0b5fcb6c9558443032db463058910",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "84D",
+   "label": "84D 평면",
    "file": "photos/site/2026910309/plan-84d.jpg",
    "src": "https://www.gy-bando.com/apt/image/sub/unit/unit_84d_img01.jpg",
    "crop": "0.39,0.01,0.98,0.358",
    "w": 849,
    "h": 621,
    "md5": "dbfe1d69ca6eec4a9485d5160a07af55",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "84E",
+   "label": "84E 평면",
    "file": "photos/site/2026910309/plan-84e.jpg",
    "src": "https://www.gy-bando.com/apt/image/sub/unit/unit_84e_img01.jpg",
    "crop": "0.39,0.01,0.98,0.380",
    "w": 849,
    "h": 653,
    "md5": "79487af1a581899aea9f64dc54e7ee00",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "93A",
+   "label": "93A 평면",
    "file": "photos/site/2026910309/plan-93a.jpg",
    "src": "https://www.gy-bando.com/apt/image/sub/unit/unit_93a_img01.jpg",
    "crop": "0.39,0.01,0.98,0.376",
    "w": 849,
    "h": 654,
    "md5": "2d5caec1c7341b3e0615434889eb9caa",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "93B",
+   "label": "93B 평면",
    "file": "photos/site/2026910309/plan-93b.jpg",
    "src": "https://www.gy-bando.com/apt/image/sub/unit/unit_93b_img01.jpg",
    "crop": "0.39,0.01,0.98,0.378",
    "w": 849,
    "h": 657,
    "md5": "31d7f5369a3ef70e1d1cbbf0dd82a4bd",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "community",
@@ -131,7 +181,12 @@
    "w": 1440,
    "h": 1033,
    "md5": "2bf3f2aa3440dd411c9b83417545b8ad",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -143,7 +198,12 @@
    "w": 2048,
    "h": 1365,
    "md5": "0b1772fc869bde67a4dfff38a231bfc0",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -155,19 +215,29 @@
    "w": 2048,
    "h": 1365,
    "md5": "9397af8b8b8439fa3bfd12e9d835102e",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
    "kind": "인테리어",
-   "label": "84A 침실1",
+   "label": "84A 침실",
    "file": "photos/site/2026910309/interior-84a-1.jpg",
    "src": "https://www.gy-bando.com/apt/image/sub/unit/bedroom_84a.jpg",
    "crop": "",
    "w": 2048,
    "h": 1365,
    "md5": "c24f737dcc5bd139a7c450add7ca26cc",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -179,7 +249,12 @@
    "w": 2048,
    "h": 1365,
    "md5": "604d3405ac3fd50917d4f272d6f47a52",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -191,7 +266,12 @@
    "w": 2048,
    "h": 1366,
    "md5": "a6930fb43c69530f051fc855459dfb9f",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -203,7 +283,12 @@
    "w": 2048,
    "h": 1366,
    "md5": "9eb09b04d9154b9eacaae1938d0b671a",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-14",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   }
  ],
  "links": [],
