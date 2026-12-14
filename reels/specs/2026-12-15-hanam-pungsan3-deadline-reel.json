@@ -1,0 +1,126 @@
+{
+ "slug": "2026-12-15-hanam-pungsan3-deadline-reel",
+ "title": "하남풍산3단지 국민임대 마감 전날",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/180aa2d1edc5/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "하남 월 21만원대",
+   "접수 내일 마감"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021161/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021161/location-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 45%"
+  },
+  {
+   "img": "photos/sat/ba0b77477f6c.png",
+   "credit": "위성사진 © NAVER Corp.",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021161/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "20% 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021161/location-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "70% 40%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "하남에 월 21만 원대 임대가 나왔다고 합니다. 내일 오후 4시 10분이면 접수가 끝나요.",
+   "word": "21만 원대",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021161/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021161/location-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 45%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 보증금은 2,568만 원이래요.",
+   "word": "2,568만 원",
+   "shots": [
+    {
+     "img": "photos/sat/ba0b77477f6c.png",
+     "credit": "위성사진 © NAVER Corp.",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021161/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "70% 50%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021161/notice-price.jpg",
+    "credit": "자료: LH 예비입주자 모집공고(2026.12.04)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요? LH 국민임대라서, 무주택에 소득과 자산 기준을 맞추면 된다고 합니다.",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021161/location-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 45%"
+    },
+    {
+     "img": "photos/sat/ba0b77477f6c.png",
+     "credit": "위성사진 © NAVER Corp.",
+     "pos": "center 50%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "예비입주자를 20명 뽑는다고 하니까, 해당되면 오늘 안에 확인해 보세요.",
+   "word": "20명",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021161/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "25% 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021161/location-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 50%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021161/notice-schedule.jpg",
+    "credit": "자료: LH 예비입주자 모집공고(2026.12.04)"
+   }
+  },
+  {
+   "type": "end",
+   "say": "단지 이름이랑 공고 정리는, 댓글에 '하남'(이)라고 남겨 주세요."
+  }
+ ]
+}

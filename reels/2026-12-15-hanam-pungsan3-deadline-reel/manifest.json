@@ -1,0 +1,18 @@
+{
+ "slug": "2026-12-15-hanam-pungsan3-deadline-reel",
+ "duration": 23.89,
+ "voiced": true,
+ "narration_s": 21.3,
+ "mean_db": -18.6,
+ "voice": "voices/180aa2d1edc5/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-15-hanam-pungsan3-deadline-reel/2026-12-15-hanam-pungsan3-deadline-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-15-hanam-pungsan3-deadline-reel/2026-12-15-hanam-pungsan3-deadline-reel_thumb.jpg",
+ "size_mb": 7.26,
+ "warnings": [
+  "확대 못 함: birdseye-b1.jpg(torch 없음), location-b1.jpg(torch 없음)",
+  "full.mp3 장면 경계가 장면별 음성과 어긋남(장면 [1, 2]) → 장면별 파일 사용",
+  "사진: 컷 9개 · 서로 다른 사진 3장",
+  "사진 반복: location-b1.jpg 4번 — 단지 그림을 shots·pool에 더 넣을 것",
+  "렌더: 브라우저 없이(Pillow)"
+ ]
+}
