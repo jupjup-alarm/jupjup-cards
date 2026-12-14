@@ -545,7 +545,9 @@ function hdProduct_(v) {
   const hookSrc = String(hdCfg_('HD_HOOK_SOURCES', '지금할인')).split(',').map(x => x.trim()).filter(Boolean);
   const sentence = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(String(v[HD.title - 1])) ||
     /(안 해|안 돼|떴어|떴다|걸렸다|이거|해요|어요|다$|야$|\?|!)/.test(t0) || hookSrc.some(x => String(v[HD.src - 1]).indexOf(x) >= 0);
-  const t = sentence ? '무지성' : t0;   // '무지성'이면 아래에서 K열로 넘어간다
+  // 뽐질 '19,910원 (FM코리아)'·'최대 50% 할인 (뽐뿌)'처럼 가격 + 커뮤니티 이름뿐인 제목은 상품명이 아니다 → K열에서 찾는다
+  const bare = /^\s*(최대\s*)?[\d,.]+\s*(원|%\s*할인)?\s*\([^)]{1,12}\)\s*$/.test(String(v[HD.title - 1]));
+  const t = (sentence || bare) ? '무지성' : t0;   // '무지성'이면 아래에서 K열로 넘어간다
   const HYPE = /무지성|선구매후고민|선구매|역대급|최저가|가격오류|오류|특가|핫딜|역대가|초특가|할인|알림|대박|[\d.,%()☆★~]+|원/g;
   const core = t.replace(HYPE, '').trim();
   if (!/무지성|선구매/.test(t) && /[가-힣A-Za-z]{2,}/.test(core)) return t;
