@@ -1,5 +1,27 @@
 {
- "updated": "2026-12-14 11:57:55",
+ "updated": "2026-12-14 20:36:49",
  "date": "2026-12-14",
- "items": []
+ "items": [
+  {
+   "id": "r682",
+   "row": 682,
+   "at": "2026-12-14 20:36",
+   "name": "(FM코리아)",
+   "price": 24840,
+   "disc": null,
+   "link": "https://link.coupang.com/a/jtv8C92Jr2",
+   "tier": "역전",
+   "pid": "9782793447",
+   "pair": "2개 21,000원 → 3개 24,840원",
+   "pct": 21,
+   "unit": "개당 8,280원",
+   "ua": "개",
+   "per_a": 10500,
+   "per_b": 8280,
+   "grade": "초특가",
+   "list_price": 68700,
+   "list_pct": 64,
+   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/9782793447.jpg"
+  }
+ ]
 }
