@@ -1,6 +1,6 @@
 {
  "slug": "2026-12-11-uiwang-hanshin-reel",
- "status": "예약됨",
+ "status": "게시됨",
  "created": "2026-12-12 12:05",
  "row": 55,
  "date": "2026-12-11",
@@ -23,5 +23,6 @@
  "publish_at": "2026-12-12T19:30+09:00",
  "url": "https://www.youtube.com/shorts/YPSpCuuj0rY",
  "video_id": "YPSpCuuj0rY",
- "updated": "2026-12-12 12:06"
+ "updated": "2026-12-12 12:06",
+ "channel_ok": true
 }
