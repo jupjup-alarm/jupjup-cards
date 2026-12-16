@@ -1,0 +1,19 @@
+{
+ "slug": "2026-12-17-hanam-jangi-jeonse-reel",
+ "duration": 25.2,
+ "voiced": true,
+ "narration_s": 22.6,
+ "mean_db": -18.4,
+ "voice": "voices/3c1d3ae41a3e/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-17-hanam-jangi-jeonse-reel/2026-12-17-hanam-jangi-jeonse-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-17-hanam-jangi-jeonse-reel/2026-12-17-hanam-jangi-jeonse-reel_thumb.jpg",
+ "size_mb": 8.48,
+ "warnings": [
+  "full.mp3 장면 경계가 장면별 음성과 어긋남(장면 [1, 3]) → 장면별 파일 사용",
+  "호흡: 장면 1 대본에 없는 곳에서 0.25초 쉼 (③ 대본 쉼표 위치 확인)",
+  "호흡: 장면 2 대본에 없는 곳에서 0.31초 쉼 (③ 대본 쉼표 위치 확인)",
+  "호흡: 장면 4 대본에 없는 곳에서 0.26초 쉼 (③ 대본 쉼표 위치 확인)",
+  "사진: 컷 10개 · 서로 다른 사진 7장",
+  "렌더: 브라우저 없이(Pillow)"
+ ]
+}

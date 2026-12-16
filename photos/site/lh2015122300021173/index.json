@@ -4,7 +4,7 @@
   {
    "cat": "birdseye",
    "kind": "조감도",
-   "label": "하남감일 B1BL 장기전세 단지조감도",
+   "label": "birdseye",
    "file": "photos/site/lh2015122300021173/birdseye-b1.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40357670",
    "crop": "",
@@ -14,12 +14,17 @@
    "block": "하남감일 B1BL 장기전세",
    "lh_tab": "단지조감도",
    "desc": "",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-17",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "birdseye",
    "kind": "조감도",
-   "label": "하남미사 A26BL 장기전세 단지조감도",
+   "label": "birdseye",
    "file": "photos/site/lh2015122300021173/birdseye-a26.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=24548434",
    "crop": "",
@@ -29,12 +34,17 @@
    "block": "하남미사 A26BL 장기전세",
    "lh_tab": "단지조감도",
    "desc": "단지조감도",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-17",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "location",
    "kind": "입지",
-   "label": "하남감일 B1BL 장기전세 위치도",
+   "label": "location",
    "file": "photos/site/lh2015122300021173/location-b1.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40357674",
    "crop": "",
@@ -44,12 +54,17 @@
    "block": "하남감일 B1BL 장기전세",
    "lh_tab": "위치도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-17",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
    "kind": "인테리어",
-   "label": "하남감일 B1BL 장기전세 투시도 74형",
+   "label": "interior",
    "file": "photos/site/lh2015122300021173/interior-b1-74.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40357260",
    "crop": "",
@@ -59,12 +74,17 @@
    "block": "하남감일 B1BL 장기전세",
    "lh_tab": "투시도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-17",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
    "kind": "인테리어",
-   "label": "하남감일 B1BL 장기전세 투시도 84형",
+   "label": "interior",
    "file": "photos/site/lh2015122300021173/interior-b1-84.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40357265",
    "crop": "",
@@ -74,12 +94,17 @@
    "block": "하남감일 B1BL 장기전세",
    "lh_tab": "투시도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-17",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
    "kind": "인테리어",
-   "label": "하남미사 A26BL 장기전세 투시도 51형",
+   "label": "interior",
    "file": "photos/site/lh2015122300021173/interior-a26-51.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=26223590",
    "crop": "",
@@ -89,12 +114,17 @@
    "block": "하남미사 A26BL 장기전세",
    "lh_tab": "투시도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-17",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
    "kind": "단지배치도",
-   "label": "하남감일 B1BL 장기전세 단지배치도",
+   "label": "siteplan",
    "file": "photos/site/lh2015122300021173/siteplan-b1.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40357671",
    "crop": "",
@@ -104,12 +134,17 @@
    "block": "하남감일 B1BL 장기전세",
    "lh_tab": "단지배치도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-17",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
    "kind": "단지배치도",
-   "label": "하남미사 A26BL 장기전세 단지배치도",
+   "label": "siteplan",
    "file": "photos/site/lh2015122300021173/siteplan-a26.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=24548435",
    "crop": "",
@@ -119,12 +154,17 @@
    "block": "하남미사 A26BL 장기전세",
    "lh_tab": "단지배치도",
    "desc": "단지배치도",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-17",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "dongho",
    "kind": "동호배치도",
-   "label": "하남감일 B1BL 장기전세 동호배치도",
+   "label": "dongho",
    "file": "photos/site/lh2015122300021173/dongho-b1.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40357672",
    "crop": "",
@@ -134,12 +174,17 @@
    "block": "하남감일 B1BL 장기전세",
    "lh_tab": "동호배치도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-17",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "하남감일 B1BL 장기전세 평면도 74형",
+   "label": "plan",
    "file": "photos/site/lh2015122300021173/plan-b1-74.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40357259",
    "crop": "",
@@ -149,12 +194,17 @@
    "block": "하남감일 B1BL 장기전세",
    "lh_tab": "평면도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-17",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "하남감일 B1BL 장기전세 평면도 84형",
+   "label": "plan",
    "file": "photos/site/lh2015122300021173/plan-b1-84.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40357264",
    "crop": "",
@@ -164,12 +214,17 @@
    "block": "하남감일 B1BL 장기전세",
    "lh_tab": "평면도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-17",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "하남미사 A26BL 장기전세 평면도 51형",
+   "label": "plan",
    "file": "photos/site/lh2015122300021173/plan-a26-51.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=26223586",
    "crop": "",
@@ -179,7 +234,12 @@
    "block": "하남미사 A26BL 장기전세",
    "lh_tab": "평면도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-17",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "notice",
@@ -190,11 +250,13 @@
    "crop": "",
    "w": 1156,
    "h": 701,
-   "md5": "5f8e0a95975d188c1e1e24d70a98c07a",
+   "md5": "e5d94d3953bda521a8b0c1f09bbf3184",
    "photo": false,
    "full": false,
    "page": 3,
-   "marked": []
+   "marked": [
+    "201,430"
+   ]
   },
   {
    "cat": "notice",
@@ -205,11 +267,13 @@
    "crop": "",
    "w": 1134,
    "h": 702,
-   "md5": "ffb1d6406ee3786b10efb8de315f93b3",
+   "md5": "9815f293e6e7e76ccc924408bdbb1829",
    "photo": false,
    "full": false,
    "page": 2,
-   "marked": []
+   "marked": [
+    "▪ 26.12.21. 우선공급 1순위 대상자에 한해 모집하며, 신청자 미"
+   ]
   },
   {
    "cat": "notice",
@@ -225,12 +289,30 @@
    "full": false,
    "page": 1,
    "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 형광펜 (p.2)",
+   "file": "photos/site/lh2015122300021173/notice-mark.jpg",
+   "src": "69857863.pdf#p2",
+   "crop": "",
+   "w": 1400,
+   "h": 667,
+   "md5": "9d05a2b077938c39772258769c58851b",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": [
+    "‘26.12.21∼12.23.",
+    "▪ 26.12.21. 우선공급 1순위 대상자에 한해 모집하며, 신청자 미"
+   ]
   }
  ],
  "links": [],
  "owner": "LH",
  "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
- "updated": "2026-12-13 18:09",
+ "updated": "2026-12-16 23:45",
  "name": "2026 하남시 장기전세 예비입주자 모집 (하남감일 B1BL 20호·하남미사 A26BL 30호)",
  "row": 250,
  "lh_checked": "2026-12-13"

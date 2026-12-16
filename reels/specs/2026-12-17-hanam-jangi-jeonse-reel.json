@@ -1,0 +1,161 @@
+{
+ "slug": "2026-12-17-hanam-jangi-jeonse-reel",
+ "title": "하남 장기전세 50호 월세 0원",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/3c1d3ae41a3e/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "하남 월세 0원",
+   "장기전세 50호"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021173/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "20% 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021173/birdseye-a26.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "30% 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021173/siteplan-a26.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "70% 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021173/siteplan-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "60% 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021173/location-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "50% 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021173/dongho-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021173/interior-b1-84.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021173/interior-a26-51.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021173/plan-b1-84.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021173/plan-a26-51.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "하남에 월세 0원 장기전세가 50호 나왔대요. 접수는 12월 21일부터 23일까지래요.",
+   "word": "월세 0원",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021173/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021173/siteplan-a26.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021173/notice-mark.jpg",
+    "credit": "자료: LH 2026 하남시 장기전세 입주자모집공고(2026.12.10)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "작은 평형은 보증금이 2억 143만 원부터래요.",
+   "word": "2억 143만 원",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021173/birdseye-a26.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021173/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "70% 50%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021173/notice-price.jpg",
+    "credit": "자료: LH 2026 하남시 장기전세 입주자모집공고(2026.12.10)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021173/siteplan-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021173/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 60%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "LH가 내놓는 장기전세라서, 월세 없이 보증금만 내거든요. 무주택이고 소득과 자산 기준만 맞으면 된대요.",
+   "word": "보증금만",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021173/location-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021173/dongho-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021173/interior-b1-74.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021173/plan-b1-74.jpg",
+    "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "end",
+   "say": "단지 이름이랑 공고 정리는, 댓글에 '미사'(이)라고 남겨 주세요."
+  }
+ ]
+}
