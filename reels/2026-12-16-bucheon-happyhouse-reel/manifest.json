@@ -1,0 +1,15 @@
+{
+ "slug": "2026-12-16-bucheon-happyhouse-reel",
+ "duration": 24.54,
+ "voiced": true,
+ "narration_s": 21.9,
+ "mean_db": -18.6,
+ "voice": "voices/64cb01473600/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-16-bucheon-happyhouse-reel/2026-12-16-bucheon-happyhouse-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-16-bucheon-happyhouse-reel/2026-12-16-bucheon-happyhouse-reel_thumb.jpg",
+ "size_mb": 7.92,
+ "warnings": [
+  "사진: 컷 10개 · 서로 다른 사진 6장",
+  "렌더: 브라우저 없이(Pillow)"
+ ]
+}

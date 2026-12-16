@@ -1,0 +1,146 @@
+{
+ "slug": "2026-12-16-bucheon-happyhouse-reel",
+ "title": "부천 행복주택 예비입주자 420호 월 10만원대",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/64cb01473600/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "부천 월 10만원대부터",
+   "행복주택 420호"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021172/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021172/birdseye-b2.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021172/birdseye-b4.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 45%"
+  },
+  {
+   "img": "photos/site/lh2015122300021172/birdseye-b5.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "30% 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021172/location-b2.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021172/location-a1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021172/location-a1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "70% 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021172/birdseye-b4.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "70% 50%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "부천에 월세 10만 원대부터인 아파트가 나왔대요. 5개 단지, 420호래요.",
+   "word": "10만 원대",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021172/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021172/birdseye-b2.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021172/plan-b4-16a.jpg",
+    "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "심지어, 상동이랑 옥길 같은 5곳이 한꺼번에 나왔대요.",
+   "word": "5곳",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021172/birdseye-b4.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 45%"
+    },
+    {
+     "img": "photos/site/lh2015122300021172/birdseye-b5.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "70% 60%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021172/location-b2.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021172/location-a1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "LH 행복주택이거든요. 무주택 대학생이랑 청년, 신혼부부면 넣을 수 있고, 접수는 12월 21일부터 23일까지래요.",
+   "word": "12월 21일",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021172/location-a1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "70% 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021172/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "70% 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021172/birdseye-b2.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "75% 40%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021172/notice-schedule.jpg",
+    "credit": "자료: LH 부천시 행복주택 예비입주자 모집공고(2026.12.07)"
+   }
+  },
+  {
+   "type": "end",
+   "say": "단지 이름이랑 공고 정리는, 댓글에 '부천'이라고 남겨 주세요."
+  }
+ ]
+}
