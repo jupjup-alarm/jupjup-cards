@@ -54,6 +54,11 @@
   "image": "photos/74cac851de49.jpg",
   "pos": "center 50%"
  },
+ "/region/gyeonggi/gwacheon/": {
+  "credit": "이미지: LH 팸플릿 조감도 · 실제와 다를 수 있음",
+  "image": "photos/site/lh2015122300020960/birdseye-perspective.jpg",
+  "pos": "center 55%"
+ },
  "/region/gyeonggi/hwaseong/": {
   "credit": "이미지: LH 제공 투시도(화성동탄2 A-54블록) · 실제와 다를 수 있음",
   "image": "photos/ccb9f972d60e.jpg",
