@@ -1,0 +1,32 @@
+{
+ "key": "lh2015122300021150",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021150&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+ "checked": "2026-12-17 10:50",
+ "files": [
+  {
+   "fileid": "69851493",
+   "name": "(261210)경기북부기숙사형청년주택예비입주자모집공고문.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69851501",
+   "name": "(261210)경기북부기숙사형청년주택예비입주자모집공고문.pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "f403c1002b73252381b377beb8089863",
+   "pages": 23,
+   "bytes": 682646
+  },
+  {
+   "fileid": "69851507",
+   "name": "(261210)경기북부기숙사형매입임대주택공급대상주택목록.xlsx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69851511",
+   "name": "기숙사형청년주택_QnA.hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

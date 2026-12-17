@@ -50,6 +50,39 @@
    "checked_by": "정기 작업"
   },
   {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000547/overview-auto-1-2.jpg",
+   "src": "https://www.lottecastle.co.kr/files/etc/2020/10/202010150410349390.jpg",
+   "w": 800,
+   "h": 444,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000547/overview-auto-2-2.jpg",
+   "src": "https://www.lottecastle.co.kr/files/etc/2020/10/202010150403142600.jpg",
+   "w": 800,
+   "h": 400,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000547/overview-auto-3-2.jpg",
+   "src": "https://www.lottecastle.co.kr/files/etc/2020/10/202010150400571990.jpg",
+   "w": 800,
+   "h": 444,
+   "photo": true,
+   "from": "auto"
+  },
+  {
    "cat": "siteplan",
    "kind": "siteplan",
    "label": "못 씀(다른 단지·장식·글자·인증서·스톡)",
@@ -263,10 +296,10 @@
  "row": 47,
  "homepage": "https://www.lottecastle.co.kr",
  "auto_site": {
-  "date": "2026-12-04",
+  "date": "2026-12-17",
   "url": "https://www.lottecastle.co.kr",
-  "tries": 1,
-  "result": "4장 (overview 3, siteplan 1)"
+  "tries": 2,
+  "result": "3장 (overview 3)"
  },
- "updated": "2026-12-06 14:12"
+ "updated": "2026-12-17 10:53"
 }

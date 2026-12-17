@@ -1,0 +1,72 @@
+{
+ "key": "lh2015122300021150",
+ "images": [
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 공급금액 (p.2)",
+   "file": "photos/site/lh2015122300021150/notice-price.jpg",
+   "src": "69851501.pdf#p2",
+   "crop": "",
+   "w": 1132,
+   "h": 701,
+   "md5": "23c049284872785a37af2d51900ed6e6",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청일정 (p.2)",
+   "file": "photos/site/lh2015122300021150/notice-schedule.jpg",
+   "src": "69851501.pdf#p2",
+   "crop": "",
+   "w": 1132,
+   "h": 701,
+   "md5": "4589679680355d72bd1e9108cb25995b",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청자격 (p.1)",
+   "file": "photos/site/lh2015122300021150/notice-qual.jpg",
+   "src": "69851501.pdf#p1",
+   "crop": "",
+   "w": 1092,
+   "h": 701,
+   "md5": "5559d1d0f575ee4f86d3a6bf9615b5b8",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  },
+  {
+   "cat": "aerial",
+   "kind": "위성사진",
+   "label": "위성사진",
+   "file": "photos/sat/ef8bb4af08d2.png",
+   "src": "NAVER 위성 지도",
+   "w": 1080,
+   "h": 1920,
+   "photo": true,
+   "full": true,
+   "ok": true,
+   "checked": true,
+   "from": "satellite",
+   "credit": "위성사진 © NAVER Corp."
+  }
+ ],
+ "links": [],
+ "owner": "LH",
+ "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
+ "updated": "2026-12-17 10:50",
+ "name": "[경기북부] 2026년 기숙사형 청년주택 예비입주자 모집 (구리시 수택동 남성전용 1호 · 12/21~23 접수)",
+ "row": 264,
+ "lh_checked": "2026-12-17"
+}

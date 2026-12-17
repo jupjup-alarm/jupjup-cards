@@ -1,0 +1,51 @@
+{
+ "key": "lh2015122300021178",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021178&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+ "checked": "2026-12-17 10:50",
+ "files": [
+  {
+   "fileid": "69948398",
+   "name": "과천주암_C2블록_신혼희망타운_행복주택_입주자모집공고문.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69948406",
+   "name": "과천주암_C2블록_신혼희망타운_행복주택_입주자모집공고문.pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "f8c528f261cee2f459ebfa47bcaf69bc",
+   "pages": 40,
+   "bytes": 862672
+  },
+  {
+   "fileid": "69948417",
+   "name": "과천주암_C2블록_신혼희망타운_행복주택_팸플릿.pdf",
+   "kind": "pamphlet",
+   "got": "ok",
+   "md5": "a6cd93ba098350185f31caaf62533edf",
+   "pages": 12,
+   "bytes": 23262768
+  },
+  {
+   "fileid": "69948422",
+   "name": "별첨1.공통제출서류(개인정보,자산,금융정보,예비자)_전원필수제출.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69948431",
+   "name": "별첨2.예비신혼부부신청확인서,세대구성확인서_예비신혼부부만제출.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69948437",
+   "name": "별첨3.위임장(양식)_해당자만제출.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69948445",
+   "name": "별첨4.본인행정정보제공요구서.hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

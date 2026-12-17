@@ -244,19 +244,35 @@
   {
    "cat": "notice",
    "kind": "공고문",
+   "label": "공고문 형광펜 (p.2)",
+   "file": "photos/site/lh2015122300021173/notice-mark.jpg",
+   "src": "69857863.pdf#p2",
+   "crop": "",
+   "w": 1400,
+   "h": 667,
+   "md5": "9d05a2b077938c39772258769c58851b",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": [
+    "‘26.12.21∼12.23.",
+    "▪ 26.12.21. 우선공급 1순위 대상자에 한해 모집하며, 신청자 미"
+   ]
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
    "label": "공고문 공급금액 (p.3)",
    "file": "photos/site/lh2015122300021173/notice-price.jpg",
    "src": "69857863.pdf#p3",
    "crop": "",
    "w": 1156,
    "h": 701,
-   "md5": "e5d94d3953bda521a8b0c1f09bbf3184",
+   "md5": "5f8e0a95975d188c1e1e24d70a98c07a",
    "photo": false,
    "full": false,
    "page": 3,
-   "marked": [
-    "201,430"
-   ]
+   "marked": []
   },
   {
    "cat": "notice",
@@ -267,13 +283,11 @@
    "crop": "",
    "w": 1134,
    "h": 702,
-   "md5": "9815f293e6e7e76ccc924408bdbb1829",
+   "md5": "ffb1d6406ee3786b10efb8de315f93b3",
    "photo": false,
    "full": false,
    "page": 2,
-   "marked": [
-    "▪ 26.12.21. 우선공급 1순위 대상자에 한해 모집하며, 신청자 미"
-   ]
+   "marked": []
   },
   {
    "cat": "notice",
@@ -289,31 +303,13 @@
    "full": false,
    "page": 1,
    "marked": []
-  },
-  {
-   "cat": "notice",
-   "kind": "공고문",
-   "label": "공고문 형광펜 (p.2)",
-   "file": "photos/site/lh2015122300021173/notice-mark.jpg",
-   "src": "69857863.pdf#p2",
-   "crop": "",
-   "w": 1400,
-   "h": 667,
-   "md5": "9d05a2b077938c39772258769c58851b",
-   "photo": false,
-   "full": false,
-   "page": 2,
-   "marked": [
-    "‘26.12.21∼12.23.",
-    "▪ 26.12.21. 우선공급 1순위 대상자에 한해 모집하며, 신청자 미"
-   ]
   }
  ],
  "links": [],
  "owner": "LH",
  "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
- "updated": "2026-12-16 23:45",
+ "updated": "2026-12-17 10:50",
  "name": "2026 하남시 장기전세 예비입주자 모집 (하남감일 B1BL 20호·하남미사 A26BL 30호)",
  "row": 250,
- "lh_checked": "2026-12-13"
+ "lh_checked": "2026-12-17"
 }
