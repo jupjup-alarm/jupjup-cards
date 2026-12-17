@@ -1,7 +1,28 @@
 {
- "updated": "2026-12-17 20:59:59",
- "date": "2026-12-17",
+ "updated": "2026-12-18 08:35:38",
+ "date": "2026-12-18",
  "items": [
+  {
+   "id": "r2683",
+   "row": 2683,
+   "at": "2026-12-18 08:35",
+   "name": "쵸코하임, 142g, 3개",
+   "price": 5430,
+   "disc": 45,
+   "link": "https://link.coupang.com/a/jzkbm4tS8G",
+   "tier": "역전",
+   "pid": "7699389578",
+   "pair": "2개 4,960원 → 3개 5,430원",
+   "pct": 27,
+   "unit": "개당 1,810원",
+   "ua": "개",
+   "per_a": 2480,
+   "per_b": 1810,
+   "grade": "초특가",
+   "list_price": 9900,
+   "list_pct": 45,
+   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/7699389578.jpg"
+  },
   {
    "id": "r2495",
    "row": 2495,
