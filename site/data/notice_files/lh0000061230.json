@@ -1,0 +1,51 @@
+{
+ "key": "lh0000061230",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061230&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+ "checked": "2026-12-17 11:42",
+ "files": [
+  {
+   "fileid": "69923913",
+   "name": "★시흥거모A-10블록공공분양주택입주자모집공고문(최종)(정정).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69923907",
+   "name": "★시흥거모A-10블록공공분양주택입주자모집공고문(최종)(정정).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "3b5ce52185d671d8ad028db89c59c1a5",
+   "pages": 43,
+   "bytes": 1593794
+  },
+  {
+   "fileid": "69921996",
+   "name": "팸플릿(시흥거모A-10블록공공분양주택).pdf",
+   "kind": "pamphlet",
+   "got": "ok",
+   "md5": "a53fb6f2ed5b1188b80a893559488957",
+   "pages": 18,
+   "bytes": 18646292
+  },
+  {
+   "fileid": "69922008",
+   "name": "1.위임장.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69922016",
+   "name": "2-1.개인정보수집이용및제3자제공동의서(사전청약당첨자용).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69922019",
+   "name": "2-2.개인정보수집이용및제3자제공동의서(본청약자용).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69922031",
+   "name": "3.서약서(주택공급에관한규칙_별지제6호서식).pdf",
+   "kind": "form"
+  }
+ ],
+ "changed": true
+}

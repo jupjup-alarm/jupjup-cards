@@ -1,0 +1,46 @@
+{
+ "key": "lh0000061233",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061233&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+ "checked": "2026-12-17 11:42",
+ "files": [
+  {
+   "fileid": "69935482",
+   "name": "(정정공고문)의정부법조타운S1블록공고문.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69935454",
+   "name": "(정정공고문)의정부법조타운S1블록공고문.pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "c290f3e3c79ad7d8cd811122c212947b",
+   "pages": 42,
+   "bytes": 1520649
+  },
+  {
+   "fileid": "69935508",
+   "name": "(정정팸플릿)의정부법조타운S1블록팸플릿.pdf",
+   "kind": "pamphlet",
+   "got": "ok",
+   "md5": "27f4cb0546046962a429fb04a0419750",
+   "pages": 18,
+   "bytes": 26532639
+  },
+  {
+   "fileid": "69935545",
+   "name": "1.위임장.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69935582",
+   "name": "2.개인정보수집이용및제3자제공동의서.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69935642",
+   "name": "3.주택취득자금조달및입주계획서.hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

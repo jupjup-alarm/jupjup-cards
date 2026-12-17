@@ -1,0 +1,32 @@
+{
+ "key": "lh0000061218",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061218&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+ "checked": "2026-12-17 11:42",
+ "files": [
+  {
+   "fileid": "69874241",
+   "name": "★화성동탄2_C-27블록_오피스텔_분양광고문.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69874228",
+   "name": "★화성동탄2_C-27블록_오피스텔_분양광고문.pdf",
+   "kind": "other"
+  },
+  {
+   "fileid": "69861056",
+   "name": "★화성동탄2_C-27블록_오피스텔_팸플릿.pdf",
+   "kind": "pamphlet",
+   "got": "ok",
+   "md5": "d0939b8922094a9a42e46a38c95e5cfd",
+   "pages": 10,
+   "bytes": 16412322
+  },
+  {
+   "fileid": "69765540",
+   "name": "(양식)위임장(화성동탄2C-27블록오피스텔).hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}
