@@ -65,8 +65,7 @@
    "homepage": "https://hillstate.co.kr/s/gd",
    "need": [
     "notice",
-    "pamphlet",
-    "site"
+    "pamphlet"
    ],
    "save_as": "2026000640.pdf",
    "pamphlet_as": "2026000640-pamphlet.pdf",
@@ -110,6 +109,101 @@
    "pamphlet_as": "2026000646-pamphlet.pdf",
    "site_as": "2026000646-site.txt",
    "owner": "한국토지주택공사 경기남부지역본부,현대건설(주),금호건설주식회사,계룡건설산업(주),(주)다원앤컴퍼니,에스씨건설(주)"
+  },
+  {
+   "key": "2026910323",
+   "title": "동탄신도시 금강펜테리움 6차 센트럴파크(A59BL) 무순위 4차",
+   "rcpt": [
+    "2026-12-23",
+    "2026-12-23"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910323&pblancNo=2026910323",
+   "homepage": "https://blog.naver.com/kkvista",
+   "need": [
+    "notice",
+    "pamphlet",
+    "site"
+   ],
+   "save_as": "2026910323.pdf",
+   "pamphlet_as": "2026910323-pamphlet.pdf",
+   "site_as": "2026910323-site.txt",
+   "owner": "(주)금강주택"
+  },
+  {
+   "key": "2026000616",
+   "title": "검단 서해그랑블라비에",
+   "rcpt": [
+    "2026-12-28",
+    "2026-12-30"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000616&pblancNo=2026000616",
+   "homepage": "https://www.검단서해그랑블라비에.com",
+   "need": [
+    "notice",
+    "pamphlet",
+    "site"
+   ],
+   "save_as": "2026000616.pdf",
+   "pamphlet_as": "2026000616-pamphlet.pdf",
+   "site_as": "2026000616-site.txt",
+   "owner": "주식회사 더시온"
+  },
+  {
+   "key": "2026000628",
+   "title": "영종에테르자이르네",
+   "rcpt": [
+    "2026-12-28",
+    "2026-12-30"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000628&pblancNo=2026000628",
+   "homepage": "https://영종에테르자이르네.com",
+   "need": [
+    "notice",
+    "pamphlet",
+    "site"
+   ],
+   "save_as": "2026000628.pdf",
+   "pamphlet_as": "2026000628-pamphlet.pdf",
+   "site_as": "2026000628-site.txt",
+   "owner": "신영부동산신탁(주)"
+  },
+  {
+   "key": "2026000642",
+   "title": "지웰 엘리움 양주 덕계역(2회차)",
+   "rcpt": [
+    "2026-12-28",
+    "2026-12-30"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000642&pblancNo=2026000642",
+   "homepage": "https://sales.g-well.co.kr/yjdg/",
+   "need": [
+    "notice",
+    "pamphlet",
+    "site"
+   ],
+   "save_as": "2026000642.pdf",
+   "pamphlet_as": "2026000642-pamphlet.pdf",
+   "site_as": "2026000642-site.txt",
+   "owner": "주식회사 신영피에프브이제3호"
+  },
+  {
+   "key": "2026000648",
+   "title": "수원당수지구 B-3블록 공공분양주택",
+   "rcpt": [
+    "2026-12-28",
+    "2026-12-30"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000648&pblancNo=2026000648",
+   "homepage": "https://apply.lh.or.kr",
+   "need": [
+    "notice",
+    "pamphlet",
+    "site"
+   ],
+   "save_as": "2026000648.pdf",
+   "pamphlet_as": "2026000648-pamphlet.pdf",
+   "site_as": "2026000648-site.txt",
+   "owner": "한국토지주택공사 경기남부지역본부"
   }
  ]
 }
