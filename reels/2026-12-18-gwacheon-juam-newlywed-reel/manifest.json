@@ -1,0 +1,17 @@
+{
+ "slug": "2026-12-18-gwacheon-juam-newlywed-reel",
+ "duration": 26.56,
+ "voiced": true,
+ "narration_s": 23.9,
+ "mean_db": -18.7,
+ "voice": "voices/5760174ce599/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-18-gwacheon-juam-newlywed-reel/2026-12-18-gwacheon-juam-newlywed-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-18-gwacheon-juam-newlywed-reel/2026-12-18-gwacheon-juam-newlywed-reel_thumb.jpg",
+ "size_mb": 10.32,
+ "warnings": [
+  "full.mp3 장면 경계가 장면별 음성과 어긋남(장면 [2, 3]) → 장면별 파일 사용",
+  "호흡: 장면 5 대본에 없는 곳에서 0.29초 쉼 (③ 대본 쉼표 위치 확인)",
+  "사진: 컷 13개 · 서로 다른 사진 9장",
+  "렌더: 브라우저 없이(Pillow)"
+ ]
+}

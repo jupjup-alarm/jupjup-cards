@@ -1,0 +1,158 @@
+{
+ "slug": "2026-12-18-gwacheon-juam-newlywed-reel",
+ "title": "과천 보증금 1억9천만원대 신혼 344호",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/5760174ce599/",
+ "voice_speed": 1.0,
+ "bgm": "music/fresh-focus.mp3",
+ "thumb": {
+  "lines": [
+   "과천 보증금 1억9천만원대",
+   "신혼 344호"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021178/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "30% 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021178/siteplan-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "60% 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021178/location-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "50% 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021178/dongho-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 30%"
+  },
+  {
+   "img": "photos/site/lh2015122300021178/interior-b1-46a.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "40% 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021178/interior-b1-55a.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "60% 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021178/plan-b1-46a.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021178/plan-b1-55a.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "maps/f5d15ba022e8.png"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "과천에 보증금 1억 9천만 원대 새 아파트가 나왔대요. 344호래요.",
+   "word": "1억 9천만 원대",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021178/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021178/siteplan-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 2028년 6월에 입주하는 새 아파트래요.",
+   "word": "2028년",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021178/interior-b1-46a.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021178/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "75% 50%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021178/location-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 45%"
+    },
+    {
+     "img": "maps/f5d15ba022e8.png"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "LH 신혼희망타운 행복주택이거든요. 보증금이랑 월세를 100만 원 단위로 바꿀 수도 있대요.",
+   "word": "100만 원",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021178/interior-b1-55a.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021178/dongho-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021178/siteplan-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 60%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021178/plan-b1-46a.jpg",
+    "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "신혼부부나 예비신혼부부면 되고, 접수는 12월 28일부터래요. 단지 이름이랑 공고 정리는, 댓글에 '과천'(이)라고 남겨 주세요.",
+   "word": "12월 28일",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021178/plan-b1-55a.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "maps/f5d15ba022e8.png"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021178/notice-schedule.jpg",
+    "credit": "자료: LH 과천주암 C2블록 신혼희망타운 행복주택 입주자모집공고(2026.12.16)"
+   }
+  }
+ ]
+}
