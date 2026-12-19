@@ -1,0 +1,36 @@
+{
+ "key": "lh2015122300021213",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021213&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+ "checked": "2026-12-19 23:41",
+ "files": [
+  {
+   "fileid": "69926739",
+   "name": "여기가_입주자모집공고문_6차_프리웰.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69926742",
+   "name": "여기가_입주자모집공고문_6차_프리웰.pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "9571b112caf12ea9ddf88bdff8322d51",
+   "pages": 26,
+   "bytes": 1116123
+  },
+  {
+   "fileid": "69926743",
+   "name": "여기가_입주자모집공고문_QA_프리웰.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "69926744",
+   "name": "여기가_입주자모집공고문_QA_프리웰.pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "a235781b8124d10491c6a4b1ea330c38",
+   "pages": 2,
+   "bytes": 125829
+  }
+ ],
+ "changed": true
+}
