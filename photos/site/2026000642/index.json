@@ -1,0 +1,214 @@
+{
+ "key": "2026000642",
+ "images": [
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000642/overview-auto-1.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/main_visual01.jpg",
+   "w": 1920,
+   "h": 930,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000642/overview-auto-2.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/main_visual02.jpg",
+   "w": 1920,
+   "h": 930,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000642/overview-auto-3.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/main_visual02_n.jpg",
+   "w": 2000,
+   "h": 1152,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026000642/location-auto-1.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/location_img1_n.jpg",
+   "w": 1942,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026000642/location-auto-2.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/premium_img.jpg",
+   "w": 1200,
+   "h": 1914,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026000642/location-auto-3.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/m_premium_img.jpg",
+   "w": 451,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026000642/community-auto-1.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/community_img.jpg",
+   "w": 817,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026000642/community-auto-2.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/m_community_img.jpg",
+   "w": 511,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000642/interior-auto-1.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/interior_84.jpg",
+   "w": 1200,
+   "h": 2170,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000642/interior-auto-2.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/m_interior_84.jpg",
+   "w": 800,
+   "h": 1684,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000642/interior-auto-3.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/interior_122.jpg",
+   "w": 1200,
+   "h": 1904,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000642/interior-auto-4.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/m_interior_122.jpg",
+   "w": 800,
+   "h": 1436,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000642/plan-auto-1.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/plan_img_n.jpg",
+   "w": 1073,
+   "h": 2400,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000642/plan-auto-2.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/unit/unit_49.jpg",
+   "w": 1974,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000642/plan-auto-3.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/unit/unit_84a.jpg",
+   "w": 1970,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000642/plan-auto-4.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/unit/unit_84b.jpg",
+   "w": 1970,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000642/plan-auto-5.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/unit/unit_84c.jpg",
+   "w": 1889,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000642/plan-auto-6.jpg",
+   "src": "https://sales.g-well.co.kr/yjdg/home/img/unit/unit_122a.jpg",
+   "w": 1935,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "지웰 엘리움 양주 덕계역(2회차) 240세대 · 12/28~30 접수",
+ "row": 269,
+ "homepage": "https://sales.g-well.co.kr/yjdg/",
+ "auto_site": {
+  "date": "2026-12-20",
+  "url": "https://sales.g-well.co.kr/yjdg/",
+  "tries": 1,
+  "result": "18장 (overview 3, plan 6, community 2, interior 4, location 3)"
+ },
+ "updated": "2026-12-20 08:57"
+}

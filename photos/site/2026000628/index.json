@@ -1,0 +1,258 @@
+{
+ "key": "2026000628",
+ "images": [
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "영종에테르자이르네 조감도",
+   "file": "photos/site/2026000628/birdseye-auto-1.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/complex_bird.jpg?v=2612130",
+   "w": 2400,
+   "h": 1697,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "반조감도",
+   "file": "photos/site/2026000628/birdseye-auto-2.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/complex_view1.jpg?v=2612130",
+   "w": 2000,
+   "h": 1415,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "투시도",
+   "file": "photos/site/2026000628/birdseye-auto-3.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/complex_view2.jpg?v=2612130",
+   "w": 2000,
+   "h": 1414,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000628/overview-auto-1.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/img/main.jpg",
+   "w": 1920,
+   "h": 1000,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000628/overview-auto-2.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/img/main_bg.png",
+   "w": 1920,
+   "h": 1000,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026000628/location-auto-1.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/location_future.jpg",
+   "w": 1800,
+   "h": 943,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "광역 입지 지도",
+   "file": "photos/site/2026000628/location-auto-2.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/location_map.jpg?v=2612190",
+   "w": 2310,
+   "h": 1912,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "단지 주변 확대 지도",
+   "file": "photos/site/2026000628/location-auto-3.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/location_zoom.png?v=2612190",
+   "w": 1100,
+   "h": 1100,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "CLUB XIAN 시설 구성도 : 골프연습장, 스크린골프, 입주민회의실,",
+   "file": "photos/site/2026000628/community-auto-1.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/community_map.png?v=2612130",
+   "w": 2200,
+   "h": 1815,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "클럽자이안 로비",
+   "file": "photos/site/2026000628/community-auto-2.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/community_lobby.jpg?v=2612130",
+   "w": 1800,
+   "h": 1015,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "피트니스",
+   "file": "photos/site/2026000628/community-auto-3.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/community_pic1.jpg?v=2612130",
+   "w": 1400,
+   "h": 990,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "오픈스터디",
+   "file": "photos/site/2026000628/community-auto-4.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/community_pic2.jpg?v=2612130",
+   "w": 1400,
+   "h": 990,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "골프연습장",
+   "file": "photos/site/2026000628/community-auto-5.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/community_pic3.jpg?v=2612130",
+   "w": 1400,
+   "h": 990,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "인테리어 이미지",
+   "file": "photos/site/2026000628/interior-auto-1.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/interior_main.jpg?v=2612130",
+   "w": 2400,
+   "h": 1698,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026000628/siteplan-auto-1.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/img/complex_bg.png",
+   "w": 1920,
+   "h": 1000,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "조경",
+   "file": "photos/site/2026000628/siteplan-auto-2.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/complex_pic1.jpg?v=2612130",
+   "w": 1400,
+   "h": 991,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000628/plan-auto-1.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/img/unit_bg.png",
+   "w": 1920,
+   "h": 1000,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000628/plan-auto-2.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/img/unit.jpg",
+   "w": 1920,
+   "h": 1000,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000628/plan-auto-3.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/img/unit_bg2.png",
+   "w": 1920,
+   "h": 1000,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "84A 단지 내 위치",
+   "file": "photos/site/2026000628/plan-auto-4.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/unit_84a_keymap.png?v=2612140",
+   "w": 967,
+   "h": 734,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "84A 확장 기본형 평면도",
+   "file": "photos/site/2026000628/plan-auto-5.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/unit_84a_basic.jpg?v=2612140",
+   "w": 1600,
+   "h": 1102,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "84A 옵션사항 평면도",
+   "file": "photos/site/2026000628/plan-auto-6.jpg",
+   "src": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/unit_84a_option.jpg?v=2612140",
+   "w": 2000,
+   "h": 1448,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "영종에테르자이르네 438세대 · 12/28~30 접수",
+ "row": 270,
+ "homepage": "https://영종에테르자이르네.com",
+ "auto_site": {
+  "date": "2026-12-20",
+  "url": "https://영종에테르자이르네.com",
+  "tries": 1,
+  "result": "22장 (birdseye 3, overview 2, siteplan 2, plan 6, community 5, interior 1, location 3)"
+ },
+ "updated": "2026-12-20 08:56"
+}
