@@ -1,0 +1,133 @@
+{
+ "slug": "2026-12-21-siheung-eungye-reel",
+ "title": "시흥 새 아파트 3억대 3채",
+ "series": "줍줍알람",
+ "style": "story",
+ "voice": "voices/81677820a47a/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "시흥 새 아파트",
+   "3억대 3채 남았다"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/2026000635/overview-auto-1.jpg",
+   "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "30% 50%"
+  },
+  {
+   "img": "photos/site/2026000635/overview-auto-2.jpg",
+   "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "70% 40%"
+  },
+  {
+   "img": "photos/site/2026000635/plan-auto-2.jpg",
+   "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "center 50%"
+  },
+  {
+   "img": "photos/site/2026000635/plan-auto-5-crop.jpg",
+   "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "center 40%"
+  },
+  {
+   "img": "photos/site/2026000635/plan-auto-6-crop.jpg",
+   "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음",
+   "pos": "center 40%"
+  },
+  {
+   "img": "maps/5a43ce9c9d0b.png"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "시흥에 3억 원대부터 새 아파트가 딱 3채 남았대요. 12월 21일부터 접수래요.",
+   "word": "3채",
+   "shots": [
+    {
+     "img": "photos/site/2026000635/overview-auto-1.jpg",
+     "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/2026000635/overview-auto-2.jpg",
+     "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 35%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 2027년 1월에 입주하는 새 아파트래요.",
+   "word": "2027년 1월",
+   "shots": [
+    {
+     "img": "photos/site/2026000635/overview-auto-2.jpg",
+     "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "60% 40%"
+    },
+    {
+     "img": "photos/site/2026000635/plan-auto-4-crop.jpg",
+     "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 30%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "maps/5a43ce9c9d0b.png"
+    },
+    {
+     "img": "photos/site/2026000635/overview-auto-1.jpg",
+     "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "70% 50%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "조합원 취소분이 다시 나온 거거든요. 39형은 최고 3억 977만 원, 48형은 3억 6,500만 원이래요.",
+   "word": "3억 977만 원",
+   "shots": [
+    {
+     "img": "photos/site/2026000635/plan-auto-2.jpg",
+     "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/2026000635/plan-auto-5-crop.jpg",
+     "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 35%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/2026000635/plan-auto-4-crop.jpg",
+    "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "1순위는 12월 21일, 2순위는 22일이래요. 단지 이름이랑 공고 정리는, 댓글에 '시흥'(이)라고 남겨 주세요.",
+   "word": "12월 21일",
+   "shots": [
+    {
+     "img": "photos/site/2026000635/plan-auto-6-crop.jpg",
+     "credit": "이미지: 에이치엘디앤아이한라 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 35%"
+    },
+    {
+     "img": "maps/5a43ce9c9d0b.png"
+    }
+   ]
+  }
+ ]
+}

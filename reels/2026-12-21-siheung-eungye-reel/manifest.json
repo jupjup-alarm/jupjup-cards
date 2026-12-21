@@ -1,0 +1,16 @@
+{
+ "slug": "2026-12-21-siheung-eungye-reel",
+ "duration": 27.79,
+ "voiced": true,
+ "narration_s": 25.2,
+ "mean_db": -18.4,
+ "voice": "voices/81677820a47a/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-21-siheung-eungye-reel/2026-12-21-siheung-eungye-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-21-siheung-eungye-reel/2026-12-21-siheung-eungye-reel_thumb.jpg",
+ "size_mb": 6.39,
+ "warnings": [
+  "호흡: 장면 1 대본에 없는 곳에서 0.30초 쉼 (③ 대본 쉼표 위치 확인)",
+  "사진: 컷 13개 · 서로 다른 사진 7장",
+  "렌더: 브라우저 없이(Pillow)"
+ ]
+}
