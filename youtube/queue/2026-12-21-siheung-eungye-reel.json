@@ -1,6 +1,6 @@
 {
  "slug": "2026-12-21-siheung-eungye-reel",
- "status": "예약됨",
+ "status": "게시됨",
  "created": "2026-12-21 12:05",
  "row": 59,
  "date": "2026-12-21",
@@ -23,5 +23,7 @@
  "publish_at": "2026-12-21T13:00+09:00",
  "url": "https://www.youtube.com/shorts/CUiZPmDV7VQ",
  "video_id": "CUiZPmDV7VQ",
- "updated": "2026-12-21 12:06"
+ "updated": "2026-12-22 12:24",
+ "channel_ok": true,
+ "commented": "2026-12-22 12:24"
 }
