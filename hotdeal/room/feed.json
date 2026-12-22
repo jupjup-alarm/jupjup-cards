@@ -1,7 +1,28 @@
 {
- "updated": "2026-12-23 08:35:34",
+ "updated": "2026-12-23 08:56:18",
  "date": "2026-12-23",
  "items": [
+  {
+   "id": "r5148",
+   "row": 5148,
+   "at": "2026-12-23 08:56",
+   "name": "클룹 애사비소다 오리지널 제로, 250ml, 24개",
+   "price": 17980,
+   "disc": null,
+   "link": "https://link.coupang.com/a/jHEeOK3DTE",
+   "tier": "역전",
+   "pid": "8452558773",
+   "pair": "10개 13,500원 → 24개 17,980원",
+   "pct": 45,
+   "unit": "개당 749원",
+   "ua": "개",
+   "per_a": 1350,
+   "per_b": 749,
+   "grade": "초특가",
+   "list_price": 43200,
+   "list_pct": 58,
+   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/8452558773.jpg"
+  },
   {
    "id": "r5124",
    "row": 5124,
