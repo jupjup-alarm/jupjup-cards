@@ -3075,7 +3075,7 @@
    "원본(JSON)": "{\"BSNS_MBY_NM\":\"안흥동 지역주택조합\",\"CNTRCT_CNCLS_BGNDE\":\"2026-12-08\",\"CNTRCT_CNCLS_ENDDE\":\"2026-12-08\",\"GNRL_RCEPT_BGNDE\":null,\"GNRL_RCEPT_ENDDE\":null,\"HMPG_ADRES\":\"http://www.이천서희스타힐스스카이.com\",\"HOUSE_MANAGE_NO\":\"2026910301\",\"HOUSE_NM\":\"이천 서희스타힐스 SKY (조합원 취소분)\",\"HOUSE_SECD\":\"04\",\"HOUSE_SECD_NM\":\"무순위\",\"HSSPLY_ADRES\":\"경기도 이천시 안흥동 279-1번지 일원\",\"HSSPLY_ZIP\":\"17378\",\"MDHS_TELNO\":\"15776803\",\"MVN_PREARNGE_YM\":\"202901\",\"NSPRC_NM\":null,\"PBLANC_NO\":\"2026910301\",\"PBLANC_URL\":\"https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910301&pblancNo=2026910301\",\"PRZWNER_PRESNATN_DE\":\"2026-12-04\",\"RCRIT_PBLANC_DE\":\"2026-11-23\",\"SPSPLY_RCEPT_BGNDE\":null,\"SPSPLY_RCEPT_ENDDE\":null,\"SUBSCRPT_AREA_CODE\":\"410\",\"SUBSCRPT_AREA_CODE_NM\":\"경기\",\"SUBSCRPT_RCEPT_BGNDE\":\"2026-12-01\",\"SUBSCRPT_RCEPT_ENDDE\":\"2026-12-01\",\"TOT_SUPLY_HSHLDCO\":3}"
   },
   {
-   "받은 시각": "2026-12-22 12:13",
+   "받은 시각": "2026-12-22 13:13",
    "구분": "공공지원민간임대",
    "주택관리번호": "2026850057",
    "공고번호": "2026850057",
@@ -3219,7 +3219,7 @@
    "원본(JSON)": "{\"BSNS_MBY_NM\":\"주식회사 대광 에이엠씨,한아건설주식회사\",\"CNSTRCT_ENTRPS_NM\":\"주식회사 대광건영,모아건설산업(주)\",\"CNTRCT_CNCLS_BGNDE\":\"2026-12-28\",\"CNTRCT_CNCLS_ENDDE\":\"2026-12-30\",\"GNRL_RNK1_CRSPAREA_ENDDE\":\"2026-12-08\",\"GNRL_RNK1_CRSPAREA_RCPTDE\":\"2026-12-08\",\"GNRL_RNK1_ETC_AREA_ENDDE\":\"2026-12-08\",\"GNRL_RNK1_ETC_AREA_RCPTDE\":\"2026-12-08\",\"GNRL_RNK1_ETC_GG_ENDDE\":null,\"GNRL_RNK1_ETC_GG_RCPTDE\":null,\"GNRL_RNK2_CRSPAREA_ENDDE\":\"2026-12-09\",\"GNRL_RNK2_CRSPAREA_RCPTDE\":\"2026-12-09\",\"GNRL_RNK2_ETC_AREA_ENDDE\":\"2026-12-09\",\"GNRL_RNK2_ETC_AREA_RCPTDE\":\"2026-12-09\",\"GNRL_RNK2_ETC_GG_ENDDE\":null,\"GNRL_RNK2_ETC_GG_RCPTDE\":null,\"HMPG_ADRES\":\"https://www.송도대광로제비앙모아엘가.com\",\"HOUSE_DTL_SECD\":\"01\",\"HOUSE_DTL_SECD_NM\":\"민영\",\"HOUSE_MANAGE_NO\":\"2026000574\",\"HOUSE_NM\":\"송도 대광로제비앙 모아엘가\",\"HOUSE_SECD\":\"01\",\"HOUSE_SECD_NM\":\"APT\",\"HSSPLY_ADRES\":\"인천광역시 연수구 송도동 544 (송도국제도시 11공구 RC2BL)\",\"HSSPLY_ZIP\":\"22015\",\"IMPRMN_BSNS_AT\":\"N\",\"LRSCL_BLDLND_AT\":\"Y\",\"MDAT_TRGET_AREA_SECD\":\"N\",\"MDHS_TELNO\":\"15513300\",\"MVN_PREARNGE_YM\":\"203001\",\"NPLN_PRVOPR_PUBLIC_HOUSE_AT\":\"N\",\"NSPRC_NM\":\"아시아경제\",\"PARCPRC_ULS_AT\":\"N\",\"PBLANC_NO\":\"2026000574\",\"PBLANC_URL\":\"https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000574&pblancNo=2026000574\",\"PRZWNER_PRESNATN_DE\":\"2026-12-15\",\"PUBLIC_HOUSE_EARTH_AT\":\"N\",\"PUBLIC_HOUSE_SPCLW_APPLC_AT\":\"N\",\"RCEPT_BGNDE\":\"2026-12-07\",\"RCEPT_ENDDE\":\"2026-12-09\",\"RCRIT_PBLANC_DE\":\"2026-11-27\",\"RENT_SECD\":\"0\",\"RENT_SECD_NM\":\"분양주택\",\"SPECLT_RDN_EARTH_AT\":\"N\",\"SPSPLY_RCEPT_BGNDE\":\"2026-12-07\",\"SPSPLY_RCEPT_ENDDE\":\"2026-12-07\",\"SUBSCRPT_AREA_CODE\":\"400\",\"SUBSCRPT_AREA_CODE_NM\":\"인천\",\"TOT_SUPLY_HSHLDCO\":592}"
   },
   {
-   "받은 시각": "2026-12-22 12:13",
+   "받은 시각": "2026-12-22 13:13",
    "구분": "임의공급",
    "주택관리번호": "2026940266",
    "공고번호": "2026940266",
@@ -3603,7 +3603,7 @@
    "원본(JSON)": "{\"BSNS_MBY_NM\":\"마북동298의1번지일원가로주택정비사업조합\",\"CNTRCT_CNCLS_BGNDE\":\"2026-12-22\",\"CNTRCT_CNCLS_ENDDE\":\"2026-12-22\",\"GNRL_RCEPT_BGNDE\":null,\"GNRL_RCEPT_ENDDE\":null,\"HMPG_ADRES\":\"https://www.중앙하이츠구성플랫폼시티.com\",\"HOUSE_MANAGE_NO\":\"2026910315\",\"HOUSE_NM\":\"중앙하이츠 구성 플랫폼시티\",\"HOUSE_SECD\":\"04\",\"HOUSE_SECD_NM\":\"무순위\",\"HSSPLY_ADRES\":\"경기도 용인시 기흥구 마북동 298-1번지 일원\",\"HSSPLY_ZIP\":\"16917\",\"MDHS_TELNO\":\"18991008\",\"MVN_PREARNGE_YM\":\"202806\",\"NSPRC_NM\":null,\"PBLANC_NO\":\"2026910315\",\"PBLANC_URL\":\"https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910315&pblancNo=2026910315\",\"PRZWNER_PRESNATN_DE\":\"2026-12-17\",\"RCRIT_PBLANC_DE\":\"2026-12-09\",\"SPSPLY_RCEPT_BGNDE\":null,\"SPSPLY_RCEPT_ENDDE\":null,\"SUBSCRPT_AREA_CODE\":\"410\",\"SUBSCRPT_AREA_CODE_NM\":\"경기\",\"SUBSCRPT_RCEPT_BGNDE\":\"2026-12-14\",\"SUBSCRPT_RCEPT_ENDDE\":\"2026-12-14\",\"TOT_SUPLY_HSHLDCO\":21}"
   },
   {
-   "받은 시각": "2026-12-22 12:13",
+   "받은 시각": "2026-12-22 13:13",
    "구분": "임의공급",
    "주택관리번호": "2026940269",
    "공고번호": "2026940269",
@@ -3651,7 +3651,7 @@
    "원본(JSON)": "{\"BSNS_MBY_NM\":\"주식회사 이레에이치앤씨\",\"CNTRCT_CNCLS_BGNDE\":\"2026-12-21\",\"CNTRCT_CNCLS_ENDDE\":\"2026-12-21\",\"GNRL_RCEPT_BGNDE\":null,\"GNRL_RCEPT_ENDDE\":null,\"HMPG_ADRES\":\"https://천왕역모아엘가트레뷰.net\",\"HOUSE_MANAGE_NO\":\"2026910314\",\"HOUSE_NM\":\"천왕역 모아엘가 트레뷰(12차)\",\"HOUSE_SECD\":\"04\",\"HOUSE_SECD_NM\":\"무순위\",\"HSSPLY_ADRES\":\"서울특별시 구로구 오리로 1165\",\"HSSPLY_ZIP\":\"08363\",\"MDHS_TELNO\":\"0269511232\",\"MVN_PREARNGE_YM\":\"202703\",\"NSPRC_NM\":null,\"PBLANC_NO\":\"2026910314\",\"PBLANC_URL\":\"https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910314&pblancNo=2026910314\",\"PRZWNER_PRESNATN_DE\":\"2026-12-18\",\"RCRIT_PBLANC_DE\":\"2026-12-10\",\"SPSPLY_RCEPT_BGNDE\":null,\"SPSPLY_RCEPT_ENDDE\":null,\"SUBSCRPT_AREA_CODE\":\"100\",\"SUBSCRPT_AREA_CODE_NM\":\"서울\",\"SUBSCRPT_RCEPT_BGNDE\":\"2026-12-15\",\"SUBSCRPT_RCEPT_ENDDE\":\"2026-12-15\",\"TOT_SUPLY_HSHLDCO\":18}"
   },
   {
-   "받은 시각": "2026-12-22 12:13",
+   "받은 시각": "2026-12-22 13:13",
    "구분": "임의공급",
    "주택관리번호": "2026940273",
    "공고번호": "2026940273",
@@ -3675,7 +3675,7 @@
    "원본(JSON)": "{\"BSNS_MBY_NM\":\"신림3재정비촉진구역주택재개발정비사업조합\",\"CNTRCT_CNCLS_BGNDE\":\"20270128\",\"CNTRCT_CNCLS_ENDDE\":\"20270128\",\"GNRL_RCEPT_BGNDE\":null,\"GNRL_RCEPT_ENDDE\":null,\"HMPG_ADRES\":null,\"HOUSE_MANAGE_NO\":\"2026940273\",\"HOUSE_NM\":\"서울대벤처타운역 푸르지오\",\"HOUSE_SECD\":\"11\",\"HOUSE_SECD_NM\":\"임의공급\",\"HSSPLY_ADRES\":\"서울특별시 관악구 신림동 316-62번지 일대\",\"HSSPLY_ZIP\":\"08823\",\"MDHS_TELNO\":\"028738242\",\"MVN_PREARNGE_YM\":\"202702\",\"PBLANC_NO\":\"2026940273\",\"PBLANC_URL\":\"https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026940273&pblancNo=2026940273\",\"PRZWNER_PRESNATN_DE\":\"20261217\",\"RCRIT_PBLANC_DE\":\"20261210\",\"SPSPLY_RCEPT_BGNDE\":null,\"SPSPLY_RCEPT_ENDDE\":null,\"SUBSCRPT_AREA_CODE\":\"100\",\"SUBSCRPT_AREA_CODE_NM\":\"서울\",\"SUBSCRPT_RCEPT_BGNDE\":\"20261214\",\"SUBSCRPT_RCEPT_ENDDE\":\"20261214\",\"TOT_SUPLY_HSHLDCO\":1}"
   },
   {
-   "받은 시각": "2026-12-22 12:13",
+   "받은 시각": "2026-12-22 13:13",
    "구분": "임의공급",
    "주택관리번호": "2026940272",
    "공고번호": "2026940272",
