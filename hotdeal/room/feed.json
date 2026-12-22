@@ -1,7 +1,28 @@
 {
- "updated": "2026-12-22 08:27:46",
+ "updated": "2026-12-22 09:00:07",
  "date": "2026-12-22",
  "items": [
+  {
+   "id": "r4662",
+   "row": 4662,
+   "at": "2026-12-22 09:00",
+   "name": "오뚜기 열라면 120g, 10개",
+   "price": 5530,
+   "disc": 31,
+   "link": "https://link.coupang.com/a/jFZygtZiA8",
+   "tier": "역전",
+   "pid": "6930792814",
+   "pair": "8개 27,900원 → 10개 5,530원",
+   "pct": 84,
+   "unit": "개당 553원",
+   "ua": "개",
+   "per_a": 3488,
+   "per_b": 553,
+   "grade": "초특가",
+   "list_price": 7960,
+   "list_pct": 31,
+   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/6930792814.jpg"
+  },
   {
    "id": "r4634",
    "row": 4634,
