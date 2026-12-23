@@ -1,6 +1,6 @@
 {
  "tab": "유튜브",
- "dumped_at": "2026-12-23 10:19",
+ "dumped_at": "2026-12-23 13:05",
  "rows": [
   {
    "_row": 2,
@@ -1254,9 +1254,14 @@
    "고정 댓글": "서울 월 12만원대 임대, 넣을 만할까요? 같은 금액이면 넣는다 vs 안 넣는다 댓글로 남겨 주세요\n공고별 자격·일정 정리는 jupjupalarm.com",
    "영상 파일": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-23-seoul-haengbok-reel/2026-12-23-seoul-haengbok-reel.mp4",
    "표지(썸네일)": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-23-seoul-haengbok-reel/2026-12-23-seoul-haengbok-reel_thumb.jpg",
-   "상태": "대기",
+   "상태": "게시됨",
+   "유튜브 링크": "https://www.youtube.com/shorts/ab6CRmzgddE",
    "길이": "22초",
+   "조회수(7일)": "1",
    "훅 유형": "[훅:금액]",
+   "좋아요": "0",
+   "댓글": "0",
+   "수치 기준일": "2026-12-23 (공개 수치)",
    "접수 마감": "2027-01-04~01-06",
    "목표 검색어 3개": "서울 행복주택 / 서울공릉 행복주택 / 서울양원 행복주택 청약"
   },
