@@ -1,0 +1,133 @@
+{
+ "slug": "2026-12-24-suwon-newlywed-reel",
+ "title": "수원 신혼희망타운 월 37만원대",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/270fb7fac720/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "수원 월 37만원대",
+   "신혼희망타운 120명"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021238/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "20% 40%"
+  },
+  {
+   "img": "photos/site/lh2015122300021238/siteplan-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "30% 30%"
+  },
+  {
+   "img": "photos/site/lh2015122300021238/interior-b1-46a-s.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/lh2015122300021238/interior-b1-46b.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/lh2015122300021238/plan-b1-46b.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "수원에 월세 37만 원대부터인 새 아파트가 나왔대요. 120명 뽑는대요.",
+   "word": "37만 원대",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021238/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021238/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "70% 60%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 2027년 6월에 처음 입주하는 집이래요.",
+   "word": "2027년 6월",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021238/siteplan-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "40% 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021238/plan-b1-46a-s.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021238/notice-price.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.12.23)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021238/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "50% 30%"
+    },
+    {
+     "img": "photos/site/lh2015122300021238/siteplan-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "70% 70%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "LH 신혼희망타운 행복주택이거든요. 수원이나 주변에 살거나 일하는 신혼부부랑 한부모가족이 우선이래요.",
+   "word": "행복주택",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021238/plan-b1-46b.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/site/lh2015122300021238/siteplan-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021238/interior-b1-46a-s.jpg",
+    "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "접수는 1월 5일부터래요. 단지 이름이랑 공고 정리는, 댓글에 '수원'이라고 남겨 주세요.",
+   "word": "1월 5일",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021238/interior-b1-46b.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021238/notice-schedule.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.12.23)"
+   }
+  }
+ ]
+}
