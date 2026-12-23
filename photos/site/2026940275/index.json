@@ -1,0 +1,115 @@
+{
+ "key": "2026940275",
+ "images": [
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "조감도 CG",
+   "file": "photos/site/2026940275/birdseye-auto-1.jpg",
+   "src": "https://www.xi.co.kr/Files/cmsPage/20230921_134955_702001.jpg",
+   "w": 1100,
+   "h": 586,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026940275/overview-auto-1.jpg",
+   "src": "https://www.xi.co.kr/Content/static/images/intro/main_bg.png",
+   "w": 1920,
+   "h": 1000,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "상세",
+   "file": "photos/site/2026940275/location-auto-1.jpg",
+   "src": "https://www.xi.co.kr/Files/cmsPage/20231101_144606_104001.jpg",
+   "w": 1100,
+   "h": 1175,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "현장 지도",
+   "file": "photos/site/2026940275/location-auto-2.jpg",
+   "src": "https://www.xi.co.kr/Files/cmsPage/20231028_145914_158002.jpg",
+   "w": 498,
+   "h": 448,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "상세",
+   "file": "photos/site/2026940275/location-auto-3.jpg",
+   "src": "https://www.xi.co.kr/Files/cmsPage/20231101_164239_426001.jpg",
+   "w": 1100,
+   "h": 2050,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026940275/siteplan-auto-1.jpg",
+   "src": "https://www.xi.co.kr/Content/static/images/sub/construct/administrative_bg/ex_ad_00.png",
+   "w": 580,
+   "h": 768,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "상세",
+   "file": "photos/site/2026940275/siteplan-auto-2.jpg",
+   "src": "https://www.xi.co.kr/Files/cmsPage/20231026_151023_253001.jpg",
+   "w": 1100,
+   "h": 984,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "상세",
+   "file": "photos/site/2026940275/dongho-auto-1.jpg",
+   "src": "https://www.xi.co.kr/Files/cmsPage/20231026_150537_928001.jpg",
+   "w": 1100,
+   "h": 1392,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "상세",
+   "file": "photos/site/2026940275/plan-auto-1.jpg",
+   "src": "https://www.xi.co.kr/Files/cmsPage/20231026_153703_661001.jpg",
+   "w": 1100,
+   "h": 1106,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "고촌센트럴자이(15차) 임의공급 9세대 · 12/23 접수",
+ "row": 277,
+ "homepage": "https://www.xi.co.kr/kps",
+ "auto_site": {
+  "date": "2026-12-23",
+  "url": "https://www.xi.co.kr/kps",
+  "tries": 1,
+  "result": "9장 (birdseye 1, overview 1, siteplan 2, dongho 1, plan 1, location 3)"
+ },
+ "updated": "2026-12-23 10:21"
+}

@@ -1,0 +1,93 @@
+{
+ "key": "2026910326",
+ "images": [
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "조감도 CG",
+   "file": "photos/site/2026910326/birdseye-auto-1.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20261112_093312_946001.jpg",
+   "w": 1100,
+   "h": 545,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026910326/overview-auto-1.jpg",
+   "src": "https://xi.co.kr/Content/static/images/intro/main_bg.png",
+   "w": 1920,
+   "h": 1000,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "상세",
+   "file": "photos/site/2026910326/location-auto-1.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20261113_172631_629001.jpg",
+   "w": 1100,
+   "h": 1560,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026910326/siteplan-auto-1.jpg",
+   "src": "https://xi.co.kr/Content/static/images/sub/construct/administrative_bg/ex_ad_00.png",
+   "w": 580,
+   "h": 768,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "상세",
+   "file": "photos/site/2026910326/siteplan-auto-2.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20260917_184236_416001.jpg",
+   "w": 1100,
+   "h": 1596,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "아파트",
+   "file": "photos/site/2026910326/dongho-auto-1.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20261120_100643_557001.jpg",
+   "w": 1100,
+   "h": 1563,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "오피스텔(NEO)",
+   "file": "photos/site/2026910326/dongho-auto-2.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20261120_100643_887003.jpg",
+   "w": 1100,
+   "h": 1563,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "아르뮤제자이 무순위 156세대 · 12/28 하루 접수",
+ "row": 276,
+ "homepage": "https://xi.co.kr/armusee",
+ "auto_site": {
+  "date": "2026-12-23",
+  "url": "https://xi.co.kr/armusee",
+  "tries": 1,
+  "result": "7장 (birdseye 1, overview 1, siteplan 2, dongho 2, location 1)"
+ },
+ "updated": "2026-12-23 10:23"
+}
