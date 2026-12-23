@@ -1,0 +1,137 @@
+{
+ "slug": "2026-12-23-seongnam-studio-reel",
+ "title": "성남 1억대 신축 1세대",
+ "series": "줍줍알람",
+ "style": "story",
+ "voice": "voices/eaae1e7841e1/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "성남 1억대 신축",
+   "딱 1세대 나왔다"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/2026000610/location-auto-1.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000610/location-auto-2.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000610/siteplan-auto-1.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000610/dongho-auto-1.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000610/community-auto-1.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000610/plan-auto-5.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000610/plan-auto-6.jpg",
+   "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "성남에 1억 9천만 원대 새집 한 세대가 나왔대요. 접수는 내일까지래요.",
+   "word": "1억 9천만 원",
+   "shots": [
+    {
+     "img": "photos/site/2026000610/birdseye-auto-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/2026000610/birdseye-auto-2.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 역 근처에 짓는 새 건물이래요.",
+   "word": "새 건물",
+   "shots": [
+    {
+     "img": "photos/site/2026000610/birdseye-auto-3.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/2026000610/community-auto-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/2026000610/siteplan-auto-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/2026000610/birdseye-auto-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "30% 50%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "전용 15.99㎡ 원룸형이거든요. 4세대 중 일반분양이 딱 1세대래요.",
+   "word": "15.99㎡",
+   "shots": [
+    {
+     "img": "photos/site/2026000610/birdseye-auto-2.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "30% 50%"
+    },
+    {
+     "img": "photos/site/2026000610/dongho-auto-1.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/2026000610/plan-auto-4.jpg",
+    "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음"
+   }
+  },
+  {
+   "type": "story",
+   "say": "2순위 접수는 12월 24일이래요. 단지 이름이랑 공고 정리는, 댓글에 '성남'이라고 남겨 주세요.",
+   "word": "12월 24일",
+   "shots": [
+    {
+     "img": "photos/site/2026000610/location-auto-2.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    },
+    {
+     "img": "photos/site/2026000610/birdseye-auto-3.jpg",
+     "credit": "이미지: 분양 홈페이지 · 실제와 다를 수 있음",
+     "pos": "70% 50%"
+    }
+   ]
+  }
+ ]
+}

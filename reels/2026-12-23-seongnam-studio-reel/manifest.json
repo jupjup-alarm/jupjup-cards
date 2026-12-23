@@ -1,0 +1,18 @@
+{
+ "slug": "2026-12-23-seongnam-studio-reel",
+ "duration": 22.98,
+ "voiced": true,
+ "narration_s": 20.4,
+ "mean_db": -18.1,
+ "voice": "voices/eaae1e7841e1/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-23-seongnam-studio-reel/2026-12-23-seongnam-studio-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-23-seongnam-studio-reel/2026-12-23-seongnam-studio-reel_thumb.jpg",
+ "size_mb": 9.37,
+ "warnings": [
+  "확대(Real-ESRGAN x4): 3장 — birdseye-auto-1.jpg, birdseye-auto-2.jpg, birdseye-auto-3.jpg",
+  "호흡: 장면 1 대본에 없는 곳에서 0.28초 쉼 (③ 대본 쉼표 위치 확인)",
+  "호흡: 장면 2 대본에 없는 곳에서 0.30초 쉼 (③ 대본 쉼표 위치 확인)",
+  "사진: 컷 11개 · 서로 다른 사진 8장",
+  "렌더: 브라우저 없이(Pillow)"
+ ]
+}

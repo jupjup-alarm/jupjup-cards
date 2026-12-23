@@ -1,0 +1,141 @@
+{
+ "slug": "2026-12-23-seoul-haengbok-reel",
+ "title": "서울 월 12만원대 행복주택",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/b2255e2ee8aa/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "서울 월 12만원대부터",
+   "행복주택 228호"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021142/interior-s1-14.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/lh2015122300021142/interior-b1-16.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/lh2015122300021142/plan-s1-14.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/lh2015122300021142/plan-b1-16.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/lh2015122300021142/siteplan-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/lh2015122300021142/dongho-s1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/lh2015122300021142/plan-s1-26.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/lh2015122300021142/interior-s1-26.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "서울에 월세 12만 원대부터인 아파트가 나왔대요. 228호래요.",
+   "word": "12만 원대",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-s1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    },
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 40%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 보증금도 3,365만 원부터래요.",
+   "word": "3,365만 원",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021142/siteplan-s1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "40% 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021142/interior-b1-16.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "50% 30%"
+    },
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-s1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "70% 40%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "LH 행복주택 예비입주자 모집이거든요. 대학생이나 청년이면 넣을 수 있대요.",
+   "word": "행복주택",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021142/siteplan-s1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "70% 60%"
+    },
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-s1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 50%"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021142/notice-mark.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.12.22)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "접수는 1월 4일부터래요. 단지 이름이랑 공고 정리는, 댓글에 '서울'이라고 남겨 주세요.",
+   "word": "1월 4일",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 60%"
+    },
+    {
+     "img": "photos/site/lh2015122300021142/siteplan-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "center 50%"
+    }
+   ]
+  }
+ ]
+}

@@ -324,35 +324,50 @@
   {
    "cat": "pamphlet",
    "kind": "팸플릿",
-   "label": "팸플릿 cand-01",
+   "label": "인증서·무늬",
    "file": "pamphlets/2026000610/notice/cand-01.jpg",
    "src": "pamphlet:notice/cand-01.jpg",
    "w": 953,
    "h": 1322,
    "photo": false,
-   "from": "pamphlet"
+   "from": "pamphlet",
+   "checked": "2026-12-23",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "pamphlet",
    "kind": "팸플릿",
-   "label": "팸플릿 cand-02",
+   "label": "인증서·무늬",
    "file": "pamphlets/2026000610/notice/cand-02.jpg",
    "src": "pamphlet:notice/cand-02.jpg",
    "w": 909,
    "h": 1322,
    "photo": false,
-   "from": "pamphlet"
+   "from": "pamphlet",
+   "checked": "2026-12-23",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "pamphlet",
    "kind": "팸플릿",
-   "label": "팸플릿 cand-03",
+   "label": "인증서·무늬",
    "file": "pamphlets/2026000610/notice/cand-03.jpg",
    "src": "pamphlet:notice/cand-03.jpg",
    "w": 1600,
    "h": 305,
    "photo": false,
-   "from": "pamphlet"
+   "from": "pamphlet",
+   "checked": "2026-12-23",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   }
  ],
  "links": [],
