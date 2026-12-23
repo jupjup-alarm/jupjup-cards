@@ -1,0 +1,47 @@
+{
+ "key": "lh2015122300021238",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021238&ccrCnntSysDsCd=03&uppAisTpCd=39&aisTpCd=42&mi=1026",
+ "checked": "2026-12-23 23:40",
+ "files": [
+  {
+   "fileid": "70119375",
+   "name": "수원당수A-5블록신혼희망타운행복주택예비입주자공고문.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70119381",
+   "name": "수원당수A-5블록신혼희망타운행복주택예비입주자공고문.pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "abb623f37edb51dac33482b916e1fef2",
+   "pages": 38,
+   "bytes": 754108
+  },
+  {
+   "fileid": "70078116",
+   "name": "수원당수A-5블록행복주택_카다로그Fn(웹용).pdf",
+   "kind": "other"
+  },
+  {
+   "fileid": "70078112",
+   "name": "별첨1.(필수)개인정보수집이용및제3자제공동의서등.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70078113",
+   "name": "별첨2.예비신혼부부신청확인서,세대구성확인서.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70078114",
+   "name": "별첨3.본인행정정보제공요구서.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70078115",
+   "name": "별첨4.위임장(양식).hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}
