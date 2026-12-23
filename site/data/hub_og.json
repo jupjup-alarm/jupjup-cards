@@ -189,6 +189,11 @@
   "image": "photos/site/lh2015122300021099/birdseye-b1.jpg",
   "pos": "center 50%"
  },
+ "/schedule/2027-01/": {
+  "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+  "image": "photos/site/lh2015122300021142/birdseye-s1.jpg",
+  "pos": "center 50%"
+ },
  "/schedule/this-week/": {
   "credit": "이미지: 숭의역2단지지역주택조합 제공 투시도 · 실제와 다를 수 있음",
   "image": "photos/8c8902a87c85.png",
