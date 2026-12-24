@@ -1,0 +1,149 @@
+{
+ "slug": "three-days-b-film",
+ "title": "3일 먼저 이사한 세입자",
+ "series": "주거꿀팁",
+ "style": "film",
+ "voice": "voices/1ccf342be2cd/",
+ "voice_speed": 1.08,
+ "end_note": "대법원 2025. 4. 15. 선고 2024다326398 · 줍줍알람",
+ "thumb_at": 0.9,
+ "scenes": [
+  {
+   "say": "법원이 허락해도, 절대 먼저 이사하지 마세요.",
+   "shots": [
+    {
+     "clip": "coverr-asian-man-posing-on-the-street-5910",
+     "ss": 1,
+     "x": 0.5,
+     "w": 0.9
+    },
+    {
+     "img": "photos/film/three-days/5-truck-x4.jpg",
+     "move": "in"
+    }
+   ],
+   "title": true,
+   "mood": "tense"
+  },
+  {
+   "say": "허락만 보고 나갔다가, 대법원에서 뒤집힌 사건이 있습니다.",
+   "shots": [
+    {
+     "img": "photos/film/three-days/4-court-x4.jpg",
+     "move": "in"
+    },
+    {
+     "img": "photos/film/three-days/7-bench.jpg",
+     "move": "in"
+    }
+   ],
+   "mood": "tense"
+  },
+  {
+   "say": "전세가 끝났는데 보증금 9,500만 원이 안 돌아왔습니다. 이럴 때 세입자를 지켜 주는 게, 임차권등기입니다.",
+   "shots": [
+    {
+     "img": "photos/film/three-days/3-contract-x4.jpg",
+     "move": "right"
+    },
+    {
+     "clip": "coverr-asian-man-talking-on-a-smartphone-8505",
+     "ss": 8,
+     "x": 0.58
+    },
+    {
+     "img": "photos/film/three-days/2-room-x4.jpg",
+     "move": "in"
+    }
+   ],
+   "date": "2019년"
+  },
+  {
+   "say": "3월 20일, 법원이 허락합니다. 4월 5일, 세입자가 짐을 뺍니다. 여기까진, 완벽해 보이죠.",
+   "shots": [
+    {
+     "img": "photos/film/three-days/7-bench.jpg",
+     "move": "in"
+    },
+    {
+     "img": "photos/film/three-days/5-truck-x4.jpg",
+     "move": "out"
+    },
+    {
+     "img": "photos/film/three-days/1-leave-x4.jpg",
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "그런데 그날 등기부엔, 아직 그 등기가 없었습니다. 실제로 올라간 날은, 4월 8일.",
+   "shots": [
+    {
+     "img": "photos/film/fake-owner/2-doorway-x4.jpg",
+     "move": "in"
+    },
+    {
+     "clip": "coverr-raindrops-on-the-window-7102",
+     "ss": 1,
+     "x": 0.5
+    },
+    {
+     "clip": "coverr-asian-guy-putting-his-glasses-on-333",
+     "ss": 1,
+     "x": 0.41
+    }
+   ],
+   "reveal": "4월 8일",
+   "mood": "none"
+  },
+  {
+   "say": "그 3일을 못 기다렸다는 이유로, 대법원은 1심과 2심을 뒤집었습니다.",
+   "shots": [
+    {
+     "clip": "coverr-scary-hallway-7141",
+     "ss": 2,
+     "x": 0.5
+    },
+    {
+     "img": "photos/film/three-days/7-bench.jpg",
+     "move": "out"
+    },
+    {
+     "clip": "coverr-asian-man-stands-in-the-street-at-night-5550",
+     "ss": 9,
+     "x": 0.49
+    }
+   ],
+   "mood": "tense"
+  },
+  {
+   "say": "확인하는 법은 간단합니다. 등기부등본 을구에 임차권이라는 글자가 보이면, 그때 나가세요.",
+   "shots": [
+    {
+     "img": "photos/film/three-days/3-contract-x4.jpg",
+     "move": "in",
+     "w": 1.8
+    },
+    {
+     "clip": "coverr-asian-guy-putting-his-glasses-on-333",
+     "ss": 10,
+     "x": 0.58
+    }
+   ],
+   "mood": "warm",
+   "reveal": "임차권",
+   "soft": true
+  },
+  {
+   "say": "이거 모르는 친구에게, 꼭 보내 주세요.",
+   "shots": [
+    {
+     "clip": "coverr-asian-man-standing-on-the-river-quay-4517",
+     "ss": 8,
+     "x": 0.47
+    }
+   ],
+   "mood": "warm"
+  }
+ ]
+}

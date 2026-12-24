@@ -1,0 +1,9 @@
+{
+ "slug": "fake-owner-film",
+ "style": "film",
+ "duration": 41.36,
+ "voiced": true,
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/fake-owner-film/fake-owner-film.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/fake-owner-film/fake-owner-film_thumb.jpg",
+ "warnings": []
+}

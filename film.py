@@ -53,8 +53,9 @@ def shot(sh, dur, out):
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(sh.get("ss", 0)), "-i", str(clip_file(sh["clip"])), "-vf", vf]
     else:
         mv = sh.get("move", "in")
-        z = {"in": f"1.04+0.11*on/{n}", "out": f"1.15-0.11*on/{n}"}.get(mv, "1.14")
-        px = {"left": f"(iw-iw/zoom)*(0.9-0.8*on/{n})", "right": f"(iw-iw/zoom)*(0.1+0.8*on/{n})"}.get(mv, "(iw-iw/zoom)/2")
+        zb = float(sh.get("z", 1.0))                        # 1보다 크면 같은 사진의 일부를 가까이 (다른 컷처럼)
+        z = {"in": f"{zb}*(1.04+0.11*on/{n})", "out": f"{zb}*(1.15-0.11*on/{n})"}.get(mv, f"{zb * 1.14}")
+        px = {"left": f"(iw-iw/zoom)*(0.9-0.8*on/{n})", "right": f"(iw-iw/zoom)*(0.1+0.8*on/{n})"}.get(mv, f"(iw-iw/zoom)*{sh.get('x', 0.5)}")
         # 손으로 든 카메라처럼 아주 조금 흔들림
         shake_x, shake_y = "+3*sin(on/17)+2*sin(on/7.3)", "+3*cos(on/21)+2*sin(on/9.1)"
         vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase:flags=lanczos,crop={W * 2}:{H * 2},"
@@ -195,15 +196,19 @@ def subs(spec, tl, total):
     st = ("Style: {},{},{},&H00FFFFFF,&H00FFFFFF,&H{}000000,&H78000000,0,0,0,0,100,100,{},0,1,{},{},{},{},{},{},1\n")
     head = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\n"
             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-            + st.format("Sub", "Pretendard SemiBold", 58, "50", 0, 1.6, 1.5, 2, 90, 90, 500) + st.format("Title", "Pretendard ExtraBold", 104, "60", -2, 2, 3, 1, 84, 60, 500)
+            + st.format("Sub", "Pretendard SemiBold", 64, "50", 0, 1.6, 1.5, 2, 90, 90, 500) + st.format("Title", "Pretendard ExtraBold", 104, "60", -2, 2, 3, 1, 84, 60, 500)
             + st.format("Date", "Pretendard Medium", 50, "60", 5, 1.2, 1.5, 7, 92, 90, 330) + st.format("Reveal", "Pretendard ExtraBold", 190, "FF", -4, 0, 0, 5, 40, 40, 0)
-            + st.format("Tag", "Pretendard Medium", 28, "60", 1, 1, 1, 9, 60, 62, 300) + st.format("End", "Pretendard Medium", 34, "60", 0, 1, 1, 7, 92, 80, 330)
+            + st.format("Tag", "Pretendard Medium", 28, "60", 1, 1, 1, 9, 60, 62, 300) + st.format("End", "Pretendard Medium", 34, "60", 0, 1, 1, 2, 80, 80, 425)
             + "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
     ev, hits, blacks = [], [], []
     add = lambda a, b, s, t, l=1: ev.append(f"Dialogue: {l},{ts(a)},{ts(b)},{s},,0,0,0,,{t}")
     for i, (sc, (a, d, g)) in enumerate(zip(spec["scenes"], tl)):
         vs = a + reel.lead(i)
-        for j, (p0, p1, ph) in enumerate(reel.phrases_of(sc["say"], vs, g["s1"] - g["s0"], list(g["spans"]), end=a + d)):
+        phs = list(reel.phrases_of(sc["say"], vs, g["s1"] - g["s0"], list(g["spans"]), end=a + d))
+        if sc.get("merge"):                                 # 첫 화면부터 문장 전체가 보이게 앞 구절들을 합침
+            m = phs[:sc["merge"]]
+            phs = [(m[0][0], m[-1][1], [w for x in m for w in x[2]])] + phs[sc["merge"]:]
+        for j, (p0, p1, ph) in enumerate(phs):
             ws = [w for w, _ in ph]
             if sc.get("date") and "".join(ws).strip(",.") == sc["date"].replace(" ", ""):
                 continue                                    # 날짜는 왼쪽 위에 이미 뜸
@@ -217,8 +222,9 @@ def subs(spec, tl, total):
                     add(max(a, p0), p1 - .04, "Sub", r"{\fad(140,110)}" + " ".join(w for w, _ in ph))
                     continue
                 hits.append(at)
-                blacks.append((at - .05, min(p1, at + 1.9)))
-                add(at, min(p1, at + 1.9), "Reveal", r"{\fad(60,350)\t(0,1900,\fscx106\fscy106)}" + rv, 3)
+                hold = min(a + d, max(at + 1.5, min(p1, at + 1.9)))
+                blacks.append((at - .05, hold))
+                add(at, hold, "Reveal", r"{\fad(60,350)\t(0,1900,\fscx106\fscy106)}" + rv, 3)
                 if at > p0 + .3:
                     add(p0, at - .05, "Sub", r"{\fad(120,60)}" + " ".join(w for w, t in ph if t < at))
                 continue
