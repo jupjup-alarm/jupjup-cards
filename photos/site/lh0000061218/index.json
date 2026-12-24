@@ -1,10 +1,43 @@
 {
  "key": "lh0000061218",
- "images": [],
+ "images": [
+  {
+   "cat": "birdseye",
+   "kind": "조감도",
+   "label": "블록1 단지조감도",
+   "file": "photos/site/lh0000061218/birdseye-b1.jpg",
+   "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69702376",
+   "crop": "",
+   "w": 1400,
+   "h": 1161,
+   "md5": "ad92ff04489fb4e8bc1a11a4b92203d0",
+   "block": "블록1",
+   "lh_tab": "단지조감도",
+   "desc": "",
+   "photo": true
+  },
+  {
+   "cat": "siteplan",
+   "kind": "단지배치도",
+   "label": "블록1 단지배치도",
+   "file": "photos/site/lh0000061218/siteplan-b1.jpg",
+   "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=69765441",
+   "crop": "",
+   "w": 1181,
+   "h": 1138,
+   "md5": "6e4f826e2f6b5b71a166641042e5de73",
+   "block": "블록1",
+   "lh_tab": "단지배치도",
+   "desc": "",
+   "photo": false
+  }
+ ],
  "links": [],
  "name": "화성동탄2 C-27블록 LH 오피스텔 90호 (59㎡ · 12/16~17 접수)",
  "row": 261,
  "lh_checked": "2026-12-17",
- "updated": "2026-12-17 10:50",
- "commons_checked": "화성동탄2 C-27블록 LH 오피스텔 90호 (59㎡ · 12/16~17 접수)"
+ "updated": "2026-12-24 00:15",
+ "commons_checked": "화성동탄2 C-27블록 LH 오피스텔 90호 (59㎡ · 12/16~17 접수)",
+ "owner": "LH",
+ "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭"
 }

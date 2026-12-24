@@ -47,6 +47,193 @@
    "photo": false
   },
   {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-01",
+   "file": "pamphlets/2026000648/lh/cand-01.jpg",
+   "src": "pamphlet:lh/cand-01.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-02",
+   "file": "pamphlets/2026000648/lh/cand-02.jpg",
+   "src": "pamphlet:lh/cand-02.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": true,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-03",
+   "file": "pamphlets/2026000648/lh/cand-03.jpg",
+   "src": "pamphlet:lh/cand-03.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-04",
+   "file": "pamphlets/2026000648/lh/cand-04.jpg",
+   "src": "pamphlet:lh/cand-04.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-05",
+   "file": "pamphlets/2026000648/lh/cand-05.jpg",
+   "src": "pamphlet:lh/cand-05.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-06",
+   "file": "pamphlets/2026000648/lh/cand-06.jpg",
+   "src": "pamphlet:lh/cand-06.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-07",
+   "file": "pamphlets/2026000648/lh/cand-07.jpg",
+   "src": "pamphlet:lh/cand-07.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-08",
+   "file": "pamphlets/2026000648/lh/cand-08.jpg",
+   "src": "pamphlet:lh/cand-08.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-09",
+   "file": "pamphlets/2026000648/lh/cand-09.jpg",
+   "src": "pamphlet:lh/cand-09.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": true,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-10",
+   "file": "pamphlets/2026000648/lh/cand-10.jpg",
+   "src": "pamphlet:lh/cand-10.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-11",
+   "file": "pamphlets/2026000648/lh/cand-11.jpg",
+   "src": "pamphlet:lh/cand-11.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-12",
+   "file": "pamphlets/2026000648/lh/cand-12.jpg",
+   "src": "pamphlet:lh/cand-12.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-13",
+   "file": "pamphlets/2026000648/lh/cand-13.jpg",
+   "src": "pamphlet:lh/cand-13.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-14",
+   "file": "pamphlets/2026000648/lh/cand-14.jpg",
+   "src": "pamphlet:lh/cand-14.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-15",
+   "file": "pamphlets/2026000648/lh/cand-15.jpg",
+   "src": "pamphlet:lh/cand-15.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-16",
+   "file": "pamphlets/2026000648/lh/cand-16.jpg",
+   "src": "pamphlet:lh/cand-16.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-17",
+   "file": "pamphlets/2026000648/lh/cand-17.jpg",
+   "src": "pamphlet:lh/cand-17.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
    "cat": "notice",
    "kind": "공고문",
    "label": "공고문 공급금액 (p.4)",
@@ -95,9 +282,13 @@
  "links": [],
  "name": "수원당수지구 B-3블록 공공분양주택 394세대 · 12/28~30 접수",
  "row": 268,
- "updated": "2026-12-24 00:43",
+ "updated": "2026-12-24 00:51",
  "commons_checked": "수원당수지구 B-3블록 공공분양주택 394세대 · 12/28~30 접수",
  "owner": "LH",
  "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
- "lh_checked": "2026-12-24"
+ "lh_checked": "2026-12-24",
+ "lh_pdf": {
+  "date": "2026-12-24",
+  "result": "17장"
+ }
 }

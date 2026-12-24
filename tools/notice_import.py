@@ -47,6 +47,20 @@ def text_of(pdf):
     return "\n\f".join((p.extract_text() or "") for p in rd.pages), "pypdf"
 
 
+def _junk(im):
+    """빈 그림·단색·그라데이션·흑백 마스크(pdfimages가 같이 뽑는 투명도 층)를 거른다 (2026-12-24 과천주암 팸플릿 후보 24장 중 절반이 이런 것)."""
+    from PIL import ImageFilter, ImageStat
+    t = im.convert("RGB")
+    t.thumbnail((200, 200))
+    g = t.convert("L")
+    if max(ImageStat.Stat(t).stddev) < 6:                    # 거의 한 색 (흰 종이·검은 판)
+        return True
+    h = g.histogram()
+    if (sum(h[:12]) + sum(h[244:])) / max(1, sum(h)) >= 0.9:  # 흑·백뿐 = 마스크 층
+        return True
+    return ImageStat.Stat(g.filter(ImageFilter.FIND_EDGES)).mean[0] < 6   # 윤곽 없는 부드러운 면 (그라데이션 배경)
+
+
 def pamphlet_images(pdf, folder, limit=40):
     """팸플릿 PDF의 큰 그림(긴 변 1000px+, 짧은 변 400px+)을 긴 변 1600px JPEG로 → folder/cand-NN.jpg, contact.jpg."""
     import io
@@ -58,7 +72,8 @@ def pamphlet_images(pdf, folder, limit=40):
     ims = []
     if shutil.which("pdfimages"):
         with tempfile.TemporaryDirectory() as td:
-            subprocess.run(["pdfimages", "-j", str(pdf), f"{td}/i"], capture_output=True, timeout=900)
+            # -j(원본 JPEG 그대로)는 인쇄용 CMYK 그림이 색 반전(검은 조감도)으로 나옴 → -png는 PDF 색 설정을 반영해 RGB로 (2026-12-24)
+            subprocess.run(["pdfimages", "-png", str(pdf), f"{td}/i"], capture_output=True, timeout=900)
             for f in sorted(Path(td).glob("i-*")):
                 try:
                     im = Image.open(f)
@@ -77,6 +92,8 @@ def pamphlet_images(pdf, folder, limit=40):
     out = []
     for im in ims:
         if max(im.size) < 1000 or min(im.size) < 400:
+            continue
+        if _junk(im):
             continue
         im = im.convert("RGB")
         im.thumbnail((1600, 1600))

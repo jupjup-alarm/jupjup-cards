@@ -110,23 +110,21 @@ def _block(t):
 
 
 def lh_urls(r, lh_url, lh_rows):
-    """LH 공고 상세 주소 후보 (2026-12-24). 시트 주소는 panId 뒤 인자가 잘려 있으면 LH가 첨부 목록 없는 화면을 줌
-    → 'LH공고' 탭(lh.json)의 전체 주소로 바꿈. 정정공고가 있으면 최신 것부터, panId 없는 분양 행은 지구+블록 이름으로 찾음."""
+    """LH 공고 상세 주소 후보 (2026-12-24): 'LH공고' 탭(lh.json)에 같은 제목의 정정공고가 있으면 최신 것부터,
+    panId가 없는 분양 행(홈페이지 칸에 apply.lh.or.kr만 있음)은 지구+블록 이름으로 찾음. 주소 분류코드 보정은 lh_files.full_url."""
     col = "상세 페이지(LH청약플러스 공식)"
     pid = (re.search(r"panId=(\d+)", lh_url or "") or [None, ""])[1]
     mine = next((x for x in lh_rows if str(x.get("공고ID")) == pid), None)
     name = r.get("단지명", "")
-    out = []
     if mine:
         same = [x for x in lh_rows if _lh_title(x.get("공고명")) == _lh_title(mine.get("공고명"))]
-        out = [x.get(col, "") for x in sorted(same, key=lambda x: str(x.get("공고ID")), reverse=True)]
     elif _block(name):
         area = _lh_title(name)[:4]
         same = [x for x in lh_rows if _block(x.get("공고명")) == _block(name) and area in _lh_title(x.get("공고명"))]
-        out = [x.get(col, "") for x in sorted(same, key=lambda x: str(x.get("공고ID")), reverse=True)]
-    if lh_url:
-        out.append(lh_url)
-    return list(dict.fromkeys(u for u in out if u))
+    else:
+        same = []
+    out = [x.get(col, "") for x in sorted(same, key=lambda x: str(x.get("공고ID")), reverse=True)]
+    return list(dict.fromkeys(u for u in [*out, lh_url] if u))
 
 
 def homepage_of(r, key, apply_rows):
@@ -395,6 +393,29 @@ def homepage_pdf(key, man, idx):
         return 0
 
 
+def lh_pamphlet_pdf(key, idx):
+    """LH 공고 첨부 '팸플릿' PDF(lh_files.run이 .cache/lh/<key>/에 받아 둠)의 큰 그림 → pamphlets/<key>/lh/cand-NN.jpg (검수에서 분류).
+    2026-12-24: 예전엔 --pamphlet를 안 줘서 LH 분양 팸플릿 그림이 한 장도 안 들어왔다."""
+    if idx.get("lh_pdf"):
+        return 0
+    meta = ROOT / "site" / "data" / "notice_files" / f"{key}.json"
+    if not meta.exists():
+        return 0
+    try:
+        files = json.loads(meta.read_text(encoding="utf-8")).get("files", [])
+        pdfs = [ROOT / ".cache" / "lh" / key / f"{a['fileid']}.pdf" for a in files if a.get("kind") == "pamphlet" and a.get("got") == "ok"]
+        pdfs = [p for p in pdfs if p.exists()]
+        if not pdfs:
+            return 0
+        import notice_import as ni
+        c = ni.pamphlet_images(max(pdfs, key=lambda q: q.stat().st_size), ROOT / "pamphlets" / key / "lh")
+        idx["lh_pdf"] = {"date": today(), "result": f"{len(c)}장"}
+        return len(c)
+    except Exception as e:  # noqa: BLE001
+        idx["lh_pdf"] = {"date": today(), "result": f"실패 {str(e)[:80]}"}
+        return 0
+
+
 def usable(idx):
     """페이지·릴스에 쓸 수 있는 그림 수 (검수에서 못 쓴다고 한 것·팸플릿 미분류 제외)."""
     return sum(1 for im in idx.get("images", []) if (ROOT / im["file"]).exists() and im.get("ok", True) is not False and im.get("cat") != "pamphlet")
@@ -442,6 +463,7 @@ def main():
     ap.add_argument("--only", nargs="*", type=int, help="'청약조사' 행 번호만")
     ap.add_argument("--max-sites", type=int, default=12)   # 2026-11-13 6→12 (사진 없는 공고 줄이기)
     ap.add_argument("--max-lh", type=int, default=12)
+    ap.add_argument("--force-lh", action="store_true", help="오늘 이미 LH를 확인한 단지도 쓸 그림이 8장 미만이면 다시 (2026-12-24 주소 고침 뒤 재수집)")
     ap.add_argument("--zero-only", action="store_true", help="쓸 그림이 0장인 단지만 (⑦ 직전 재수집, 2026-11-11)")
     a = ap.parse_args()
     rows = json.loads(SHEET.read_text())["rows"]
@@ -470,21 +492,24 @@ def main():
         before = len(idx["images"])
         note = []
         urls = lh_urls(r, lh_url, lh_rows)
-        # 그림이 0장이면 오늘 이미 확인했어도 다시 (--zero-only 재수집 — 주소가 잘려 0장이던 곳, 2026-12-24)
-        if not skip and urls and lh < a.max_lh and (idx.get("lh_checked") != t0 or usable(idx) == 0):
+        if not skip and urls and lh < a.max_lh and (idx.get("lh_checked") != t0 or (a.force_lh and usable(idx) < 8)):
             res = {}
             for u in urls[:3]:
                 try:
                     res = lh_files.run(key, s, url=u, images=True)
                 except Exception as e:  # noqa: BLE001
                     res = {"skip": f"실패 {str(e)[:60]}"}
-                if "images" in res and res["images"].get("total", 0):
+                if res.get("images", {}).get("total", 0):
                     break
             idx = load_idx(key)          # lh_files가 index를 썼음
             idx.setdefault("name", r.get("단지명", ""))
             idx["row"] = r["_row"]
             idx["lh_checked"] = t0
             note.append(f"LH {res.get('images', {}).get('new', 0)}장" if "images" in res else f"LH {res.get('skip', '')}")
+            if "images" in res:
+                npdf = lh_pamphlet_pdf(key, idx)
+                if npdf:
+                    note.append(f"LH 팸플릿PDF {npdf}")
             lh += 1
         ai = r.get("홈페이지 자료", "")
         if not skip and re.search(r"^\s*key\s*[:：]", ai, re.M) and "|" in ai and idx.get("ai_hash") != hashlib.md5(ai.encode()).hexdigest():
