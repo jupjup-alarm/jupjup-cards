@@ -7,6 +7,8 @@
   python3 site/tools/changed.py              # 오늘 할 일 목록 (새 공고 / 바뀐 공고와 무엇이 바뀌었는지)
   python3 site/tools/changed.py --json       # 같은 내용을 JSON으로
   python3 site/tools/changed.py --mark KEY…  # 처리한 공고를 '처리함'으로 기록 (커밋할 것)
+  python3 site/tools/changed.py --auto       # 사람이 볼 필요 없는 변경을 이유와 함께 '처리함'으로 (2026-12-24, 아래 auto_reason) — ⑦이 맨 먼저
+  python3 site/tools/changed.py --auto --dry # 기록하지 않고 무엇이 걸러지는지만
   python3 site/tools/changed.py --mark-all   # 지금 상태 전체를 기준으로 (첫날 전체 점검 뒤 한 번)
 
 새 공고 = 원자료에 있는데 site/data/apt/{key}.json이 없음.
@@ -14,6 +16,7 @@
 정정공고 = notice_files/{key}.json 첨부 md5가 지난번 처리 때와 다름.
 D-day·접수 상태 표시는 build.py가 날짜로 자동으로 바꾸니 여기서는 다루지 않는다.
 """
+import datetime as dt
 import hashlib
 import json
 import re
@@ -39,6 +42,12 @@ def norm(s):
 def fp(d):
     clean = {k: v for k, v in sorted(d.items()) if k not in IGNORE}
     return hashlib.md5(json.dumps(clean, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:12], clean
+
+
+def row_keys(r):
+    """청약조사 '출처 URL'에 적힌 공고 key (청약홈 houseManageNo · LH panId)."""
+    u = str(r.get("출처 URL") or "")
+    return set(re.findall(r"houseManageNo=(\d+)", u)) | {f"lh{x}" for x in re.findall(r"panId=(\d+)", u)}
 
 
 def sources():
@@ -75,7 +84,10 @@ def sources():
         n = norm(r.get("단지명") or r.get("C") or "")
         if not n:
             continue
-        hit = names.get(n) or {k for nn, ks in names.items() for k in ks if len(n) >= 4 and (n in nn or nn in n)}
+        own = row_keys(r)
+        # 출처 주소에 공고 번호가 있으면 그 공고에만 붙임 — 이름만 보면 '아르뮤제자이 무순위' 행이 첫 분양 페이지에도 붙어 '바뀐 공고'로 떴음 (2026-12-24)
+        hit = {k for k in own if k in apts} if own & (set(src) | set(apts)) else \
+            names.get(n) or {k for nn, ks in names.items() for k in ks if len(n) >= 4 and (n in nn or nn in n)}
         for k in hit:
             src.setdefault(k, {}).setdefault("청약조사", []).append(r)
     # 공고문 첨부 지문 (md5) — notice_files의 changed 표시는 계속 남아 있어서 지난번 처리 때와 md5를 비교 (정정공고)
@@ -118,7 +130,10 @@ def scan():
             continue
         old = seen.get(k, {})
         what = []
+        had = {(q.split("#")[0], b.get("h")) for q, b in old.items()}
         for part, x in cur.items():
+            if (part.split("#")[0], x["h"]) in had:
+                continue            # 같은 내용이 순서만 밀림 (#0 → #1)
             o = old.get(part)
             if not o:
                 what.append(f"{part.split('#')[0]} 새로 연결")
@@ -144,10 +159,85 @@ def mark(keys, all_=False):
     print(f"처리함 기록: {'전체 ' + str(len(res['_cur'])) if all_ else len(keys)}개 → {SEEN.relative_to(ROOT)}")
 
 
+TODAY = (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date().isoformat()
+
+
+def _title(t):
+    return norm(re.sub(r"\[정정공고\]|\d{8}_", "", t or ""))
+
+
+def _dates(t):
+    return set(re.findall(r"20\d\d[.-]\d{1,2}[.-]\d{1,2}", str(t or "")))
+
+
+def auto_reason(k, cur, seen, src, apts, is_new):
+    """사람이 볼 필요 없는 변경이면 이유, 아니면 "" (애매하면 항상 "" — 사람이 봄)."""
+    if is_new:
+        for r in src[k].get("마이홈공고", []):
+            m = re.search(r"panId=(\d+)", str(r.get("공고(공급기관)") or ""))
+            if m and f"lh{m.group(1)}" in apts:
+                return f"마이홈 중복 — LH 페이지 lh{m.group(1)}에 있음"
+            if m and f"lh{m.group(1)}" in src:
+                return "마이홈 중복 — LH 공고로 따로 목록에 있음"
+        r = src[k].get("LH공고") or {}
+        if "[정정공고]" in str(r.get("공고명")) and r.get("상태") == "접수마감" and str(r.get("마감일") or "9") < TODAY:
+            same = [f"lh{x.get('공고ID')}" for x in load("lh") if _title(x.get("공고명")) == _title(r.get("공고명")) and f"lh{x.get('공고ID')}" in apts]
+            if same:
+                return f"접수가 끝난 정정공고 — {same[0]} 페이지에 있음"
+        return ""
+    old, a, why = seen.get(k) or {}, apts.get(k) or {}, []
+    if not old:
+        return ""
+    end = (a.get("rcpt") or ["", ""])[-1] or ""
+    had = {(q.split("#")[0], b.get("h")) for q, b in old.items()}
+    for part, x in cur.items():
+        tab = part.split("#")[0]
+        if (tab, x["h"]) in had:
+            continue
+        o = old.get(part)
+        if not o or tab == "공고문 첨부":
+            return ""
+        ov, nv = o.get("v", {}), x["v"]
+        for f in diff_fields(ov, nv):
+            b, c = str(ov.get(f) or ""), str(nv.get(f) or "")
+            closed = bool(end) and end < TODAY and nv.get("상태") == "접수마감"
+            if tab == "청약홈API" and f.startswith("경쟁률"):
+                why.append("경쟁률 — 표·제목은 빌드가 자동으로")
+            elif tab == "LH공고" and f == "상태" and c in ("공고중", "접수중", "접수마감"):
+                why.append(f"상태 {b}→{c} — 날짜로 자동")
+            elif tab == "LH공고" and f == "마감일" and (c == end or closed):
+                why.append("마감일 — 이미 끝난 접수" if closed else "마감일 — 페이지와 같음")
+            elif tab == "LH공고" and f.startswith("단지·일정") and closed and _dates(b) == _dates(c):
+                why.append("접수 끝난 뒤 안내문만 바뀜 (날짜 그대로)")
+            elif sorted(re.split(r"\s*,\s*", b)) == sorted(re.split(r"\s*,\s*", c)):
+                why.append(f"{f} — 순서만 바뀜")
+            else:
+                return ""
+    return " · ".join(dict.fromkeys(why))
+
+
+def auto(dry=False):
+    res = scan()
+    src, apts = sources()
+    seen = json.loads(SEEN.read_text(encoding="utf-8")) if SEEN.exists() else {}
+    done = {}
+    for x in [*res["new"], *([] if res["first_run"] else res["changed"])]:
+        why = auto_reason(x["key"], res["_cur"][x["key"]], seen, src, apts, x in res["new"])
+        if why:
+            done[x["key"]] = why
+            print(f"  = {x['key']}  {x['title'][:40]}  — {why}")
+    left = len(res["new"]) + len(res["changed"]) - len(done)
+    if done and not dry:
+        mark(set(done))
+    print(f"자동 처리 {len(done)}건{' (기록 안 함)' if dry else ''} · 사람이 볼 것 {left}건")
+
+
 def main(a):
     if not (SHEET / "applyhome.json").exists():
         print("site/data/sheet/ 가 없음 — jupjup-runner assets 워크플로(시트 내보내기)가 아직 안 돌았음. 예전처럼 시트를 직접 읽어 전체 점검.")
         return
+    if a[:1] == ["--auto"]:
+        return auto("--dry" in a)
     if a[:1] == ["--mark"]:
         return mark(set(a[1:]))
     if a[:1] == ["--mark-all"]:

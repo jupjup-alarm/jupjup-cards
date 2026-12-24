@@ -146,24 +146,6 @@
    "pamphlet_as": "2026000642-pamphlet.pdf",
    "site_as": "2026000642-site.txt",
    "owner": "주식회사 신영피에프브이제3호"
-  },
-  {
-   "key": "2026000648",
-   "title": "수원당수지구 B-3블록 공공분양주택",
-   "rcpt": [
-    "2026-12-28",
-    "2026-12-30"
-   ],
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000648&pblancNo=2026000648",
-   "homepage": "https://apply.lh.or.kr",
-   "need": [
-    "notice",
-    "pamphlet"
-   ],
-   "save_as": "2026000648.pdf",
-   "pamphlet_as": "2026000648-pamphlet.pdf",
-   "site_as": "2026000648-site.txt",
-   "owner": "한국토지주택공사 경기남부지역본부"
   }
  ]
 }

@@ -56,12 +56,38 @@ def contact(paths, out, start=0):
     return str(out)
 
 
+def deadlines():
+    """단지 key → 접수 마감 (assets_map의 행 번호 → '청약조사' 내보내기). 자료가 없으면 빈 dict."""
+    try:
+        rows = {r["_row"]: r for r in json.loads((ROOT / "site/data/sheet/research.json").read_text())["rows"]}
+        amap = json.loads((ROOT / "site/data/assets_map.json").read_text())
+    except (OSError, ValueError, KeyError):
+        return {}
+    out = {}
+    for name, v in amap.items():
+        r = rows.get(v.get("row")) or {}
+        end = str(r.get("접수 마감") or "")
+        if r.get("단지명") == name and end[:2] == "20":
+            out[v["key"]] = max(out.get(v["key"], ""), end[:10])
+    return out
+
+
+def order(paths):
+    """마감 전 단지를 마감 가까운 순으로, 그다음 마감을 모르는 곳, 이미 끝난 곳은 맨 뒤 (2026-12-24 — 예전엔 폴더 이름순이라 끝난 단지부터 봤음)."""
+    dl, t = deadlines(), today()
+
+    def rank(p):
+        end = dl.get(p.parent.name, "")
+        return (0, int(end.replace("-", ""))) if end >= t else (1, 0) if not end else (2, -int(end.replace("-", "")))
+    return sorted(sorted(paths), key=rank)
+
+
 def cmd_list(a):
     out_dir = Path(a.o)
     out_dir.mkdir(parents=True, exist_ok=True)
     want = set(a.keys.split(",")) if a.keys else None
-    res = []
-    for idx_p in sorted((ROOT / "photos/site").glob("*/index.json")):
+    res, dl = [], deadlines()
+    for idx_p in order((ROOT / "photos/site").glob("*/index.json")):
         key = idx_p.parent.name
         if want and key not in want:
             continue
@@ -71,7 +97,7 @@ def cmd_list(a):
             continue
         sheets = [contact([im["file"] for im in todo[s:s + 18]], out_dir / f"review_{key}_{s // 18 + 1}.jpg", s)
                   for s in range(0, len(todo), 18)]
-        res.append({"key": key, "name": idx.get("name", ""), "sheets": sheets,
+        res.append({"key": key, "name": idx.get("name", ""), "deadline": dl.get(key, ""), "sheets": sheets,
                     "items": [{"n": k + 1, "file": im["file"].split("/")[-1], "cat": im["cat"], "from": im.get("from", ""),
                                "label": (im.get("label") or "")[:40], "size": f"{im.get('w')}x{im.get('h')}"}
                               for k, im in enumerate(todo)]})
