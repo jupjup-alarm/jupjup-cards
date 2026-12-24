@@ -18,38 +18,6 @@
    "checked_by": "정기 작업"
   },
   {
-   "cat": "overview",
-   "kind": "overview",
-   "label": "장식 무늬",
-   "file": "photos/site/2026000640/overview-auto-2.jpg",
-   "src": "https://hillstate.co.kr/common/images/maincon1-top-deco1.png",
-   "w": 1721,
-   "h": 1718,
-   "photo": false,
-   "from": "auto",
-   "checked": "2026-12-24",
-   "ok": false,
-   "name_shown": false,
-   "full": false,
-   "checked_by": "정기 작업"
-  },
-  {
-   "cat": "overview",
-   "kind": "overview",
-   "label": "장식 무늬",
-   "file": "photos/site/2026000640/overview-auto-3.jpg",
-   "src": "https://hillstate.co.kr/common/images/maincon1-top-deco2.png",
-   "w": 693,
-   "h": 693,
-   "photo": false,
-   "from": "auto",
-   "checked": "2026-12-24",
-   "ok": false,
-   "name_shown": false,
-   "full": false,
-   "checked_by": "정기 작업"
-  },
-  {
    "cat": "location",
    "kind": "location",
    "label": "위치 안내도",
@@ -68,8 +36,24 @@
   {
    "cat": "location",
    "kind": "location",
-   "label": "브랜드 로고",
+   "label": "스톡 공원 사진",
    "file": "photos/site/2026000640/location-auto-2.jpg",
+   "src": "https://hillstate.co.kr/common/images/bg-titlewrap.jpg",
+   "w": 1920,
+   "h": 810,
+   "photo": false,
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "브랜드 로고",
+   "file": "photos/site/2026000640/location-auto-3.jpg",
    "src": "https://hillstate.co.kr/upload/2026/07/20260714013151015483.png",
    "w": 1786,
    "h": 1047,
@@ -98,45 +82,29 @@
    "checked_by": "정기 작업"
   },
   {
-   "cat": "interior",
-   "kind": "interior",
-   "label": "마감재 목록",
-   "file": "photos/site/2026000640/interior-auto-1.jpg",
-   "src": "https://hillstate.co.kr/upload/2026/12/20261218115039015941.jpg",
-   "w": 115,
-   "h": 2400,
-   "photo": false,
-   "from": "auto",
-   "checked": "2026-12-24",
-   "ok": false,
-   "name_shown": false,
-   "full": false,
-   "checked_by": "정기 작업"
-  },
-  {
-   "cat": "siteplan",
-   "kind": "siteplan",
-   "label": "다른 단지 사진",
-   "file": "photos/site/2026000640/siteplan-auto-1.jpg",
-   "src": "https://hillstate.co.kr/common/images/bg-sale-complex.jpg",
-   "w": 2000,
-   "h": 833,
-   "photo": true,
-   "from": "auto",
-   "checked": "2026-12-24",
-   "ok": false,
-   "name_shown": false,
-   "full": false,
-   "checked_by": "정기 작업"
-  },
-  {
    "cat": "siteplan",
    "kind": "siteplan",
    "label": "A31 단지배치도",
-   "file": "photos/site/2026000640/siteplan-auto-2.jpg",
+   "file": "photos/site/2026000640/siteplan-auto-1.jpg",
    "src": "https://hillstate.co.kr/upload/2026/12/20261216112025017839.jpg",
    "w": 1920,
    "h": 1870,
+   "photo": true,
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "블록별 항공 투시도",
+   "file": "photos/site/2026000640/siteplan-auto-2.jpg",
+   "src": "https://hillstate.co.kr/upload/2026/12/20261217052637010672.jpg",
+   "w": 1485,
+   "h": 2400,
    "photo": true,
    "from": "auto",
    "checked": "2026-12-24",
@@ -162,6 +130,22 @@
    "checked_by": "정기 작업"
   },
   {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "A31 84A 평면도",
+   "file": "photos/site/2026000640/plan-auto-1.jpg",
+   "src": "https://hillstate.co.kr/upload/2026/12/20261218100252016994.jpg",
+   "w": 951,
+   "h": 804,
+   "photo": false,
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
+  },
+  {
    "cat": "birdseye",
    "kind": "birdseye",
    "label": "A35블록 조감도",
@@ -171,11 +155,11 @@
    "h": 1200,
    "photo": true,
    "from": "auto",
-   "checked": "2026-12-24",
    "ok": true,
    "name_shown": false,
    "full": true,
-   "checked_by": "정기 작업"
+   "checked_by": "정기 작업",
+   "checked": "2026-12-24"
   },
   {
    "cat": "birdseye",
@@ -187,11 +171,11 @@
    "h": 1200,
    "photo": true,
    "from": "auto",
-   "checked": "2026-12-24",
    "ok": true,
    "name_shown": false,
    "full": true,
-   "checked_by": "정기 작업"
+   "checked_by": "정기 작업",
+   "checked": "2026-12-24"
   },
   {
    "cat": "birdseye",
@@ -203,24 +187,24 @@
    "h": 1200,
    "photo": true,
    "from": "auto",
-   "checked": "2026-12-24",
    "ok": true,
    "name_shown": false,
    "full": true,
-   "checked_by": "정기 작업"
+   "checked_by": "정기 작업",
+   "checked": "2026-12-24"
   }
  ],
  "links": [],
  "name": "힐스테이트 고덕엘리스트 (평택 고덕 A31·A34·A35블록) 2,122세대 · 12/22~24 접수",
  "row": 267,
  "homepage": "https://hillstate.co.kr/s/gd",
- "updated": "2026-12-24 01:37",
- "commons_checked": "힐스테이트 고덕엘리스트 (평택 고덕 A31·A34·A35블록) 2,122세대 · 12/22~24 접수",
+ "updated": "2026-12-24 10:26",
  "auto_site": {
   "date": "2026-12-24",
   "url": "https://hillstate.co.kr/s/gd",
-  "tries": 1,
+  "tries": 2,
   "v": 2,
-  "result": "10장 (overview 3, siteplan 2, dongho 1, community 1, interior 1, location 2)"
- }
+  "result": "9장 (overview 1, siteplan 2, dongho 1, plan 1, community 1, location 3)"
+ },
+ "commons_checked": "힐스테이트 고덕엘리스트 (평택 고덕 A31·A34·A35블록) 2,122세대 · 12/22~24 접수"
 }
