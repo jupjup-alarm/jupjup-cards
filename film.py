@@ -83,8 +83,32 @@ def pad(fs, d):
     return y * np.clip(e, 0, 1)
 
 
-def score(total, moods, hits):
-    """moods: [(시작, 끝, low|tense|warm)], hits: '쿵' 시각."""
+AMB = {"raindrops": "rain", "asian-man": "street", "asian-guy": "street", "hallway": "hum"}   # 컷에 맞는 현장음
+
+
+def ambience(kind, d, seed):
+    n = int(SR * (d + .5))
+    F = np.fft.rfft(np.random.default_rng(seed).normal(size=n))
+    f = np.fft.rfftfreq(n, 1 / SR)
+    if kind == "rain":
+        F *= np.exp(-((np.log(np.maximum(f, 1)) - np.log(3200)) ** 2) / 1.6)
+    elif kind == "street":
+        F *= 1 / (1 + (f / 180) ** 1.6)
+    else:                                                   # hum: 복도 형광등
+        F *= 1 / (1 + (f / 90) ** 2)
+    y = np.fft.irfft(F, n)
+    y /= np.abs(y).max()
+    if kind == "hum":
+        t = np.arange(n) / SR
+        y = .5 * y + .25 * np.sin(2 * np.pi * 120 * t) + .08 * np.sin(2 * np.pi * 240 * t)
+    k = int(SR * .25)
+    y[:k] *= np.linspace(0, 1, k)
+    y[-k:] *= np.linspace(1, 0, k)
+    return y
+
+
+def score(total, moods, hits, amb=()):
+    """moods: [(시작, 끝, low|tense|warm)], hits: '쿵' 시각, amb: [(종류, 시작, 길이)] 현장음."""
     out = np.zeros(int(SR * (total + 4)))
 
     def put(y, at, g):
@@ -114,9 +138,13 @@ def score(total, moods, hits):
                         put(np.sin(2 * np.pi * (58 - 60 * tt) * tt) * np.exp(-tt * 17), t + i * 1.4 + q, g)
             t += bar
             k += 1
-    for h in hits:                                          # 낮은 울림
-        tt = np.arange(int(SR * 2.6)) / SR
-        put(np.sin(2 * np.pi * (46 - 5 * tt) * tt) * np.exp(-tt * 1.7), h, .85)
+    for i, (kind, a, d) in enumerate(amb):
+        put(ambience(kind, d, i), a, {"rain": .2, "street": .16, "hum": .13}[kind])
+    tt = np.arange(int(SR * 2.6)) / SR
+    boom = np.sin(2 * np.pi * (46 - 5 * tt) * tt) * np.exp(-tt * 1.7)
+    put(boom, 0, .55)                                       # 첫 순간
+    for h in hits:                                          # 공개 순간: 차오르다 쿵
+        put(boom, h, .95)
         r = np.random.default_rng(1).normal(size=int(SR * 1.2))
         r = np.convolve(r, np.ones(60) / 60, "same") * np.linspace(0, 1, len(r)) ** 3
         put(r, max(0, h - 1.2), .5)
@@ -156,6 +184,10 @@ def subs(spec, tl, total):
             rv = sc.get("reveal")
             if rv and rv.replace(" ", "")[:3] in "".join(ws).replace(" ", ""):
                 at = next(t for w, t in ph if w.startswith(rv.split()[0]))
+                if sc.get("soft"):                          # 답을 보여 주는 순간: 화면은 그대로 두고 글자만 크게
+                    add(at, min(p1 + .6, a + d), "Reveal", r"{\fad(200,300)\bord3\shad4}" + rv, 3)
+                    add(max(a, p0), p1 - .04, "Sub", r"{\fad(140,110)}" + " ".join(w for w, _ in ph))
+                    continue
                 hits.append(at)
                 blacks.append((at - .05, min(p1, at + 1.9)))
                 add(at, min(p1, at + 1.9), "Reveal", r"{\fad(60,350)\t(0,1900,\fscx106\fscy106)}" + rv, 3)
@@ -198,7 +230,13 @@ def main(path):
                 moods[-1] = (moods[-1][0], a + d, m)
             else:
                 moods.append((a, a + d, m))
-    y = score(total, moods, hits)
+    amb, t = [], 0.0
+    for sh, d, _ in jobs:
+        k = next((v for q, v in AMB.items() if q in str(sh.get("clip"))), None)
+        if k and not any(b0 < t + d and t < b1 for b0, b1 in blacks):
+            amb.append((k, t, d))
+        t += d
+    y = score(total, moods, hits, amb)
     import wave
     with wave.open(str(tmp / "m.wav"), "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y * 32000).astype("<i2").tobytes())

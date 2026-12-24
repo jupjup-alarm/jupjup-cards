@@ -481,8 +481,6 @@ def story_html(sc, th, start, end, first_shot=None):
                 SHOT_USE[sh.get("img")] = SHOT_USE.get(sh.get("img"), 0) + 1
             prev = sh.get("img")
             org, z0, dz = STORY_CUTS[(k + sc.get("_i", 0)) % len(STORY_CUTS)]
-            if str(sh.get("img")).startswith("photos/illust/"):   # 자체 그림(둘째 축)은 캐릭터가 잘리지 않게 살짝만 움직임
-                org, z0, dz = "50% 78%", 1.0, 0.025
             if sh.get("fit") == "contain":   # 평면도는 잘리지 않게 전체가 보이도록
                 org, z0, dz = "50% 80%", 1.0, 0.02
             cred = sh.get("credit") or ("© NAVER Corp." if str(sh.get("img")).startswith("maps/") else "")
