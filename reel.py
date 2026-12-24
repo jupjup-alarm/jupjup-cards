@@ -385,6 +385,8 @@ def glued(prev, nxt):
     '월'·'연'·'약'·'최고' 같은 말 + 금액·숫자 ("월 56만원", "약 40퍼센트"), 숫자 + 단위 ("27 채", "아홉 세대")."""
     if re.search(r"\d월$", prev) and re.match(r"\d+일", nxt):   # 날짜 '11월 16일'
         return True
+    if prev in ("안", "못", "꼭", "더") and nxt:   # '안 / 돌아왔습니다'처럼 끊지 않음 (2026-12-24)
+        return True
     if GLUE_PREFIX.match(prev) and re.match(r"[\d한두세네다섯여섯일곱여덟아홉열스무]", nxt):
         return True
     return bool(GLUE_UNIT.match(nxt) and GLUE_NUM.search(prev))

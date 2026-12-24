@@ -30,11 +30,13 @@
    "shots": [
     {
      "img": "photos/film/three-days/4-court-x4.jpg",
-     "move": "in"
+     "move": "out"
     },
     {
-     "img": "photos/film/three-days/7-bench.jpg",
-     "move": "in"
+     "clip": "coverr-scary-hallway-7141",
+     "ss": 8,
+     "x": 0.5,
+     "z": 1.08
     }
    ],
    "mood": "tense"
@@ -62,8 +64,8 @@
    "say": "3월 20일, 법원이 허락합니다. 4월 5일, 세입자가 짐을 뺍니다. 여기까진, 완벽해 보이죠.",
    "shots": [
     {
-     "img": "photos/film/three-days/7-bench.jpg",
-     "move": "in"
+     "img": "photos/film/three-days/4-court-x4.jpg",
+     "move": "left"
     },
     {
      "img": "photos/film/three-days/5-truck-x4.jpg",
@@ -102,7 +104,8 @@
     {
      "clip": "coverr-scary-hallway-7141",
      "ss": 2,
-     "x": 0.5
+     "x": 0.5,
+     "z": 1.08
     },
     {
      "img": "photos/film/three-days/7-bench.jpg",
@@ -120,7 +123,7 @@
    "say": "확인하는 법은 간단합니다. 등기부등본 을구에 임차권이라는 글자가 보이면, 그때 나가세요.",
    "shots": [
     {
-     "img": "photos/film/three-days/3-contract-x4.jpg",
+     "img": "photos/film/three-days/9-laptop.jpg",
      "move": "in",
      "w": 1.8
     },

@@ -219,7 +219,8 @@ def subs(spec, tl, total):
                 at = next(t for w, t in ph if w.startswith(rv.split()[0]))
                 if sc.get("soft"):                          # 답을 보여 주는 순간: 화면은 그대로 두고 글자만 크게
                     add(at, min(p1 + .6, a + d), "Reveal", r"{\fad(200,300)\bord3\shad4}" + rv, 3)
-                    add(max(a, p0), p1 - .04, "Sub", r"{\fad(140,110)}" + " ".join(w for w, _ in ph))
+                    k = reel.line_break(ws, 16)
+                    add(max(a, p0), p1 - .04, "Sub", r"{\fad(140,110)}" + (" ".join(ws) if k is None else " ".join(ws[:k]) + "\\N" + " ".join(ws[k:])))
                     continue
                 hits.append(at)
                 hold = min(a + d, max(at + 1.5, min(p1, at + 1.9)))
