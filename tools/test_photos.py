@@ -69,4 +69,8 @@ with tempfile.TemporaryDirectory() as td:
     assert c.pic_counts(idx) == {"pics": 1, "unchecked": 1, "pending": 2}, c.pic_counts(idx)
     wait[0].update(ok=True, checked="2026-12-24", cat="birdseye")             # 검수에서 맞다고 하면 바로 씀
     assert c.pic_counts(idx) == {"pics": 2, "unchecked": 1, "pending": 1}
+import site_assets as sa   # robots.txt 읽기 (2026-12-24 xi.co.kr: BOM + 'Disallow: /' + 단지 폴더만 허용)
+rb = lambda t, *u: [sa.Robots(t).can_fetch("*", "https://x.kr" + p) for p in u]
+assert rb("\ufeffUser-agent: *\r\nDisallow: /\r\nAllow: \r\nAllow: /YIS/\r\n", "/", "/apt", "/YIS/view?c=1") == [False, False, True]
+assert rb("", "/a") == rb("User-agent: *\nDisallow:\n", "/a") == [True] and rb("User-agent: Yeti\nDisallow: /\n", "/a") == [True]
 print("test_photos OK")
