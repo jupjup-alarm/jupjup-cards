@@ -241,7 +241,8 @@ def build_weeks(E, notices, write, common, today, d):
         h = tpl.render(k=k, y=y, label=label, ongoing=ongoing, start=start, ann=ann, res=res, ra=ra, nxt=nxt[:8], lead=lead, prev_=prev_, next_=next_,
                        **common, page_url=url, title=title, desc=desc, og="/og-default.jpg",
                        crumb=[("홈", "/"), ("주간 정리", "/week/"), (label, "")], nav="schedule")
-        write(url, h, title, desc, "list", max(n["modified"] for n in start + ann + res))
+        write(url, h, title, desc, "list", max(n["modified"] for n in start + ann + res),
+              index=k >= wk((today - dt.timedelta(days=7)).isoformat()))   # 지난주보다 오래된 주간 정리는 검색 제외 (2026-12-24 — 문장 절반 이상이 주마다 같음, 애드센스 심사 준비). 페이지는 그대로 열림
         out.append({"k": k, "url": url, "label": label, "y": y, "n": len(start), "ann": len(ann), "res": len(res), "ongoing": ongoing, "lead": lead[0]})
     out.reverse()
     title = "주간 청약 정리 | 주마다 접수·당첨자 발표·경쟁률 모음 · 줍줍알람"

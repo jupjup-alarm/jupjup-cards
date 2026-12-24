@@ -52,8 +52,6 @@ COUPANG = {
                     "opts": {"id": 1044447, "template": "carousel", "trackingCode": "AF3230467", "subId": "jupjupalarm", "width": "100%", "height": "300", "tsource": ""}},
     # 공고 상세 모바일 (사용자 결정 2026-10-29: 시안 B 신청 자격 아래 띠 + 시안 C FAQ 뒤 큰 배너.
     # 2026-11-03 사용자 결정: 요약 카드 바로 아래(한마디 위)에 띠 배너 하나 더 — apt_top_mo. 애드센스는 그 위 3초 판단 카드 아래로 올림)
-    "apt_top_mo": {"mq": "(max-width:1023px)", "height": 120,
-                   "opts": {"id": 1044447, "template": "carousel", "trackingCode": "AF3230467", "subId": "jupjupalarm", "width": "100%", "height": "120", "tsource": ""}},
     # 2026-11-20 사용자 요청: 공고 상세 '일정·30초 체크' 메뉴 바로 위 띠 배너 (모바일)
     "apt_nav_mo": {"mq": "(max-width:1023px)", "height": 120,
                    "opts": {"id": 1044447, "template": "carousel", "trackingCode": "AF3230467", "subId": "jupjupalarm", "width": "100%", "height": "120", "tsource": ""}},
@@ -65,10 +63,10 @@ COUPANG = {
                    "opts": {"id": 1044447, "template": "carousel", "trackingCode": "AF3230467", "subId": "jupjupalarm", "width": "100%", "height": "300", "tsource": ""}},
 }
 # 2026-11-22 사용자 결정: ① 쿠팡 배너 자리마다 subId를 따로(쿠팡 리포트에서 자리별 성과 구분, 영문·숫자만)
-# ② 2026-12-24 사용자 결정 "아정당 배너를 모두 쿠팡배너로": 공고 상세 모바일 위쪽 2곳(apt_nav_mo·apt_top_mo)과 30초 체크 아래(apt_mo)도 쿠팡 띠. 아정당 배너는 전부 없앰
+# ② 2026-12-24 사용자 결정 "아정당 배너를 모두 쿠팡배너로": 공고 상세 모바일 위쪽(apt_nav_mo)과 30초 체크 아래(apt_mo)도 쿠팡 띠. 요약 카드 아래 띠(apt_top_mo)는 바로 위 배너와 220px 거리라 뺌. 아정당 배너는 전부 없앰
 # ③ 공고 중간(apt_mo)은 다이나믹 배너 대신 '입주 준비물' 상품 카드(macros.goods_card — subId jupjupHome, 투키즈노트 서버 /jj/goods.json)
 # subId(쿠팡 채널 아이디) 규칙: 영문 대소문자·숫자만 8~20자, 쿠팡 파트너스에서 먼저 만든 채널만 (2026-11-22 사용자 확인)
-CP_SUBID = {"pc": "jupjupPc", "home": "jupjupPc", "cp_square": "jupjupPc", "home_mo": "jjhomemo", "home_end_mo": "jjhomeend", "apt_end_mo": "jjaptend", "apt_mo": "jjaptend", "apt_nav_mo": "jjaptend", "apt_top_mo": "jjaptend"}
+CP_SUBID = {"pc": "jupjupPc", "home": "jupjupPc", "cp_square": "jupjupPc", "home_mo": "jjhomemo", "home_end_mo": "jjhomeend", "apt_end_mo": "jjaptend", "apt_mo": "jjaptend", "apt_nav_mo": "jjaptend"}
 # 쿠팡 채널은 계정당 최대 10개라 쿠팡 파트너스에 이미 만든 것만 씀 (2026-11-22): PC·홈 PC·/cp/ = jupjupPc, 입주 준비물 카드 = jupjupHome(투키즈노트 서버 /jj/goods.json)
 assert all(re.fullmatch(r"[A-Za-z0-9]{8,20}", v) for v in CP_SUBID.values())
 for _k, _v in COUPANG.items():
@@ -78,11 +76,13 @@ GOODS_API = "https://autodm.jupjupalarm.com/jj/goods.json"
 #   cp:<PC 자리>:<모바일 자리> = 쿠팡 다이나믹 배너(COUPANG 자리 이름, 비우면 그 폭엔 없음) · adsense = 애드센스 336×280 고정 (승인 뒤 바꿀 때 ADSENSE slots에 같은 이름으로 광고 단위 ID 추가)
 NP_ADS = {"home_top": "cp:home:home_mo", "home_end": "cp::home_end_mo",
           "guide_mid": "cp:home:home_mo", "guide_mid2": "cp:home:home_mo", "guide_mid3": "cp:home:home_mo", "guide_end": "cp:home:home_end_mo",
-          # 공고 상세: 모바일은 쿠팡 띠(apt_nav_mo·apt_top_mo·apt_mo)와 입주 준비물 카드, PC는 아래 쿠팡 가로 배너. apt_top(애드센스 자리)은 승인 뒤 "adsense"로
+          # 공고 상세: 모바일은 쿠팡 띠(apt_nav_mo·apt_mo)와 입주 준비물 카드, PC는 아래 쿠팡 가로 배너. apt_top(애드센스 자리)은 승인 뒤 "adsense"로
           "apt_check": "cp:home:", "apt_mid": "cp:home:", "apt_end": "cp:home:apt_end_mo"}
 # 2026-12-11 사용자 요청(애드센스 '가치가 별로 없는 콘텐츠' 재심사 대응): 심사 기간에는 제휴 광고(쿠팡 배너·입주 준비물 카드)와
 # 핫딜방 링크를 모든 페이지에서 끈다. 승인 뒤 False로 되돌리고 NP_ADS 자리 이름을 "adsense"로 바꾼다. /cp/(noindex 쿠팡 전용 페이지)는 그대로.
-AFFILIATE_OFF = True
+# 2026-12-24 사용자 결정: 심사를 아직 안 넣었으므로 쿠팡 배너를 다시 켬 (1월 SH 접수 시기). 애드센스를 신청하기 직전에 True로 바꾸고 다시 빌드할 것.
+AFFILIATE_OFF = False
+HOTDEAL_OFF = True   # 핫딜방 링크·하단 탭·말풍선 (2026-12-11에 끔 — 쿠팡만 켜기로 해서 따로 나눔, 2026-12-24)
 # 애드센스 (승인 전이라 비어 있음 — client에 ca-pub-…, slots에 광고 단위 ID를 넣으면 그 자리에 나옴)
 ADSENSE = {"client": "ca-pub-1196853150959268", "slots": {"apt_top": "5439503161", "guide_mid": "5439503161"}}  # 2026-11-03 사이트 연결 + 광고 단위 '사각형_반응형' (공고 3초 판단 카드 아래 — 11/3 한마디 아래에서 올림 · 가이드 본문 중간)
 # 구글 애널리틱스 4 — 측정 ID(G-XXXXXXXXXX)를 넣으면 모든 페이지에 붙음 (사용자 요청 2026-10-29). 비우면 아무것도 안 붙음
@@ -1642,7 +1642,7 @@ def env():
         return out if len(out) >= 2 else []
     def days_to(iso):
         return (dt.date.fromisoformat(iso) - TODAY).days if iso else None
-    e.globals.update(editor=EDITOR, alarm_levels=ALARM_LEVELS, AUTHOR_LD=AUTHOR_LD, AFFILIATE_OFF=AFFILIATE_OFF, NP_ADS=NP_ADS, steps4=steps4, days_to=days_to, HAS_GUIDES=bool(GUIDES.load()), RENTAL_EXPLAIN=RENTAL_EXPLAIN, BASE=BASE, IG=IG, THREADS=THREADS, KAKAO=KAKAO, BLOG=BLOG, YOUTUBE=YOUTUBE, COUPANG=COUPANG, COUPANG_NOTE=COUPANG_NOTE, GOODS_API=GOODS_API, ADSENSE=ADSENSE, GA=GA, STATUS=STATUS, KINDS=KINDS, crumb_ld=crumb_ld, items_ld=items_ld, GUIDE_TOOLS=TOOLS_PAGES.guide_tools(),
+    e.globals.update(editor=EDITOR, alarm_levels=ALARM_LEVELS, AUTHOR_LD=AUTHOR_LD, AFFILIATE_OFF=AFFILIATE_OFF, HOTDEAL_OFF=HOTDEAL_OFF, NP_ADS=NP_ADS, steps4=steps4, days_to=days_to, HAS_GUIDES=bool(GUIDES.load()), RENTAL_EXPLAIN=RENTAL_EXPLAIN, BASE=BASE, IG=IG, THREADS=THREADS, KAKAO=KAKAO, BLOG=BLOG, YOUTUBE=YOUTUBE, COUPANG=COUPANG, COUPANG_NOTE=COUPANG_NOTE, GOODS_API=GOODS_API, ADSENSE=ADSENSE, GA=GA, STATUS=STATUS, KINDS=KINDS, crumb_ld=crumb_ld, items_ld=items_ld, GUIDE_TOOLS=TOOLS_PAGES.guide_tools(),
                      logo=Markup((SITE / "static/favicon.svg").read_text().replace('<svg xmlns="http://www.w3.org/2000/svg" ', '<svg class="mark" aria-hidden="true" focusable="false" ')))
     return e
 
@@ -1792,6 +1792,7 @@ def write(url, html_text, title, desc, kind, lastmod=None, index=True):
     #   얇은 페이지로 보고 검색 제외(noindex·사이트맵 제외). 페이지는 그대로 열림. 글이 늘면 다음 빌드에서 자동으로 다시 색인.
     if index and THIN_HUB.match(url) and url != "/schedule/this-week/" and main_text_len(html_text) < 1500:
         index = False
+    if not index and 'content="noindex"' not in html_text:
         if 'name="robots"' in html_text:
             html_text = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex">', html_text, count=1)
         else:
