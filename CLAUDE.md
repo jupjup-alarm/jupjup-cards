@@ -124,6 +124,13 @@ main에 푸시가 거절되면 `cards` 브랜치에 푸시하고 `CARDS_BRANCH=c
 - 내레이션: 원고에 `"voice": "voices/<id>/"` (시트 '오늘의 발행 플랜' AA열 값)을 넣으면 `voices/<id>/01.mp3`… 를 장면 순서대로 붙이고, 장면 길이를 음성에 맞춰 늘리고, 종이 캐릭터 입을 음성 크기에 맞춰 움직인다. 음성은 시트 스크립트가 Z열 대본(장면마다 `---`로 구분)으로 구글 TTS를 돌려 올린다. 렌더링 전 `git pull --rebase origin main`.
 - 올리기: `git add reels && git commit -m "reels: <slug>" && git push origin HEAD:main` (`reel.html`은 올리지 않음). S열에 `manifest.json`의 video, cover 주소를 줄바꿈으로 → 시트 스크립트가 릴스로 게시.
 
+## 숏츠(릴스) 둘째 축 — `film.py` (2026-12-24 사용자 결정)
+- '집 때문에 손해 보는 이야기'. **첫째 축(reel.py)과 같은 틀 금지** — 카드·비교 막대·노란 제목·검은 자막 상자·캐릭터·단지 그림을 쓰지 않는다. 실제 촬영 영상과 사람, 실제 사건의 이야기로. 대본 규칙은 jupjup-runner `prompts/2_plan.md` '🎬 릴스 둘째 축'.
+- `python3 film.py reels/specs/<slug>.json` (`--draft`면 빠르게) → `reels/<slug>/<slug>.mp4`·`_thumb.jpg`·`manifest.json`. 컷은 `_film/`에 저장해 두고 안 바뀐 것은 다시 만들지 않는다.
+- 장면 옵션: `title`(큰 자막) · `date`(왼쪽 위 날짜) · `reveal`(그 말에 검은 화면 + 글자 + 쿵, 한 편에 한 번) · `note`(기억할 한 줄) · `mood` low|tense|warm|none · `breaks`(자막 줄바꿈 직접).
+- 컷: `clip`은 coverr.co 무료 영상 id (상업 이용 가능, 유료 표시·AI 표시 영상은 쓰지 않음). **원본 파일은 저장소에 올리지 않는다** (~/.cache/coverr). 주인공은 검은 목폴라의 같은 배우 영상(`coverr-asian-man-…`)으로 통일. `img`는 시트 AB열 검색어로 받은 실사풍 장면(`photos/film/<편>/`) — 얼굴이 안 보이는 뒷모습·손·공간으로, 옷차림을 배우와 맞춘다.
+- 사람이 나오므로 '재연' 표시는 늘 띄운다. 음악·현장음은 코드로 만든 것(외부 음원 없음). 고치면 `python3 tools/test_film.py`.
+
 ## 사이트 (jupjupalarm.com) — `site/`
 - `python3 site/build.py` → `site/public/` (Cloudflare Pages 배포). 데이터·규칙은 `site/README.md`.
 - 카드·릴스 작업 때 `site/`는 건드리지 않는다 (⑦ SEO 발행 담당 영역).

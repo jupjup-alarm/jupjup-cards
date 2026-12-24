@@ -2,7 +2,7 @@
 name: test-photos
 on:
   push:
-    paths: ["tools/collect.py", "tools/site_assets.py", "tools/site_photos.py", "tools/lh_files.py", "tools/test_photos.py", "tools/rentcmp.py", "tools/reel_from_plan.py", "tools/test_reel_cards.py", "reel.py", ".github/workflows/test-photos.yml"]
+    paths: ["tools/collect.py", "tools/site_assets.py", "tools/site_photos.py", "tools/lh_files.py", "tools/test_photos.py", "tools/rentcmp.py", "tools/reel_from_plan.py", "tools/test_reel_cards.py", "reel.py", "film.py", "tools/test_film.py", ".github/workflows/test-photos.yml"]
   workflow_dispatch:
 jobs:
   test:
@@ -18,5 +18,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
-      - run: pip install -q requests pillow beautifulsoup4
-      - run: python3 -m py_compile tools/site_assets.py && python3 tools/test_photos.py && python3 tools/test_reel_cards.py
+      - run: pip install -q requests pillow beautifulsoup4 numpy
+      - run: python3 -m py_compile tools/site_assets.py && python3 tools/test_photos.py && python3 tools/test_reel_cards.py && python3 tools/test_film.py
