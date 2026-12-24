@@ -4,13 +4,18 @@
   {
    "cat": "overview",
    "kind": "overview",
-   "label": "overview",
+   "label": "단지 조감도 (낮)",
    "file": "photos/site/2026910327/overview-auto-1.jpg",
    "src": "https://www.xn--hj2b8hr9b52bo7rgihfns6hhx0a.com/assets/images/sub/overview.jpg",
    "w": 1200,
    "h": 1112,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "overview",
@@ -21,7 +26,12 @@
    "w": 1200,
    "h": 2118,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "overview",
@@ -32,18 +42,28 @@
    "w": 1200,
    "h": 1652,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "location",
    "kind": "location",
-   "label": "location",
+   "label": "위치도",
    "file": "photos/site/2026910327/location-auto-1.jpg",
    "src": "https://www.xn--hj2b8hr9b52bo7rgihfns6hhx0a.com/assets/images/main/location-map.jpg",
    "w": 1096,
    "h": 749,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "location",
@@ -54,7 +74,12 @@
    "w": 1272,
    "h": 716,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "location",
@@ -65,7 +90,12 @@
    "w": 692,
    "h": 466,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "community",
@@ -76,7 +106,12 @@
    "w": 1200,
    "h": 1588,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -87,7 +122,12 @@
    "w": 207,
    "h": 2400,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -98,7 +138,12 @@
    "w": 1200,
    "h": 1232,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -109,51 +154,76 @@
    "w": 1200,
    "h": 2199,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "dongho",
    "kind": "dongho",
-   "label": "dongho",
+   "label": "동호배치도",
    "file": "photos/site/2026910327/dongho-auto-1.jpg",
    "src": "https://www.xn--hj2b8hr9b52bo7rgihfns6hhx0a.com/assets/images/sub/architecture.jpg",
    "w": 1200,
    "h": 1576,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "plan",
-   "label": "plan",
+   "label": "84A 평면도",
    "file": "photos/site/2026910327/plan-auto-1.jpg",
    "src": "https://www.xn--hj2b8hr9b52bo7rgihfns6hhx0a.com/assets/images/sub/unit_84a.jpg",
    "w": 1200,
    "h": 1178,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "plan",
-   "label": "plan",
+   "label": "84B 평면도",
    "file": "photos/site/2026910327/plan-auto-2.jpg",
    "src": "https://www.xn--hj2b8hr9b52bo7rgihfns6hhx0a.com/assets/images/sub/unit_84b.jpg",
    "w": 1200,
    "h": 1312,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "plan",
-   "label": "plan",
+   "label": "84C 평면도",
    "file": "photos/site/2026910327/plan-auto-3.jpg",
    "src": "https://www.xn--hj2b8hr9b52bo7rgihfns6hhx0a.com/assets/images/sub/unit_84c.jpg",
    "w": 1200,
    "h": 1261,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   }
  ],
  "links": [],

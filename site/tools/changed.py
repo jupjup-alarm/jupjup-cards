@@ -45,9 +45,10 @@ def fp(d):
 
 
 def row_keys(r):
-    """청약조사 '출처 URL'에 적힌 공고 key (청약홈 houseManageNo · LH panId)."""
+    """청약조사 '출처 URL'에 적힌 공고 key (청약홈 houseManageNo · LH panId · SH 공고 seq)."""
     u = str(r.get("출처 URL") or "")
-    return set(re.findall(r"houseManageNo=(\d+)", u)) | {f"lh{x}" for x in re.findall(r"panId=(\d+)", u)}
+    return set(re.findall(r"houseManageNo=(\d+)", u)) | {f"lh{x}" for x in re.findall(r"panId=(\d+)", u)} \
+        | {f"sh{x}" for x in re.findall(r"i-sh\.co\.kr/\S*?[?&]seq=(\d+)", u)}
 
 
 def sources():
@@ -85,6 +86,10 @@ def sources():
         if not n:
             continue
         own = row_keys(r)
+        # SH 공고는 청약홈·LH·마이홈 자료에 없어 새 공고로 안 떴음 (2026-12-24, 2,891세대 빠짐) → 청약조사 행을 원자료로
+        for k in own:
+            if k.startswith("sh") and k not in apts and "결과" not in str(r.get("분류")) and TODAY <= str(r.get("접수 마감") or "") < "2100":
+                src.setdefault(k, {})["SH공고"] = r
         # 출처 주소에 공고 번호가 있으면 그 공고에만 붙임 — 이름만 보면 '아르뮤제자이 무순위' 행이 첫 분양 페이지에도 붙어 '바뀐 공고'로 떴음 (2026-12-24)
         hit = {k for k in own if k in apts} if own & (set(src) | set(apts)) else \
             names.get(n) or {k for nn, ks in names.items() for k in ks if len(n) >= 4 and (n in nn or nn in n)}
@@ -125,7 +130,8 @@ def scan():
             if k in seen and {a: b.get("h") for a, b in seen[k].items()} == {a: b["h"] for a, b in cur.items()}:
                 continue            # 다른 공고 페이지가 이미 담은 공고(정정·중복)로 처리함 표시한 것 — 원자료가 안 바뀌면 다시 안 띄움
             title = (parts.get("청약홈API") or parts.get("LH공고") or (parts.get("마이홈공고") or [{}])[0]).get("주택명") \
-                or (parts.get("LH공고") or {}).get("공고명") or (parts.get("마이홈공고") or [{}])[0].get("공고명", "")
+                or (parts.get("LH공고") or {}).get("공고명") or (parts.get("마이홈공고") or [{}])[0].get("공고명", "") \
+                or (parts.get("SH공고") or {}).get("단지명", "")
             new.append({"key": k, "title": title, "from": sorted(parts)})
             continue
         old = seen.get(k, {})

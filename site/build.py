@@ -519,6 +519,9 @@ def build_notice(e, row, regions, problems):
     if n["is_rental"]:
         rms = e.get("rent_models") or []
         n["rent_models"] = rms
+        if any((m.get("monthly") or 0) > 10_000_000 for m in rms):     # 천원·원 단위를 헷갈린 표 (2026-12-24 SH 행복주택 월세 1,000배)
+            problems.append((key, "보류 — 월세가 1,000만원을 넘는 줄이 있음 (천원·원 단위 확인)"))
+            return None
         if rms and not e.get("areas"):
             areas = {}
             for m in rms:
@@ -954,7 +957,9 @@ def make_decide_rental(n, src):
         head = "월세 공고문 확인"
     m = re.search(r"주변 시세의 약 (\d+(?:\.\d+)?)% 수준", v)
     pm = re.search(r"(\d+(?:\.\d+)?)%", n.get("rent_level") or "")
-    if m:
+    if n.get("jeonse"):         # 장기전세·미리내집 — 월세가 없음 (2026-12-24)
+        cards.append({"k": "월세", "sig": "g", "head": "월세 없음", "sub": "전세금만 내요"})
+    elif m:
         pct = float(m.group(1))
         cards.append({"k": "월세", "sig": "g" if pct <= 60 else ("y" if pct <= 85 else "r"), "head": head, "sub": f"주변 시세의 약 {m.group(1)}% (추정)"})
     elif re.search(r"저렴\(추정\)$", v):
@@ -976,10 +981,12 @@ def make_decide_rental(n, src):
     if dep:
         lo, hi = min(dep), max(dep)
         sig = "r" if hi >= 100_000_000 else ("y" if hi >= 30_000_000 else "g")
-        cards.append({"k": "보증금", "sig": sig, "head": f"보증금 {won(lo)}" if lo == hi else f"보증금 {won(lo)[:-1]}~{won(hi)}",
+        cards.append({"k": "보증금", "sig": sig, "head": ("전세금 " if n.get("jeonse") else "보증금 ") + (won(lo) if lo == hi else f"{won(lo)[:-1]}~{won(hi)}"),
                       "sub": src.get("dep_sub") or "블록·타입·계층별로 달라요"})
     rule.append("보증금: 보증금이 1억원 이상이면 주의, 3천만원 이상이면 보통, 그보다 적으면 좋음")
     conv = src.get("conv")
+    if n.get("jeonse") or len(ms) > 26:      # 단지가 수십 곳인 SH 통합 공고 — 고르는 버튼이 수십 개가 되니 표로만
+        ms = []
     opts = [[m["type"], m["deposit"], m.get("monthly") or 0] for m in ms]
     # 같은 타입이 계층별로 여러 줄이면(과천 16A 대학생·청년…) 버튼에 계층을 짧게 붙인다 — 같은 금액 줄은 하나로 (2026-11-04)
     types = [o[0] for o in opts]
@@ -2184,7 +2191,7 @@ def main():
         elif n["is_pre"]:
             title = kw_title(n, seo, None, ("분양 일정", "예상 분양가"))
         elif n["is_rental"]:
-            title = kw_title(n, seo, None, ("보증금", "월세", "자격"))
+            title = kw_title(n, seo, None, ("전세금", "자격") if n.get("jeonse") else ("보증금", "월세", "자격"))
         elif st == "announced" or (st == "waiting" and n["comp"]):
             title = kw_title(n, seo, "경쟁률", ("당첨자 발표",))
         else:

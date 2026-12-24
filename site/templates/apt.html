@@ -24,7 +24,7 @@
         {% if n.comp and n.comp.short and n.status in ('waiting', 'announced') %}
         <div><dt>경쟁률</dt><dd>{{ n.comp.short.split(' · ')[-1] }}<small>{{ n.comp.short.split(' · ')[0] }}</small></dd></div>
         {% elif n.is_rental %}
-        <div><dt>월세</dt><dd>{% if n.houses and n.rent_range and n.rent_range.monthly %}{{ n.rent_range.monthly[0]|money }}~<small>최고 {{ n.rent_range.monthly[1]|money }}</small>{% elif n.rent_summary.monthly %}{{ n.rent_summary.monthly|money }}<small>{{ n.rent_summary.basis }}</small>{% else %}공고문 참조<small>타입별로 달라요</small>{% endif %}</dd></div>
+        <div><dt>월세</dt><dd>{% if n.houses and n.rent_range and n.rent_range.monthly %}{{ n.rent_range.monthly[0]|money }}~<small>최고 {{ n.rent_range.monthly[1]|money }}</small>{% elif n.rent_summary.monthly %}{{ n.rent_summary.monthly|money }}<small>{{ n.rent_summary.basis }}</small>{% elif n.jeonse %}없음<small>전세금만 내요</small>{% else %}공고문 참조<small>타입별로 달라요</small>{% endif %}</dd></div>
         {% else %}
         <div><dt>청약통장</dt><dd>{{ n.account[0] }}<small>{{ n.account[1] }}</small></dd></div>
         {% endif %}
@@ -78,7 +78,7 @@
       {% if n.comp and n.comp.short and n.status in ('waiting', 'announced') %}
       {% set cr = n.comp.short.split(' · ')[-1] %}<div class="cmp"><dt>{{ '평균 경쟁률' if cr.startswith('평균 ') else '경쟁률' }}</dt>{% set cv = cr[3:] if cr.startswith('평균 ') else cr %}<dd{% if cv|length > 7 %} class="sm"{% endif %}>{{ cv|replace('대 1', '대 1') }}</dd></div>
       {% elif n.is_rental %}
-      <div><dt>월세</dt><dd>{% if n.houses and n.rent_range and n.rent_range.monthly %}{{ n.rent_range.monthly[0]|money }}</dd><dd class="s">부터{% elif n.rent_summary.monthly %}{{ n.rent_summary.monthly|money }}{% else %}공고문{% endif %}</dd></div>
+      <div><dt>월세</dt><dd>{% if n.houses and n.rent_range and n.rent_range.monthly %}{{ n.rent_range.monthly[0]|money }}</dd><dd class="s">부터{% elif n.rent_summary.monthly %}{{ n.rent_summary.monthly|money }}{% elif n.jeonse %}없음{% else %}공고문{% endif %}</dd></div>
       {% else %}
       <div><dt>청약통장</dt><dd>{{ n.account[0] }}</dd><dd class="s">{{ n.account[1] }}</dd></div>
       {% endif %}
@@ -474,13 +474,14 @@
     <div class="tbl">
       <table class="num fit">
         <caption>{{ n.rent_caption or '보증금·월세는 공고문 기준. ‘공고문 참조’는 타입·계층별로 금액이 달라 공고문 표를 확인하세요.' }}</caption>
-        <thead><tr><th scope="col" style="text-align:left">타입</th><th scope="col">대상</th><th scope="col">공급</th><th scope="col">보증금 · 월세</th></tr></thead>
+        <thead><tr><th scope="col" style="text-align:left">타입</th><th scope="col">대상</th><th scope="col">공급</th><th scope="col">{{ '전세금' if n.jeonse else '보증금 · 월세' }}</th></tr></thead>
         <tbody>
-        {% for m in n.rent_models %}<tr><th scope="row">{{ m.type }}</th><td style="white-space:normal;text-align:left;min-width:5em">{{ m.target or '—' }}</td><td>{% if m.units %}{{ m.units }}세대{% elif n.units %}<small>합계 {{ n.units }}{{ n.unit_word or '세대' }}</small>{% else %}<small>예비 모집</small>{% endif %}</td><td class="max">{% if m.deposit %}{{ m.deposit|money }}<small>월 {{ m.monthly|money }}</small>{% else %}공고문 참조{% endif %}</td></tr>
+        {% for m in n.rent_models %}<tr{% if n.rent_models|length > 26 and loop.index > 12 %} class="fx"{% endif %}><th scope="row">{{ m.type }}</th><td style="white-space:normal;text-align:left;min-width:5em">{{ m.target or '—' }}</td><td>{% if m.units %}{{ m.units }}세대{% elif n.units %}<small>합계 {{ n.units }}{{ n.unit_word or '세대' }}</small>{% else %}<small>예비 모집</small>{% endif %}</td><td class="max">{% if m.deposit %}{{ m.deposit|money }}{% if m.monthly %}<small>월 {{ m.monthly|money }}</small>{% endif %}{% else %}공고문 참조{% endif %}</td></tr>
         {% endfor %}
         </tbody>
       </table>
     </div>
+    {% if n.rent_models|length > 26 %}<button type="button" class="tfold" data-fold hidden>단지·타입 {{ n.rent_models|length }}줄 전체 보기 ▾</button>{% endif %}
     {% if n.rent_note %}<p class="note">{{ n.rent_note }}</p>{% endif %}
   </section>
   {% else %}

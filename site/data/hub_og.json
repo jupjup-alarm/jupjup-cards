@@ -174,6 +174,11 @@
   "image": "photos/site/pre-the-h-newbanpo-estella/birdseye.jpg",
   "pos": "center 55%"
  },
+ "/region/seoul/yeongdeungpo/": {
+  "credit": "이미지: 한국자산관리공사 조감도 · 실제와 다를 수 있음",
+  "image": "photos/site/mh21471-1/birdseye.jpg",
+  "pos": "center 35%"
+ },
  "/schedule/2026-10/": {
   "credit": "이미지: 비에스한양·비에스산업 조감도 · 실제와 다를 수 있음",
   "image": "photos/site/2026940241/birdseye.jpg",

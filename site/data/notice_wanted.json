@@ -146,6 +146,60 @@
    "pamphlet_as": "2026000642-pamphlet.pdf",
    "site_as": "2026000642-site.txt",
    "owner": "주식회사 신영피에프브이제3호"
+  },
+  {
+   "key": "2026910326",
+   "title": "아르뮤제자이 무순위 156세대",
+   "rcpt": [
+    "2026-12-28",
+    "2026-12-28"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910326&pblancNo=2026910326",
+   "homepage": "https://xi.co.kr/armusee",
+   "need": [
+    "notice",
+    "pamphlet"
+   ],
+   "save_as": "2026910326.pdf",
+   "pamphlet_as": "2026910326-pamphlet.pdf",
+   "site_as": "2026910326-site.txt",
+   "owner": "우리자산신탁 주식회사"
+  },
+  {
+   "key": "2026910327",
+   "title": "해링턴 플레이스 문래 무순위 128세대",
+   "rcpt": [
+    "2026-12-28",
+    "2026-12-28"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910327&pblancNo=2026910327",
+   "homepage": "https://www.해링턴플레이스문래.com",
+   "need": [
+    "notice",
+    "pamphlet"
+   ],
+   "save_as": "2026910327.pdf",
+   "pamphlet_as": "2026910327-pamphlet.pdf",
+   "site_as": "2026910327-site.txt",
+   "owner": "우리자산신탁 주식회사"
+  },
+  {
+   "key": "2026930052",
+   "title": "평택지제역자이 무순위 특별공급 1세대",
+   "rcpt": [
+    "2026-12-28",
+    "2026-12-28"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930052&pblancNo=2026930052",
+   "homepage": "",
+   "need": [
+    "notice",
+    "pamphlet"
+   ],
+   "save_as": "2026930052.pdf",
+   "pamphlet_as": "2026930052-pamphlet.pdf",
+   "site_as": "2026930052-site.txt",
+   "owner": "교보자산신탁(주)"
   }
  ]
 }
