@@ -194,6 +194,9 @@ def subs(spec, tl, total):
                 if at > p0 + .3:
                     add(p0, at - .05, "Sub", r"{\fad(120,60)}" + " ".join(w for w, t in ph if t < at))
                 continue
+            nt = sc.get("note")                             # 꼭 기억할 한 줄: 그 말이 나올 때 화면 가운데에
+            if nt and nt["on"] in " ".join(ws):
+                add(p0, min(a + d, p1 + nt.get("hold", .8)), "Reveal", r"{\fad(250,300)\fs104\bord3\shad4\fsp0}" + nt["text"].replace("\n", "\\N"), 3)
             add(max(a, p0), p1 - .04, "Title" if sc.get("title") else "Sub", r"{\fad(%d,110)}" % (0 if p0 <= .2 else 140) + txt)
         if sc.get("date"):
             add(a + .15, a + min(d, 3.4), "Date", r"{\fad(500,500)}" + sc["date"])
