@@ -60,20 +60,6 @@
 </a></li>
 {% endmacro %}
 
-{# 2026-11-22 사용자 결정: 공고 상세 모바일 위쪽 쿠팡 띠 2곳 자리에 '카카오 비즈보드' 모양의 얇은 아정당 배너.
-   비즈보드 규격(960×300 = 3.2:1, 회색 상자 #f3f3f3, 왼쪽 오브젝트 + 메인 카피 굵게 #191919 + 서브 #696969, 오른쪽 위 AD 표시, 꺾쇠)을 따라 화면 폭에 맞춰 그림.
-   광고주체(아정당)·파트너스 문구는 하단고지 줄에. 2026-11-22 사용자 문구 + 토스 느낌 3D 아이콘(직접 그린 SVG, 그라데이션·그림자). 금액·표현은 파트너 랜딩 근거(인터넷 최대 51만원, 렌탈 최대 31만원·최저가).
-   클릭은 GA ajd_click(product, slot). 모바일(1023px 이하)만. #}
-{% macro bizboard(kind, slot) %}{% if not AFFILIATE_OFF %}
-{% if kind == 'internet' %}{% set href = 'https://partners.ajl.to/lead/internet?partnerId=AC1YOZD0' %}{% set main = '인터넷 그대로 두면 최대 51만원 손해!' %}{% set sub = '요금 비교하고 설치 당일 지원금 받기' %}
-{% else %}{% set href = 'https://partners.ajl.to/lead/rental?partnerId=AC1YOZD0' %}{% set main = '가전, 목돈 들이지 말고 렌탈하세요' %}{% set sub = '정수기·TV까지 66종 최저가 비교' %}{% endif %}
-<a class="bzb" href="{{ href }}" target="_blank" rel="noopener noreferrer sponsored" data-ajd="{{ kind }}" data-slot="{{ slot }}" aria-label="광고 · {{ main }} · {{ sub }}">
-  <span class="bzb-obj" aria-hidden="true">{% if kind == 'internet' %}<svg viewBox="0 0 120 120"><defs><linearGradient id="bzr-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6aa8ff"/><stop offset="1" stop-color="#1f66e5"/></linearGradient><linearGradient id="bzr-t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9cdff"/><stop offset="1" stop-color="#5b9bff"/></linearGradient><linearGradient id="bzr-a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa4b2"/><stop offset=".5" stop-color="#e9edf2"/><stop offset="1" stop-color="#8a94a3"/></linearGradient><radialGradient id="bzr-s" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1b2a4a" stop-opacity=".28"/><stop offset="1" stop-color="#1b2a4a" stop-opacity="0"/></radialGradient><linearGradient id="bzr-w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd3ff"/><stop offset="1" stop-color="#2f8cff"/></linearGradient></defs><ellipse cx="60" cy="104" rx="40" ry="7" fill="url(#bzr-s)"/><rect x="30" y="30" width="6" height="34" rx="3" fill="url(#bzr-a)"/><rect x="84" y="30" width="6" height="34" rx="3" fill="url(#bzr-a)"/><circle cx="33" cy="30" r="4" fill="#c9d1dc"/><circle cx="87" cy="30" r="4" fill="#c9d1dc"/><path d="M18 74c0-6 4-10 10-10h64c6 0 10 4 10 10v14c0 5-4 9-9 9H27c-5 0-9-4-9-9z" fill="url(#bzr-b)"/><path d="M22 70c1-3 4-5 7-5h62c3 0 6 2 7 5z" fill="url(#bzr-t)" opacity=".9"/><rect x="26" y="83" width="24" height="5" rx="2.5" fill="#cfe3ff" opacity=".55"/><circle cx="76" cy="85" r="3.2" fill="#9ff0b5"/><circle cx="86" cy="85" r="3.2" fill="#9ff0b5" opacity=".75"/><path d="M40 44a28 28 0 0 1 40 0" fill="none" stroke="url(#bzr-w)" stroke-width="6" stroke-linecap="round"/><path d="M47 52a17 17 0 0 1 26 0" fill="none" stroke="url(#bzr-w)" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="59" r="4.5" fill="url(#bzr-w)"/><path d="M24 76c0-3 2-6 6-6h20" stroke="#fff" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round" fill="none"/></svg>{% else %}<svg viewBox="0 0 120 120"><defs><linearGradient id="bzt-f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5468"/><stop offset="1" stop-color="#1e2533"/></linearGradient><linearGradient id="bzt-sc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fd0ff"/><stop offset=".55" stop-color="#4d8dff"/><stop offset="1" stop-color="#7b5cff"/></linearGradient><linearGradient id="bzt-p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e0ea"/></linearGradient><linearGradient id="bzt-wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8be3ff"/><stop offset="1" stop-color="#2f9bff"/></linearGradient><radialGradient id="bzt-s" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#1b2a4a" stop-opacity=".28"/><stop offset="1" stop-color="#1b2a4a" stop-opacity="0"/></radialGradient></defs><ellipse cx="58" cy="105" rx="46" ry="7" fill="url(#bzt-s)"/><rect x="44" y="84" width="22" height="6" rx="2" fill="#2b3343"/><rect x="36" y="89" width="38" height="7" rx="3.5" fill="#3a4357"/><rect x="10" y="26" width="90" height="60" rx="9" fill="url(#bzt-f)"/><rect x="15" y="31" width="80" height="50" rx="5" fill="url(#bzt-sc)"/><path d="M15 36c0-3 2-5 5-5h40L28 81h-8c-3 0-5-2-5-5z" fill="#fff" opacity=".18"/><rect x="78" y="54" width="26" height="44" rx="7" fill="url(#bzt-p)" stroke="#c4ccd8" stroke-width="1"/><rect x="83" y="60" width="16" height="9" rx="3" fill="url(#bzt-wt)"/><circle cx="91" cy="78" r="3" fill="#2f9bff"/><rect x="88" y="86" width="6" height="7" rx="2" fill="#aab4c3"/><path d="M81 58v34" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>{% endif %}</span>
-  <span class="bzb-tx"><b>{{ main }}</b><span>{{ sub }}</span><small>아정당 파트너스 · 수수료를 받을 수 있어요</small></span>
-  <span class="bzb-ad" aria-hidden="true">AD</span><span class="bzb-go" aria-hidden="true">›</span>
-</a>
-{% endif %}{% endmacro %}
-
 {# 2026-11-22 사용자 결정: 공고 중간 쿠팡 다이나믹 배너(아무 상품) 대신 공고 종류에 맞는 '입주 준비물' 상품 카드.
    상품은 투키즈노트 서버(GOODS_API)가 쿠팡 파트너스 검색으로 하루 한 번 고른 것(subId jupjupHome). 불러오지 못하면 카드째 숨김.
    클릭은 GA cp_goods_click(kw, product_id, kind). #}
@@ -98,17 +84,8 @@ if(g.children.length>=2)s.hidden=false;}).catch(function(){});})();</script>
    애드센스는 크기 고정 336×280(좁은 화면 300×250) — 반응형(auto)은 모바일에서 375×375까지 커져 글이 밀렸음.
    안 채워진 애드센스 자리는 아직 화면 아래에 있을 때만 접는다(base.html) #}
 {% macro np_ad(slot, cls='') %}{% set kind = NP_ADS.get(slot) %}{% if kind and (not AFFILIATE_OFF or kind == 'adsense') %}
-<div class="np-ad np-ad-{{ kind.split(':')[0] }} {{ cls }}{{ ' np-pc-only' if kind.startswith('cp:') and not kind.split(':')[2] }}{{ ' np-mo-only' if kind.startswith('cp:') and not kind.split(':')[1] }}" data-np-ad="{{ slot }}">{% if kind != 'ajd' %}<div class="np-ad-l">광고</div>{% endif %}
-{% if kind == 'ajd' %}<aside class="np-native" aria-label="제휴 광고">
-  <div class="np-native-l">광고 · 이사·입주 준비</div>
-  <div class="np-native-i">
-    <a href="https://partners.ajl.to/lead/internet?partnerId=AC1YOZD0" target="_blank" rel="noopener noreferrer sponsored" data-ajd="internet" data-slot="{{ slot }}"><span class="t">인터넷 그대로 두면 최대 51만원 손해</span><span class="s">SK·KT·LG 요금 비교하고 설치 당일 지원금 받기</span><span class="go">내 지원금 조회하기 ›</span></a>
-    <a href="https://partners.ajl.to/lead/rental?partnerId=AC1YOZD0" target="_blank" rel="noopener noreferrer sponsored" data-ajd="rental" data-slot="{{ slot }}"><span class="t">새 집 가전, 목돈 대신 렌탈로</span><span class="s">정수기부터 TV까지 66종 최저가 비교</span><span class="go">렌탈 최저가 비교하기 ›</span></a>
-  </div>
-  <p class="np-native-d">이 콘텐츠는 아정당 파트너스 활동의 일환으로, 링크를 통해 구매가 발생할 경우 파트너와 구매 고객 모두에게 일정 리워드가 제공됩니다.</p>
-</aside>
-{% elif kind == 'ajd_board' %}{{ bizboard('rental', slot) }}
-{% elif kind.startswith('cp:') %}{% set cpp = kind.split(':') %}{% if cpp[1] %}{{ cp_ad(cpp[1], 'np-cp-pc' if cpp[2] else 'np-cp-all') }}{% endif %}{% if cpp[2] %}{{ cp_ad(cpp[2], 'np-cp-mo' if cpp[1] else 'np-cp-all') }}{% endif %}
+<div class="np-ad np-ad-{{ kind.split(':')[0] }} {{ cls }}{{ ' np-pc-only' if kind.startswith('cp:') and not kind.split(':')[2] }}{{ ' np-mo-only' if kind.startswith('cp:') and not kind.split(':')[1] }}" data-np-ad="{{ slot }}"><div class="np-ad-l">광고</div>
+{% if kind.startswith('cp:') %}{% set cpp = kind.split(':') %}{% if cpp[1] %}{{ cp_ad(cpp[1], 'np-cp-pc' if cpp[2] else 'np-cp-all') }}{% endif %}{% if cpp[2] %}{{ cp_ad(cpp[2], 'np-cp-mo' if cpp[1] else 'np-cp-all') }}{% endif %}
 {% elif kind == 'adsense' and ADSENSE.client and ADSENSE.slots.get(slot) %}<div class="np-ad-s"><ins class="adsbygoogle np-ins" style="display:inline-block" data-ad-client="{{ ADSENSE.client }}" data-ad-slot="{{ ADSENSE.slots.get(slot) }}"></ins></div>
 {% endif %}</div>{% endif %}{% endmacro %}
 

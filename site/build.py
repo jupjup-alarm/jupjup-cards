@@ -65,25 +65,22 @@ COUPANG = {
                    "opts": {"id": 1044447, "template": "carousel", "trackingCode": "AF3230467", "subId": "jupjupalarm", "width": "100%", "height": "300", "tsource": ""}},
 }
 # 2026-11-22 사용자 결정: ① 쿠팡 배너 자리마다 subId를 따로(쿠팡 리포트에서 자리별 성과 구분, 영문·숫자만)
-# ② 공고 상세 모바일 위쪽 쿠팡 띠 2곳(apt_nav_mo·apt_top_mo)은 빼고 그 자리에 비즈보드형 아정당 배너(macros.bizboard)
+# ② 2026-12-24 사용자 결정 "아정당 배너를 모두 쿠팡배너로": 공고 상세 모바일 위쪽 2곳(apt_nav_mo·apt_top_mo)과 30초 체크 아래(apt_mo)도 쿠팡 띠. 아정당 배너는 전부 없앰
 # ③ 공고 중간(apt_mo)은 다이나믹 배너 대신 '입주 준비물' 상품 카드(macros.goods_card — subId jupjupHome, 투키즈노트 서버 /jj/goods.json)
 # subId(쿠팡 채널 아이디) 규칙: 영문 대소문자·숫자만 8~20자, 쿠팡 파트너스에서 먼저 만든 채널만 (2026-11-22 사용자 확인)
-CP_SUBID = {"pc": "jupjupPc", "home": "jupjupPc", "cp_square": "jupjupPc", "home_mo": "jjhomemo", "home_end_mo": "jjhomeend", "apt_end_mo": "jjaptend", "apt_mo": "jjaptend"}
+CP_SUBID = {"pc": "jupjupPc", "home": "jupjupPc", "cp_square": "jupjupPc", "home_mo": "jjhomemo", "home_end_mo": "jjhomeend", "apt_end_mo": "jjaptend", "apt_mo": "jjaptend", "apt_nav_mo": "jjaptend", "apt_top_mo": "jjaptend"}
 # 쿠팡 채널은 계정당 최대 10개라 쿠팡 파트너스에 이미 만든 것만 씀 (2026-11-22): PC·홈 PC·/cp/ = jupjupPc, 입주 준비물 카드 = jupjupHome(투키즈노트 서버 /jj/goods.json)
 assert all(re.fullmatch(r"[A-Za-z0-9]{8,20}", v) for v in CP_SUBID.values())
-for _k in ("apt_nav_mo", "apt_top_mo"):
-    COUPANG.pop(_k, None)
 for _k, _v in COUPANG.items():
     _v["opts"]["subId"] = CP_SUBID.get(_k, "jupjupalarm")
 GOODS_API = "https://autodm.jupjupalarm.com/jj/goods.json"
-# 2026-11-23 신문형 리디자인(칼럼·공고 상세) 본문 광고 자리 → 무엇을 채울지. 애드센스는 아직 광고가 안 나와서(사용자 2026-11-23) 쿠팡·아정당으로 채움.
-#   ajd = 아정당 제휴 2칸(인터넷·렌탈, 모든 폭) · ajd_board = 아정당 비즈보드(렌탈)
+# 2026-11-23 신문형 리디자인(칼럼·공고 상세) 본문 광고 자리 → 무엇을 채울지. 애드센스는 아직 광고가 안 나와서(사용자 2026-11-23) 쿠팡으로 채움 (2026-12-24부터 쿠팡만).
 #   cp:<PC 자리>:<모바일 자리> = 쿠팡 다이나믹 배너(COUPANG 자리 이름, 비우면 그 폭엔 없음) · adsense = 애드센스 336×280 고정 (승인 뒤 바꿀 때 ADSENSE slots에 같은 이름으로 광고 단위 ID 추가)
-NP_ADS = {"home_top": "cp:home:home_mo", "home_ajd": "ajd", "home_end": "cp::home_end_mo",
-          "guide_mid": "ajd", "guide_mid2": "cp:home:home_mo", "guide_mid3": "ajd_board", "guide_end": "cp:home:home_end_mo",
-          # 공고 상세: 모바일은 기존 아정당 비즈보드·롤링 배너·입주 준비물 카드를 그대로 두고, PC에 아정당 2칸·쿠팡을 더함. apt_top(애드센스 자리)은 승인 뒤 "adsense"로
-          "apt_ajd": "ajd", "apt_mid": "cp:home:", "apt_end": "cp:home:apt_end_mo"}
-# 2026-12-11 사용자 요청(애드센스 '가치가 별로 없는 콘텐츠' 재심사 대응): 심사 기간에는 제휴 광고(쿠팡 배너·아정당·입주 준비물 카드)와
+NP_ADS = {"home_top": "cp:home:home_mo", "home_end": "cp::home_end_mo",
+          "guide_mid": "cp:home:home_mo", "guide_mid2": "cp:home:home_mo", "guide_mid3": "cp:home:home_mo", "guide_end": "cp:home:home_end_mo",
+          # 공고 상세: 모바일은 쿠팡 띠(apt_nav_mo·apt_top_mo·apt_mo)와 입주 준비물 카드, PC는 아래 쿠팡 가로 배너. apt_top(애드센스 자리)은 승인 뒤 "adsense"로
+          "apt_check": "cp:home:", "apt_mid": "cp:home:", "apt_end": "cp:home:apt_end_mo"}
+# 2026-12-11 사용자 요청(애드센스 '가치가 별로 없는 콘텐츠' 재심사 대응): 심사 기간에는 제휴 광고(쿠팡 배너·입주 준비물 카드)와
 # 핫딜방 링크를 모든 페이지에서 끈다. 승인 뒤 False로 되돌리고 NP_ADS 자리 이름을 "adsense"로 바꾼다. /cp/(noindex 쿠팡 전용 페이지)는 그대로.
 AFFILIATE_OFF = True
 # 애드센스 (승인 전이라 비어 있음 — client에 ca-pub-…, slots에 광고 단위 ID를 넣으면 그 자리에 나옴)
