@@ -17,6 +17,51 @@
    "photo": true
   },
   {
+   "cat": "location",
+   "kind": "입지",
+   "label": "블록1 위치도",
+   "file": "photos/site/lh2015122300021238/location-b1.jpg",
+   "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=64192819",
+   "crop": "",
+   "w": 1181,
+   "h": 1311,
+   "md5": "461dd05f39b09ce174db6d65c721d9f1",
+   "block": "블록1",
+   "lh_tab": "위치도",
+   "desc": "수원당수 A-5블록 신혼희망타운 행복주택 지역위치도입니다.",
+   "photo": false
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "블록1 투시도 46A-s(주거약자용)",
+   "file": "photos/site/lh2015122300021238/interior-b1-46a-s.jpg",
+   "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=64192605",
+   "crop": "",
+   "w": 1181,
+   "h": 1356,
+   "md5": "0f989ec01fc94bfb91f755d943de7462",
+   "block": "블록1",
+   "lh_tab": "투시도",
+   "desc": "46A-s형 주거약자용 타입 평면도입니다.",
+   "photo": false
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "블록1 투시도 46B",
+   "file": "photos/site/lh2015122300021238/interior-b1-46b.jpg",
+   "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=64192606",
+   "crop": "",
+   "w": 1181,
+   "h": 964,
+   "md5": "cd3c2431980150a769255e513dba19e8",
+   "block": "블록1",
+   "lh_tab": "투시도",
+   "desc": "46B형 타입 평면도입니다.",
+   "photo": false
+  },
+  {
    "cat": "siteplan",
    "kind": "단지배치도",
    "label": "블록1 단지배치도",
@@ -59,51 +104,6 @@
    "block": "블록1",
    "lh_tab": "평면도",
    "desc": "46B형 타입 평면도입니다.",
-   "photo": false
-  },
-  {
-   "cat": "interior",
-   "kind": "인테리어",
-   "label": "블록1 투시도 46A-s(주거약자용)",
-   "file": "photos/site/lh2015122300021238/interior-b1-46a-s.jpg",
-   "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=64192605",
-   "crop": "",
-   "w": 1181,
-   "h": 1356,
-   "md5": "0f989ec01fc94bfb91f755d943de7462",
-   "block": "블록1",
-   "lh_tab": "투시도",
-   "desc": "46A-s형 주거약자용 타입 평면도입니다.",
-   "photo": false
-  },
-  {
-   "cat": "interior",
-   "kind": "인테리어",
-   "label": "블록1 투시도 46B",
-   "file": "photos/site/lh2015122300021238/interior-b1-46b.jpg",
-   "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=64192606",
-   "crop": "",
-   "w": 1181,
-   "h": 964,
-   "md5": "cd3c2431980150a769255e513dba19e8",
-   "block": "블록1",
-   "lh_tab": "투시도",
-   "desc": "46B형 타입 평면도입니다.",
-   "photo": false
-  },
-  {
-   "cat": "location",
-   "kind": "입지",
-   "label": "블록1 위치도",
-   "file": "photos/site/lh2015122300021238/location-b1.jpg",
-   "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=64192819",
-   "crop": "",
-   "w": 1181,
-   "h": 1311,
-   "md5": "461dd05f39b09ce174db6d65c721d9f1",
-   "block": "블록1",
-   "lh_tab": "위치도",
-   "desc": "수원당수 A-5블록 신혼희망타운 행복주택 지역위치도입니다.",
    "photo": false
   },
   {
@@ -150,10 +150,28 @@
    "full": false,
    "page": 1,
    "marked": []
+  },
+  {
+   "cat": "aerial",
+   "kind": "위성사진",
+   "label": "위성사진",
+   "file": "photos/sat/e60ce4e8f042.png",
+   "src": "NAVER 위성 지도",
+   "w": 1080,
+   "h": 1920,
+   "photo": true,
+   "full": true,
+   "ok": true,
+   "checked": true,
+   "from": "satellite",
+   "credit": "위성사진 © NAVER Corp."
   }
  ],
  "links": [],
  "owner": "LH",
  "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
- "updated": "2026-12-23 23:40"
+ "updated": "2026-12-24 00:15",
+ "name": "수원당수 A-5블록 신혼희망타운 행복주택 예비입주자 모집 (신혼부부·한부모 120명 · 1/5~1/7 접수)",
+ "row": 278,
+ "lh_checked": "2026-12-24"
 }

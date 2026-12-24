@@ -358,6 +358,29 @@ def homepage_pdf(key, man, idx):
         return 0
 
 
+def lh_pamphlet_pdf(key, idx):
+    """LH 공고 첨부 '팸플릿' PDF(lh_files.run이 .cache/lh/<key>/에 받아 둠)의 큰 그림 → pamphlets/<key>/lh/cand-NN.jpg (검수에서 분류).
+    2026-12-24: 예전엔 --pamphlet를 안 줘서 LH 분양 팸플릿 그림이 한 장도 안 들어왔다."""
+    if idx.get("lh_pdf"):
+        return 0
+    meta = ROOT / "site" / "data" / "notice_files" / f"{key}.json"
+    if not meta.exists():
+        return 0
+    try:
+        files = json.loads(meta.read_text(encoding="utf-8")).get("files", [])
+        pdfs = [ROOT / ".cache" / "lh" / key / f"{a['fileid']}.pdf" for a in files if a.get("kind") == "pamphlet" and a.get("got") == "ok"]
+        pdfs = [p for p in pdfs if p.exists()]
+        if not pdfs:
+            return 0
+        import notice_import as ni
+        c = ni.pamphlet_images(max(pdfs, key=lambda q: q.stat().st_size), ROOT / "pamphlets" / key / "lh")
+        idx["lh_pdf"] = {"date": today(), "result": f"{len(c)}장"}
+        return len(c)
+    except Exception as e:  # noqa: BLE001
+        idx["lh_pdf"] = {"date": today(), "result": f"실패 {str(e)[:80]}"}
+        return 0
+
+
 def usable(idx):
     """페이지·릴스에 쓸 수 있는 그림 수 (검수에서 못 쓴다고 한 것·팸플릿 미분류 제외)."""
     return sum(1 for im in idx.get("images", []) if (ROOT / im["file"]).exists() and im.get("ok", True) is not False and im.get("cat") != "pamphlet")
@@ -400,6 +423,7 @@ def main():
     ap.add_argument("--only", nargs="*", type=int, help="'청약조사' 행 번호만")
     ap.add_argument("--max-sites", type=int, default=12)   # 2026-11-13 6→12 (사진 없는 공고 줄이기)
     ap.add_argument("--max-lh", type=int, default=12)
+    ap.add_argument("--force-lh", action="store_true", help="오늘 이미 LH를 확인한 단지도 쓸 그림이 8장 미만이면 다시 (2026-12-24 주소 고침 뒤 재수집)")
     ap.add_argument("--zero-only", action="store_true", help="쓸 그림이 0장인 단지만 (⑦ 직전 재수집, 2026-11-11)")
     a = ap.parse_args()
     rows = json.loads(SHEET.read_text())["rows"]
@@ -426,7 +450,7 @@ def main():
         idx["row"] = r["_row"]
         before = len(idx["images"])
         note = []
-        if not skip and lh_url and lh < a.max_lh and idx.get("lh_checked") != t0:
+        if not skip and lh_url and lh < a.max_lh and (idx.get("lh_checked") != t0 or (a.force_lh and usable(idx) < 8)):
             try:
                 res = lh_files.run(key, s, url=lh_url, images=True)
                 idx = load_idx(key)          # lh_files가 index를 썼음
@@ -434,6 +458,10 @@ def main():
                 idx["row"] = r["_row"]
                 idx["lh_checked"] = t0
                 note.append(f"LH {res.get('images', {}).get('new', 0)}장" if "images" in res else f"LH {res.get('skip', '')}")
+                if "images" in res:
+                    npdf = lh_pamphlet_pdf(key, idx)
+                    if npdf:
+                        note.append(f"LH 팸플릿PDF {npdf}")
             except Exception as e:  # noqa: BLE001
                 note.append(f"LH 실패 {str(e)[:60]}")
             lh += 1

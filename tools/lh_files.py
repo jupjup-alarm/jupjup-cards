@@ -52,9 +52,9 @@ def kind_of(name):
         return "other"
     if re.search(r"팜플렛|팸플렛|팸플릿|팜플릿|카탈로그|브로슈어", n):
         return "pamphlet"
-    if re.search(r"서식|신청서|동의서|위임장|확인서|매뉴얼|안내문|체크리스트|양식", n):
+    if re.search(r"서식|신청서|동의서|위임장|확인서|매뉴얼|체크리스트|양식|QnA|Q&A", n) or (re.search(r"안내문", n) and not re.search(r"분양안내문", n)):
         return "form"
-    if re.search(r"모집|공고", n):
+    if re.search(r"모집|공고|분양광고|광고문|분양안내문", n):   # 2026-12-24 오피스텔 '분양광고문.pdf'가 other로 빠져 공고문 컷이 안 만들어졌음
         return "notice"
     return "other"
 
@@ -306,6 +306,31 @@ def save_pamphlet_zip(key, atts, s):
     return {"pamphlet_zip": new, "warnings": warn[:5]}
 
 
+SHEET_DIR = ROOT / "site" / "data" / "sheet"
+
+
+def full_url(url):
+    """panId만 있는 주소는 LH가 '비정상적인 경로' 오류 화면(200)을 돌려줘 첨부·그림이 0장이 된다 (2026-12-24 시흥거모 A-10·동탄2 오피스텔).
+    시트 내보내기(lh.json·myhome.json)의 전체 주소(ccrCnntSysDsCd·uppAisTpCd·aisTpCd·mi 포함)로 바꾼다. 없으면 분류 코드를 추정해 붙인다."""
+    m = re.search(r"panId=(\d+)", url or "")
+    if not m or "ccrCnntSysDsCd=" in url:
+        return url
+    pan = m.group(1)
+    for fn in ("lh.json", "myhome.json"):
+        try:
+            d = json.loads((SHEET_DIR / fn).read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        for row in (d if isinstance(d, list) else d.get("rows", [])):
+            for v in row.values():
+                if isinstance(v, str) and f"panId={pan}&" in v:
+                    mm = re.search(r"https?://apply\.lh\.or\.kr\S*?panId=%s&\S+" % pan, v)
+                    if mm:
+                        return mm.group(0).rstrip("]),")
+    sys_cd = "02" if pan.startswith("0000") else "03"   # 0000… = 예전 번호(분양·공공임대 02), 2015… = 03
+    return f"https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId={pan}&ccrCnntSysDsCd={sys_cd}&mi=1026"
+
+
 def run(key, s, pamphlet=False, url=None, images=False):
     if url is None:   # 사이트 공고 json의 source_url (아직 페이지가 없는 새 공고는 --url로 — ① 조사 API가 씀, 2026-11-05)
         f = APT / f"{key}.json"
@@ -313,7 +338,10 @@ def run(key, s, pamphlet=False, url=None, images=False):
         url = d.get("source_url") or ""
     if "apply.lh.or.kr" not in url:
         return {"key": key, "skip": "LH청약플러스 주소 없음"}
+    url = full_url(url)
     r = s.get(url, timeout=30)
+    if r.status_code == 200 and "비정상적인 경로" in r.text:
+        return {"key": key, "skip": "공고 페이지 '비정상적인 경로' 오류 — 주소에 분류 코드가 빠짐 (시트 내보내기에도 없음)"}
     if r.status_code != 200 or "fileDownLoad" not in r.text:
         return {"key": key, "skip": f"공고 페이지 {r.status_code} · 첨부 목록 없음 (우회하지 않음)"}
     imgs = save_images(key, r.text, s) if images else None
