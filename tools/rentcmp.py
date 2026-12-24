@@ -7,6 +7,7 @@
 """
 import json
 import re
+import statistics
 import sys
 from pathlib import Path
 
@@ -33,7 +34,7 @@ def calc(d):
     es = sorted(eq(c.get("deposit"), c.get("monthly")) for c in private(d.get("comps")) if c.get("monthly"))
     if not es:
         return None
-    med, mine = es[len(es) // 2], eq(ours["deposit"], ours["monthly"])
+    med, mine = statistics.median(es), eq(ours["deposit"], ours["monthly"])
     return {"pct": round(mine * 100 / med), "mine": mine, "med": med, "n": len(es), "ours": ours,
             "months": d.get("months") or [], "scope": d.get("scope") or ""}
 
