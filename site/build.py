@@ -233,7 +233,7 @@ def make_nearby(n):
         if ours.get("monthly"):
             vals.insert(0, ("이 공고", None, ours["monthly"], f"보증금 {money(ours['deposit'])}" if ours.get("deposit") else ""))
         if ours.get("monthly") and ours.get("deposit") is not None and ceq:
-            med_eq = sorted(ceq)[len(ceq) // 2]
+            med_eq = rentcmp.statistics.median(ceq)
             mine = eq(ours["deposit"], ours["monthly"])
             pct = round(mine * 100 / med_eq)
             verdict = f"보증금까지 합쳐 보면 주변의 약 {pct}%" + (f" · 매달 약 {money(round(med_eq - mine, -3))} 아끼는 셈" if med_eq - mine >= 10000 else "")
@@ -2443,6 +2443,10 @@ def main():
     home_feature, home_cols = (_an[0] if _an else None), _an[1:7]
     _gby = {g["slug"]: g for g in hg}
     home_starter = [_gby[k] for k in ("homeless-criteria", "cheongyak-account", "first-priority", "cheongyak-gajeom", "applyhome-guide", "mujeonwi") if k in _gby]
+    # 2026-12-24 (서치콘솔: 구글이 하루 2~3쪽만 읽음): 직접 모은 숫자가 있는 오래 남는 10쪽을 홈에서 바로 연결
+    home_data = [("/scores/", "당첨 가점 커트라인"), ("/competition/", "청약 경쟁률"), ("/mujeonwi-watch/", "줍줍 나올 수 있는 단지"), ("/lotto/", "시세보다 싼 공고")] \
+        + [(f"/guide/{k}/", t) for k, t in (("mujeonwi", "무순위 실제 경쟁률"), ("cheongyak-gajeom", "가점, 몇 점이면 됐나"), ("happy-house", "행복주택 실제 월세"),
+                                             ("lh-rental-types", "임대주택 유형별 금액"), ("national-rental", "국민임대 실제 월세"), ("newlywed", "신혼희망타운 분양가")) if k in _gby]
     # 홈 리디자인 v4 (2026-11-22 사용자 결정 — 시안 '공고 앱' 홈): 숫자 칸 3개(접수 중·이번 주 시작·발표 대기)
     #  → 7일 띠(그날 접수 시작 수, 주말이면 다음 주) → 날짜별 카드(마감·시작, 가격은 '5.8억'). 아래 목록·표는 그대로.
     v_w0 = wk0 + dt.timedelta(days=7) if TODAY.weekday() >= 5 else wk0
@@ -2481,7 +2485,7 @@ def main():
         c = len([x for x in live_s if x["rcpt"][0] == di])
         v_week.append({"iso": di, "dow": "월화수목금토일"[dt.date.fromisoformat(di).weekday()], "day": int(di[8:]), "n": c,
                        "past": di < t0, "today": di == t0, "href": f"#d-{di}" if di in have else "/schedule/this-week/"})
-    h = home_tpl.render(home_picks=home_picks, home_feature=home_feature, home_cols=home_cols, home_starter=home_starter, n_cols=len(_an), home_an=ANALYSIS.load(TODAY)[:4], tiles=tiles, v_dates=v_dates, v_week=v_week, home_takes=home_takes, home_guides=home_guides, n_guides=n_guides, groups=home_groups, page_url="/", title=title, desc=desc, og=home_og, due=due, home_week=home_week, n_week=n_week,
+    h = home_tpl.render(home_data=home_data, home_picks=home_picks, home_feature=home_feature, home_cols=home_cols, home_starter=home_starter, n_cols=len(_an), home_an=ANALYSIS.load(TODAY)[:4], tiles=tiles, v_dates=v_dates, v_week=v_week, home_takes=home_takes, home_guides=home_guides, n_guides=n_guides, groups=home_groups, page_url="/", title=title, desc=desc, og=home_og, due=due, home_week=home_week, n_week=n_week,
                         week_label=f"{d(wk0.isoformat())} ~ {d(week_end.isoformat())}", t1=t1,
                         regions_used=regions_used, region_slug=regions["sido"], sido_map=sido_map, hub_quick=hub_quick, n_open=n_open, n_up=n_up,
                         tbl=home_tbl, tbl_cap=f"청약 공고 접수 중·예정 {n_open + n_up}곳 중 {len(home_tbl)}곳 — {d(TODAY.isoformat())} 기준 · 청약홈·LH·마이홈 공식 데이터", **common)

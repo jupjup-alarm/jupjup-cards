@@ -77,6 +77,15 @@
   </section>
   {% endif %}
 
+  <section class="hv-sec" aria-labelledby="h-dt">
+    <div class="np-sh"><h2 id="h-dt">실제 숫자로 보는 청약</h2></div>
+    <div class="hv-tools">
+    {% for u, t in home_data %}
+      <a class="hv-card" href="{{ u }}"><span class="tt">{{ t }}</span></a>
+    {% endfor %}
+    </div>
+  </section>
+
   <section class="hv-sec" aria-labelledby="h-tl">
     <div class="np-sh"><h2 id="h-tl">청약 계산기</h2><a href="/tools/">전체 →</a></div>
     <div class="hv-tools">

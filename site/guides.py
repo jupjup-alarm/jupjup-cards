@@ -167,6 +167,19 @@ def og_image(g, out_path):
 
 
 def build(E, notices, write, common, pub, base, today, problems):
+    import live
+    sp = GDIR.parent / "scores.json"
+    scores = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+
+    def fill_live(g):
+        """':::live 이름' 한 줄 → 실제 공고 숫자 (site/live.py). 자료가 모자라면 그 칸(바로 위 '## 제목'이 이 칸만을 위한 것이면 제목도)을 뺀다."""
+        def one(m):
+            t = live.render(m.group(2), notices, scores)
+            if not t:
+                problems.append((g["slug"], f"경고 — live {m.group(2)}: 자료 부족, 칸 뺌"))
+                return "" if m.group(1) else ""
+            return (m.group(1) or "") + t
+        return re.sub(r"^((?:## [^\n]+\n\n)?):::live (\w+)[ ]*$", one, g.get("body", ""), flags=re.M)
     guides = load()
     # 최신순 (2026-11-14 사용자 요청 "가이드 최신순으로, 글마다 발행일") — 같은 날은 이름순
     guides.sort(key=lambda g: g.get("slug", ""))
@@ -179,7 +192,7 @@ def build(E, notices, write, common, pub, base, today, problems):
     import shutil
     for g in guides:
         idir = GDIR / "img" / g["slug"]
-        body, toc, tools = render_body(g.get("body", ""), idir)
+        body, toc, tools = render_body(fill_live(g), idir)
         if idir.is_dir():
             d = pub / "guide" / g["slug"]
             d.mkdir(parents=True, exist_ok=True)
@@ -231,7 +244,7 @@ def build(E, notices, write, common, pub, base, today, problems):
         desc = g.get("description") or (g.get("answer") or [g.get("dek", "")])[0]
         crumb = [("홈", "/"), ("가이드", "/guide/"), (g.get("category", ""), f"/guide/#{g['cat_slug']}")]
         h = tpl.render(g=g, **common, page_url=g["url"], title=title, desc=desc, og=og, og_type="article", crumb=crumb, nav="guide")
-        write(g["url"], h, title, desc, "page", g.get("checked") or g.get("published"))
+        write(g["url"], h, title, desc, "page", None if ":::live" in g.get("body", "") else g.get("checked") or g.get("published"))   # 실제 공고 칸이 있는 글은 본문이 바뀐 날을 수정일로
     # 모음
     cats = [(c, CAT_SLUG[c], [g for g in guides if g.get("category") == c]) for c in CATS]
     cats = [x for x in cats if x[2]]   # 아직 글이 없는 분류는 목록에서 숨김
