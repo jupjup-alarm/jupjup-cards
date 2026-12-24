@@ -36,7 +36,6 @@ import tempfile
 import sys
 import types
 import time
-import urllib.robotparser
 from pathlib import Path
 from urllib.parse import urljoin, urlparse, urldefrag
 
@@ -353,6 +352,33 @@ def same_site(u, root):
     return strip(a) == strip(b)
 
 
+class Robots:
+    """robots.txt — 'User-agent: *' 묶음에서 가장 길게 맞는 줄이 이긴다(RFC 9309, 길이가 같으면 허용).
+    파이썬 기본 도구는 파일 맨 앞 BOM이 있으면 규칙을 통째로 놓치고, 판마다 읽는 순서가 달라 직접 읽는다
+    (2026-12-24 xi.co.kr: 'Disallow: /' + 단지 폴더만 허용)."""
+
+    def __init__(self, text):
+        self.rules, mine, was_agent = [], False, False
+        for line in text.lstrip("\ufeff").splitlines():
+            k, _, v = line.split("#")[0].partition(":")
+            k, v = k.strip().lower(), v.strip()
+            if k == "user-agent":
+                mine = (mine and was_agent) or v == "*"
+                was_agent = True
+                continue
+            if k:
+                was_agent = False
+            if mine and k in ("allow", "disallow") and v:
+                pat = re.escape(v).replace(r"\*", ".*")
+                self.rules.append((len(v), k == "allow", re.compile(pat[:-2] + "$" if pat.endswith(r"\$") else pat)))
+
+    def can_fetch(self, _agent, url):
+        u = urlparse(url)
+        path = (u.path or "/") + ("?" + u.query if u.query else "")
+        hit = [(n, ok) for n, ok, rx in self.rules if rx.match(path)]
+        return max(hit)[1] if hit else True
+
+
 def main():
     ap = argparse.ArgumentParser()
     g = ap.add_mutually_exclusive_group(required=True)
@@ -373,12 +399,11 @@ def main():
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    rp = urllib.robotparser.RobotFileParser()
     try:
         rr = CurlSession().get(urljoin(root, "/robots.txt"), timeout=10)
-        rp.parse(rr.text.splitlines() if rr.ok else [])
+        rp = Robots(rr.content.decode("utf-8", "replace") if rr.ok else "")
     except requests.RequestException:
-        rp.parse([])
+        rp = Robots("")
 
     eng = None
     if a.engine in ("auto", "browser"):
