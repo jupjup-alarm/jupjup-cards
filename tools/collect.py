@@ -244,8 +244,10 @@ def auto_site(key, url, idx):
     # ok: false라 사이트·릴스는 안 쓰고, review.py가 보여 줌 → 사람이 맞다고 하면 그때부터 씀
     if sum(1 for im in man.get("images", []) if im.get("category") == "birdseye") < 2:
         for im in man.get("images", []):
-            if im.get("category") == "etc" and im.get("birdseye_candidate") and im.get("use_ok", True) and im.get("w", 0) >= 1000 \
-                    and "/common/" not in im.get("src", ""):
+            name = im.get("src", "").split("?")[0].rsplit("/", 1)[-1]
+            cand = im.get("category") == "etc" and im.get("birdseye_candidate") or \
+                im.get("category") == "location" and im.get("photo") and im.get("w", 0) >= im.get("h", 0) and not re.search(r"loca|map|place|road|traffic", name, re.I)
+            if cand and im.get("use_ok", True) and im.get("w", 0) >= 1000 and "/common/" not in im.get("src", ""):
                 im["category"] = "_pending"
     for im in man.get("images", []):
         c = ("etc", 6) if im.get("category") == "_pending" else AUTO.get(im.get("category"))

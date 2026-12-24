@@ -20,6 +20,7 @@
 - 2026-12-24 추가: 쿠키 확인 화면이 있는 홈페이지는 브라우저가 화면에 띄우며 받은 그림을 그대로 저장(site_assets.py). LH 정정공고는 최신 것부터, panId 없는 LH 분양 행은 지구+블록 이름으로 `lh.json`에서 찾음. 0장 단지는 `CRAWL_V`를 올리면 한 번 더 훑음. 접속을 거절하는 홈페이지(403·502)는 우회하지 않음.
 - 2026-12-24 확인: 파이썬 TLS가 못 맞추는 홈페이지(힐스테이트 `WRONG_SIGNATURE_TYPE`)는 `site_assets.CurlSession`이 curl로 받음(인증서 검증 그대로). 브랜드 홈페이지는 스톡·다른 단지 사진이 섞이고 블록 조감도가 '기타'로 빠질 수 있으니 접촉 시트로 확인. **공고문 PDF에는 쓸 그림이 없음**(LH 43·46쪽, 민영 88쪽 확인 — 주택전시관 약도뿐) → 그림은 팸플릿 PDF·홈페이지에서.
 - 2026-12-24 그림 질: `collect.junk_reason()`이 로고·단색·무늬·긴 띠를 받기 전에 거름(검수된 640장으로 맞춘 규칙 — 규칙을 늘릴 땐 검수본으로 오탐 0인지 확인). '기타'로 빠진 큰 사진은 조감도가 2장 미만일 때 `etc-auto-N.jpg`(`ok: false, pending: true`)로 두고 review.py가 보여 줌. assets_map의 `pics`(공고문 화면 뺀 쓸 그림)·`unchecked`·`pending`을 jupjup-runner digest.py가 읽어 '작업대상' ② 줄에 '릴스 가능/X'로 적음.
+- 2026-12-24 점검: 수집 규칙을 고치면 `python3 tools/test_photos.py`(네트워크 없음, 몇 초)를 돌릴 것 — tools/ 가 바뀌면 GitHub에서도 자동으로 돎. 쿠키 확인 홈페이지는 그림 자리에도 가끔 HTML을 주므로 site_assets가 그 페이지를 한 번만 새로고침함.
 - `tools/review.py` — ⓪ 사진 검수 (2026-11-14, API 검수 대신 정기 작업이 눈으로): `list`로 아직 안 본 그림의 번호 붙은 접촉 시트 → 판정 JSON → `apply`로 index.json에 checked·ok·name_shown·full. 홈페이지·위키미디어·팸플릿 그림은 써도 된다 (사용자 결정 2026-11-14) — 사이트는 검수 전에도 쓰고, 검수에서 `ok: false`(다른 단지 그림·빈 그림·장식·스톡·인증서)로 표시된 것만 뺀다.
 - `tools/contact.py` — 접촉 시트 (2026-11-09): 사진 후보·카드 장·영상 프레임·스크린샷을 번호 붙여 한 장으로 → 그 한 장만 Read로 열고, 문제 있는 번호만 원본을 연다 (`python3 tools/contact.py cards/<slug> -o /tmp/c.jpg`, 영상은 `reels/<slug>/reel.mp4 --every 1.5`).
 

@@ -1,0 +1,22 @@
+# 2026-12-24 — 사진 수집 규칙이 바뀔 때 점검 (네트워크·모델 호출 없음)
+name: test-photos
+on:
+  push:
+    paths: ["tools/collect.py", "tools/site_assets.py", "tools/site_photos.py", "tools/lh_files.py", "tools/test_photos.py", ".github/workflows/test-photos.yml"]
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools
+            fonts
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pillow beautifulsoup4
+      - run: python3 -m py_compile tools/site_assets.py && python3 tools/test_photos.py

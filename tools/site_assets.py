@@ -305,11 +305,17 @@ class Browser:
             pass
         d = p.evaluate(JS_COLLECT)
         # 2026-12-24: 쿠키 확인 화면이 있는 홈페이지는 따로 다시 받으면 그림 대신 HTML이 옴 → 브라우저가 이미 받은 바이트를 씀 (검단 0장)
-        for x in got:
+        if self._keep(got):   # 그림 자리에 HTML(쿠키 확인 화면)이 온 게 있음 — 사람이 하듯 한 번만 새로고침
+            got.clear()
             try:
-                if x.ok and x.url not in self.bodies:
-                    self.bodies[x.url] = x.body()
-            except Exception:  # noqa: BLE001  — 이미 버려진 응답
+                p.wait_for_timeout(1500)
+                p.reload(wait_until="load", timeout=40000)
+                for y in range(0, 20000, 900):
+                    p.evaluate(f"window.scrollTo(0,{y})")
+                    p.wait_for_timeout(60)
+                p.wait_for_timeout(1500)
+                self._keep(got)
+            except Exception:  # noqa: BLE001
                 pass
         for u in seen:
             d["imgs"].append({"src": u, "alt": "", "ctx": "network"})
@@ -318,6 +324,22 @@ class Browser:
                 d["links"].append({"href": urljoin(url, u), "text": l["text"]})
         p.close()
         return code, d
+
+    def _keep(self, got):
+        """브라우저가 받은 그림 바이트를 모아 두고, 그림 대신 HTML이 온 주소 수를 돌려줌."""
+        bad = 0
+        for x in got:
+            if x.url in self.bodies:
+                continue
+            try:
+                b = x.body() if x.ok else b""
+            except Exception:  # noqa: BLE001  — 이미 버려진 응답
+                continue
+            if b[:200].lstrip().lower().startswith((b"<html", b"<!doctype")):
+                bad += 1
+            elif b:
+                self.bodies[x.url] = b
+        return bad
 
     def close(self):
         self.b.close()
@@ -411,7 +433,6 @@ def main():
                 links.setdefault(h, {"href": h, "text": t, "kind": "pdf", "page": url})
             elif same_site(h, root) and depth < a.depth and not SKIP_PAGE.search(h) and re.search(r"\.(html?|php|asp|aspx|jsp|do)$|/[^./]*$", urlparse(h).path or "/"):
                 queue.append((h, depth + 1, t[:30]))
-    eng.close()
 
     # 이미지 받기·크기 확인·분류
     s = CurlSession()
@@ -428,9 +449,11 @@ def main():
                 pass
         try:
             r = s.get(u, timeout=20, headers={"Referer": ref.encode("ascii", "ignore").decode()})
+            if not r.ok or "image" not in r.headers.get("content-type", "image"):
+                r = None
         except requests.RequestException:
-            return None, 0
-        if not r.ok or "image" not in r.headers.get("content-type", "image"):
+            r = None
+        if r is None:
             return None, 0
         try:
             with Image.open(io.BytesIO(r.content)) as t:
@@ -484,6 +507,7 @@ def main():
         kept.append({**im, "category": cat, "file": str(dst.relative_to(out)), "w": w, "h": hgt,
                      "photo": photo, "birdseye_candidate": cat == "birdseye" or (photo and w >= hgt * 1.2 and cat in ("overview", "etc")),
                      "use_ok": not im["page_ban"]})
+    eng.close()
     order = ["birdseye", "overview", "site_plan", "dongho", "unit_plan", "community", "interior", "location", "modelhouse", "guide", "etc"]
     kept.sort(key=lambda x: (not x["birdseye_candidate"], order.index(x["category"]) if x["category"] in order else 99))
 
