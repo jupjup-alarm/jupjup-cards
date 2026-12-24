@@ -1,0 +1,150 @@
+{
+ "slug": "sample-deposit-move-reel",
+ "title": "보증금 못 받고 이사 가면 생기는 일",
+ "series": "주거꿀팁",
+ "style": "story",
+ "voice": "voices/PENDING/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "보증금 못 받았는데",
+   "이사부터 가면 끝?"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/illust/deposit/4-think.png",
+   "credit": ""
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "보증금 못 받았는데 이사부터 가면, 큰일 난대요.",
+   "title": [
+    "보증금 못 받았는데",
+    "이사부터 가면 끝?"
+   ],
+   "shots": [
+    {
+     "img": "photos/illust/deposit/1-leave.png",
+     "credit": ""
+    },
+    {
+     "img": "photos/illust/deposit/2-boxes.png",
+     "credit": ""
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "짐 빼고 전입신고 옮기는 순간, 내 보증금을 지켜 주던 권리가 사라질 수 있대요.",
+   "shots": [
+    {
+     "img": "photos/illust/deposit/2-boxes.png",
+     "credit": ""
+    },
+    {
+     "img": "photos/illust/deposit/3-crack.png",
+     "credit": ""
+    },
+    {
+     "img": "photos/illust/deposit/3-crack.png",
+     "credit": ""
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "그럼 계속 살아야 할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/illust/deposit/4-think.png",
+     "credit": ""
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "아니래요. 계약이 끝났으면 법원에 임차권등기명령을 신청하고, 등기부에 올라간 걸 확인한 다음 나가면 된대요.",
+   "shots": [
+    {
+     "img": "photos/illust/deposit/4-think.png",
+     "credit": ""
+    },
+    {
+     "img": "photos/illust/deposit/5-paper.png",
+     "credit": ""
+    },
+    {
+     "img": "photos/illust/deposit/5-paper.png",
+     "credit": ""
+    },
+    {
+     "img": "photos/illust/deposit/5-paper.png",
+     "credit": ""
+    }
+   ],
+   "proof": {
+    "kind": "facts",
+    "at": 1.0,
+    "head": "나가기 전에 이 순서로",
+    "rows": [
+     [
+      "1",
+      "계약 종료 · 보증금 못 받음"
+     ],
+     [
+      "2",
+      "법원에 임차권등기명령 신청"
+     ],
+     [
+      "3",
+      "등기부에 올라간 것 확인"
+     ],
+     [
+      "4",
+      "그다음에 이사 · 전입신고"
+     ]
+    ],
+    "src": "주택임대차보호법 제3조의3"
+   }
+  },
+  {
+   "type": "story",
+   "say": "집주인 동의는 없어도 된대요. 이사 앞둔 친구한테, 지금 보내 주세요.",
+   "shots": [
+    {
+     "img": "photos/illust/deposit/6-safe.png",
+     "credit": ""
+    },
+    {
+     "img": "photos/illust/deposit/1-leave.png",
+     "credit": ""
+    },
+    {
+     "img": "photos/illust/deposit/6-safe.png",
+     "credit": ""
+    }
+   ],
+   "proof": {
+    "kind": "facts",
+    "at": 0.1,
+    "rows": [
+     [
+      "그냥 이사",
+      "권리 잃을 수 있음"
+     ],
+     [
+      "등기 후 이사",
+      "권리 그대로"
+     ]
+    ],
+    "follow": "집 때문에 손해 안 보게 · 팔로우",
+    "src": "개별 상황은 대한법률구조공단(132) 상담"
+   }
+  }
+ ]
+}
