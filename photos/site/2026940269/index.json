@@ -32,7 +32,9 @@
    "w": 783,
    "h": 783,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "거의 단색"
   },
   {
    "cat": "location",
@@ -54,7 +56,9 @@
    "w": 793,
    "h": 884,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "색이 거의 없음"
   },
   {
    "cat": "location",

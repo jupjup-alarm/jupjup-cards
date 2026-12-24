@@ -186,7 +186,9 @@
    "w": 862,
    "h": 1219,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "거의 단색"
   },
   {
    "cat": "interior",
@@ -208,7 +210,9 @@
    "w": 478,
    "h": 474,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "거의 단색"
   },
   {
    "cat": "interior",
@@ -219,7 +223,9 @@
    "w": 862,
    "h": 862,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "거의 단색"
   },
   {
    "cat": "interior",
@@ -230,7 +236,9 @@
    "w": 860,
    "h": 862,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "거의 단색"
   },
   {
    "cat": "interior",
@@ -241,7 +249,9 @@
    "w": 2400,
    "h": 1358,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "거의 단색"
   },
   {
    "cat": "siteplan",
@@ -329,7 +339,9 @@
    "w": 1920,
    "h": 1000,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "색이 거의 없음"
   },
   {
    "cat": "plan",

@@ -113,7 +113,9 @@
    "w": 1536,
    "h": 729,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "거의 단색"
   },
   {
    "cat": "siteplan",
@@ -444,7 +446,9 @@
    "w": 1536,
    "h": 729,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "색이 거의 없음"
   },
   {
    "cat": "plan",

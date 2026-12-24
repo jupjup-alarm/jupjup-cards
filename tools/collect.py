@@ -109,6 +109,15 @@ def _block(t):
     return f"{m.group(1)}{m.group(2)}" if m else ""
 
 
+def pic_counts(idx):
+    """릴스 소재를 고를 때 보는 숫자 (2026-12-24): pics = 지금 쓸 수 있는 단지 그림(공고문 화면 컷 제외),
+    unchecked = 그중 아직 안 본 것, pending = 검수하면 늘 수 있는 것(팸플릿 후보·'기타' 큰 사진)."""
+    ims = [im for im in idx.get("images", []) if (ROOT / im["file"]).exists()]
+    ok = [im for im in ims if im.get("ok", True) is not False and im.get("cat") not in ("pamphlet", "notice")]
+    wait = [im for im in ims if not im.get("checked") and (im.get("pending") or (im.get("cat") == "pamphlet" and im.get("ok", True) is not False))]
+    return {"pics": len(ok), "unchecked": sum(1 for im in ok if not im.get("checked")), "pending": len(wait)}
+
+
 def lh_urls(r, lh_url, lh_rows):
     """LH 공고 상세 주소 후보 (2026-12-24): 'LH공고' 탭(lh.json)에 같은 제목의 정정공고가 있으면 최신 것부터,
     panId가 없는 분양 행(홈페이지 칸에 apply.lh.or.kr만 있음)은 지구+블록 이름으로 찾음. 주소 분류코드 보정은 lh_files.full_url."""
@@ -181,6 +190,32 @@ def add_pamphlet(key, idx):
     return n
 
 
+def junk_reason(path, src="", label=""):
+    """눈으로 볼 것도 없이 못 쓰는 그림이면 이유, 아니면 "" (2026-12-24).
+    검수된 홈페이지 그림 640장으로 재서 멀쩡한 그림을 하나도 안 버린 규칙만 넣음 (세로로 긴 그림·'bg' 이름 등은 오탐이 많아 뺌).
+    스톡 풍경·다른 단지 사진은 못 거르므로 검수(tools/review.py)는 그대로 필요."""
+    from PIL import Image, ImageFilter, ImageStat
+    name = (src or "").split("?")[0].rsplit("/", 1)[-1]
+    if re.search(r"logo|brand|premium_?b", name, re.I) or re.search(r"로고|브랜드\s*지수", label or ""):
+        return "로고·브랜드"
+    try:
+        with Image.open(path) as im:
+            w, h = im.size
+            t = im.convert("RGB")
+    except Exception:  # noqa: BLE001
+        return "깨진 파일"
+    if w > h * 3.5:
+        return "긴 띠"
+    t.thumbnail((200, 200))
+    if max(ImageStat.Stat(t).stddev) < 10:
+        return "거의 단색"
+    if len({(r // 32, g // 32, b // 32) for _, (r, g, b) in t.getcolors(1 << 16) or []}) < 16:
+        return "색이 거의 없음"
+    if ImageStat.Stat(t.convert("L").filter(ImageFilter.FIND_EDGES)).mean[0] < 6:
+        return "윤곽 없음"
+    return ""
+
+
 def auto_site(key, url, idx):
     """분양 홈페이지를 site_assets.py로 훑어 분류별 상위 몇 장을 photos/site/<key>/에 넣는다 (검수 전 표시)."""
     out = CACHE / key
@@ -204,14 +239,24 @@ def auto_site(key, url, idx):
         return 0
     have = {im["src"] for im in idx["images"]}
     used = {Path(im["file"]).name for im in idx["images"]}
-    cnt, n = {}, 0
+    cnt, n, n_junk = {}, 0, 0
+    # 파일 이름에 단서가 없어 '기타'로 빠진 큰 사진 — 조감도가 부족할 때만 '검수 대기'로 (2026-12-24 고덕 블록 조감도 3장이 버려졌음)
+    # ok: false라 사이트·릴스는 안 쓰고, review.py가 보여 줌 → 사람이 맞다고 하면 그때부터 씀
+    if sum(1 for im in man.get("images", []) if im.get("category") == "birdseye") < 2:
+        for im in man.get("images", []):
+            if im.get("category") == "etc" and im.get("birdseye_candidate") and im.get("use_ok", True) and im.get("w", 0) >= 1000 \
+                    and "/common/" not in im.get("src", ""):
+                im["category"] = "_pending"
     for im in man.get("images", []):
-        c = AUTO.get(im.get("category"))
+        c = ("etc", 6) if im.get("category") == "_pending" else AUTO.get(im.get("category"))
         if not c or not im.get("use_ok", True):
             continue
         cat, cap = c
         src = im.get("src") or im.get("url") or im["file"]
         if src in have or cnt.get(cat, 0) >= cap or min(im.get("w", 0), im.get("h", 0)) < 400:
+            continue
+        if junk_reason(out / im["file"], src, im.get("alt", "")):   # 분류별 장수(cap)를 차지하기 전에 뺌
+            n_junk += 1
             continue
         name, k = f"{cat}-auto-{cnt.get(cat, 0) + 1}.jpg", 2
         while name in used:
@@ -222,7 +267,8 @@ def auto_site(key, url, idx):
             log("  저장 실패:", e)
             continue
         idx["images"].append({"cat": cat, "kind": cat, "label": (im.get("alt") or "")[:40] or cat, "file": f"photos/site/{key}/{name}",
-                              "src": src, "w": w, "h": h, "photo": bool(im.get("photo")), "from": "auto"})
+                              "src": src, "w": w, "h": h, "photo": bool(im.get("photo")), "from": "auto",
+                              **({"ok": False, "pending": True} if cat == "etc" else {})})
         used.add(name)
         cnt[cat] = cnt.get(cat, 0) + 1
         n += 1
@@ -232,8 +278,9 @@ def auto_site(key, url, idx):
             idx.setdefault("links", []).append({"kind": l["kind"], "label": l.get("label", ""), "name": l.get("kind"), "url": l["url"]})
     idx.setdefault("homepage", url)
     n_pdf = homepage_pdf(key, man, idx)
+    n -= cnt.get("etc", 0)
     idx["auto_site"] = {"date": today(), "url": url, "tries": tries, "v": CRAWL_V, **({"via": via} if via else {}),
-                        "result": f"{n}장 ({', '.join(f'{k} {v}' for k, v in cnt.items())})" + (f" · 팸플릿 PDF 그림 {n_pdf}장" if n_pdf else "")}
+                        "result": f"{n}장 ({', '.join(f'{k} {v}' for k, v in cnt.items())})" + (f" · 팸플릿 PDF 그림 {n_pdf}장" if n_pdf else "") + (f" · 못 쓰는 그림 {n_junk}장 거름" if n_junk else "")}
     return n
 
 
@@ -567,7 +614,7 @@ def main():
             asite = idx.get("auto_site") or {}
             why = ("홈페이지 없음" if not homepage_of(r, key, apply_rows) and not lh_url else
                    asite.get("result", "") if asite else "LH 그림 없음" if lh_url else "아직 안 훑음")[:80]
-        amap[r.get("단지명", "")] = {"key": key, "row": r["_row"], "count": len(ims), "usable": usable(idx), "photos": sum(1 for x in ims if x.get("photo")),
+        amap[r.get("단지명", "")] = {"key": key, "row": r["_row"], "count": len(ims), "usable": usable(idx), **pic_counts(idx), "photos": sum(1 for x in ims if x.get("photo")),
                                     "checked": sum(1 for x in ims if x.get("checked")), **({"why": why} if why else {})}
         if note:
             report.append(f"{r['_row']}행 {r.get('단지명', '')[:18]} → {key}: {' · '.join(note)} (총 {len(ims)})")

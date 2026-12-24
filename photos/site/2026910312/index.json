@@ -230,7 +230,9 @@
    "w": 1920,
    "h": 1000,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "색이 거의 없음"
   },
   {
    "cat": "plan",

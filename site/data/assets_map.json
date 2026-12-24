@@ -5,7 +5,10 @@
   "count": 8,
   "usable": 8,
   "photos": 3,
-  "checked": 0
+  "checked": 0,
+  "pics": 5,
+  "unchecked": 0,
+  "pending": 0
  },
  "과천지식정보타운 S-12블록 행복주택": {
   "key": "lh2015122300020960",
@@ -13,7 +16,10 @@
   "count": 18,
   "usable": 18,
   "photos": 4,
-  "checked": 0
+  "checked": 0,
+  "pics": 18,
+  "unchecked": 0,
+  "pending": 0
  },
  "구리갈매역세권 A-1블록 신혼희망타운 행복주택": {
   "key": "lh2015122300020936",
@@ -21,7 +27,10 @@
   "count": 11,
   "usable": 11,
   "photos": 3,
-  "checked": 0
+  "checked": 0,
+  "pics": 11,
+  "unchecked": 0,
+  "pending": 0
  },
  "화성시 동탄지역 행복주택 8개 단지(입주자격완화·선계약후검증)": {
   "key": "lh2015122300020958",
@@ -29,7 +38,10 @@
   "count": 90,
   "usable": 90,
   "photos": 28,
-  "checked": 0
+  "checked": 0,
+  "pics": 90,
+  "unchecked": 54,
+  "pending": 0
  },
  "엘리프 시흥 더프라임": {
   "key": "2026000525",
@@ -37,7 +49,10 @@
   "count": 26,
   "usable": 13,
   "photos": 10,
-  "checked": 26
+  "checked": 26,
+  "pics": 13,
+  "unchecked": 0,
+  "pending": 0
  },
  "2026년 신혼·신생아 전세임대Ⅰ 입주자 수시모집": {
   "key": "lh2015122300019550",
@@ -45,7 +60,10 @@
   "count": 2,
   "usable": 2,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "2026년 청년 전세임대 1순위 입주자 수시모집": {
   "key": "lh2015122300019376",
@@ -53,7 +71,10 @@
   "count": 2,
   "usable": 2,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "광교 자연앤 센트레빌(A17BL) 공공분양·지분적립형": {
   "key": "2026000528",
@@ -61,7 +82,10 @@
   "count": 22,
   "usable": 20,
   "photos": 16,
-  "checked": 22
+  "checked": 22,
+  "pics": 20,
+  "unchecked": 0,
+  "pending": 0
  },
  "안산신길2지구 B-1블록 공공분양주택(본청약)": {
   "key": "lh0000061196",
@@ -69,7 +93,10 @@
   "count": 8,
   "usable": 8,
   "photos": 3,
-  "checked": 0
+  "checked": 0,
+  "pics": 5,
+  "unchecked": 0,
+  "pending": 0
  },
  "안산신길2 A-6블록 신혼희망타운(공공분양)(본청약)": {
   "key": "lh0000061189",
@@ -77,14 +104,21 @@
   "count": 8,
   "usable": 8,
   "photos": 3,
-  "checked": 5
+  "checked": 5,
+  "pics": 5,
+  "unchecked": 0,
+  "pending": 0
  },
  "인천가정2 B2블록 공공분양 잔여세대 (순번추첨 동호지정)": {
   "key": "lh0000061198",
   "row": 61,
   "count": 11,
   "photos": 4,
-  "checked": 0
+  "checked": 0,
+  "usable": 11,
+  "pics": 11,
+  "unchecked": 0,
+  "pending": 0
  },
  "구리갈매역세권 B-1블록 신안인스빌 디센트": {
   "key": "2026000472",
@@ -92,7 +126,10 @@
   "count": 10,
   "usable": 5,
   "photos": 7,
-  "checked": 10
+  "checked": 10,
+  "pics": 5,
+  "unchecked": 0,
+  "pending": 0
  },
  "오산세교2 7단지(A-6BL) 영구임대 예비입주자(소득 150% 완화)": {
   "key": "lh2015122300020896",
@@ -100,7 +137,10 @@
   "count": 14,
   "usable": 14,
   "photos": 5,
-  "checked": 1
+  "checked": 1,
+  "pics": 11,
+  "unchecked": 0,
+  "pending": 0
  },
  "시흥 거모 아테라(시흥거모 A-6블록) 신혼희망타운(공공분양) 본청약": {
   "key": "lh0000061204",
@@ -108,7 +148,10 @@
   "count": 6,
   "usable": 6,
   "photos": 1,
-  "checked": 3
+  "checked": 3,
+  "pics": 3,
+  "unchecked": 0,
+  "pending": 0
  },
  "남양주왕숙 A-2블록 신혼희망타운(공공분양) 잔여세대": {
   "key": "lh0000061192",
@@ -116,7 +159,10 @@
   "count": 7,
   "usable": 7,
   "photos": 3,
-  "checked": 0
+  "checked": 0,
+  "pics": 7,
+  "unchecked": 0,
+  "pending": 0
  },
  "고양장항 A-2·A-4·A-5블록 신혼희망타운(공공분양) 잔여세대": {
   "key": "lh0000061199",
@@ -124,7 +170,10 @@
   "count": 29,
   "usable": 29,
   "photos": 10,
-  "checked": 0
+  "checked": 0,
+  "pics": 26,
+  "unchecked": 0,
+  "pending": 0
  },
  "고양지축 B-1블록 공공분양 잔여세대(지축역북한산비바힐스)": {
   "key": "lh0000061200",
@@ -132,7 +181,10 @@
   "count": 20,
   "usable": 20,
   "photos": 9,
-  "checked": 0
+  "checked": 0,
+  "pics": 17,
+  "unchecked": 0,
+  "pending": 0
  },
  "경기남부권(수원·용인 광교) 공가세대 일반매각(무순위, 유주택자 가능)": {
   "key": "lh2015122300021009",
@@ -140,21 +192,32 @@
   "count": 5,
   "usable": 5,
   "photos": 0,
-  "checked": 2
+  "checked": 2,
+  "pics": 2,
+  "unchecked": 0,
+  "pending": 0
  },
  "광명 시티프라디움 에듀하임 무순위": {
   "key": "2026910282",
   "row": 92,
   "count": 13,
   "photos": 1,
-  "checked": 0
+  "checked": 0,
+  "usable": 13,
+  "pics": 13,
+  "unchecked": 0,
+  "pending": 0
  },
  "봉담자이 프라이드시티 무순위": {
   "key": "2026910279",
   "row": 93,
   "count": 0,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "usable": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "평택·안성 10년 공공임대(리츠) 예비입주자 — 통장·소득·자산 무관": {
   "key": "lh0000061201",
@@ -162,7 +225,10 @@
   "count": 14,
   "usable": 10,
   "photos": 8,
-  "checked": 11
+  "checked": 11,
+  "pics": 7,
+  "unchecked": 0,
+  "pending": 0
  },
  "인천논현2단지 국민임대 예비입주자(정정)": {
   "key": "lh2015122300021026",
@@ -170,7 +236,10 @@
   "count": 7,
   "usable": 7,
   "photos": 3,
-  "checked": 1
+  "checked": 1,
+  "pics": 4,
+  "unchecked": 0,
+  "pending": 0
  },
  "인천 남동구 국민임대 예비입주자(인천논현3단지)": {
   "key": "lh2015122300020987",
@@ -178,7 +247,10 @@
   "count": 10,
   "usable": 10,
   "photos": 4,
-  "checked": 1
+  "checked": 1,
+  "pics": 7,
+  "unchecked": 0,
+  "pending": 0
  },
  "평택송화 국민임대 예비입주자": {
   "key": "lh2015122300020973",
@@ -186,7 +258,10 @@
   "count": 8,
   "usable": 8,
   "photos": 3,
-  "checked": 5
+  "checked": 5,
+  "pics": 5,
+  "unchecked": 0,
+  "pending": 0
  },
  "연천전곡1단지 국민임대 예비입주자": {
   "key": "lh2015122300020996",
@@ -194,14 +269,21 @@
   "count": 5,
   "usable": 5,
   "photos": 1,
-  "checked": 1
+  "checked": 1,
+  "pics": 2,
+  "unchecked": 0,
+  "pending": 0
  },
  "힐스테이트 회룡역파크뷰 공공지원민간임대": {
   "key": "2026850055",
   "row": 99,
   "count": 0,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "usable": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "경기남부권(안성 동인힐타운) 다세대 공가세대 일반매각(무순위, 무주택)": {
   "key": "lh2015122300021015",
@@ -209,7 +291,10 @@
   "count": 4,
   "usable": 4,
   "photos": 1,
-  "checked": 1
+  "checked": 1,
+  "pics": 1,
+  "unchecked": 0,
+  "pending": 0
  },
  "2026 다자녀 전세임대 입주자 수시모집": {
   "key": "lh2015122300019546",
@@ -217,7 +302,10 @@
   "count": 2,
   "usable": 2,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "중화역 라온프라이빗 센트로": {
   "key": "2026000497",
@@ -225,7 +313,10 @@
   "count": 30,
   "usable": 18,
   "photos": 4,
-  "checked": 30
+  "checked": 30,
+  "pics": 18,
+  "unchecked": 0,
+  "pending": 0
  },
  "인천 영종하늘도시 A25블록 대성베르힐(5차) 무순위": {
   "key": "2026910283",
@@ -234,7 +325,10 @@
   "usable": 0,
   "photos": 0,
   "checked": 0,
-  "why": "실패 y NameResolutionError(\"HTTPConnection(host='www.yjd-verthill.com', port=80): "
+  "why": "실패 y NameResolutionError(\"HTTPConnection(host='www.yjd-verthill.com', port=80): ",
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "오남역 서희스타힐스 여의재 3단지 무순위(조합원 취소분)": {
   "key": "2026910280",
@@ -242,7 +336,10 @@
   "count": 17,
   "usable": 14,
   "photos": 7,
-  "checked": 17
+  "checked": 17,
+  "pics": 14,
+  "unchecked": 0,
+  "pending": 0
  },
  "인천 검단신도시 AB20-2블록 중흥S-클래스 에듀파크 무순위": {
   "key": "2026910276",
@@ -250,15 +347,21 @@
   "count": 12,
   "usable": 11,
   "photos": 7,
-  "checked": 12
+  "checked": 12,
+  "pics": 11,
+  "unchecked": 0,
+  "pending": 0
  },
  "청계 노르웨이숲(14차) 무순위": {
   "key": "2026910290",
   "row": 121,
   "count": 18,
-  "usable": 14,
+  "usable": 15,
   "photos": 5,
-  "checked": 15
+  "checked": 15,
+  "pics": 15,
+  "unchecked": 0,
+  "pending": 0
  },
  "신월동 한양립스(3차) 임의공급": {
   "key": "2026940252",
@@ -267,7 +370,10 @@
   "usable": 0,
   "photos": 0,
   "checked": 0,
-  "why": "홈페이지 없음"
+  "why": "홈페이지 없음",
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "해링턴플레이스 노원 센트럴(4차) 임의공급": {
   "key": "2026940251",
@@ -275,7 +381,10 @@
   "count": 25,
   "usable": 19,
   "photos": 12,
-  "checked": 25
+  "checked": 25,
+  "pics": 19,
+  "unchecked": 0,
+  "pending": 0
  },
  "의정부역 센트럴 아이파크(6차) 임의공급": {
   "key": "2026940254",
@@ -283,7 +392,10 @@
   "count": 8,
   "usable": 3,
   "photos": 6,
-  "checked": 8
+  "checked": 8,
+  "pics": 3,
+  "unchecked": 0,
+  "pending": 0
  },
  "수원이목지구 대방 디에트르 더 리체Ⅰ(A4BL) 임의공급": {
   "key": "2026940247",
@@ -291,7 +403,10 @@
   "count": 17,
   "usable": 12,
   "photos": 3,
-  "checked": 17
+  "checked": 17,
+  "pics": 12,
+  "unchecked": 0,
+  "pending": 0
  },
  "중동역 다채로움 더원 무순위": {
   "key": "2026910284",
@@ -299,7 +414,10 @@
   "count": 12,
   "usable": 10,
   "photos": 3,
-  "checked": 12
+  "checked": 12,
+  "pics": 10,
+  "unchecked": 0,
+  "pending": 0
  },
  "인천산곡 A1블록 행복주택 예비입주자(신혼부부·한부모 30호)": {
   "key": "lh2015122300021052",
@@ -307,7 +425,10 @@
   "count": 10,
   "usable": 10,
   "photos": 3,
-  "checked": 7
+  "checked": 7,
+  "pics": 7,
+  "unchecked": 0,
+  "pending": 0
  },
  "수원우만3 영구임대주택 예비입주자 모집(500호)": {
   "key": "lh2015122300021050",
@@ -315,7 +436,10 @@
   "count": 7,
   "usable": 7,
   "photos": 1,
-  "checked": 3
+  "checked": 3,
+  "pics": 3,
+  "unchecked": 0,
+  "pending": 0
  },
  "안양자이 더 포레스트 무순위": {
   "key": "2026910288",
@@ -323,7 +447,10 @@
   "count": 8,
   "usable": 4,
   "photos": 1,
-  "checked": 8
+  "checked": 8,
+  "pics": 4,
+  "unchecked": 0,
+  "pending": 0
  },
  "이천자이 더 리체 무순위": {
   "key": "2026910293",
@@ -331,15 +458,21 @@
   "count": 12,
   "usable": 10,
   "photos": 2,
-  "checked": 12
+  "checked": 12,
+  "pics": 10,
+  "unchecked": 0,
+  "pending": 0
  },
  "평택 고덕 국제신도시 A-55 대광로제비앙 모아엘가(4차) 무순위": {
   "key": "2026910297",
   "row": 131,
   "count": 4,
-  "usable": 4,
+  "usable": 0,
   "photos": 4,
-  "checked": 0
+  "checked": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "고덕신도시 아테라 A-63블록 공공분양주택(3차) 임의공급": {
   "key": "2026940250",
@@ -347,15 +480,21 @@
   "count": 22,
   "usable": 10,
   "photos": 4,
-  "checked": 21
+  "checked": 21,
+  "pics": 10,
+  "unchecked": 0,
+  "pending": 0
  },
  "부천대장 하우스토리 디센트(부천대장 A-2블록) 분양 예정": {
   "key": "2026000457",
   "row": 113,
   "count": 3,
-  "usable": 3,
+  "usable": 2,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 2,
+  "unchecked": 0,
+  "pending": 0
  },
  "아르뮤제자이": {
   "key": "2026000576",
@@ -363,7 +502,10 @@
   "count": 6,
   "usable": 3,
   "photos": 1,
-  "checked": 6
+  "checked": 6,
+  "pics": 3,
+  "unchecked": 0,
+  "pending": 0
  },
  "의정부역 펠리스타워 양우내안애": {
   "key": "2026000553",
@@ -371,7 +513,10 @@
   "count": 25,
   "usable": 16,
   "photos": 9,
-  "checked": 25
+  "checked": 25,
+  "pics": 16,
+  "unchecked": 0,
+  "pending": 0
  },
  "제일풍경채 광주 포에듀": {
   "key": "2026000557",
@@ -379,7 +524,10 @@
   "count": 18,
   "usable": 11,
   "photos": 6,
-  "checked": 18
+  "checked": 18,
+  "pics": 11,
+  "unchecked": 0,
+  "pending": 0
  },
  "부천대장 하우스토리 디센트(부천대장지구 A2BL) 공공분양주택": {
   "key": "2026000457",
@@ -387,23 +535,32 @@
   "count": 4,
   "usable": 2,
   "photos": 0,
-  "checked": 4
+  "checked": 4,
+  "pics": 2,
+  "unchecked": 0,
+  "pending": 0
  },
  "야목역 서희스타힐스 그랜드힐(2차) 임의공급(조합원 취소분)": {
   "key": "2026940249",
   "row": 150,
   "count": 13,
-  "usable": 10,
+  "usable": 11,
   "photos": 1,
-  "checked": 13
+  "checked": 13,
+  "pics": 11,
+  "unchecked": 0,
+  "pending": 0
  },
  "용인 양지 서희스타힐스 하이뷰 무순위(조합원 취소분)": {
   "key": "2026910299",
   "row": 149,
   "count": 11,
-  "usable": 11,
+  "usable": 7,
   "photos": 5,
-  "checked": 0
+  "checked": 0,
+  "pics": 7,
+  "unchecked": 0,
+  "pending": 0
  },
  "경희궁 에피트": {
   "key": "2026000505",
@@ -411,7 +568,10 @@
   "count": 13,
   "usable": 7,
   "photos": 10,
-  "checked": 13
+  "checked": 13,
+  "pics": 7,
+  "unchecked": 0,
+  "pending": 0
  },
  "해링턴 플레이스 문래": {
   "key": "2026000560",
@@ -419,7 +579,10 @@
   "count": 20,
   "usable": 13,
   "photos": 11,
-  "checked": 20
+  "checked": 20,
+  "pics": 13,
+  "unchecked": 0,
+  "pending": 0
  },
  "의정부우정 A-1블록 공공분양주택 잔여세대(순번추첨 동호지정)": {
   "key": "lh0000061211",
@@ -427,7 +590,10 @@
   "count": 6,
   "usable": 6,
   "photos": 1,
-  "checked": 3
+  "checked": 3,
+  "pics": 3,
+  "unchecked": 0,
+  "pending": 0
  },
  "리아츠 더 인천(24차) 임의공급": {
   "key": "2026940262",
@@ -435,7 +601,10 @@
   "count": 17,
   "usable": 11,
   "photos": 4,
-  "checked": 17
+  "checked": 17,
+  "pics": 11,
+  "unchecked": 0,
+  "pending": 0
  },
  "파주운정 10년 공공임대(리츠) 예비입주자 무순위 — 산내2·별하람3, 통장·소득·자산 무관": {
   "key": "lh0000061210",
@@ -443,7 +612,10 @@
   "count": 12,
   "usable": 12,
   "photos": 0,
-  "checked": 9
+  "checked": 9,
+  "pics": 9,
+  "unchecked": 0,
+  "pending": 0
  },
  "디에이치 신반포에스테라 임의공급(잔여 5세대)": {
   "key": "2026940256",
@@ -451,7 +623,10 @@
   "count": 17,
   "usable": 10,
   "photos": 6,
-  "checked": 17
+  "checked": 17,
+  "pics": 10,
+  "unchecked": 0,
+  "pending": 0
  },
  "안산군자13 영구임대주택 예비입주자 모집(117호)": {
   "key": "lh2015122300021068",
@@ -459,7 +634,10 @@
   "count": 9,
   "usable": 9,
   "photos": 4,
-  "checked": 5
+  "checked": 5,
+  "pics": 5,
+  "unchecked": 0,
+  "pending": 0
  },
  "더샵 분당센트로(7차) 임의공급": {
   "key": "2026940260",
@@ -467,7 +645,10 @@
   "count": 18,
   "usable": 9,
   "photos": 8,
-  "checked": 18
+  "checked": 18,
+  "pics": 9,
+  "unchecked": 0,
+  "pending": 0
  },
  "잠실 래미안아이파크 무순위(불법행위재공급 3세대)": {
   "key": "2026930045",
@@ -475,7 +656,10 @@
   "count": 35,
   "usable": 22,
   "photos": 26,
-  "checked": 35
+  "checked": 35,
+  "pics": 22,
+  "unchecked": 0,
+  "pending": 0
  },
  "수원당수 1·2단지 행복주택 입주자격완화 동호지정 320호 (소득·자산 안 봄, 선계약 후검증)": {
   "key": "lh2015122300021108",
@@ -483,7 +667,10 @@
   "count": 20,
   "usable": 20,
   "photos": 6,
-  "checked": 17
+  "checked": 17,
+  "pics": 17,
+  "unchecked": 0,
+  "pending": 0
  },
  "이천역 예미지 센트럴파크(4차) 임의공급": {
   "key": "2026940263",
@@ -491,7 +678,10 @@
   "count": 17,
   "usable": 6,
   "photos": 2,
-  "checked": 17
+  "checked": 17,
+  "pics": 6,
+  "unchecked": 0,
+  "pending": 0
  },
  "광주 송정 중흥S-클래스 파크뷰 무순위": {
   "key": "2026930046",
@@ -500,7 +690,10 @@
   "usable": 0,
   "photos": 5,
   "checked": 6,
-  "why": "0장 ()"
+  "why": "0장 ()",
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "광명 시티프라디움 에듀하임 임의공급(30세대)": {
   "key": "2026940255",
@@ -508,7 +701,10 @@
   "count": 6,
   "usable": 6,
   "photos": 2,
-  "checked": 6
+  "checked": 6,
+  "pics": 6,
+  "unchecked": 0,
+  "pending": 0
  },
  "검암역 푸르지오 프라베뉴(B-1BL) 공공분양주택 무순위(사후)": {
   "key": "2026910292",
@@ -516,7 +712,10 @@
   "count": 24,
   "usable": 22,
   "photos": 3,
-  "checked": 24
+  "checked": 24,
+  "pics": 22,
+  "unchecked": 0,
+  "pending": 0
  },
  "인천 남동구 행복주택 입주자격완화 예비입주자 60호 (논현4·논현15·서창14)": {
   "key": "lh2015122300021099",
@@ -524,7 +723,10 @@
   "count": 23,
   "usable": 23,
   "photos": 5,
-  "checked": 20
+  "checked": 20,
+  "pics": 20,
+  "unchecked": 0,
+  "pending": 0
  },
  "[경기북부] 신혼·신생아 매입임대Ⅰ 예비입주자 167호 (파주·고양 풍동 등 8개 시군)": {
   "key": "lh2015122300021072",
@@ -532,7 +734,10 @@
   "count": 3,
   "usable": 3,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "서울 수서·삼전·천호 행복주택 예비입주자 390호 (LH수서1 170·LH수서2 190·서울삼전 20·강동천호 10)": {
   "key": "lh2015122300021098",
@@ -540,7 +745,10 @@
   "count": 30,
   "usable": 30,
   "photos": 9,
-  "checked": 27
+  "checked": 27,
+  "pics": 27,
+  "unchecked": 0,
+  "pending": 0
  },
  "2026년 서울 영구임대 예비입주자 159호 (금천독산13 115·대방 30·양원S1 14)": {
   "key": "lh2015122300021109",
@@ -548,7 +756,10 @@
   "count": 6,
   "usable": 5,
   "photos": 1,
-  "checked": 3
+  "checked": 3,
+  "pics": 2,
+  "unchecked": 0,
+  "pending": 0
  },
  "e편한세상 헤이리 임의공급(15세대)": {
   "key": "2026940261",
@@ -557,7 +768,10 @@
   "usable": 0,
   "photos": 0,
   "checked": 0,
-  "why": "홈페이지 없음"
+  "why": "홈페이지 없음",
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "고양 한신더휴 퍼스트원": {
   "key": "2026000585",
@@ -565,7 +779,10 @@
   "count": 11,
   "usable": 4,
   "photos": 4,
-  "checked": 11
+  "checked": 11,
+  "pics": 4,
+  "unchecked": 0,
+  "pending": 0
  },
  "강동한강 디에트르 임의공급(13세대)": {
   "key": "2026940257",
@@ -573,7 +790,10 @@
   "count": 12,
   "usable": 10,
   "photos": 7,
-  "checked": 12
+  "checked": 12,
+  "pics": 10,
+  "unchecked": 0,
+  "pending": 0
  },
  "산곡역자이힐스테이트앤하늘채 무순위(잔여 550세대)": {
   "key": "2026910300",
@@ -581,7 +801,10 @@
   "count": 10,
   "usable": 1,
   "photos": 1,
-  "checked": 10
+  "checked": 10,
+  "pics": 1,
+  "unchecked": 0,
+  "pending": 0
  },
  "[경기북부] 신혼·신생아 매입임대Ⅱ(전세형) 예비입주자 62호 (김포·고양·구리·파주·남양주·의정부)": {
   "key": "lh2015122300021074",
@@ -589,7 +812,10 @@
   "count": 3,
   "usable": 3,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "중앙하이츠 원종역(4차) 임의공급(10세대)": {
   "key": "2026940258",
@@ -597,7 +823,10 @@
   "count": 12,
   "usable": 4,
   "photos": 5,
-  "checked": 12
+  "checked": 12,
+  "pics": 4,
+  "unchecked": 0,
+  "pending": 0
  },
  "용인 고림 동문 디 이스트 임의공급(23세대)": {
   "key": "2026940264",
@@ -605,7 +834,10 @@
   "count": 8,
   "usable": 3,
   "photos": 2,
-  "checked": 8
+  "checked": 8,
+  "pics": 3,
+  "unchecked": 0,
+  "pending": 0
  },
  "인천 검단신도시 AB13블록 호반써밋Ⅲ 무순위(사후 1세대)": {
   "key": "2026910307",
@@ -613,7 +845,10 @@
   "count": 13,
   "usable": 13,
   "photos": 5,
-  "checked": 13
+  "checked": 13,
+  "pics": 13,
+  "unchecked": 0,
+  "pending": 0
  },
  "왕숙 한신더휴 센텀(남양주 왕숙 A-17BL) 공공분양주택": {
   "key": "2026000575",
@@ -621,7 +856,10 @@
   "count": 30,
   "usable": 17,
   "photos": 14,
-  "checked": 30
+  "checked": 30,
+  "pics": 17,
+  "unchecked": 0,
+  "pending": 0
  },
  "소사 휴먼빌": {
   "key": "2026000591",
@@ -629,15 +867,21 @@
   "count": 4,
   "usable": 4,
   "photos": 3,
-  "checked": 4
+  "checked": 4,
+  "pics": 3,
+  "unchecked": 0,
+  "pending": 0
  },
  "판교TH212(2차) 무순위 1세대": {
   "key": "2026910305",
   "row": 209,
   "count": 5,
-  "usable": 2,
+  "usable": 0,
   "photos": 4,
-  "checked": 3
+  "checked": 3,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "동탄신도시 금강펜테리움 7차 센트럴파크 무순위 5세대 (2차 4 + 불법행위재공급 1)": {
   "key": "2026910303",
@@ -645,7 +889,10 @@
   "count": 3,
   "usable": 1,
   "photos": 2,
-  "checked": 3
+  "checked": 3,
+  "pics": 1,
+  "unchecked": 0,
+  "pending": 0
  },
  "한화포레나 영흥숲(4차) 무순위 2세대": {
   "key": "2026910302",
@@ -654,7 +901,10 @@
   "usable": 0,
   "photos": 0,
   "checked": 0,
-  "why": "홈페이지 없음"
+  "why": "홈페이지 없음",
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "이천 서희스타힐스 SKY 무순위(조합원 취소분) 3세대": {
   "key": "2026910301",
@@ -663,7 +913,10 @@
   "usable": 0,
   "photos": 0,
   "checked": 0,
-  "why": "0장 ()"
+  "why": "0장 ()",
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "의왕 백운밸리 리젠시빌 란트 130세대 (공공지원민간임대, 공급금액 기재)": {
   "key": "2026850057",
@@ -671,7 +924,10 @@
   "count": 10,
   "usable": 7,
   "photos": 5,
-  "checked": 10
+  "checked": 10,
+  "pics": 7,
+  "unchecked": 0,
+  "pending": 0
  },
  "더샵 분당하이스트(2차) 무순위 34세대 (느티마을4단지 리모델링)": {
   "key": "2026910304",
@@ -679,7 +935,10 @@
   "count": 27,
   "usable": 8,
   "photos": 6,
-  "checked": 18
+  "checked": 18,
+  "pics": 8,
+  "unchecked": 0,
+  "pending": 0
  },
  "수원 호매실21·고등2단지 행복주택 입주자격완화 51호 (선계약 후검증)": {
   "key": "lh2015122300021130",
@@ -687,7 +946,10 @@
   "count": 16,
   "usable": 16,
   "photos": 5,
-  "checked": 12
+  "checked": 12,
+  "pics": 12,
+  "unchecked": 0,
+  "pending": 0
  },
  "이천갈산3 국민임대주택 추가 모집 22세대 (선계약 후검증)": {
   "key": "lh2015122300021124",
@@ -695,7 +957,10 @@
   "count": 10,
   "usable": 10,
   "photos": 2,
-  "checked": 1
+  "checked": 1,
+  "pics": 6,
+  "unchecked": 5,
+  "pending": 0
  },
  "[서울지역본부] 일반 매입임대주택 예비입주자 모집 (서울 9개 구 · 12/21~23 주민센터 접수)": {
   "key": "lh2015122300021086",
@@ -703,7 +968,10 @@
   "count": 4,
   "usable": 4,
   "photos": 1,
-  "checked": 1
+  "checked": 1,
+  "pics": 1,
+  "unchecked": 0,
+  "pending": 0
  },
  "옹진백령 영구임대 예비입주자 모집 (마을정비형 3호·공공실버 5호 — 백령면 현장접수 12/8~9)": {
   "key": "lh2015122300021055",
@@ -711,7 +979,10 @@
   "count": 10,
   "usable": 10,
   "photos": 2,
-  "checked": 7
+  "checked": 7,
+  "pics": 7,
+  "unchecked": 0,
+  "pending": 0
  },
  "병점복합타운 주복1블록 공공분양주택 726세대 (12/7~10 접수)": {
   "key": "lh0000061217",
@@ -719,31 +990,43 @@
   "count": 6,
   "usable": 6,
   "photos": 2,
-  "checked": 0
+  "checked": 0,
+  "pics": 3,
+  "unchecked": 3,
+  "pending": 0
  },
  "송도 대광로제비앙 모아엘가": {
   "key": "2026000574",
   "row": 217,
   "count": 28,
-  "usable": 28,
+  "usable": 24,
   "photos": 12,
-  "checked": 0
+  "checked": 0,
+  "pics": 24,
+  "unchecked": 0,
+  "pending": 0
  },
  "용인반도체클러스터 동일하이빌 파크밸리 2단지(D1-2블록)": {
   "key": "2026000612",
   "row": 216,
   "count": 5,
-  "usable": 5,
+  "usable": 21,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 21,
+  "unchecked": 0,
+  "pending": 0
  },
  "향남역 그로브 스위첸 무순위 2세대": {
   "key": "2026910311",
   "row": 215,
   "count": 26,
-  "usable": 26,
+  "usable": 19,
   "photos": 5,
-  "checked": 0
+  "checked": 0,
+  "pics": 19,
+  "unchecked": 18,
+  "pending": 0
  },
  "청량리 롯데캐슬 하이루체 무순위 1세대": {
   "key": "2026930047",
@@ -751,7 +1034,10 @@
   "count": 17,
   "usable": 10,
   "photos": 8,
-  "checked": 17
+  "checked": 17,
+  "pics": 10,
+  "unchecked": 0,
+  "pending": 0
  },
  "서울 가좌역·휘경 행복주택 예비입주자 모집 (대학생·청년·신혼·주거급여 · 12/14~15 접수)": {
   "key": "lh2015122300021145",
@@ -759,7 +1045,10 @@
   "count": 18,
   "usable": 18,
   "photos": 4,
-  "checked": 14
+  "checked": 14,
+  "pics": 14,
+  "unchecked": 0,
+  "pending": 0
  },
  "금정역 개성로니엘(5차) 임의공급 52세대": {
   "key": "2026940266",
@@ -767,7 +1056,10 @@
   "count": 16,
   "usable": 8,
   "photos": 10,
-  "checked": 16
+  "checked": 16,
+  "pics": 8,
+  "unchecked": 0,
+  "pending": 0
  },
  "화성 향남 롯데캐슬 시그니처 무순위(잔여 37세대)": {
   "key": "2026910308",
@@ -776,15 +1068,21 @@
   "usable": 0,
   "photos": 0,
   "checked": 0,
-  "why": "홈페이지 차단: 403 https://www.hwaseong-lottecastlesignature.com"
+  "why": "홈페이지 차단: 403 https://www.hwaseong-lottecastlesignature.com",
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "용인 양지 서희스타힐스 하이뷰 조합원 취소분 2회차 5세대": {
   "key": "2026000619",
   "row": 231,
   "count": 16,
-  "usable": 12,
+  "usable": 4,
   "photos": 5,
-  "checked": 0
+  "checked": 0,
+  "pics": 4,
+  "unchecked": 0,
+  "pending": 0
  },
  "[서울지역본부] 26년 4차 신혼·신생아 매입임대주택Ⅰ 예비입주자 모집 (서울 18개 구 · 12/14~16 접수)": {
   "key": "lh2015122300021156",
@@ -792,7 +1090,10 @@
   "count": 3,
   "usable": 3,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "[서울지역본부] 26년 4차 청년 매입임대주택 예비입주자 모집 (서울 20개 구 · 12/14~16 인터넷·모바일 접수)": {
   "key": "lh2015122300021160",
@@ -800,7 +1101,10 @@
   "count": 3,
   "usable": 3,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "의왕역 한신더휴(조합원 취소분) 16세대": {
   "key": "2026000618",
@@ -808,23 +1112,32 @@
   "count": 29,
   "usable": 19,
   "photos": 9,
-  "checked": 29
+  "checked": 29,
+  "pics": 19,
+  "unchecked": 0,
+  "pending": 0
  },
  "아크메르 동탄 95 무순위(잔여 182세대)": {
   "key": "2026910312",
   "row": 222,
   "count": 28,
-  "usable": 26,
+  "usable": 25,
   "photos": 4,
-  "checked": 0
+  "checked": 0,
+  "pics": 25,
+  "unchecked": 25,
+  "pending": 2
  },
  "아크메르 동탄 99 무순위(잔여 371세대)": {
   "key": "2026910313",
   "row": 221,
   "count": 28,
-  "usable": 26,
+  "usable": 25,
   "photos": 4,
-  "checked": 0
+  "checked": 0,
+  "pics": 25,
+  "unchecked": 25,
+  "pending": 2
  },
  "서초 롯데캐슬 아트팰리스": {
   "key": "2026000547",
@@ -832,7 +1145,10 @@
   "count": 19,
   "usable": 3,
   "photos": 6,
-  "checked": 16
+  "checked": 16,
+  "pics": 3,
+  "unchecked": 3,
+  "pending": 0
  },
  "e편한세상 시흥장현 퍼스트베뉴 무순위 1세대": {
   "key": "2026930049",
@@ -841,7 +1157,10 @@
   "usable": 0,
   "photos": 0,
   "checked": 0,
-  "why": "홈페이지 없음"
+  "why": "홈페이지 없음",
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "[서울지역본부] 26년 4차 신혼·신생아 매입임대주택Ⅱ(전세형) 예비입주자 모집 (서울 · 12/14~16 인터넷·모바일 접수)": {
   "key": "lh2015122300021157",
@@ -849,7 +1168,10 @@
   "count": 3,
   "usable": 3,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "하남풍산3단지 국민임대 예비입주자 모집 (현장접수 12/15)": {
   "key": "lh2015122300021161",
@@ -857,15 +1179,21 @@
   "count": 7,
   "usable": 7,
   "photos": 3,
-  "checked": 3
+  "checked": 3,
+  "pics": 3,
+  "unchecked": 0,
+  "pending": 0
  },
  "계양신도시 카이브 유보라(AC3·AC4블록) 무순위": {
   "key": "2026910310",
   "row": 234,
   "count": 27,
-  "usable": 27,
+  "usable": 25,
   "photos": 12,
-  "checked": 0
+  "checked": 0,
+  "pics": 25,
+  "unchecked": 25,
+  "pending": 0
  },
  "용인반도체클러스터 라온프라이빗 파크원": {
   "key": "2026000595",
@@ -873,7 +1201,10 @@
   "count": 40,
   "usable": 26,
   "photos": 22,
-  "checked": 36
+  "checked": 36,
+  "pics": 26,
+  "unchecked": 4,
+  "pending": 0
  },
  "의정부법조타운지구 S1블록 공공분양주택": {
   "key": "2026000621",
@@ -881,7 +1212,10 @@
   "count": 29,
   "usable": 10,
   "photos": 7,
-  "checked": 29
+  "checked": 29,
+  "pics": 10,
+  "unchecked": 0,
+  "pending": 0
  },
  "의정부법조타운지구 S3블록 공공분양주택": {
   "key": "2026000621",
@@ -889,7 +1223,10 @@
   "count": 29,
   "usable": 10,
   "photos": 7,
-  "checked": 29
+  "checked": 29,
+  "pics": 10,
+  "unchecked": 0,
+  "pending": 0
  },
  "[경기남부] 집주인 임대주택 예비입주자 모집 (수원·시흥·안산·안성·용인 66명 · 12/21~22 접수)": {
   "key": "lh2015122300021166",
@@ -897,7 +1234,10 @@
   "count": 3,
   "usable": 3,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "[서울지역본부] 26년 4차 기숙사형 청년주택 예비입주자 모집 (서울 9개 구 · 12/14~16 인터넷·모바일 접수)": {
   "key": "lh2015122300021163",
@@ -905,7 +1245,10 @@
   "count": 3,
   "usable": 3,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "부천시 행복주택 예비입주자 모집 (5개 단지 420호 · 대학생·청년·신혼부부 · 12/21~23 접수)": {
   "key": "lh2015122300021172",
@@ -913,16 +1256,22 @@
   "count": 39,
   "usable": 39,
   "photos": 9,
-  "checked": 36
+  "checked": 36,
+  "pics": 36,
+  "unchecked": 0,
+  "pending": 0
  },
  "화성동탄2 C-27블록 LH 오피스텔 90호 (59㎡ · 12/16~17 접수)": {
   "key": "lh0000061218",
   "row": 261,
   "count": 0,
-  "usable": 0,
+  "usable": 2,
   "photos": 0,
   "checked": 0,
-  "why": "LH 그림 없음"
+  "why": "LH 그림 없음",
+  "pics": 2,
+  "unchecked": 2,
+  "pending": 0
  },
  "시흥 은계 에피트(조합원 취소분) 2회차 3세대": {
   "key": "2026000635",
@@ -930,7 +1279,10 @@
   "count": 15,
   "usable": 6,
   "photos": 5,
-  "checked": 15
+  "checked": 15,
+  "pics": 6,
+  "unchecked": 0,
+  "pending": 0
  },
  "남한산성입구역 한신더휴 아르크엘": {
   "key": "2026000610",
@@ -938,7 +1290,10 @@
   "count": 23,
   "usable": 12,
   "photos": 8,
-  "checked": 23
+  "checked": 23,
+  "pics": 12,
+  "unchecked": 0,
+  "pending": 0
  },
  "시흥거모 A-10블록 공공분양주택(본청약) 301세대": {
   "key": "lh0000061220",
@@ -946,7 +1301,10 @@
   "count": 31,
   "usable": 23,
   "photos": 10,
-  "checked": 28
+  "checked": 28,
+  "pics": 20,
+  "unchecked": 0,
+  "pending": 0
  },
  "[경기북부] 2026년 3차 청년 매입임대주택 예비입주자 모집공고 (고양·구리·김포·남양주·동두천·파주·하남 77호)": {
   "key": "lh2015122300021154",
@@ -954,7 +1312,10 @@
   "count": 3,
   "usable": 3,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "[서울지역본부] 고령자 매입임대주택 예비입주자 모집공고 (은평·강동·금천 110호 · 12/21~23 주민센터 접수)": {
   "key": "lh2015122300021105",
@@ -962,7 +1323,10 @@
   "count": 3,
   "usable": 3,
   "photos": 0,
-  "checked": 0
+  "checked": 0,
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "2026 하남시 장기전세 예비입주자 모집 (하남감일 B1BL 20호·하남미사 A26BL 30호)": {
   "key": "lh2015122300021173",
@@ -970,15 +1334,21 @@
   "count": 16,
   "usable": 16,
   "photos": 2,
-  "checked": 12
+  "checked": 12,
+  "pics": 12,
+  "unchecked": 0,
+  "pending": 0
  },
  "숭의역 라온프라이빗 스카이브(2차) 임의공급 5세대": {
   "key": "2026940272",
   "row": 249,
   "count": 19,
-  "usable": 19,
+  "usable": 17,
   "photos": 7,
-  "checked": 0
+  "checked": 0,
+  "pics": 17,
+  "unchecked": 17,
+  "pending": 0
  },
  "서울대벤처타운역 푸르지오 임의공급 1세대": {
   "key": "2026940273",
@@ -987,23 +1357,32 @@
   "usable": 0,
   "photos": 0,
   "checked": 0,
-  "why": "홈페이지 없음"
+  "why": "홈페이지 없음",
+  "pics": 0,
+  "unchecked": 0,
+  "pending": 0
  },
  "풍무역세권 수자인 그라센트 2차(6차) 임의공급 6세대": {
   "key": "2026940269",
   "row": 247,
   "count": 17,
-  "usable": 17,
+  "usable": 15,
   "photos": 7,
-  "checked": 0
+  "checked": 0,
+  "pics": 15,
+  "unchecked": 15,
+  "pending": 0
  },
  "중앙하이츠 구성 플랫폼시티 무순위(잔여 21세대)": {
   "key": "2026910315",
   "row": 246,
   "count": 31,
-  "usable": 31,
+  "usable": 25,
   "photos": 20,
-  "checked": 0
+  "checked": 0,
+  "pics": 25,
+  "unchecked": 25,
+  "pending": 0
  },
  "천왕역 모아엘가 트레뷰(12차) 무순위(잔여 18세대)": {
   "key": "2026910314",
@@ -1011,23 +1390,32 @@
   "count": 9,
   "usable": 9,
   "photos": 3,
-  "checked": 0
+  "checked": 0,
+  "pics": 9,
+  "unchecked": 9,
+  "pending": 0
  },
  "평택 고덕 우미 린 더 프리미어 무순위(5세대)": {
   "key": "2026910320",
   "row": 243,
   "count": 41,
-  "usable": 41,
+  "usable": 39,
   "photos": 8,
-  "checked": 0
+  "checked": 0,
+  "pics": 39,
+  "unchecked": 39,
+  "pending": 0
  },
  "청라 아크원 푸르지오 무순위(잔여 324세대)": {
   "key": "2026910321",
   "row": 242,
   "count": 55,
-  "usable": 55,
+  "usable": 53,
   "photos": 23,
-  "checked": 0
+  "checked": 0,
+  "pics": 53,
+  "unchecked": 53,
+  "pending": 0
  },
  "과천주암 C2블록 신혼희망타운 행복주택 입주자 모집 (344호 · 12/28~30 접수)": {
   "key": "lh2015122300021178",
@@ -1035,7 +1423,10 @@
   "count": 22,
   "usable": 22,
   "photos": 7,
-  "checked": 19
+  "checked": 19,
+  "pics": 19,
+  "unchecked": 0,
+  "pending": 0
  },
  "[경기북부] 2026년 기숙사형 청년주택 예비입주자 모집 (구리시 수택동 남성전용 1호 · 12/21~23 접수)": {
   "key": "lh2015122300021150",
@@ -1043,7 +1434,10 @@
   "count": 4,
   "usable": 4,
   "photos": 1,
-  "checked": 1
+  "checked": 1,
+  "pics": 1,
+  "unchecked": 0,
+  "pending": 0
  },
  "힐스테이트 고덕엘리스트 (평택 고덕 A31·A34·A35블록) 2,122세대 · 12/22~24 접수": {
   "key": "2026000640",
@@ -1051,7 +1445,10 @@
   "count": 12,
   "usable": 9,
   "photos": 5,
-  "checked": 12
+  "checked": 12,
+  "pics": 9,
+  "unchecked": 0,
+  "pending": 0
  },
  "동탄신도시 금강펜테리움 6차 센트럴파크(A59BL) 무순위 4차 7세대 · 12/23 접수": {
   "key": "2026910323",
@@ -1059,7 +1456,10 @@
   "count": 3,
   "usable": 1,
   "photos": 2,
-  "checked": 3
+  "checked": 3,
+  "pics": 1,
+  "unchecked": 0,
+  "pending": 0
  },
  "검단 서해그랑블 라비에 620세대 · 12/28~30 접수": {
   "key": "2026000616",
@@ -1067,7 +1467,10 @@
   "count": 17,
   "usable": 17,
   "photos": 2,
-  "checked": 0
+  "checked": 0,
+  "pics": 17,
+  "unchecked": 17,
+  "pending": 0
  },
  "영종에테르자이르네 438세대 · 12/28~30 접수": {
   "key": "2026000628",
@@ -1075,7 +1478,10 @@
   "count": 22,
   "usable": 16,
   "photos": 8,
-  "checked": 22
+  "checked": 22,
+  "pics": 16,
+  "unchecked": 0,
+  "pending": 0
  },
  "지웰 엘리움 양주 덕계역(2회차) 240세대 · 12/28~30 접수": {
   "key": "2026000642",
@@ -1083,7 +1489,10 @@
   "count": 18,
   "usable": 18,
   "photos": 7,
-  "checked": 0
+  "checked": 0,
+  "pics": 18,
+  "unchecked": 18,
+  "pending": 0
  },
  "수원당수지구 B-3블록 공공분양주택 394세대 · 12/28~30 접수": {
   "key": "2026000648",
@@ -1091,23 +1500,32 @@
   "count": 23,
   "usable": 6,
   "photos": 4,
-  "checked": 0
+  "checked": 0,
+  "pics": 3,
+  "unchecked": 3,
+  "pending": 17
  },
  "고촌센트럴자이(15차) 임의공급 9세대 · 12/23 접수": {
   "key": "2026940275",
   "row": 277,
   "count": 9,
-  "usable": 9,
+  "usable": 7,
   "photos": 4,
-  "checked": 0
+  "checked": 0,
+  "pics": 7,
+  "unchecked": 7,
+  "pending": 0
  },
  "아르뮤제자이 무순위 156세대 · 12/28 하루 접수": {
   "key": "2026910326",
   "row": 276,
   "count": 7,
-  "usable": 7,
+  "usable": 5,
   "photos": 1,
-  "checked": 0
+  "checked": 0,
+  "pics": 5,
+  "unchecked": 5,
+  "pending": 0
  },
  "장안 솔렌시아 아파트 39세대 · 12/31~1/6 접수": {
   "key": "2026000613",
@@ -1115,7 +1533,10 @@
   "count": 17,
   "usable": 17,
   "photos": 8,
-  "checked": 0
+  "checked": 0,
+  "pics": 17,
+  "unchecked": 17,
+  "pending": 0
  },
  "서울양원S2BL 신혼희망타운 행복주택 예비입주자 모집 (신혼부부·한부모 11호 · 1/4~1/6 접수)": {
   "key": "lh2015122300021143",
@@ -1123,7 +1544,10 @@
   "count": 14,
   "usable": 14,
   "photos": 5,
-  "checked": 11
+  "checked": 11,
+  "pics": 11,
+  "unchecked": 0,
+  "pending": 0
  },
  "서울공릉·서울양원S1BL 행복주택 예비입주자 모집 (대학생·청년·신혼부부·고령자 · 금회 228호 · 1/4~1/6 접수)": {
   "key": "lh2015122300021142",
@@ -1131,7 +1555,10 @@
   "count": 43,
   "usable": 36,
   "photos": 8,
-  "checked": 39
+  "checked": 39,
+  "pics": 32,
+  "unchecked": 0,
+  "pending": 0
  },
  "수원당수 A-5블록 신혼희망타운 행복주택 예비입주자 모집 (신혼부부·한부모 120명 · 1/5~1/7 접수)": {
   "key": "lh2015122300021238",
@@ -1139,6 +1566,9 @@
   "count": 11,
   "usable": 11,
   "photos": 2,
-  "checked": 8
+  "checked": 8,
+  "pics": 8,
+  "unchecked": 0,
+  "pending": 0
  }
 }

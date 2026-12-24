@@ -21,7 +21,9 @@
    "w": 1920,
    "h": 1000,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "색이 거의 없음"
   },
   {
    "cat": "siteplan",
@@ -166,7 +168,9 @@
    "w": 104,
    "h": 2400,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "색이 거의 없음"
   },
   {
    "cat": "interior",
@@ -177,7 +181,9 @@
    "w": 99,
    "h": 2400,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "색이 거의 없음"
   },
   {
    "cat": "interior",
@@ -188,7 +194,9 @@
    "w": 97,
    "h": 2400,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "색이 거의 없음"
   },
   {
    "cat": "interior",
@@ -199,7 +207,9 @@
    "w": 103,
    "h": 2400,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "색이 거의 없음"
   },
   {
    "cat": "interior",
@@ -244,7 +254,9 @@
    "w": 1920,
    "h": 1000,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "색이 거의 없음"
   },
   {
    "cat": "location",

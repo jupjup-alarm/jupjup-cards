@@ -164,7 +164,9 @@
    "w": 569,
    "h": 1080,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "색이 거의 없음"
   },
   {
    "cat": "plan",
@@ -186,7 +188,9 @@
    "w": 570,
    "h": 1080,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "auto_junk": "색이 거의 없음"
   },
   {
    "cat": "plan",
