@@ -84,17 +84,21 @@ def pamphlet_cands(pdf, folder):
     from PIL import Image, ImageDraw
     folder.mkdir(parents=True, exist_ok=True)
     stem = pdf.stem[:20]
-    subprocess.run(["pdfimages", "-j", str(pdf), str(folder / f"{stem}-img")], capture_output=True, timeout=600)
+    subprocess.run(["pdfimages", "-png", str(pdf), str(folder / f"{stem}-img")], capture_output=True, timeout=600)
     subprocess.run(["pdftoppm", "-r", "60", "-jpeg", str(pdf), str(folder / f"{stem}-page")], capture_output=True, timeout=600)
     keep = []
     for f in sorted(folder.glob(f"{stem}-img-*")):
         try:
             with Image.open(f) as im:
-                ok = f.suffix == ".jpg" and max(im.size) >= 1000 and min(im.size) >= 400
+                ok = max(im.size) >= 1000 and min(im.size) >= 400
+                if ok:
+                    im.convert("RGB").save(f.with_suffix(".jpg"), quality=85)
         except Exception:  # noqa: BLE001
             ok = False
         if ok:
-            keep.append(f)
+            if f.suffix != ".jpg":
+                f.unlink(missing_ok=True)
+            keep.append(f.with_suffix(".jpg"))
         else:
             f.unlink(missing_ok=True)
     tiles = keep + sorted(folder.glob(f"{stem}-page-*.jpg"))

@@ -72,7 +72,8 @@ def pamphlet_images(pdf, folder, limit=40):
     ims = []
     if shutil.which("pdfimages"):
         with tempfile.TemporaryDirectory() as td:
-            subprocess.run(["pdfimages", "-j", str(pdf), f"{td}/i"], capture_output=True, timeout=900)
+            # -j(원본 JPEG 그대로)는 인쇄용 CMYK 그림이 색 반전(검은 조감도)으로 나옴 → -png는 PDF 색 설정을 반영해 RGB로 (2026-12-24)
+            subprocess.run(["pdfimages", "-png", str(pdf), f"{td}/i"], capture_output=True, timeout=900)
             for f in sorted(Path(td).glob("i-*")):
                 try:
                     im = Image.open(f)

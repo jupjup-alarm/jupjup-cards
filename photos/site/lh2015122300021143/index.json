@@ -4,7 +4,7 @@
   {
    "cat": "birdseye",
    "kind": "조감도",
-   "label": "블록1 단지조감도",
+   "label": "단지 조감도",
    "file": "photos/site/lh2015122300021143/birdseye-b1.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40312002",
    "crop": "",
@@ -14,12 +14,17 @@
    "block": "블록1",
    "lh_tab": "단지조감도",
    "desc": "",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "location",
    "kind": "입지",
-   "label": "블록1 지역조감도",
+   "label": "지역 조감",
    "file": "photos/site/lh2015122300021143/location-b1.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40312007",
    "crop": "",
@@ -29,12 +34,17 @@
    "block": "블록1",
    "lh_tab": "지역조감도",
    "desc": "",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "location",
    "kind": "입지",
-   "label": "블록1 지구조감도",
+   "label": "지구 조감",
    "file": "photos/site/lh2015122300021143/location-b1-2.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40312006",
    "crop": "",
@@ -44,12 +54,17 @@
    "block": "블록1",
    "lh_tab": "지구조감도",
    "desc": "",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": true,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "location",
    "kind": "입지",
-   "label": "블록1 위치도",
+   "label": "위치도",
    "file": "photos/site/lh2015122300021143/location-b1-3.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40312004",
    "crop": "",
@@ -59,12 +74,17 @@
    "block": "블록1",
    "lh_tab": "위치도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
    "kind": "인테리어",
-   "label": "블록1 투시도 46A(신혼부부,한부모가족)",
+   "label": "입체 평면",
    "file": "photos/site/lh2015122300021143/interior-b1-46a.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40312030",
    "crop": "",
@@ -74,12 +94,17 @@
    "block": "블록1",
    "lh_tab": "투시도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
    "kind": "인테리어",
-   "label": "블록1 투시도 46AHS(신혼부부,한부모가족-주거약자)",
+   "label": "입체 평면",
    "file": "photos/site/lh2015122300021143/interior-b1-46ahs.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40312032",
    "crop": "",
@@ -89,12 +114,17 @@
    "block": "블록1",
    "lh_tab": "투시도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "dongho",
    "kind": "동호배치도",
-   "label": "블록1 동호배치도",
+   "label": "동호배치도",
    "file": "photos/site/lh2015122300021143/dongho-b1.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40312005",
    "crop": "",
@@ -104,12 +134,17 @@
    "block": "블록1",
    "lh_tab": "동호배치도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "블록1 평면도 46A(신혼부부,한부모가족)",
+   "label": "평면도",
    "file": "photos/site/lh2015122300021143/plan-b1-46a.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40312029",
    "crop": "",
@@ -119,12 +154,17 @@
    "block": "블록1",
    "lh_tab": "평면도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "블록1 평면도 46AHS(신혼부부,한부모가족-주거약자)",
+   "label": "평면도",
    "file": "photos/site/lh2015122300021143/plan-b1-46ahs.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=40312031",
    "crop": "",
@@ -134,7 +174,28 @@
    "block": "블록1",
    "lh_tab": "평면도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
+  },
+  {
+   "cat": "birdseye",
+   "kind": "팸플릿",
+   "label": "단지 투시도",
+   "file": "pamphlets/lh2015122300021143/lh/cand-01.jpg",
+   "src": "pamphlet:lh/cand-01.jpg",
+   "w": 1363,
+   "h": 833,
+   "photo": true,
+   "from": "pamphlet",
+   "checked": "2026-12-24",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "aerial",
@@ -200,9 +261,12 @@
  "links": [],
  "owner": "LH",
  "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
- "updated": "2026-12-24 00:15",
+ "updated": "2026-12-24 00:25",
  "name": "서울양원S2BL 신혼희망타운 행복주택 예비입주자 모집 (신혼부부·한부모 11호 · 1/4~1/6 접수)",
  "row": 274,
  "lh_checked": "2026-12-24",
- "lh_pdf": null
+ "lh_pdf": {
+  "date": "2026-12-24",
+  "result": "1장"
+ }
 }
