@@ -70,6 +70,7 @@
 source tools/setup_env.sh   # 2026-11-30: 환경 자동 정리 (pip는 python3.13용이라 `python3 -m pip`로 깔고, Playwright 크로미움 번호 링크까지). reel.py는 SETUP_TORCH=1 을 앞에 붙여서. Bash 호출마다 셸이 새로 뜨면 PLAYWRIGHT_BROWSERS_PATH=/tmp/pwb 를 명령 앞에 붙인다
 python3 render.py specs/<slug>.json
 ```
+- 크롬·torch 자동 준비 (2026-12-24): reel.py·thumb.py가 `tools/render_env.py`로 크롬(/opt/pw-browsers 포함)을 직접 찾고, 확대할 그림이 있는데 torch가 없으면 클라우드 세션에서 한 번 설치한다 — 환경변수·setup_env.sh를 빠뜨려도 크롬으로 그리고 확대함. 확대는 한 장에 1~2분, 그 뒤 렌더 약 1분이라 백그라운드로 돌릴 것. 사이트 390px 점검은 `python3 site/tools/shot390.py apt/<key>`, 바뀐 공고 자동 처리는 `python3 site/tools/changed.py --auto`.
 - 크롬 없는 세션 (2026-12-12): reel.py·thumb.py는 크롬(Playwright 브라우저)이 없으면 자동으로 Pillow 판(`reel_pil.py`·`thumb_pil.py`)으로 그린다 — 브라우저를 깔거나 띄우지 말 것. 강제로 고르려면 `REEL_ENGINE=pil` 또는 `browser`. manifest warnings에 `렌더: 브라우저 없이(Pillow)`가 붙는다. render.py(카드뉴스, 11/9 중단)는 크롬 판만 있다.
 출력 첫 줄의 `warnings`에 `OVERFLOW`나 `cover text overlaps character`가 있으면 원고를 줄 나눔·행 정리로 고쳐 다시 렌더링한다.
 `zoom 0.9x`는 자동으로 조금 줄였다는 뜻이라 괜찮다 (0.8 미만이면 행을 정리하는 게 좋다).

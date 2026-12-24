@@ -89,21 +89,19 @@ for (const el of document.querySelectorAll('.l,.basis')) {{
 
 def make(items):
     """items: 원고 dict 목록 → 썸네일 파일 경로 목록."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import render_env
     e = os.environ.get("REEL_ENGINE", "").strip().lower()
     if e != "browser":   # 2026-12-12: 크롬 없는 세션은 Pillow 판 (thumb_pil.py)
-        try:
-            from playwright.sync_api import sync_playwright
-            with sync_playwright() as p:
-                has = Path(p.chromium.executable_path).exists()
-        except Exception:  # noqa: BLE001
-            has = False
+        has = bool(render_env.chrome())
         if e == "pil" or not has:
             import thumb_pil
             return thumb_pil.make(items)
     from playwright.sync_api import sync_playwright
     outs = []
+    exe = render_env.chrome() or None    # with 밖에서 (Playwright는 겹쳐 열 수 없음)
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(executable_path=exe)
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
         for d in items:
             out = ROOT / "reels" / d["slug"]

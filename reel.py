@@ -1188,7 +1188,13 @@ def upscale_spec(spec):
     except Exception as e:
         WARN.append(f"확대 못 함: tools/upscale.py 불러오기 실패 ({e})")
         return
-    cache, done, fail = {}, [], []
+    import render_env
+    cache, done, fail, ready = {}, [], [], []
+
+    def torch_ok():      # 확대할 그림이 있을 때만, 한 번만 확인(없으면 설치)
+        if not ready:
+            ready.append(render_env.torch_ready())
+        return ready[0]
 
     def fix(v):
         if not isinstance(v, str) or not v or v == "none":
@@ -1197,7 +1203,7 @@ def upscale_spec(spec):
             try:
                 if not upscale.needs(v):
                     cache[v] = v
-                elif not upscale.available():
+                elif not torch_ok():
                     cache[v] = v
                     fail.append(f"{Path(v).name}(torch 없음)")
                 else:
@@ -1234,12 +1240,9 @@ def engine():
     e = os.environ.get("REEL_ENGINE", "").strip().lower()
     if e in ("pil", "browser"):
         return e
-    try:
-        from playwright.sync_api import sync_playwright
-        with sync_playwright() as p:
-            return "browser" if Path(p.chromium.executable_path).exists() else "pil"
-    except Exception:  # noqa: BLE001
-        return "pil"
+    sys.path.insert(0, str(ROOT / "tools"))
+    import render_env
+    return "browser" if render_env.chrome() else "pil"
 
 
 def main(path):
@@ -1271,8 +1274,11 @@ def main(path):
         WARN.append("렌더: 브라우저 없이(Pillow)")
     else:
       from playwright.sync_api import sync_playwright
+      sys.path.insert(0, str(ROOT / "tools"))
+      import render_env
+      exe = render_env.chrome() or None    # with 밖에서 (Playwright는 겹쳐 열 수 없음)
       with sync_playwright() as p:
-          b = p.chromium.launch()
+          b = p.chromium.launch(executable_path=exe)
           pg = b.new_page(viewport={"width": W, "height": H})
           pg.set_content(page)
           pg.evaluate("document.fonts.ready")

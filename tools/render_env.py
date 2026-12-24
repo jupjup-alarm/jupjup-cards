@@ -3,6 +3,7 @@
 왜: 크롬·torch를 쓸 수 있는 세션인데도 `source tools/setup_env.sh`를 빠뜨리거나 Bash 호출이 바뀌어 환경변수가 사라지면
 조용히 Pillow 판으로 그리고 확대도 건너뛰었음 (12/12~12/24 릴스). 이제 코드가 직접 찾고, 없을 때만 대체한다.
 """
+import functools
 import importlib
 import os
 import subprocess
@@ -10,8 +11,10 @@ import sys
 from pathlib import Path
 
 
+@functools.lru_cache(maxsize=1)
 def chrome():
-    """쓸 수 있는 크로미움 실행 파일 경로. 없으면 "" (설치는 하지 않음)."""
+    """쓸 수 있는 크로미움 실행 파일 경로. 없으면 "" (설치는 하지 않음).
+    ⚠ `with sync_playwright()` 안에서 처음 부르면 Playwright가 겹쳐 실패하니 밖에서 먼저 부를 것 (그다음은 기억한 값)."""
     try:
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
