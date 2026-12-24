@@ -2,23 +2,6 @@
  "how": "ego lite: need에 notice가 있으면 url(청약홈)에서 '모집공고문' PDF → ~/줍줍알람/공고문/<save_as>, pamphlet이 있으면 청약홈·homepage(분양 홈페이지)에서 팸플릿·카탈로그 PDF → ~/줍줍알람/공고문/<pamphlet_as>(여러 개면 -pamphlet2.pdf…), 어디에도 없으면 notice_import.py --no-pamphlet <key>. site가 있으면 homepage에서 평면도·단지배치도·동호배치도·조감도·커뮤니티·단지 둘러보기 그림의 원본 주소(가장 큰 것)를 AI열 형식으로 ~/줍줍알람/공고문/<site_as>에 적고 notice_import.py --site로 받음(그림이 없으면 --no-site <key>). 캡차·차단 화면이면 멈추고 건너뜀(우회 금지).",
  "items": [
   {
-   "key": "2026000610",
-   "title": "남한산성입구역 한신더휴 아르크엘 민간분양",
-   "rcpt": [
-    "2026-12-21",
-    "2026-12-24"
-   ],
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000610&pblancNo=2026000610",
-   "homepage": "https://arc-thehue.com",
-   "need": [
-    "pamphlet"
-   ],
-   "save_as": "2026000610.pdf",
-   "pamphlet_as": "2026000610-pamphlet.pdf",
-   "site_as": "2026000610-site.txt",
-   "owner": "금광동4071번지가로주택정비사업조합"
-  },
-  {
    "key": "2026000644",
    "title": "시흥거모 A-10블록 공공분양 본청약",
    "rcpt": [
@@ -36,62 +19,6 @@
    "pamphlet_as": "2026000644-pamphlet.pdf",
    "site_as": "2026000644-site.txt",
    "owner": "한국토지주택공사 경기남부지역본부"
-  },
-  {
-   "key": "2026000640",
-   "title": "힐스테이트 고덕엘리스트 A31BL 공공분양 (690세대 · 평택 고덕)",
-   "rcpt": [
-    "2026-12-22",
-    "2026-12-24"
-   ],
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000640&pblancNo=2026000640",
-   "homepage": "https://hillstate.co.kr/s/gd",
-   "need": [
-    "notice",
-    "pamphlet"
-   ],
-   "save_as": "2026000640.pdf",
-   "pamphlet_as": "2026000640-pamphlet.pdf",
-   "site_as": "2026000640-site.txt",
-   "owner": "한국토지주택공사 경기남부지역본부,현대건설(주),금호건설주식회사,계룡건설산업(주),(주)다원앤컴퍼니,에스씨건설(주)"
-  },
-  {
-   "key": "2026000645",
-   "title": "힐스테이트 고덕엘리스트 A34BL 공공분양 (679세대 · 평택 고덕)",
-   "rcpt": [
-    "2026-12-22",
-    "2026-12-24"
-   ],
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000645&pblancNo=2026000645",
-   "homepage": "https://hillstate.co.kr/s/gd",
-   "need": [
-    "notice",
-    "pamphlet",
-    "site"
-   ],
-   "save_as": "2026000645.pdf",
-   "pamphlet_as": "2026000645-pamphlet.pdf",
-   "site_as": "2026000645-site.txt",
-   "owner": "한국토지주택공사 경기남부지역본부,현대건설(주),금호건설주식회사,계룡건설산업(주),(주)다원앤컴퍼니,에스씨건설(주)"
-  },
-  {
-   "key": "2026000646",
-   "title": "힐스테이트 고덕엘리스트 A35BL 공공분양 (753세대 · 평택 고덕)",
-   "rcpt": [
-    "2026-12-22",
-    "2026-12-24"
-   ],
-   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000646&pblancNo=2026000646",
-   "homepage": "https://hillstate.co.kr/s/gd",
-   "need": [
-    "notice",
-    "pamphlet",
-    "site"
-   ],
-   "save_as": "2026000646.pdf",
-   "pamphlet_as": "2026000646-pamphlet.pdf",
-   "site_as": "2026000646-site.txt",
-   "owner": "한국토지주택공사 경기남부지역본부,현대건설(주),금호건설주식회사,계룡건설산업(주),(주)다원앤컴퍼니,에스씨건설(주)"
   },
   {
    "key": "2026000616",
@@ -200,6 +127,80 @@
    "pamphlet_as": "2026930052-pamphlet.pdf",
    "site_as": "2026930052-site.txt",
    "owner": "교보자산신탁(주)"
+  },
+  {
+   "key": "2026930054",
+   "title": "동작 보라매역 프리센트 무순위 2세대 (신대방동)",
+   "rcpt": [
+    "2026-12-29",
+    "2026-12-30"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930054&pblancNo=2026930054",
+   "homepage": "https://pricent.co.kr/",
+   "need": [
+    "notice",
+    "pamphlet",
+    "site"
+   ],
+   "save_as": "2026930054.pdf",
+   "pamphlet_as": "2026930054-pamphlet.pdf",
+   "site_as": "2026930054-site.txt",
+   "owner": "대신자산신탁 주식회사"
+  },
+  {
+   "key": "2026000613",
+   "title": "장안 솔렌시아 아파트 39세대 분양 (동대문구 장안동)",
+   "rcpt": [
+    "2026-12-31",
+    "2027-01-06"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000613&pblancNo=2026000613",
+   "homepage": "https://www.장안솔렌시아아파트.com",
+   "need": [
+    "notice",
+    "pamphlet"
+   ],
+   "save_as": "2026000613.pdf",
+   "pamphlet_as": "2026000613-pamphlet.pdf",
+   "site_as": "2026000613-site.txt",
+   "owner": "주식회사 아모로워터"
+  },
+  {
+   "key": "2026000651",
+   "title": "영등포자이 디그니티 조합원 취소분 4세대 (양평동)",
+   "rcpt": [
+    "2027-01-04",
+    "2027-01-06"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000651&pblancNo=2026000651",
+   "homepage": "https://xi.co.kr/ydp",
+   "need": [
+    "notice",
+    "pamphlet"
+   ],
+   "save_as": "2026000651.pdf",
+   "pamphlet_as": "2026000651-pamphlet.pdf",
+   "site_as": "2026000651-site.txt",
+   "owner": "양평제12구역도시환경정비사업조합"
+  },
+  {
+   "key": "2026000652",
+   "title": "서대문포레스트힐 중앙하이츠 77세대 분양 (홍은동)",
+   "rcpt": [
+    "2027-01-04",
+    "2027-01-07"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000652&pblancNo=2026000652",
+   "homepage": "https://www.서대문포레스트힐중앙하이츠.com",
+   "need": [
+    "notice",
+    "pamphlet",
+    "site"
+   ],
+   "save_as": "2026000652.pdf",
+   "pamphlet_as": "2026000652-pamphlet.pdf",
+   "site_as": "2026000652-site.txt",
+   "owner": "홍은동322의1일원 가로주택정비사업조합"
   }
  ]
 }
