@@ -1,0 +1,221 @@
+"""둘째 축 릴스 '집 때문에 손해 보는 이야기' — 영화처럼 (2026-12-24 사용자 결정: 첫째 축과 같은 카드·자막 틀 금지, 실사·사람·이야기).
+
+  python3 film.py reels/specs/<slug>.json   → reels/<slug>/<slug>.mp4, <slug>_thumb.jpg, manifest.json
+
+첫째 축(reel.py)과 일부러 다르게: 카드·막대·노란 제목·검은 자막 상자·캐릭터 없음. 실제 촬영 영상과 인물 장면, 영화 자막, 날짜 자막, 직접 만든 피아노 음악.
+원고: {"style": "film", "voice": "voices/<id>/", "scenes": [{"say": 대본, "shots": [{"clip": "<coverr id>", "ss": 2, "x": 0.5} | {"img": "photos/…jpg", "move": "in|out|left|right"}],
+       "date": "2019년 2월"(왼쪽 위 날짜), "title": true(자막을 크게), "reveal": "4월 8일"(그 말에 검은 화면 + 쿵), "mood": "low|tense|warm"}]}
+- clip은 coverr.co 무료 영상(상업 이용 가능·출처 표기 불필요). 원본 파일은 저장소에 올리지 않고 ~/.cache/coverr 에 받아 씀. 유료(Premium) 표시 영상은 쓰지 않는다.
+- 사람이 나오면 화면에 '재연'을 띄운다. 실제 사건은 판결·보도로 확인된 사실만.
+"""
+import json
+import re
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+import numpy as np
+
+import reel
+
+ROOT = Path(__file__).resolve().parent
+CACHE = Path.home() / ".cache" / "coverr"
+FPS, W, H, SR = 30, 1080, 1920, 44100
+GRADE = ("eq=contrast=1.06:saturation=0.82:brightness=0.015,curves=r='0/0.01 0.5/0.51 1/0.98':g='0/0.015 0.5/0.5 1/0.97':b='0/0.045 0.5/0.49 1/0.90',"
+         "vignette=PI/5.2,noise=alls=7:allf=t")
+
+
+def run(cmd):
+    p = subprocess.run(cmd, capture_output=True, text=True)
+    if p.returncode:
+        raise SystemExit(f"ffmpeg 실패: {p.stderr[-600:]}")
+
+
+def clip_file(cid):
+    f = CACHE / f"{cid}.mp4"
+    if not f.exists():
+        CACHE.mkdir(parents=True, exist_ok=True)
+        run(["curl", "-fsSL", "-m", "90", "-A", "jupjup-alarm/1.0 (+https://jupjupalarm.com)", "-o", str(f), f"https://cdn.coverr.co/videos/{cid}/1080p.mp4"])
+    return f
+
+
+def shot(sh, dur, out):
+    """컷 하나 → 1080×1920. 영상은 세로로 잘라 아주 천천히 밀고 들어가고, 사진은 카메라가 움직이는 것처럼."""
+    n = max(2, round(dur * FPS))
+    if sh.get("clip"):
+        z = float(sh.get("z", 1.0))
+        x = float(sh.get("x", 0.5))
+        sp = float(sh.get("speed", 1.0))
+        vf = (f"setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale=-2:{round(H * z / 2) * 2}:flags=lanczos,"
+              f"crop={W}:{H}:'max(0,min(iw-{W},iw*{x}-{W // 2}))':'(ih-{H})*{sh.get('y', 0.35)}',unsharp=5:5:0.5,"
+              f"zoompan=z='1+0.035*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS},{GRADE},format=yuv420p")
+        cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(sh.get("ss", 0)), "-i", str(clip_file(sh["clip"])), "-vf", vf]
+    else:
+        mv = sh.get("move", "in")
+        z = {"in": f"1.04+0.11*on/{n}", "out": f"1.15-0.11*on/{n}"}.get(mv, "1.14")
+        px = {"left": f"(iw-iw/zoom)*(0.9-0.8*on/{n})", "right": f"(iw-iw/zoom)*(0.1+0.8*on/{n})"}.get(mv, "(iw-iw/zoom)/2")
+        # 손으로 든 카메라처럼 아주 조금 흔들림
+        shake_x, shake_y = "+3*sin(on/17)+2*sin(on/7.3)", "+3*cos(on/21)+2*sin(on/9.1)"
+        vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase:flags=lanczos,crop={W * 2}:{H * 2},"
+              f"zoompan=z='{z}':x='{px}{shake_x}':y='(ih-ih/zoom)*{sh.get('y', 0.5)}{shake_y}':d={n}:s={W}x{H}:fps={FPS},{GRADE},format=yuv420p")
+        cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(ROOT / sh["img"]), "-vf", vf]
+    run(cmd + ["-an", "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", str(out)])
+
+
+# ── 음악: 피아노 + 낮은 현 (외부 음원 없음) ──
+def note(f, d, vel=1.0):
+    t = np.arange(int(SR * d)) / SR
+    y = sum(a * np.sin(2 * np.pi * f * k * (1 + 0.0004 * k * k) * t) * np.exp(-t * (1.1 + 0.75 * k)) for k, a in ((1, 1), (2, .42), (3, .2), (4, .1), (5, .05)))
+    y[:int(.006 * SR)] *= np.linspace(0, 1, int(.006 * SR))
+    return y * vel
+
+
+def pad(fs, d):
+    t = np.arange(int(SR * d)) / SR
+    y = sum(np.sin(2 * np.pi * f * t + p) + .5 * np.sin(2 * np.pi * f * 1.003 * t) + .22 * np.sin(4 * np.pi * f * t) for p, f in enumerate(fs)) / len(fs)
+    e = np.minimum(1, np.minimum(t / 1.6, (d - t) / 1.6))
+    return y * np.clip(e, 0, 1)
+
+
+def score(total, moods, hits):
+    """moods: [(시작, 끝, low|tense|warm)], hits: '쿵' 시각."""
+    out = np.zeros(int(SR * (total + 4)))
+
+    def put(y, at, g):
+        i = int(at * SR)
+        j = min(len(out), i + len(y))
+        if i < len(out):
+            out[i:j] += y[:j - i] * g
+    A = 220.0
+    st = lambda s: A * 2 ** (s / 12)
+    prog = {"low": [(0, 3, 7, 14), (-4, 0, 3, 10), (-7, -4, 0, 8), (-5, -1, 2, 11)], "warm": [(-9, -5, -2, 7), (-2, 2, 5, 10), (0, 3, 7, 12), (-4, 0, 3, 7)],
+            "tense": [(0, 1, 7), (0, 3, 6)]}
+    for a, b, m in moods:
+        k, t = 0, a
+        while t < b - .4:
+            ch = prog[m][k % len(prog[m])]
+            bar = 3.6 if m != "tense" else 2.8
+            d = min(bar, b - t)
+            put(pad([st(ch[0] - 12), st(ch[1] - 12), st(ch[2] - 12)], d + 1.2), t, .11 if m != "tense" else .15)
+            if m != "tense":
+                for i, s in enumerate((ch[0], ch[2], ch[3], ch[1])):
+                    if t + i * bar / 4 < b - .2:
+                        put(note(st(s + (12 if m == "warm" else 0)), 3.2, .9 - .12 * i), t + i * bar / 4, .16)
+            else:
+                for i in range(int(d / 1.4)):              # 심장 소리
+                    for q, g in ((0, .5), (.24, .32)):
+                        tt = np.arange(int(SR * .22)) / SR
+                        put(np.sin(2 * np.pi * (58 - 60 * tt) * tt) * np.exp(-tt * 17), t + i * 1.4 + q, g)
+            t += bar
+            k += 1
+    for h in hits:                                          # 낮은 울림
+        tt = np.arange(int(SR * 2.6)) / SR
+        put(np.sin(2 * np.pi * (46 - 5 * tt) * tt) * np.exp(-tt * 1.7), h, .85)
+        r = np.random.default_rng(1).normal(size=int(SR * 1.2))
+        r = np.convolve(r, np.ones(60) / 60, "same") * np.linspace(0, 1, len(r)) ** 3
+        put(r, max(0, h - 1.2), .5)
+    n = int(SR * 2.2)                                       # 울림(방 크기)
+    ir = np.random.default_rng(7).normal(size=n) * np.exp(-np.arange(n) / SR * 2.6)
+    ir /= np.sqrt((ir ** 2).sum())
+    L = 1 << (len(out) + n).bit_length()
+    wet = np.fft.irfft(np.fft.rfft(out, L) * np.fft.rfft(ir, L), L)[:len(out)]
+    y = (out + .38 * wet)[:int(SR * total)]
+    y[-int(SR * 1.2):] *= np.linspace(1, 0, int(SR * 1.2))
+    return y / max(1e-6, np.abs(y).max()) * .8
+
+
+def ts(t):
+    return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+
+
+def subs(spec, tl, total):
+    """영화 자막 (상자 없음). title 장면은 크게, date는 왼쪽 위에 천천히, reveal은 검은 화면 한가운데."""
+    st = ("Style: {},{},{},&H00FFFFFF,&H00FFFFFF,&H{}000000,&H78000000,0,0,0,0,100,100,{},0,1,{},{},{},{},{},{},1\n")
+    head = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\n"
+            "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
+            + st.format("Sub", "Pretendard SemiBold", 58, "50", 0, 1.6, 1.5, 2, 90, 90, 500) + st.format("Title", "Pretendard ExtraBold", 104, "60", -2, 2, 3, 1, 90, 60, 760)
+            + st.format("Date", "Pretendard Medium", 50, "60", 5, 1.2, 1.5, 7, 92, 90, 330) + st.format("Reveal", "Pretendard ExtraBold", 190, "FF", -4, 0, 0, 5, 40, 40, 0)
+            + st.format("Tag", "Pretendard Medium", 28, "60", 1, 1, 1, 9, 60, 62, 300) + st.format("End", "Pretendard Medium", 34, "60", 0, 1, 1, 2, 80, 80, 430)
+            + "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
+    ev, hits, blacks = [], [], []
+    add = lambda a, b, s, t, l=1: ev.append(f"Dialogue: {l},{ts(a)},{ts(b)},{s},,0,0,0,,{t}")
+    for i, (sc, (a, d, g)) in enumerate(zip(spec["scenes"], tl)):
+        vs = a + reel.lead(i)
+        for p0, p1, ph in reel.phrases_of(sc["say"], vs, g["s1"] - g["s0"], list(g["spans"]), end=a + d):
+            ws = [w for w, _ in ph]
+            k = reel.line_break(ws, 13 if sc.get("title") else 16)
+            txt = " ".join(ws) if k is None else " ".join(ws[:k]) + "\\N" + " ".join(ws[k:])
+            rv = sc.get("reveal")
+            if rv and rv.replace(" ", "")[:3] in "".join(ws).replace(" ", ""):
+                at = next(t for w, t in ph if w.startswith(rv.split()[0]))
+                hits.append(at)
+                blacks.append((at - .05, min(p1, at + 1.9)))
+                add(at, min(p1, at + 1.9), "Reveal", r"{\fad(60,350)\t(0,1900,\fscx106\fscy106)}" + rv, 3)
+                if at > p0 + .3:
+                    add(p0, at - .05, "Sub", r"{\fad(120,60)}" + " ".join(w for w, t in ph if t < at))
+                continue
+            add(max(a, p0), p1 - .04, "Title" if sc.get("title") else "Sub", r"{\fad(%d,110)}" % (0 if p0 <= .2 else 140) + txt)
+        if sc.get("date"):
+            add(a + .15, a + min(d, 3.4), "Date", r"{\fad(500,500)}" + sc["date"])
+    add(0, total, "Tag", "재연")
+    if spec.get("end_note"):
+        add(total - 3.6, total, "End", r"{\fad(500,0)}" + spec["end_note"].replace("\n", "\\N"))
+    return head + "\n".join(ev) + "\n", hits, blacks
+
+
+def main(path):
+    spec = json.loads(Path(path).read_text(encoding="utf-8"))
+    out = ROOT / "reels" / spec["slug"]
+    tmp = out / "_film"
+    tmp.mkdir(parents=True, exist_ok=True)
+    reel.require_voice(spec)
+    tl, total = reel.timeline(spec)
+    jobs, order = [], []
+    for i, (sc, (a, d, g)) in enumerate(zip(spec["scenes"], tl)):
+        wt = [float(s.get("w", 1)) for s in sc["shots"]]
+        edges = [round((a + d * sum(wt[:k]) / sum(wt)) * FPS) for k in range(len(wt) + 1)]
+        for k, sh in enumerate(sc["shots"]):
+            f = tmp / f"s{i:02d}_{k}.mp4"
+            jobs.append((sh, (edges[k + 1] - edges[k]) / FPS, f))
+            order.append(f)
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(lambda j: shot(*j), jobs))
+    (tmp / "list.txt").write_text("".join(f"file '{f}'\n" for f in order))
+    ass, hits, blacks = subs(spec, tl, total)
+    (tmp / "s.ass").write_text(ass, encoding="utf-8")
+    moods = []
+    for sc, (a, d, g) in zip(spec["scenes"], tl):
+        m = sc.get("mood", "low")
+        if m != "none":
+            if moods and moods[-1][2] == m and abs(moods[-1][1] - a) < .05:
+                moods[-1] = (moods[-1][0], a + d, m)
+            else:
+                moods.append((a, a + d, m))
+    y = score(total, moods, hits)
+    import wave
+    with wave.open(str(tmp / "m.wav"), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes((y * 32000).astype("<i2").tobytes())
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(tmp / "list.txt"), "-i", str(tmp / "m.wav")]
+    fa, lab = "", ""
+    for i, (a, d, g) in enumerate(tl):
+        cmd += ["-ss", f"{g['s0']:.3f}", "-t", f"{g['s1'] - g['s0']:.3f}", "-i", str(g["file"])]
+        fa += f"[{i + 2}:a]aresample={SR},aformat=channel_layouts=mono,adelay={int((a + reel.lead(i)) * 1000)}[v{i}];"
+        lab += f"[v{i}]"
+    fa += (f"{lab}amix=inputs={len(tl)}:normalize=0,apad=whole_dur={total:.3f},asplit[vo][sc];[1:a]volume={spec.get('music_volume', .5)}[mu];"
+           "[mu][sc]sidechaincompress=threshold=0.03:ratio=3.5:attack=60:release=600[du];[vo][du]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=9[ao];")
+    bl = "".join(f",drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:enable='between(t,{a:.2f},{b:.2f})'" for a, b in blacks)
+    fv = (f"[0:v]drawbox=x=0:y=1180:w=iw:h=740:color=black@0.18:t=fill{bl},ass={tmp / 's.ass'}:fontsdir={ROOT / 'fonts'},"
+          f"fade=t=out:st={total - .7:.2f}:d=0.7,format=yuv420p[vo2]")
+    mp4 = out / f"{spec['slug']}.mp4"
+    run(cmd + ["-filter_complex", fa + fv, "-map", "[vo2]", "-map", "[ao]", "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+               "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", str(mp4)])
+    run(["ffmpeg", "-v", "error", "-y", "-ss", str(spec.get("thumb_at", 1.2)), "-i", str(mp4), "-frames:v", "1", "-q:v", "2", str(out / f"{spec['slug']}_thumb.jpg")])
+    base = f"https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/{spec['slug']}/{spec['slug']}"
+    man = {"slug": spec["slug"], "style": "film", "duration": round(total, 2), "voiced": True, "video": base + ".mp4", "cover": base + "_thumb.jpg", "warnings": reel.WARN}
+    (out / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(man, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1])

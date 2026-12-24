@@ -1,6 +1,7 @@
 reels/*/reel.html
 reels/*/_frames/
 reels/*/_voice/
+reels/*/_film/
 __pycache__/
 ossak/engine/episodes/*/panels/
 ossak/engine/episodes/*/cf_*/
