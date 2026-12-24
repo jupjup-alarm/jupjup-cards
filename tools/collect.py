@@ -43,6 +43,7 @@ import site_photos as sp  # noqa: E402
 
 SHEET = ROOT / "site" / "data" / "sheet" / "research.json"
 APPLY = ROOT / "site" / "data" / "applyhome.json"
+LH_LIST = ROOT / "site" / "data" / "sheet" / "lh.json"
 MAP = ROOT / "site" / "data" / "assets_map.json"
 SITE = ROOT / "photos" / "site"
 CACHE = ROOT / ".cache" / "site_assets"
@@ -97,6 +98,35 @@ def key_of(r, apply_rows):
         if name and name in re.sub(r"\s", "", a.get("주택명", "")):
             return str(a.get("주택관리번호", "")), ""
     return "", ""
+
+
+def _lh_title(t):
+    return re.sub(r"\[.*?\]|\(.*?\)|\s|지구|_", "", t or "")
+
+
+def _block(t):
+    m = re.search(r"([A-Z]{1,2})-?(\d+)(?:블록|BL)", t or "")
+    return f"{m.group(1)}{m.group(2)}" if m else ""
+
+
+def lh_urls(r, lh_url, lh_rows):
+    """LH 공고 상세 주소 후보 (2026-12-24). 시트 주소는 panId 뒤 인자가 잘려 있으면 LH가 첨부 목록 없는 화면을 줌
+    → 'LH공고' 탭(lh.json)의 전체 주소로 바꿈. 정정공고가 있으면 최신 것부터, panId 없는 분양 행은 지구+블록 이름으로 찾음."""
+    col = "상세 페이지(LH청약플러스 공식)"
+    pid = (re.search(r"panId=(\d+)", lh_url or "") or [None, ""])[1]
+    mine = next((x for x in lh_rows if str(x.get("공고ID")) == pid), None)
+    name = r.get("단지명", "")
+    out = []
+    if mine:
+        same = [x for x in lh_rows if _lh_title(x.get("공고명")) == _lh_title(mine.get("공고명"))]
+        out = [x.get(col, "") for x in sorted(same, key=lambda x: str(x.get("공고ID")), reverse=True)]
+    elif _block(name):
+        area = _lh_title(name)[:4]
+        same = [x for x in lh_rows if _block(x.get("공고명")) == _block(name) and area in _lh_title(x.get("공고명"))]
+        out = [x.get(col, "") for x in sorted(same, key=lambda x: str(x.get("공고ID")), reverse=True)]
+    if lh_url:
+        out.append(lh_url)
+    return list(dict.fromkeys(u for u in out if u))
 
 
 def homepage_of(r, key, apply_rows):
@@ -168,7 +198,7 @@ def auto_site(key, url, idx):
             if man_p.exists():
                 via, url, r, weak = url, sib, r2, weak2
     if not man_p.exists():
-        idx["auto_site"] = {"date": today(), "url": url, "tries": tries, "result": f"실패 {(r.stderr or r.stdout)[-160:]}"}
+        idx["auto_site"] = {"date": today(), "url": url, "tries": tries, "v": CRAWL_V, "result": f"실패 {(r.stderr or r.stdout)[-160:]}"}
         return 0
     man = json.loads(man_p.read_text())
     if man.get("blocked"):
@@ -204,7 +234,7 @@ def auto_site(key, url, idx):
             idx.setdefault("links", []).append({"kind": l["kind"], "label": l.get("label", ""), "name": l.get("kind"), "url": l["url"]})
     idx.setdefault("homepage", url)
     n_pdf = homepage_pdf(key, man, idx)
-    idx["auto_site"] = {"date": today(), "url": url, "tries": tries, **({"via": via} if via else {}),
+    idx["auto_site"] = {"date": today(), "url": url, "tries": tries, "v": CRAWL_V, **({"via": via} if via else {}),
                         "result": f"{n}장 ({', '.join(f'{k} {v}' for k, v in cnt.items())})" + (f" · 팸플릿 PDF 그림 {n_pdf}장" if n_pdf else "")}
     return n
 
@@ -231,9 +261,14 @@ def crawl_site(url, out):
     if is_weak():
         try:
             import playwright  # noqa: F401
+            static = man_p.read_text() if man_p.exists() else ""
             r = run("browser")
+            if not man_p.exists():   # 브라우저가 못 떴음 — static 결과는 살리고 로그에 남김 (2026-12-24)
+                log(f"  브라우저 수집 실패 (source tools/setup_env.sh 확인): {(r.stderr or r.stdout)[-160:]}")
+                if static:
+                    man_p.write_text(static)
         except ImportError:
-            pass
+            log("  playwright 없음 — 자바스크립트 홈페이지는 못 받음")
     return r, is_weak()
 
 
@@ -246,6 +281,8 @@ def js_redirect(url):
     except requests.RequestException:
         return url
     if h.status_code >= 400 or len(re.findall(r"<a\s", h.text, re.I)) > 8:   # 메뉴가 있는 진짜 페이지면 그대로
+        return url
+    if "ckattempt" in h.text or "slowAES" in h.text:   # 쿠키 확인 화면은 넘김이 아님 — 그 주소에서 시작하면 한 페이지만 보게 됨 (2026-12-24 검단)
         return url
     for t in re.findall(r"""location(?:\.href)?\s*=\s*["']([^"']+)["']|location\.replace\(\s*["']([^"']+)["']""", h.text):
         t = t[0] or t[1]
@@ -363,12 +400,17 @@ def usable(idx):
     return sum(1 for im in idx.get("images", []) if (ROOT / im["file"]).exists() and im.get("ok", True) is not False and im.get("cat") != "pamphlet")
 
 
+CRAWL_V = 2   # 수집 방식이 좋아지면 올림 → 0장 단지만 한 번 더 훑음 (2 = 2026-12-24 브라우저가 받은 그림 저장)
+
+
 def need_site(idx, hp):
     """홈페이지를 (다시) 훑을지 — 처음이거나, 주소가 바뀌었거나, 0장이면 다음 날 다시 (최대 3번, 차단은 다시 안 함)."""
     a = idx.get("auto_site")
     if not a:
         return True
     if a.get("url") != hp and a.get("via") != hp:
+        return True
+    if usable(idx) == 0 and a.get("v") != CRAWL_V and "차단" not in a.get("result", ""):
         return True
     return usable(idx) == 0 and a.get("date") != today() and a.get("tries", 1) < 3
 
@@ -405,6 +447,7 @@ def main():
     rows = json.loads(SHEET.read_text())["rows"]
     apply_rows = json.loads(APPLY.read_text()).get("rows", []) if APPLY.exists() else []
     amap = json.loads(MAP.read_text()) if MAP.exists() else {}
+    lh_rows = json.loads(LH_LIST.read_text()).get("rows", []) if LH_LIST.exists() else []
     t0 = today()
     s = requests.Session()
     s.headers["User-Agent"] = "jupjup-alarm/1.0 (+https://jupjupalarm.com)"
@@ -426,16 +469,22 @@ def main():
         idx["row"] = r["_row"]
         before = len(idx["images"])
         note = []
-        if not skip and lh_url and lh < a.max_lh and idx.get("lh_checked") != t0:
-            try:
-                res = lh_files.run(key, s, url=lh_url, images=True)
-                idx = load_idx(key)          # lh_files가 index를 썼음
-                idx.setdefault("name", r.get("단지명", ""))
-                idx["row"] = r["_row"]
-                idx["lh_checked"] = t0
-                note.append(f"LH {res.get('images', {}).get('new', 0)}장" if "images" in res else f"LH {res.get('skip', '')}")
-            except Exception as e:  # noqa: BLE001
-                note.append(f"LH 실패 {str(e)[:60]}")
+        urls = lh_urls(r, lh_url, lh_rows)
+        # 그림이 0장이면 오늘 이미 확인했어도 다시 (--zero-only 재수집 — 주소가 잘려 0장이던 곳, 2026-12-24)
+        if not skip and urls and lh < a.max_lh and (idx.get("lh_checked") != t0 or usable(idx) == 0):
+            res = {}
+            for u in urls[:3]:
+                try:
+                    res = lh_files.run(key, s, url=u, images=True)
+                except Exception as e:  # noqa: BLE001
+                    res = {"skip": f"실패 {str(e)[:60]}"}
+                if "images" in res and res["images"].get("total", 0):
+                    break
+            idx = load_idx(key)          # lh_files가 index를 썼음
+            idx.setdefault("name", r.get("단지명", ""))
+            idx["row"] = r["_row"]
+            idx["lh_checked"] = t0
+            note.append(f"LH {res.get('images', {}).get('new', 0)}장" if "images" in res else f"LH {res.get('skip', '')}")
             lh += 1
         ai = r.get("홈페이지 자료", "")
         if not skip and re.search(r"^\s*key\s*[:：]", ai, re.M) and "|" in ai and idx.get("ai_hash") != hashlib.md5(ai.encode()).hexdigest():

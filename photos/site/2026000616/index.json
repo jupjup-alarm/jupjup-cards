@@ -1,16 +1,205 @@
 {
  "key": "2026000616",
- "images": [],
+ "images": [
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000616/overview-auto-1.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_main_gimg02.png?3",
+   "w": 424,
+   "h": 595,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026000616/location-auto-1.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_system011.jpg?1",
+   "w": 1280,
+   "h": 500,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026000616/location-auto-2.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_comm.jpg?1",
+   "w": 957,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026000616/location-auto-3.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_checkpoint.jpg?2",
+   "w": 812,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026000616/community-auto-1.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_community02.jpg?1",
+   "w": 1280,
+   "h": 1272,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026000616/community-auto-2.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_community03.jpg?1",
+   "w": 1280,
+   "h": 720,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026000616/community-auto-3.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_community04.jpg?1",
+   "w": 1280,
+   "h": 903,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000616/interior-auto-1.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_interior022.jpg?2",
+   "w": 1280,
+   "h": 650,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000616/interior-auto-2.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_interior024.jpg?2",
+   "w": 1280,
+   "h": 791,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000616/interior-auto-3.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_material02.jpg?5",
+   "w": 768,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "dongho",
+   "file": "photos/site/2026000616/dongho-auto-1.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_place01.jpg?2",
+   "w": 1280,
+   "h": 903,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000616/plan-auto-1.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_unit011.jpg?3",
+   "w": 1280,
+   "h": 510,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000616/plan-auto-2.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_unit012.jpg?3",
+   "w": 1280,
+   "h": 1570,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000616/plan-auto-3.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_unit021.jpg?3",
+   "w": 1280,
+   "h": 510,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000616/plan-auto-4.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_unit022.jpg?3",
+   "w": 1280,
+   "h": 1998,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000616/plan-auto-5.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_unit031.jpg?3",
+   "w": 1280,
+   "h": 510,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000616/plan-auto-6.jpg",
+   "src": "https://www.xn--c79ax1al2i8sf8co86bwja37q08l3m3b.com/img/img_unit032.jpg?3",
+   "w": 1280,
+   "h": 1590,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
  "links": [],
  "name": "검단 서해그랑블 라비에 620세대 · 12/28~30 접수",
  "row": 271,
  "homepage": "https://www.검단서해그랑블라비에.com",
+ "updated": "2026-12-24 00:48",
+ "commons_checked": "검단 서해그랑블 라비에 620세대 · 12/28~30 접수",
  "auto_site": {
-  "date": "2026-12-22",
+  "date": "2026-12-24",
   "url": "https://www.검단서해그랑블라비에.com",
-  "tries": 3,
-  "result": "0장 ()"
- },
- "updated": "2026-12-22 11:44",
- "commons_checked": "검단 서해그랑블 라비에 620세대 · 12/28~30 접수"
+  "tries": 1,
+  "v": 2,
+  "result": "17장 (overview 1, dongho 1, plan 6, community 3, interior 3, location 3)"
+ }
 }

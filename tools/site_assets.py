@@ -32,6 +32,7 @@ import json
 import os
 import re
 import sys
+import types
 import time
 import urllib.robotparser
 from pathlib import Path
@@ -244,11 +245,13 @@ class Browser:
         self.pw = sync_playwright().start()
         self.b = self.pw.chromium.launch()
         self.ctx = self.b.new_context(viewport={"width": 1600, "height": 1000})  # 사용자 에이전트는 바꾸지 않는다
+        self.bodies = {}   # 화면에 띄우며 브라우저가 받은 그림 (주소 → 바이트)
 
     def page(self, url):
         p = self.ctx.new_page()
         seen = []
-        p.on("response", lambda r: seen.append(r.url) if r.request.resource_type == "image" else None)
+        got = []
+        p.on("response", lambda r: (seen.append(r.url), got.append(r)) if r.request.resource_type == "image" else None)
         try:
             r = p.goto(url, wait_until="networkidle", timeout=40000)
         except Exception:  # noqa: BLE001  — 추적 스크립트 때문에 조용해지지 않는 사이트: 'load'까지만 기다림 (2026-11-02)
@@ -270,6 +273,13 @@ class Browser:
         except Exception:  # noqa: BLE001
             pass
         d = p.evaluate(JS_COLLECT)
+        # 2026-12-24: 쿠키 확인 화면이 있는 홈페이지는 따로 다시 받으면 그림 대신 HTML이 옴 → 브라우저가 이미 받은 바이트를 씀 (검단 0장)
+        for x in got:
+            try:
+                if x.ok and x.url not in self.bodies:
+                    self.bodies[x.url] = x.body()
+            except Exception:  # noqa: BLE001  — 이미 버려진 응답
+                pass
         for u in seen:
             d["imgs"].append({"src": u, "alt": "", "ctx": "network"})
         for l in d["links"]:
@@ -376,7 +386,15 @@ def main():
     s = requests.Session()
     kept, counters = [], {}
     hashes = set()
+    loaded = getattr(eng, "bodies", {})
+
     def fetch(u, ref):
+        if u in loaded:
+            try:
+                with Image.open(io.BytesIO(loaded[u])) as t:
+                    return types.SimpleNamespace(content=loaded[u]), t.size[0] * t.size[1]
+            except Exception:  # noqa: BLE001
+                pass
         try:
             r = s.get(u, timeout=20, headers={"Referer": ref.encode("ascii", "ignore").decode()})
         except requests.RequestException:

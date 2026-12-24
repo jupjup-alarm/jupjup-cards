@@ -34,13 +34,13 @@ import re,subprocess,sys
 try:
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        print(re.search(r"chromium_headless_shell-(\d+)", p.chromium.executable_path).group(1))
+        print(re.search(r"chromium(?:_headless_shell)?-(\d+)", p.chromium.executable_path).group(1))
 except Exception as e:
-    m = re.search(r"chromium_headless_shell-(\d+)", str(e))
+    m = re.search(r"chromium(?:_headless_shell)?-(\d+)", str(e))
     print(m.group(1) if m else "")
 P
 )
-have=$(ls /opt/pw-browsers | sed -n 's/^chromium_headless_shell-\([0-9]*\)$/\1/p' | head -1)
+have=$(ls /opt/pw-browsers | sed -n 's/^chromium-\([0-9]*\)$/\1/p' | head -1)   # 2026-12-24: 예전엔 headless_shell 번호만 찾아 want가 비어 링크가 안 만들어졌음 (브라우저 수집이 조용히 실패)
 if [ -n "$want" ] && [ -n "$have" ] && [ "$want" != "$have" ]; then
   ln -sfn /opt/pw-browsers/chromium_headless_shell-$have $PWB/chromium_headless_shell-$want
   ln -sfn /opt/pw-browsers/chromium-$have $PWB/chromium-$want
