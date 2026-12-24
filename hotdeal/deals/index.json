@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-24 07:18:37",
+ "updated": "2026-12-25 07:18:07",
  "items": [
   {
-   "id": "g34f4149",
+   "id": "gf11f95d",
    "row": 0,
-   "created": "2026-12-24 07:18:36",
+   "created": "2026-12-25 07:18:06",
    "kind": "일반",
    "shop": "coupang",
    "name": "쿠팡 골드박스 오늘 하루 특가",
@@ -36,18 +36,6 @@
    "pair": "1개 9,690원 → 3개 17,900원",
    "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
    "partners": "https://link.coupang.com/a/jHCKJOuckm"
-  },
-  {
-   "id": "r46629b66f6",
-   "row": 4662,
-   "created": "2026-12-22 08:59:35",
-   "kind": "역전",
-   "shop": "coupang",
-   "name": "오뚜기 열라면 120g, 10개",
-   "priceLine": "1개당 3,488원 → 553원 (84% 더 쌈)",
-   "pair": "8개 27,900원 → 10개 5,530원",
-   "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
-   "partners": "https://link.coupang.com/a/jFZygtZiA8"
   }
  ]
 }
