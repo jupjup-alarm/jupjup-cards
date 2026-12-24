@@ -44,6 +44,12 @@ def man(v, step=1):
     return (f"{e}억" if e else "") + (f"{r:,}만" if r or not e else "") + "원"
 
 
+def won_k(v):
+    """월세처럼 작은 금액은 천원까지, 버림 (126,190원 → '12만6천원' — 반올림하면 '12만원대' 제목과 어긋남)."""
+    m, k = divmod(int(v) // 1000, 10)
+    return f"{m}만" + (f"{k}천" if k else "") + "원"
+
+
 def reel(key):
     """(proof 또는 None, 이유) — 릴스 1번 장면 비교 막대."""
     f = ROOT / "site/data/nearby" / f"{key}.json"
@@ -59,7 +65,7 @@ def reel(key):
     o, mm = r["ours"], r["months"]
     span = f"{mm[0][:4]}.{mm[0][4:]}~{mm[-1][4:]}" if mm and mm[0][:4] == mm[-1][:4] else (f"{mm[0][:4]}.{mm[0][4:]}~{mm[-1][:4]}.{mm[-1][4:]}" if mm else "")
     return {"kind": "compare", "head": "보증금까지 월세로 바꿔 비교 (추정)",
-            "items": [{"label": f"이 집 (보증금 {man(o['deposit'])} + 월 {man(o['monthly'])})", "value": f"월 {man(r['mine'])}"},
+            "items": [{"label": f"이 집 (보증금 {man(o['deposit'])} + 월 {won_k(o['monthly'])})", "value": f"월 {man(r['mine'])}"},
                       {"label": f"{r['scope']} 비슷한 크기 {r['n']}곳 가운데값", "value": f"월 {man(r['med'])}"}],
             "src": f"국토부 실거래가 {span} · 보증금 연 4.5% 환산"}, f"주변의 약 {r['pct']}%"
 
