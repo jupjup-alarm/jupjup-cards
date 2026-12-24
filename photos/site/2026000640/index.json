@@ -1,16 +1,117 @@
 {
  "key": "2026000640",
- "images": [],
+ "images": [
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "힐스테이트 고덕엘리스트",
+   "file": "photos/site/2026000640/overview-auto-1.jpg",
+   "src": "https://hillstate.co.kr/common/images/img-pri-main.jpg",
+   "w": 1920,
+   "h": 1080,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026000640/location-auto-1.jpg",
+   "src": "https://hillstate.co.kr/upload/2026/12/20261216111505018448.png",
+   "w": 2400,
+   "h": 2174,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026000640/location-auto-2.jpg",
+   "src": "https://hillstate.co.kr/common/images/bg-titlewrap.jpg",
+   "w": 1920,
+   "h": 810,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "프리미엄 브랜드 지수",
+   "file": "photos/site/2026000640/location-auto-3.jpg",
+   "src": "https://hillstate.co.kr/upload/2026/07/20260714013151015483.png",
+   "w": 1786,
+   "h": 1047,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026000640/community-auto-1.jpg",
+   "src": "https://hillstate.co.kr/upload/2026/12/20261216111630014616.jpg",
+   "w": 1616,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026000640/siteplan-auto-1.jpg",
+   "src": "https://hillstate.co.kr/upload/2026/12/20261216112025017839.jpg",
+   "w": 1920,
+   "h": 1870,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026000640/siteplan-auto-2.jpg",
+   "src": "https://hillstate.co.kr/upload/2026/12/20261217052637010672.jpg",
+   "w": 1485,
+   "h": 2400,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "dongho",
+   "file": "photos/site/2026000640/dongho-auto-1.jpg",
+   "src": "https://hillstate.co.kr/upload/2026/12/20261216111702018229.jpg",
+   "w": 1920,
+   "h": 1397,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000640/plan-auto-1.jpg",
+   "src": "https://hillstate.co.kr/upload/2026/12/20261218100252016994.jpg",
+   "w": 951,
+   "h": 804,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
  "links": [],
  "name": "힐스테이트 고덕엘리스트 (평택 고덕 A31·A34·A35블록) 2,122세대 · 12/22~24 접수",
  "row": 267,
  "homepage": "https://hillstate.co.kr/s/gd",
- "updated": "2026-12-24 00:30",
+ "updated": "2026-12-24 10:26",
  "auto_site": {
   "date": "2026-12-24",
   "url": "https://hillstate.co.kr/s/gd",
-  "tries": 1,
-  "result": "0장 ()"
+  "tries": 2,
+  "v": 2,
+  "result": "9장 (overview 1, siteplan 2, dongho 1, plan 1, community 1, location 3)"
  },
  "commons_checked": "힐스테이트 고덕엘리스트 (평택 고덕 A31·A34·A35블록) 2,122세대 · 12/22~24 접수"
 }
