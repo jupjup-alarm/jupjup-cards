@@ -9,6 +9,7 @@ import json
 import re
 import statistics
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -51,6 +52,38 @@ def won_k(v):
     return f"{m}만" + (f"{k}천" if k else "") + "원"
 
 
+def low(v):
+    """금액 내림 (33,651,000원 → '3,365만원')."""
+    e, r = divmod(int(v) // 10000, 10000)
+    return (f"{e}억" if e else "") + (" " if e and r else "") + (f"{r:,}만" if r or not e else "") + "원"
+
+
+def facts(key):
+    """(가운데 장면 카드, 마지막 장면 카드) — 깨알 공고문 캡처 대신 읽히는 요약 (2026-12-24). 사이트 공고 자료가 없으면 (None, None)."""
+    f, g = ROOT / "site/data/apt" / f"{key}.json", ROOT / "site/data/nearby" / f"{key}.json"
+    if not f.exists():
+        return None, None
+    a = json.loads(f.read_text(encoding="utf-8"))
+    o = (json.loads(g.read_text(encoding="utf-8")).get("ours") if g.exists() else None) or a.get("rent_summary") or {}
+    if not o.get("monthly") or o.get("deposit") is None or not (a.get("rcpt") or [""])[0]:
+        return None, None
+    ms = a.get("rent_models") or []
+    fr = "부터" if len({m.get("monthly") for m in ms}) > 1 else ""
+    who = [x for x in re.sub(r"\s*[(（].*", "", a.get("target") or "").split("·") if x]
+    size = min([m["excl"] for m in ms if m.get("excl")] or [0])
+    wait = "예비입주자" in a["title"]
+    dep, mon = ["보증금", low(o["deposit"]) + fr], ["월세", won_k(o["monthly"]) + fr]
+    mid = [["대상", "·".join(who[:3]) + (" 등" if len(who) > 3 else "")]] if who else []
+    mid += [dep] + ([["크기", f"{int(size)}㎡{'부터' if len({m.get('excl') for m in ms}) > 1 else ''}"]] if size else [])
+    mid += [["모집", f"예비입주자 {a['units']:,}명" if wait else f"{a['units']:,}호"]] if a.get("units") else []
+    day = lambda x: f"{int(x[5:7])}/{int(x[8:10])}({'월화수목금토일'[date.fromisoformat(x).weekday()]})"
+    b, e = a["rcpt"][0], a["rcpt"][1] or a["rcpt"][0]
+    src = f"{a.get('source_name') or '입주자모집공고'} {(a.get('notice_date') or '').replace('-', '.')}".strip()
+    return ({"kind": "facts", "at": 0.2, "head": "이런 집이에요", "rows": mid, "src": src + " · 소득·자산 기준은 공고문 확인"},
+            {"kind": "facts", "at": 0.1, "rows": [["접수", day(b) + (f"~{day(e)}" if e != b else " 하루")], mon, dep],
+             "follow": "싼 임대 나오면 바로 알려드려요 · 팔로우", "src": "신청 전 공고문 원문 확인"})
+
+
 def reel(key):
     """(proof 또는 None, 이유) — 릴스 1번 장면 비교 막대."""
     f = ROOT / "site/data/nearby" / f"{key}.json"
@@ -65,9 +98,10 @@ def reel(key):
         return None, f"보증금까지 합치면 주변의 {r['pct']}% — 싸다고 할 수 없음"
     o, mm = r["ours"], r["months"]
     span = f"{mm[0][:4]}.{mm[0][4:]}~{mm[-1][4:]}" if mm and mm[0][:4] == mm[-1][:4] else (f"{mm[0][:4]}.{mm[0][4:]}~{mm[-1][:4]}.{mm[-1][4:]}" if mm else "")
-    return {"kind": "compare", "head": "보증금까지 월세로 바꿔 비교 (추정)",
-            "items": [{"label": f"이 집 (보증금 {man(o['deposit'])} + 월 {won_k(o['monthly'])})", "value": f"월 {man(r['mine'])}"},
-                      {"label": f"{r['scope']} 비슷한 크기 {r['n']}곳 가운데값", "value": f"월 {man(r['med'])}"}],
+    gap = round(r["med"] / 10000) - round(r["mine"] / 10000)   # 화면의 두 숫자를 빼면 딱 맞게
+    return {"kind": "compare", "badge": f"주변보다 월 {gap}만원 싸게", "at": 2.4, "head": "",
+            "items": [{"label": "이 집 (보증금까지 월세로 치면)", "value": f"월 {man(r['mine'])}"},
+                      {"label": f"{r['scope']} 비슷한 크기 {r['n']}곳 (추정)", "value": f"월 {man(r['med'])}"}],
             "src": f"국토부 실거래가 {span} · 보증금 연 4.5% 환산"}, f"주변의 약 {r['pct']}%"
 
 

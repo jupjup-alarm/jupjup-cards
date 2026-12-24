@@ -301,10 +301,34 @@ def proof_html(pf, th, start, end):
     kind compare = 비교 막대(이 집 vs 옆 단지 실거래), doc = 공고문 요약 메모(형광펜), image = 평면도·조감도·배치도."""
     if not pf:
         return ""
-    at = start + min(1.1, (end - start) * 0.3)
+    at = start + (min(float(pf["at"]), (end - start) * 0.6) if pf.get("at") is not None else min(1.1, (end - start) * 0.3))
     POP_TIMES.append(at)
     kind = pf.get("kind")
     src = f'<div class="pfsrc">{esc(pf.get("src") or "")}</div>' if pf.get("src") else ""
+    if engine() == "pil" and (kind == "facts" or pf.get("badge")):   # 크롬 없는 판은 예전 카드 모양으로
+        if kind == "facts":
+            pf = {"kind": "doc", "head": pf.get("head") or "", "src": pf.get("src"), "lines": [f"{a} {b}" for a, b in pf.get("rows") or []] + ([pf["follow"]] if pf.get("follow") else [])}
+            kind = "doc"
+        else:
+            pf = {**pf, "head": pf["badge"]}
+            pf.pop("badge")
+        src = f'<div class="pfsrc">{esc(pf.get("src") or "")}</div>' if pf.get("src") else ""
+    if kind == "facts":   # 읽히는 요약 카드 (2026-12-24: 깨알 공고문 캡처 대신 숫자 2~4줄)
+        rows = "".join(f'<div class="ffrow"><span class="ffl">{esc(a)}</span><span class="ffv{" sm" if len(str(b)) > 14 else ""}">{unit(esc(b))}</span></div>'
+                       for a, b in (pf.get("rows") or [])[:4])
+        head = f'<div class="ffhead">{esc(pf["head"])}</div>' if pf.get("head") else ""
+        follow = f'<div class="fffollow">{esc(pf["follow"])}</div>' if pf.get("follow") else ""
+        return f'<div class="pf facts in pop" data-in="{at:.2f}">{head}{rows}{src}{follow}</div>'
+    if kind == "compare" and pf.get("badge"):   # 큰 비교 (2026-12-24: '주변보다 N만원 싸게' 편 5편 모두 3만 6천 회 이상)
+        its = (pf.get("items") or [])[:2]
+        ns = [it.get("n") if it.get("n") is not None else num_of(it.get("value")) for it in its]
+        mx = max([x for x in ns if x] or [1])
+        rows = "".join(
+            f'<div class="bcrow{" me" if k == 0 else ""}"><div class="bcl">{esc(it.get("label"))}</div>'
+            f'<div class="bcbar"><i class="grow" data-g="{at + (-5 if pf.get("still") else 0.1 + k * 0.3):.2f}" data-w="{max(16, 100 * (n or 0) / mx):.1f}"></i>'
+            f'<b>{unit(esc(it.get("value")))}</b></div></div>' for k, (it, n) in enumerate(zip(its, ns)))
+        return (f'<div class="pf bigcmp {"" if pf.get("still") else "in pop"}" data-in="{at:.2f}"><div class="bcbadge">{unit(esc(pf["badge"]))}</div>{rows}'
+                f'<div class="pfsrc">{esc(pf.get("head") or "")}{" · " if pf.get("head") and pf.get("src") else ""}{esc(pf.get("src") or "")}</div></div>')
     if kind == "compare":
         items = pf.get("items") or []
         ns = [it.get("n") if it.get("n") is not None else num_of(it.get("value")) for it in items]
@@ -457,9 +481,11 @@ def story_html(sc, th, start, end, first_shot=None):
                 SHOT_USE[sh.get("img")] = SHOT_USE.get(sh.get("img"), 0) + 1
             prev = sh.get("img")
             org, z0, dz = STORY_CUTS[(k + sc.get("_i", 0)) % len(STORY_CUTS)]
+            if sh.get("fit") == "contain":   # 평면도는 잘리지 않게 전체가 보이도록
+                org, z0, dz = "50% 80%", 1.0, 0.02
             cred = sh.get("credit") or ("© NAVER Corp." if str(sh.get("img")).startswith("maps/") else "")
             back += (f'<img class="shot seg{" blurend" if blur else ""}" data-a="{a:.3f}" data-b="{b:.3f}" data-ss="{start:.3f}" data-o="{org}" data-z="{z0}" data-dz="{dz}" '
-                     f'src="{photo_uri(sh.get("img"))}" alt="" style="object-position:{esc(sh.get("pos") or "center 45%")}">'
+                     f'src="{photo_uri(sh.get("img"))}" alt="" style="object-position:{esc(sh.get("pos") or ("center 82%" if sh.get("fit") == "contain" else "center 45%"))}{";object-fit:contain;background:#fff" if sh.get("fit") == "contain" else ""}">'
                      + (f'<div class="scred seg" data-a="{a:.3f}" data-b="{b:.3f}">{esc(cred)}</div>' if cred else ""))
         SHOT_LAST[0] = prev
     else:
@@ -475,7 +501,10 @@ def story_html(sc, th, start, end, first_shot=None):
                    for k, (a, b, ph) in enumerate(phs))
     dims = "".join(f'<div class="sdim seg" data-a="{segs[k][0]:.3f}" data-b="{segs[k][1]:.3f}"></div>' for k in dim_k if dim and k < len(segs))
     word = ""
-    if sc.get("word") and not sc.get("proof"):
+    both = bool(sc.get("word") and (sc.get("proof") or {}).get("badge") and (sc.get("proof") or {}).get("at") is not None)   # 핵심어 → 비교 카드로 바뀜
+    if sc.get("title") and engine() != "pil":
+        both = False                 # 큰 훅 2줄이 이미 있으면 핵심어는 띄우지 않음
+    elif sc.get("word") and (not sc.get("proof") or both):
         wat = start + float(sc.get("word_at", 0.15))
         key = re.sub(r"\s", "", str(sc["word"]))
         digits = re.sub(r"\D", "", key)
@@ -492,10 +521,16 @@ def story_html(sc, th, start, end, first_shot=None):
                 wat = max(start + 0.05, hit - 0.1)
                 break
         THUD_TIMES.append(wat)
-        word = f'<div class="sword" data-in="{wat:.2f}"><span>{unit(esc(sc["word"]))}</span></div>'
+        out = f' data-out="{start + float(sc["proof"]["at"]):.2f}"' if both else ""
+        word = f'<div class="sword" data-in="{wat:.2f}"{out}><span>{unit(esc(sc["word"]))}</span></div>'
     if dim:
         HIT_TIMES.extend(segs[k][0] + 0.02 for k in dim_k if k < len(segs))
     proof = proof_html(sc.get("proof"), th, start, end) if sc.get("proof") else ""
+    title = ""
+    if sc.get("title") and engine() != "pil":   # 첫 프레임부터 보이는 큰 훅 2줄 → 비교 카드가 나오면 물러남 (2026-12-24)
+        tout = start + min(float((sc.get("proof") or {}).get("at") or 99), (end - start) * (0.6 if sc.get("proof") else 1))
+        title = (f'<div class="stitle seg" data-a="{start:.3f}" data-b="{tout:.3f}">'
+                 + "".join(f"<div>{unit(esc(x))}</div>" for x in sc["title"][:2]) + "</div>")
     tail = ('<div class="sdisc">정보 제공 목적 · 신청 전 입주자모집공고 원문 확인</div>' if blur else "")
     cls = "scene story" + (" sdimmed" if dim else "") + (" hasproof" if proof else "") + (" send" if blur else "")
     return f'''
@@ -505,6 +540,7 @@ def story_html(sc, th, start, end, first_shot=None):
   {dims}
   {proof}
   {word}
+  {title}
   <div class="scap">{caps}</div>
   {tail}
 </section>'''
@@ -733,6 +769,28 @@ html,body{word-break:keep-all;width:1080px;height:1920px;overflow:hidden;backgro
 .story .pf{top:330px;left:60px;right:60px}
 .story .pfimg{height:470px}
 .story.hasproof .scap{top:960px}  /* 2026-11-16: 증거 카드(330~약 890px)와 자막이 겹쳐 카드 있는 장면만 자막을 카드 아래로 */
+.pf.facts{background:#fff;color:#0F1E3D;padding:34px 40px}
+.ffhead{font-size:44px;font-weight:900;margin-bottom:14px}
+.ffrow{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:15px 0;border-top:3px solid #EEF1F5}
+.ffl{font-size:40px;font-weight:700;color:#5B6472;white-space:nowrap}
+.ffv{font-family:'Pretendard Display';font-size:62px;line-height:1.12;text-align:right}
+.ffv.sm{font-size:46px}
+.facts .pfsrc{color:#5B6472;opacity:1}
+.fffollow{margin:18px -40px -34px;padding:22px 40px;background:#FF5233;color:#fff;font-size:42px;font-weight:900;text-align:center;border-radius:0 0 30px 30px}
+.pf.bigcmp{background:rgba(10,14,28,.93);color:#fff;padding:34px 38px}
+.bcbadge{font-family:'Pretendard Display';font-size:84px;line-height:1.1;color:#FFE14D;margin-bottom:22px;white-space:nowrap}
+.bcl{font-size:38px;font-weight:700;opacity:.92;margin-bottom:8px}
+.bcrow{margin-bottom:20px}
+.bcbar{position:relative;height:92px;border-radius:16px;background:rgba(255,255,255,.12);overflow:hidden}
+.bcbar i{position:absolute;left:0;top:0;height:100%;width:0;border-radius:16px;background:#8E98A8}
+.bcrow.me .bcbar i{background:#19C37D}
+.bcbar b{position:absolute;left:24px;top:0;line-height:92px;font-family:'Pretendard Display';font-size:62px;white-space:nowrap}
+.stitle{position:absolute;left:0;right:0;top:300px;padding:70px 40px 60px;visibility:hidden;text-align:center;z-index:3;font-family:'Pretendard Display';font-size:124px;line-height:1.16;letter-spacing:-3px;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.55);background:linear-gradient(180deg,rgba(10,14,28,0),rgba(10,14,28,.82) 16%,rgba(10,14,28,.82) 84%,rgba(10,14,28,0))}
+.stitle div{white-space:nowrap}
+.stitle div:nth-child(2){color:#FFE14D}
+.story-mode .brand{top:270px}
+.story-mode .scred{top:276px}
+.story .pf.bigcmp,.story .pf.facts{top:340px}
 .sdisc{position:absolute;left:0;right:0;top:1420px;text-align:center;font-size:26px;color:rgba(255,255,255,.75)}
 .story-mode .bar{display:none}
 .story-mode .brand{font-size:30px}
@@ -786,7 +844,7 @@ window.renderAt=function(t){
     el.style.transformOrigin=el.dataset.o; el.style.transform='scale('+((+el.dataset.z)+(+el.dataset.dz)*ease(p))+') translateY('+(-1.2*p)+'%)';
     if(el.classList.contains('blurend')){const q=cl((t-(+el.dataset.ss))/0.7); el.style.filter='blur('+(16*q)+'px) brightness('+(1-0.35*q)+')';}});
   document.querySelectorAll('.sword').forEach(el=>{const q=cl((t-(+el.dataset.in))/0.28);
-    el.style.opacity=q>0?1:0; el.firstElementChild.style.transform='rotateX(26deg) scale('+(1.6-0.6*back(q))+')';});
+    el.style.opacity=(q>0&&!(el.dataset.out&&t>=+el.dataset.out))?1:0; el.firstElementChild.style.transform='rotateX(26deg) scale('+(1.6-0.6*back(q))+')';});
   document.querySelectorAll('.grow').forEach(el=>{el.style.width=(+el.dataset.w*ease(cl((t-(+el.dataset.g))/0.7)))+'%'});
   document.querySelectorAll('.pfln.mk .hlbg').forEach(el=>{el.style.width=(100*ease(cl((t-(+el.dataset.g))/0.5)))+'%'});
   document.querySelectorAll('.punch').forEach(el=>{
@@ -1110,6 +1168,8 @@ FIT_JS = """
     // 이야기 장면: 큰 숫자가 한 줄을 넘지 않게, 묶음 맨 위가 상단 가림 영역(420px)에 닿지 않게
     s.querySelectorAll('.big').forEach(b => { let n = 0;
       while (b.scrollWidth > 912 && n < 30) { b.style.fontSize = (parseFloat(getComputedStyle(b).fontSize) * 0.95) + 'px'; n++; } });
+    s.querySelectorAll('.stitle div,.bcbadge').forEach(b => { let n = 0;
+      while (b.scrollWidth > b.clientWidth + 1 && n < 30) { b.style.fontSize = (parseFloat(getComputedStyle(b).fontSize) * 0.95) + 'px'; n++; } });
     s.querySelectorAll('.sword span').forEach(b => { let n = 0;   // 핵심어는 한 줄로
       while (b.scrollWidth > 1000 && n < 30) { b.style.fontSize = (parseFloat(getComputedStyle(b).fontSize) * 0.95) + 'px'; n++; } });
     const pf = s.querySelector('.pf');

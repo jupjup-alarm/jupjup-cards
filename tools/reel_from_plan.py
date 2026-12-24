@@ -161,6 +161,9 @@ def layout(key, exp):
         return [], [], ["쓸 수 있는 단지 그림이 없음"]
     scenes, proof_used = [], set()
     n_sc = len(exp["scenes"])
+    import rentcmp
+    mid, last = rentcmp.facts(key)
+    cheap = None
     for k, s in enumerate(exp["scenes"]):
         first = [i for i in photos if i["cat"] in ("birdseye", "overview")] if k == 0 else big      # 첫 컷은 늘 조감도·투시도
         sh = pick(first or big, wants(s["photo"]), 1)
@@ -170,11 +173,18 @@ def layout(key, exp):
         d = {"type": "story", "say": s["say"], **({"word": s["word"]} if s["word"] else {}), **({"dim": True} if s["dim"] else {}), "shots": [clean(i) for i in sh]}
         pf = None
         if k == 0:
-            import rentcmp
             pf, why = rentcmp.reel(key)
+            cheap = pf
+            d["title"] = exp["thumb"]          # 첫 프레임부터 훅 2줄 (2026-12-24)
             notes.append(f"장면 1 월세 비교: {why}" + ("" if pf else " → 막대 없음"))
+        elif k == 1 and cheap and re.search(r"보증금까지|차이", s["say"]):
+            pf = dict(cheap, at=0, still=True)  # 비교를 설명하는 동안 막대를 그대로 둠
+        elif k == n_sc - 1 and last:
+            pf = last
         elif s["proof"]:
-            if "공고" in s["proof"]:
+            if "공고" in s["proof"] and mid:
+                x, mid = mid, None
+            elif "공고" in s["proof"]:
                 x = notices.get("notice-mark") or notices.get("notice-price")
             else:
                 x = next(iter(pick(draws, wants(s["proof"]), 1, proof_used)), None)
@@ -187,7 +197,11 @@ def layout(key, exp):
                 pf = {"kind": "image", **clean(pf)}
             d["proof"] = pf
         scenes.append(d)
-    if notices and not any(Path((x.get("proof") or {}).get("img", "")).name.startswith("notice-") for x in scenes):
+    if mid and last:                            # 요약 카드를 아직 안 썼으면 '어떻게 가능' 다음 장면에
+        t = next((d for d in scenes[2:-1] if not d.get("dim")), None)
+        if t:
+            t["proof"] = mid
+    elif not last and notices and not any(Path((x.get("proof") or {}).get("img", "")).name.startswith("notice-") for x in scenes):
         x = notices.get("notice-mark") or notices.get("notice-price")
         t = next((d for d in scenes[1:] if "proof" not in d and not d.get("dim")), None)
         if x and t:
@@ -220,8 +234,13 @@ def compare(spec, r):
         if pf.get("kind") == "compare":
             import rentcmp
             want, why = rentcmp.reel(key_of(get(r, "name")))
-            if "국토부 실거래가" in str(pf.get("src")) and "환산" in str(pf.get("src")) and pf != want:
+            same = lambda p: {x: (p or {}).get(x) for x in ("badge", "items", "src")}
+            if "국토부 실거래가" in str(pf.get("src")) and "환산" in str(pf.get("src")) and same(pf) != same(want):
                 bad.append(f"장면 {k} 월세 비교가 계산값과 다름 ({why})")
+        if pf.get("kind") == "facts":
+            import rentcmp
+            if pf not in rentcmp.facts(key_of(get(r, "name"))):
+                bad.append(f"장면 {k} 요약 카드가 공고 자료와 다름")
         for im in [x.get("img") for x in a.get("shots") or []] + [pf.get("img")]:
             if im and not (ROOT / im).exists():
                 bad.append(f"장면 {k} 그림 없음: {im}")

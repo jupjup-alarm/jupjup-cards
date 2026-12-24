@@ -1,0 +1,199 @@
+{
+ "slug": "sample-seoul-compare-reel",
+ "title": "서울 행복주택 새 형식 샘플",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/1b0b5941ef13/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "서울 월 12만원대",
+   "주변보다 40만원 싸게"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021142/birdseye-s1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "30% 50%"
+  },
+  {
+   "img": "photos/site/lh2015122300021142/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "pos": "30% 60%"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "서울에 월세 12만 원대부터인 집이 나왔대요. 주변보다 40만 원쯤 싸대요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-s1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "72% 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-s1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 60%"
+    }
+   ],
+   "proof": {
+    "kind": "compare",
+    "badge": "주변보다 월 40만원 싸게",
+    "at": 2.4,
+    "head": "",
+    "items": [
+     {
+      "label": "이 집 (보증금까지 월세로 치면)",
+      "value": "월 25만원"
+     },
+     {
+      "label": "중랑구 비슷한 크기 8곳 (추정)",
+      "value": "월 65만원"
+     }
+    ],
+    "src": "국토부 실거래가 2026.07~12 · 보증금 연 4.5% 환산"
+   },
+   "title": [
+    "서울 월 12만원대",
+    "주변보다 40만원 싸게"
+   ]
+  },
+  {
+   "type": "story",
+   "say": "보증금까지 월세로 쳐도, 25만 원이랑 65만 원 차이래요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "32% 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-s1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "55% 50%"
+    }
+   ],
+   "proof": {
+    "kind": "compare",
+    "badge": "주변보다 월 40만원 싸게",
+    "at": 0,
+    "head": "",
+    "items": [
+     {
+      "label": "이 집 (보증금까지 월세로 치면)",
+      "value": "월 25만원"
+     },
+     {
+      "label": "중랑구 비슷한 크기 8곳 (추정)",
+      "value": "월 65만원"
+     }
+    ],
+    "src": "국토부 실거래가 2026.07~12 · 보증금 연 4.5% 환산",
+    "still": true
+   }
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 40%"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "LH 행복주택이거든요. 무주택 대학생이랑 청년이면 넣을 수 있고, 신혼부부랑 어르신 자리도 있대요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021142/interior-s1-14.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain",
+     "pos": "center 70%"
+    },
+    {
+     "img": "photos/site/lh2015122300021142/interior-b1-16.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain"
+    },
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-s1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "80% 40%"
+    }
+   ],
+   "proof": {
+    "kind": "facts",
+    "at": 0.2,
+    "head": "이런 집이에요",
+    "rows": [
+     [
+      "대상",
+      "대학생·청년·신혼부부 등"
+     ],
+     [
+      "보증금",
+      "3,365만원부터"
+     ],
+     [
+      "크기",
+      "14㎡부터"
+     ],
+     [
+      "모집",
+      "예비입주자 228명"
+     ]
+    ],
+    "src": "LH청약플러스 2026.12.22 · 소득·자산 기준은 공고문 확인"
+   }
+  },
+  {
+   "type": "story",
+   "say": "접수는 1월 4일부터 사흘뿐이래요. 단지 이름이랑 공고 정리는, 댓글에 '서울'이라고 남겨 주세요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 60%"
+    },
+    {
+     "img": "photos/site/lh2015122300021142/interior-b1-19.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain"
+    },
+    {
+     "img": "photos/site/lh2015122300021142/birdseye-s1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "65% 50%"
+    }
+   ],
+   "proof": {
+    "kind": "facts",
+    "at": 0.1,
+    "rows": [
+     [
+      "접수",
+      "1/4(월)~1/6(수)"
+     ],
+     [
+      "월세",
+      "12만6천원부터"
+     ],
+     [
+      "보증금",
+      "3,365만원부터"
+     ]
+    ],
+    "follow": "싼 임대 나오면 바로 알려드려요 · 팔로우",
+    "src": "신청 전 공고문 원문 확인"
+   }
+  }
+ ]
+}
