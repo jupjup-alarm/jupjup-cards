@@ -185,27 +185,12 @@
    "full": false,
    "page": 1,
    "marked": []
-  },
-  {
-   "cat": "aerial",
-   "kind": "위성사진",
-   "label": "위성사진",
-   "file": "photos/sat/e60ce4e8f042.png",
-   "src": "NAVER 위성 지도",
-   "w": 1080,
-   "h": 1920,
-   "photo": true,
-   "full": true,
-   "ok": true,
-   "checked": true,
-   "from": "satellite",
-   "credit": "위성사진 © NAVER Corp."
   }
  ],
  "links": [],
  "owner": "LH",
  "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
- "updated": "2026-12-24 00:15",
+ "updated": "2026-12-24 04:24",
  "name": "수원당수 A-5블록 신혼희망타운 행복주택 예비입주자 모집 (신혼부부·한부모 120명 · 1/5~1/7 접수)",
  "row": 278,
  "lh_checked": "2026-12-24"
