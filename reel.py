@@ -314,7 +314,7 @@ def proof_html(pf, th, start, end):
             pf.pop("badge")
         src = f'<div class="pfsrc">{esc(pf.get("src") or "")}</div>' if pf.get("src") else ""
     if kind == "facts":   # 읽히는 요약 카드 (2026-12-24: 깨알 공고문 캡처 대신 숫자 2~4줄)
-        rows = "".join(f'<div class="ffrow"><span class="ffl">{esc(a)}</span><span class="ffv{" sm" if len(str(b)) > 14 else ""}">{unit(esc(b))}</span></div>'
+        rows = "".join(f'<div class="ffrow{" step" if str(a).isdigit() else ""}"><span class="ffl">{esc(a)}</span><span class="ffv{" sm" if len(str(b)) > 14 else ""}">{unit(esc(b))}</span></div>'
                        for a, b in (pf.get("rows") or [])[:4])
         head = f'<div class="ffhead">{esc(pf["head"])}</div>' if pf.get("head") else ""
         follow = f'<div class="fffollow">{esc(pf["follow"])}</div>' if pf.get("follow") else ""
@@ -481,6 +481,8 @@ def story_html(sc, th, start, end, first_shot=None):
                 SHOT_USE[sh.get("img")] = SHOT_USE.get(sh.get("img"), 0) + 1
             prev = sh.get("img")
             org, z0, dz = STORY_CUTS[(k + sc.get("_i", 0)) % len(STORY_CUTS)]
+            if str(sh.get("img")).startswith("photos/illust/"):   # 자체 그림(둘째 축)은 캐릭터가 잘리지 않게 살짝만 움직임
+                org, z0, dz = "50% 78%", 1.0, 0.025
             if sh.get("fit") == "contain":   # 평면도는 잘리지 않게 전체가 보이도록
                 org, z0, dz = "50% 80%", 1.0, 0.02
             cred = sh.get("credit") or ("© NAVER Corp." if str(sh.get("img")).startswith("maps/") else "")
@@ -775,6 +777,9 @@ html,body{word-break:keep-all;width:1080px;height:1920px;overflow:hidden;backgro
 .ffl{font-size:40px;font-weight:700;color:#5B6472;white-space:nowrap}
 .ffv{font-family:'Pretendard Display';font-size:62px;line-height:1.12;text-align:right}
 .ffv.sm{font-size:46px}
+.ffrow.step{justify-content:flex-start;gap:26px;align-items:center}
+.ffrow.step .ffl{background:#FF5233;color:#fff;width:58px;height:58px;line-height:58px;border-radius:50%;text-align:center;font-weight:900;font-size:36px;flex:none}
+.ffrow.step .ffv{text-align:left;font-size:50px}
 .facts .pfsrc{color:#5B6472;opacity:1}
 .fffollow{margin:18px -40px -34px;padding:22px 40px;background:#FF5233;color:#fff;font-size:42px;font-weight:900;text-align:center;border-radius:0 0 30px 30px}
 .pf.bigcmp{background:rgba(10,14,28,.93);color:#fff;padding:34px 38px}

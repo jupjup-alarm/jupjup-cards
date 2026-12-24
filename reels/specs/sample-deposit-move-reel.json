@@ -3,7 +3,7 @@
  "title": "보증금 못 받고 이사 가면 생기는 일",
  "series": "주거꿀팁",
  "style": "story",
- "voice": "voices/PENDING/",
+ "voice": "voices/937ee438a56d/",
  "voice_speed": 1.0,
  "bgm": "music/beat-one.mp3",
  "thumb": {
@@ -53,6 +53,10 @@
      "img": "photos/illust/deposit/3-crack.png",
      "credit": ""
     }
+   ],
+   "title": [
+    "지켜 주던 권리가",
+    "사라질 수 있어요"
    ]
   },
   {
@@ -84,6 +88,10 @@
     },
     {
      "img": "photos/illust/deposit/5-paper.png",
+     "credit": ""
+    },
+    {
+     "img": "photos/illust/deposit/6-safe.png",
      "credit": ""
     }
    ],

@@ -1,0 +1,16 @@
+{
+ "slug": "sample-deposit-move-reel",
+ "duration": 23.12,
+ "voiced": true,
+ "narration_s": 20.5,
+ "mean_db": -18.1,
+ "voice": "voices/937ee438a56d/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/sample-deposit-move-reel/sample-deposit-move-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/sample-deposit-move-reel/sample-deposit-move-reel_thumb.jpg",
+ "size_mb": 2.64,
+ "warnings": [
+  "원고 대조 안 함: reel_from_plan.py make로 만든 원고가 아님",
+  "호흡: 장면 4 쉼표에서 안 쉼 (대본 숨 2곳 / 실제 1곳) → 자막은 읽는 길이로 맞춤",
+  "사진: 컷 12개 · 서로 다른 사진 6장"
+ ]
+}
