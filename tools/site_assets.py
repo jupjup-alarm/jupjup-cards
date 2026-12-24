@@ -31,6 +31,8 @@ import io
 import json
 import os
 import re
+import subprocess
+import tempfile
 import sys
 import types
 import time
@@ -136,9 +138,38 @@ def house_url(no):
 
 
 # ---------- 페이지 읽기 ----------
+class CurlSession(requests.Session):
+    """파이썬 TLS가 못 맞추는 서버(hillstate.co.kr 'WRONG_SIGNATURE_TYPE', 2026-12-24)만 curl로 다시 받음.
+    인증서 검증은 그대로 켜 둠, User-Agent는 우리 이름. 403 같은 차단 응답은 그대로 돌려줌(우회 아님)."""
+
+    def request(self, method, url, **kw):
+        try:
+            return super().request(method, url, **kw)
+        except requests.exceptions.SSLError:
+            if method.upper() != "GET":
+                raise
+            with tempfile.TemporaryDirectory() as td:
+                cmd = ["curl", "-sSL", "--max-time", str(int(kw.get("timeout") or 20)), "--max-filesize", str(40 << 20),
+                       "-A", "jupjup-alarm/1.0 (+https://jupjupalarm.com)", "-D", f"{td}/h", "-o", f"{td}/b", "-w", "%{http_code} %{url_effective}"]
+                for k, v in (kw.get("headers") or {}).items():
+                    cmd += ["-H", f"{k}: {v}"]
+                c = subprocess.run([*cmd, "--", url], capture_output=True, text=True)
+                if c.returncode != 0:
+                    raise requests.exceptions.ConnectionError(c.stderr[-200:])
+                r = requests.Response()
+                code, r.url = c.stdout.split(" ", 1)
+                r.status_code = int(code)
+                r._content = Path(f"{td}/b").read_bytes() if Path(f"{td}/b").exists() else b""
+                for ln in Path(f"{td}/h").read_text(errors="ignore").splitlines():
+                    if ":" in ln:
+                        k, v = ln.split(":", 1)
+                        r.headers[k.strip()] = v.strip()
+                return r
+
+
 class Static:
     def __init__(self):
-        self.s = requests.Session()
+        self.s = CurlSession()
 
     def page(self, url):
         r = self.s.get(url, timeout=20)
@@ -322,7 +353,7 @@ def main():
 
     rp = urllib.robotparser.RobotFileParser()
     try:
-        rr = requests.get(urljoin(root, "/robots.txt"), timeout=10)
+        rr = CurlSession().get(urljoin(root, "/robots.txt"), timeout=10)
         rp.parse(rr.text.splitlines() if rr.ok else [])
     except requests.RequestException:
         rp.parse([])
@@ -376,14 +407,14 @@ def main():
             blob = (h + " " + t).lower()
             if any(k in blob for k in EMODEL):
                 links.setdefault(h, {"href": h, "text": t, "kind": "emodel", "page": url})
-            elif h.lower().split("?")[0].endswith(".pdf"):
+            elif h.lower().split("?")[0].endswith(".pdf") or "/filedown" in h.lower():   # 첨부 내려받기 주소는 페이지로 열지 않음 (2026-12-24)
                 links.setdefault(h, {"href": h, "text": t, "kind": "pdf", "page": url})
             elif same_site(h, root) and depth < a.depth and not SKIP_PAGE.search(h) and re.search(r"\.(html?|php|asp|aspx|jsp|do)$|/[^./]*$", urlparse(h).path or "/"):
                 queue.append((h, depth + 1, t[:30]))
     eng.close()
 
     # 이미지 받기·크기 확인·분류
-    s = requests.Session()
+    s = CurlSession()
     kept, counters = [], {}
     hashes = set()
     loaded = getattr(eng, "bodies", {})

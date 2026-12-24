@@ -237,6 +237,10 @@ def auto_site(key, url, idx):
     return n
 
 
+def _good(m):
+    return sum(1 for im in m.get("images", []) if AUTO.get(im.get("category")))
+
+
 def crawl_site(url, out):
     """static으로 훑고, 쓸 그림이 3장 미만이면 브라우저로 다시 (자바스크립트로 그리는 홈페이지 — 2026-11-11 해링턴 노원 static 3장 → browser 127장)."""
     import subprocess
@@ -245,7 +249,7 @@ def crawl_site(url, out):
     def run(engine):
         man_p.unlink(missing_ok=True)
         return subprocess.run([sys.executable, str(ROOT / "tools" / "site_assets.py"), "--url", url, "--out", str(out), "--engine", engine,
-                               "--max-pages", "25"], capture_output=True, text=True, timeout=600)
+                               "--max-pages", "25"], capture_output=True, text=True, timeout=1200)   # 느린 서버(힐스테이트 14분, 2026-12-24)
 
     def is_weak():
         try:
@@ -261,6 +265,8 @@ def crawl_site(url, out):
             import playwright  # noqa: F401
             static = man_p.read_text() if man_p.exists() else ""
             r = run("browser")
+            if static and man_p.exists() and _good(json.loads(man_p.read_text())) < _good(json.loads(static)):
+                man_p.write_text(static)   # 브라우저만 502 등으로 막히는 곳 (2026-12-24 힐스테이트)
             if not man_p.exists():   # 브라우저가 못 떴음 — static 결과는 살리고 로그에 남김 (2026-12-24)
                 log(f"  브라우저 수집 실패 (source tools/setup_env.sh 확인): {(r.stderr or r.stdout)[-160:]}")
                 if static:
