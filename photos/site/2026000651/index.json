@@ -1,0 +1,182 @@
+{
+ "key": "2026000651",
+ "images": [
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "조감도 CG",
+   "file": "photos/site/2026000651/birdseye-auto-1.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20230224_095054_321001.jpg",
+   "w": 1920,
+   "h": 1000,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "birdseye",
+   "kind": "birdseye",
+   "label": "조감도 CG",
+   "file": "photos/site/2026000651/birdseye-auto-2.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20230224_095054_411002.jpg",
+   "w": 1920,
+   "h": 1000,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "상세",
+   "file": "photos/site/2026000651/location-auto-1.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20230313_134043_039001.jpg",
+   "w": 1100,
+   "h": 1591,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "상세",
+   "file": "photos/site/2026000651/location-auto-2.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20230313_134043_310002.jpg",
+   "w": 640,
+   "h": 1302,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "상세",
+   "file": "photos/site/2026000651/location-auto-3.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20230224_093801_949001.jpg",
+   "w": 1100,
+   "h": 2018,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "상세",
+   "file": "photos/site/2026000651/siteplan-auto-1.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20230224_093822_335001.jpg",
+   "w": 981,
+   "h": 2400,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "상세",
+   "file": "photos/site/2026000651/siteplan-auto-2.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20230224_093822_445002.jpg",
+   "w": 496,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "상세",
+   "file": "photos/site/2026000651/dongho-auto-1.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20230224_093841_865001.jpg",
+   "w": 1100,
+   "h": 1686,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "상세",
+   "file": "photos/site/2026000651/dongho-auto-2.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20230224_093841_960002.jpg",
+   "w": 640,
+   "h": 1594,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "상세",
+   "file": "photos/site/2026000651/plan-auto-1.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20230306_104630_828001.jpg",
+   "w": 1100,
+   "h": 1328,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "상세",
+   "file": "photos/site/2026000651/plan-auto-2.jpg",
+   "src": "https://xi.co.kr/Files/cmsPage/20230306_104631_033002.jpg",
+   "w": 640,
+   "h": 1848,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "59㎡A 평형정보",
+   "file": "photos/site/2026000651/plan-auto-3.jpg",
+   "src": "https://xi.co.kr/Files/apt_area_kind/20230224_122518_991001.jpg",
+   "w": 1100,
+   "h": 1990,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "59㎡B 평형정보",
+   "file": "photos/site/2026000651/plan-auto-4.jpg",
+   "src": "https://xi.co.kr/Files/apt_area_kind/20230224_122525_924001.jpg",
+   "w": 1100,
+   "h": 2210,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "59㎡C 평형정보",
+   "file": "photos/site/2026000651/plan-auto-5.jpg",
+   "src": "https://xi.co.kr/Files/apt_area_kind/20230224_122533_097001.jpg",
+   "w": 1100,
+   "h": 1990,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "84㎡A 평형정보",
+   "file": "photos/site/2026000651/plan-auto-6.jpg",
+   "src": "https://xi.co.kr/Files/apt_area_kind/20230224_122540_645001.jpg",
+   "w": 1100,
+   "h": 1990,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "영등포자이 디그니티(조합원 취소분) 4세대 · 1/4~1/6 접수",
+ "row": 281,
+ "homepage": "https://xi.co.kr/ydp",
+ "auto_site": {
+  "date": "2026-12-24",
+  "url": "https://xi.co.kr/ydp",
+  "tries": 1,
+  "v": 2,
+  "result": "15장 (birdseye 2, siteplan 2, dongho 2, plan 6, location 3) · 못 쓰는 그림 2장 거름"
+ },
+ "updated": "2026-12-24 13:13"
+}
