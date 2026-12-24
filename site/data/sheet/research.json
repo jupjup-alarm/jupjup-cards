@@ -1,6 +1,6 @@
 {
  "tab": "청약조사",
- "dumped_at": "2026-12-24 13:21",
+ "dumped_at": "2026-12-24 16:50",
  "rows": [
   {
    "_row": 2,
@@ -6470,7 +6470,8 @@
    "출처 URL": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026910327&pblancNo=2026910327 [청약홈API]",
    "상태": "후보",
    "지도 이미지": "maps/4b90a462ba20.png",
-   "좌표(경도,위도)": "126.9001332,37.5190119"
+   "좌표(경도,위도)": "126.9001332,37.5190119",
+   "위성사진": "photos/sat/701f4bc4791f.png"
   },
   {
    "_row": 280,
@@ -6489,7 +6490,8 @@
    "출처 URL": "https://www.myhome.go.kr/hws/portal/sch/selectRsdtRcritNtcDetailView.do?pblancId=21700&houseSn=1 [마이홈공고] · https://house.gmuc.co.kr/?menu=notice",
    "상태": "후보",
    "지도 이미지": "maps/a7d7399fe112.png",
-   "좌표(경도,위도)": "126.8823397,37.4477484"
+   "좌표(경도,위도)": "126.8823397,37.4477484",
+   "위성사진": "photos/sat/5f4a81122135.png"
   },
   {
    "_row": 281,
@@ -6508,7 +6510,8 @@
    "출처 URL": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000651&pblancNo=2026000651 [청약홈API]",
    "상태": "후보",
    "지도 이미지": "maps/65aba8112180.png",
-   "좌표(경도,위도)": "126.8868988,37.524815"
+   "좌표(경도,위도)": "126.8868988,37.524815",
+   "위성사진": "photos/sat/e475bd5ebfa3.png"
   },
   {
    "_row": 282,
@@ -6527,7 +6530,8 @@
    "출처 URL": "https://www.applyhome.co.kr/ai/aia/selectAPTRemndrLttotPblancDetailView.do?houseManageNo=2026930052&pblancNo=2026930052 [청약홈API]",
    "상태": "후보",
    "지도 이미지": "maps/22d76e0063bf.png",
-   "좌표(경도,위도)": "127.0805263,37.0180124"
+   "좌표(경도,위도)": "127.0805263,37.0180124",
+   "위성사진": "photos/sat/42f47de9264b.png"
   },
   {
    "_row": 283,
@@ -6544,7 +6548,8 @@
    "접수 마감": "2027-01-06",
    "당첨자 발표": "2027-05-31",
    "출처 URL": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315160 [SH공고] · https://www.fnnews.com/news/202612211002251409 [기사]",
-   "상태": "후보"
+   "상태": "후보",
+   "지도 이미지": "여러 곳"
   },
   {
    "_row": 284,
@@ -6561,7 +6566,8 @@
    "접수 마감": "2027-01-19",
    "당첨자 발표": "2027-07-16",
    "출처 URL": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315155 [SH공고] · https://view.asiae.co.kr/article/2026122116390939015 [기사]",
-   "상태": "후보"
+   "상태": "후보",
+   "지도 이미지": "여러 곳"
   },
   {
    "_row": 285,
@@ -6578,7 +6584,10 @@
    "접수 마감": "2027-01-13",
    "당첨자 발표": "2027-05-28",
    "출처 URL": "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2&seq=315316 [SH공고] · https://www.etoday.co.kr/news/view/2664612 [기사]",
-   "상태": "후보"
+   "상태": "후보",
+   "지도 이미지": "maps/b2c978313304.png",
+   "좌표(경도,위도)": "126.978388,37.56661",
+   "위성사진": "photos/sat/7d431422aaca.png"
   }
  ]
 }
