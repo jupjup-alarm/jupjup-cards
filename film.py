@@ -86,6 +86,31 @@ def pad(fs, d):
 AMB = {"raindrops": "rain", "asian-man": "street", "asian-guy": "street", "hallway": "hum"}   # 컷에 맞는 현장음
 
 
+def effect(kind, d):
+    """컷에 직접 붙이는 소리 (shot의 "sfx"): beep 도어락 누르고 열림 · busy 통화 끊김음 · ring 통화 연결음."""
+    y = np.zeros(int(SR * (d + .3)))
+
+    def tone(fs, at, ln, g=1.0):
+        t = np.arange(int(SR * ln)) / SR
+        w = sum(np.sin(2 * np.pi * f * t) for f in fs) / len(fs) * np.minimum(1, np.minimum(t / .004, (ln - t) / .012)) * g
+        i = int(at * SR)
+        w = w[:max(0, len(y) - i)]
+        y[i:i + len(w)] += w
+    if kind == "beep":
+        for k in range(4):
+            tone([2050, 4100], .12 + k * .23, .075, .8)
+        for k, f in enumerate((1318, 1760, 2093)):
+            tone([f, f * 2], 1.2 + k * .11, .12, .7)
+    elif kind == "busy":
+        k = 0
+        while .15 + k * .7 < d:
+            tone([480, 620], .15 + k * .7, .35, .7)
+            k += 1
+    elif kind == "ring":
+        tone([440, 480], .15, min(1.0, d), .6)
+    return y
+
+
 def ambience(kind, d, seed):
     n = int(SR * (d + .5))
     F = np.fft.rfft(np.random.default_rng(seed).normal(size=n))
@@ -139,7 +164,10 @@ def score(total, moods, hits, amb=()):
             t += bar
             k += 1
     for i, (kind, a, d) in enumerate(amb):
-        put(ambience(kind, d, i), a, {"rain": .2, "street": .16, "hum": .13}[kind])
+        if kind in ("beep", "busy", "ring"):
+            put(effect(kind, d), a, {"beep": .3, "busy": .2, "ring": .16}[kind])
+        else:
+            put(ambience(kind, d, i), a, {"rain": .2, "street": .16, "hum": .13}[kind])
     tt = np.arange(int(SR * 2.6)) / SR
     boom = np.sin(2 * np.pi * (46 - 5 * tt) * tt) * np.exp(-tt * 1.7)
     put(boom, 0, .55)                                       # 첫 순간
@@ -238,6 +266,8 @@ def main(path):
         k = next((v for q, v in AMB.items() if q in str(sh.get("clip"))), None)
         if k and not any(b0 < t + d and t < b1 for b0, b1 in blacks):
             amb.append((k, t, d))
+        if sh.get("sfx"):
+            amb.append((sh["sfx"], t, d))
         t += d
     y = score(total, moods, hits, amb)
     import wave

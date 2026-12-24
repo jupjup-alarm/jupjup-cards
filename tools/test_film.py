@@ -26,4 +26,7 @@ assert "등기부 주인\\N= 계좌 이름" in by("Reveal") and by("Tag") == ["�
 assert "BorderStyle" in ass and not re.search(r"^Style:.*,3,[\d.]+,[\d.]+,\d,", ass, re.M)              # 검은 자막 상자(3) 금지 — 첫째 축과 다르게
 y = film.score(6, [(0, 3, "low"), (3, 6, "tense")], [3.0], [("rain", 1, 1)])
 assert len(y) == 6 * film.SR and np.isfinite(y).all() and np.abs(y).max() <= .81
+for k in ("beep", "busy", "ring"):
+    e = film.effect(k, 2)
+    assert 0.2 < np.abs(e).max() <= 1 and np.isfinite(e).all(), k
 print("test_film OK")
