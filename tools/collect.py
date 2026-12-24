@@ -449,26 +449,44 @@ def homepage_pdf(key, man, idx):
 
 
 def lh_pamphlet_pdf(key, idx):
-    """LH 공고 첨부 '팸플릿' PDF(lh_files.run이 .cache/lh/<key>/에 받아 둠)의 큰 그림 → pamphlets/<key>/lh/cand-NN.jpg (검수에서 분류).
-    2026-12-24: 예전엔 --pamphlet를 안 줘서 LH 분양 팸플릿 그림이 한 장도 안 들어왔다."""
-    if idx.get("lh_pdf"):
-        return 0
+    """LH 공고 첨부 '팸플릿' PDF(lh_files.run이 .cache/lh/<key>/에 받아 둠)의 큰 그림 → pamphlets/<key>/lh…/cand-NN.jpg (검수에서 분류).
+    한 공고에 단지가 여럿이면 팸플릿도 여러 개라 전부 뽑는다 (처음엔 가장 큰 것만 뽑아 서울공릉·양원S1 중 한쪽이 빠졌음).
+    한 번 뽑은 첨부(fileid)는 건너뛰고, 정정공고로 새 첨부가 오면 그것만 더 뽑는다."""
     meta = ROOT / "site" / "data" / "notice_files" / f"{key}.json"
     if not meta.exists():
         return 0
-    try:
-        files = json.loads(meta.read_text(encoding="utf-8")).get("files", [])
-        pdfs = [ROOT / ".cache" / "lh" / key / f"{a['fileid']}.pdf" for a in files if a.get("kind") == "pamphlet" and a.get("got") == "ok"]
-        pdfs = [p for p in pdfs if p.exists()]
-        if not pdfs:
-            return 0
-        import notice_import as ni
-        c = ni.pamphlet_images(max(pdfs, key=lambda q: q.stat().st_size), ROOT / "pamphlets" / key / "lh")
-        idx["lh_pdf"] = {"date": today(), "result": f"{len(c)}장"}
-        return len(c)
-    except Exception as e:  # noqa: BLE001
-        idx["lh_pdf"] = {"date": today(), "result": f"실패 {str(e)[:80]}"}
+    files = json.loads(meta.read_text(encoding="utf-8")).get("files", [])
+    pdfs = {str(a["fileid"]): ROOT / ".cache" / "lh" / key / f"{a['fileid']}.pdf" for a in files
+            if a.get("kind") == "pamphlet" and a.get("got") == "ok"}
+    pdfs = {k: p for k, p in pdfs.items() if p.exists()}
+    if not pdfs:
         return 0
+    rec = idx.get("lh_pdf") or {}
+    if rec and "done" not in rec:       # 예전 기록 = 가장 큰 것 하나를 lh/에 뽑아 둔 상태
+        rec["done"] = [max(pdfs, key=lambda k: pdfs[k].stat().st_size)]
+    done = rec.setdefault("done", [])
+    root = ROOT / "pamphlets" / key
+    n = 0
+    for fid, pdf in pdfs.items():
+        if fid in done:
+            continue
+        try:
+            import notice_import as ni
+            have = {hashlib.md5(f.read_bytes()).hexdigest() for f in root.glob("*/cand-*.jpg")}
+            folder = root / (f"lh-{fid}" if (root / "lh").exists() else "lh")
+            for o in ni.pamphlet_images(pdf, folder):
+                f = ROOT / o["file"]
+                if hashlib.md5(f.read_bytes()).hexdigest() in have:     # 정정공고 팸플릿의 같은 그림
+                    f.unlink()
+                else:
+                    n += 1
+            rec["result"] = f"{n}장"
+        except Exception as e:  # noqa: BLE001
+            rec["result"] = f"실패 {str(e)[:80]}"
+        done.append(fid)
+    rec["date"] = rec.get("date") or today()
+    idx["lh_pdf"] = rec
+    return n
 
 
 def usable(idx):
