@@ -1,0 +1,19 @@
+{
+ "slug": "sample-seoul-compare-reel",
+ "duration": 24.36,
+ "voiced": true,
+ "narration_s": 21.7,
+ "mean_db": -19.1,
+ "voice": "voices/1b0b5941ef13/",
+ "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/sample-seoul-compare-reel/sample-seoul-compare-reel.mp4",
+ "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/sample-seoul-compare-reel/sample-seoul-compare-reel_thumb.jpg",
+ "size_mb": 7.45,
+ "warnings": [
+  "원고 대조 안 함: reel_from_plan.py make로 만든 원고가 아님",
+  "확대(Real-ESRGAN x4): 2장 — birdseye-s1.jpg, interior-s1-14.jpg",
+  "호흡: 장면 1 대본에 없는 곳에서 0.30초 쉼 (③ 대본 쉼표 위치 확인)",
+  "호흡: 장면 2 대본에 없는 곳에서 0.25초 쉼 (③ 대본 쉼표 위치 확인)",
+  "사진: 컷 11개 · 서로 다른 사진 5장",
+  "사진 반복: birdseye-s1-x4.jpg 5번 — 단지 그림을 shots·pool에 더 넣을 것"
+ ]
+}
