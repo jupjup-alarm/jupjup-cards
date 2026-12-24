@@ -1,0 +1,38 @@
+# 블로그 '아파트 이름' 글용 최근 석 달 실거래 (2026-12-24) — tools/rt_recent.py → data/rt_recent/. 비밀 DATA_GO_KR_KEY.
+name: rt-recent
+on:
+  push:
+    branches: [main]
+    paths: [tools/rt_recent.py, .github/workflows/rt-recent.yml]
+  schedule:
+    - cron: "17 12 * * 0"   # 일요일 21:17(한국) — 월요일 아침 글 준비 전
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: rt-recent
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/rt_recent.py
+            site/tools/analysis_rt.py
+            site/data/lawd.json
+            data/rt_recent
+          sparse-checkout-cone-mode: false
+      - env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+        run: python3 tools/rt_recent.py
+      - run: |
+          git config user.name "jupjup-bot"
+          git config user.email "bot@jupjupalarm.com"
+          git add data/rt_recent
+          git diff --cached --quiet && exit 0
+          git commit -m "data: 최근 석 달 수도권 실거래"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 10; done
+          exit 1
