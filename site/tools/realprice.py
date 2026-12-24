@@ -27,7 +27,7 @@ EP = {
     "rowhouse": "RTMSDataSvcRHRent/getRTMSDataSvcRHRent",           # 연립다세대 전월세
     "house": "RTMSDataSvcSHRent/getRTMSDataSvcSHRent",              # 단독/다가구 전월세
 }
-PUBLIC = re.compile(r"LH|SH|GH|엘에이치|에스에이치|지에이치|주공|임대|영구임대|국민임대|행복주택|공공임대|매입임대|장기전세|청년주택|역세권|공공지원")
+PUBLIC = re.compile(r"LH|SH|GH|엘에이치|에스에이치|지에이치|주공|임대|영구임대|국민임대|행복주택|공공임대|매입임대|장기전세|청년주택|역세권|공공지원|휴먼시아|천년나무")
 NAME = {"trade": "aptNm", "rent": "aptNm", "offi": "offiNm", "rowhouse": "mhouseNm", "house": None}
 
 

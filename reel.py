@@ -288,7 +288,7 @@ def beat_html(sc, th, start, end):
 
 def num_of(v):
     """'13억원'·'3억9,050만원'·'56만5,050원' → 억 단위 숫자 (막대 길이용). 못 읽으면 None."""
-    t = str(v).replace(",", "").replace(" ", "")
+    t = re.sub(r"^(월|연|약)+", "", str(v).replace(",", "").replace(" ", ""))    # '월 70만원' (2026-12-24)
     m = re.match(r"(?:(\d+(?:\.\d+)?)억)?(?:(\d+(?:\.\d+)?)천)?(?:(\d+(?:\.\d+)?)만)?(\d+)?원?", t)
     if not m or not any(m.groups()):
         return None
@@ -1249,6 +1249,13 @@ def main(path):
     spec = json.loads(Path(path).read_text())
     slug = spec["slug"]
     require_voice(spec)
+    sys.path.insert(0, str(ROOT / "tools"))
+    import reel_from_plan
+    diff = reel_from_plan.check_spec(spec)      # 시트 원고와 한 글자라도 다르면 멈춤 (2026-12-24)
+    if diff:
+        sys.exit("원고와 다름 — 렌더하지 않음:\n - " + "\n - ".join(diff))
+    if diff is None:
+        WARN.append("원고 대조 안 함: reel_from_plan.py make로 만든 원고가 아님")
     upscale_spec(spec)
     out = ROOT / "reels" / slug
     frames = out / "_frames"

@@ -65,7 +65,14 @@ def our_terms(r):
         dep = re.search(r"보증금\s*([\d억만천,]+원)", g)
         mon = re.search(r"월\s*(?:임대료\s*)?([\d만천,]+원)", g)
         area = re.search(r"전용\s*(\d{2,3}(?:\.\d+)?)", g + " " + str(r.get("공급세대", "")))
+        # 2026-12-24: '46A-s 8,800만원 / 월 37만4,000원' — '보증금'이 머리말에만 있는 표기 (못 읽으면 보증금 없이 월세만 비교해 틀림)
+        pair = re.search(r"([\d억만천,]*\d[\d억만천,]*원)\s*/\s*월\s*(?:임대료\s*)?([\d만천,]+원)", g)
+        if pair and not (dep and mon and dep.start() < pair.start()):
+            dep, mon = re.match(r"(.*)", pair.group(1)), re.match(r"(.*)", pair.group(2))
         # 2026-11-16: '36형 70명'처럼 '전용'이 없는 표기 — 못 읽으면 면적 없이 시 전체(84㎡까지)를 모아 엉뚱하게 비교했음
+        if pair and not area:      # 그 금액 바로 앞의 타입 이름 (46A-s → 46)
+            t = re.findall(r"(?<![\d,.])(\d{2,3})(?=[A-Z])", g[:pair.start()])
+            area = re.match(r"(.*)", t[-1]) if t else None
         area = area or re.search(r"(?<![\d.])(\d{2,3}(?:\.\d+)?)\s*(?:㎡|형)", g + " " + str(r.get("공급세대", "")))
         return {"rental": True, "deposit": won(dep.group(1)) if dep else None,
                 "monthly": won(mon.group(1)) if mon else None, "area": float(area.group(1)) if area else None}
@@ -186,8 +193,10 @@ def main():
             continue
         f = OUT / f"{key}.json"
         if f.exists() and not a.key:
-            age = (today - dt.date.fromisoformat(json.load(open(f)).get("made", "2000-01-01")[:10])).days
-            if age < a.days:
+            old = json.load(open(f))
+            age = (today - dt.date.fromisoformat(old.get("made", "2000-01-01")[:10])).days
+            half = old.get("kind") == "rent" and (old.get("ours") or {}).get("deposit") is None   # 보증금을 못 읽은 옛 결과는 다시
+            if age < a.days and not (half and age >= 0 and (our_terms(r) or {}).get("deposit") is not None):
                 continue
         ours = our_terms(r)
         lawd = lawd_name(str(r.get("지역", "")), codes)

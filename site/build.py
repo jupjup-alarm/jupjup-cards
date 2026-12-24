@@ -24,6 +24,8 @@ import tools as TOOLS_PAGES   # 도구 (/tools/) — 2026-11-20
 import report as REPORT       # 월간 청약 결산 (/report/) — 2026-11-20
 import analysis as ANALYSIS   # 줍줍 분석 (/analysis/) — 2026-11-22
 from markupsafe import Markup
+sys.path.append(str(Path(__file__).resolve().parent.parent / "tools"))
+import rentcmp                # 임대 월세 비교 — 릴스와 같은 기준 (2026-12-24)
 
 SITE = Path(__file__).resolve().parent
 REPO = SITE.parent
@@ -183,6 +185,8 @@ def make_nearby(n):
             return None
     d = json.loads(f.read_text(encoding="utf-8"))
     st_, ours, comps = d.get("stats") or {}, d.get("ours") or {}, d.get("comps") or []
+    if d.get("kind") == "rent":
+        comps = rentcmp.private(comps) or comps       # 휴먼시아 등 공공임대 단지는 주변 시세에서 뺌 (2026-12-24, 릴스와 같은 기준)
     if not comps or not st_.get("n"):
         return None
     if not ours.get("area"):   # 2026-11-16: 면적 모르고 모은 비교(평택송화 '전용 0㎡ 안팎')는 싣지 않음
