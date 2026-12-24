@@ -8,8 +8,8 @@
 - clip은 coverr.co 무료 영상(상업 이용 가능·출처 표기 불필요). 원본 파일은 저장소에 올리지 않고 ~/.cache/coverr 에 받아 씀. 유료(Premium) 표시 영상은 쓰지 않는다.
 - 사람이 나오면 화면에 '재연'을 띄운다. 실제 사건은 판결·보도로 확인된 사실만.
 """
+import hashlib
 import json
-import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -22,8 +22,8 @@ import reel
 ROOT = Path(__file__).resolve().parent
 CACHE = Path.home() / ".cache" / "coverr"
 FPS, W, H, SR = 30, 1080, 1920, 44100
-GRADE = ("eq=contrast=1.06:saturation=0.82:brightness=0.015,curves=r='0/0.01 0.5/0.51 1/0.98':g='0/0.015 0.5/0.5 1/0.97':b='0/0.045 0.5/0.49 1/0.90',"
-         "vignette=PI/5.2,noise=alls=7:allf=t")
+GRADE = ("eq=contrast=1.04:saturation=0.84:brightness=0.02:gamma=1.16,curves=r='0/0.01 0.5/0.51 1/0.98':g='0/0.015 0.5/0.5 1/0.97':b='0/0.045 0.5/0.49 1/0.90',"
+         "vignette=PI/6,noise=alls=4:allf=t")
 
 
 def run(cmd):
@@ -60,7 +60,12 @@ def shot(sh, dur, out):
         vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase:flags=lanczos,crop={W * 2}:{H * 2},"
               f"zoompan=z='{z}':x='{px}{shake_x}':y='(ih-ih/zoom)*{sh.get('y', 0.5)}{shake_y}':d={n}:s={W}x{H}:fps={FPS},{GRADE},format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(ROOT / sh["img"]), "-vf", vf]
-    run(cmd + ["-an", "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", str(out)])
+    key = hashlib.md5(json.dumps([sh, n, vf], sort_keys=True).encode()).hexdigest()[:10]
+    c = out.parent / f"c-{key}.mp4"                      # 안 바뀐 컷은 다시 만들지 않음
+    if not c.exists():
+        run(cmd + ["-an", "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(c) + ".tmp.mp4"])
+        Path(str(c) + ".tmp.mp4").rename(c)
+    return c
 
 
 # ── 음악: 피아노 + 낮은 현 (외부 음원 없음) ──
@@ -134,17 +139,19 @@ def subs(spec, tl, total):
     st = ("Style: {},{},{},&H00FFFFFF,&H00FFFFFF,&H{}000000,&H78000000,0,0,0,0,100,100,{},0,1,{},{},{},{},{},{},1\n")
     head = ("[Script Info]\nScriptType: v4.00+\nPlayResX: 1080\nPlayResY: 1920\nWrapStyle: 2\nScaledBorderAndShadow: yes\n\n[V4+ Styles]\n"
             "Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding\n"
-            + st.format("Sub", "Pretendard SemiBold", 58, "50", 0, 1.6, 1.5, 2, 90, 90, 500) + st.format("Title", "Pretendard ExtraBold", 104, "60", -2, 2, 3, 1, 90, 60, 760)
+            + st.format("Sub", "Pretendard SemiBold", 58, "50", 0, 1.6, 1.5, 2, 90, 90, 500) + st.format("Title", "Pretendard ExtraBold", 104, "60", -2, 2, 3, 1, 84, 60, 500)
             + st.format("Date", "Pretendard Medium", 50, "60", 5, 1.2, 1.5, 7, 92, 90, 330) + st.format("Reveal", "Pretendard ExtraBold", 190, "FF", -4, 0, 0, 5, 40, 40, 0)
-            + st.format("Tag", "Pretendard Medium", 28, "60", 1, 1, 1, 9, 60, 62, 300) + st.format("End", "Pretendard Medium", 34, "60", 0, 1, 1, 2, 80, 80, 430)
+            + st.format("Tag", "Pretendard Medium", 28, "60", 1, 1, 1, 9, 60, 62, 300) + st.format("End", "Pretendard Medium", 34, "60", 0, 1, 1, 7, 92, 80, 330)
             + "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
     ev, hits, blacks = [], [], []
     add = lambda a, b, s, t, l=1: ev.append(f"Dialogue: {l},{ts(a)},{ts(b)},{s},,0,0,0,,{t}")
     for i, (sc, (a, d, g)) in enumerate(zip(spec["scenes"], tl)):
         vs = a + reel.lead(i)
-        for p0, p1, ph in reel.phrases_of(sc["say"], vs, g["s1"] - g["s0"], list(g["spans"]), end=a + d):
+        for j, (p0, p1, ph) in enumerate(reel.phrases_of(sc["say"], vs, g["s1"] - g["s0"], list(g["spans"]), end=a + d)):
             ws = [w for w, _ in ph]
-            k = reel.line_break(ws, 13 if sc.get("title") else 16)
+            if sc.get("date") and "".join(ws).strip(",.") == sc["date"].replace(" ", ""):
+                continue                                    # 날짜는 왼쪽 위에 이미 뜸
+            k = sc["breaks"][j] if sc.get("breaks") else reel.line_break(ws, 13 if sc.get("title") else 16)
             txt = " ".join(ws) if k is None else " ".join(ws[:k]) + "\\N" + " ".join(ws[k:])
             rv = sc.get("reveal")
             if rv and rv.replace(" ", "")[:3] in "".join(ws).replace(" ", ""):
@@ -171,16 +178,15 @@ def main(path):
     tmp.mkdir(parents=True, exist_ok=True)
     reel.require_voice(spec)
     tl, total = reel.timeline(spec)
-    jobs, order = [], []
+    jobs = []
     for i, (sc, (a, d, g)) in enumerate(zip(spec["scenes"], tl)):
         wt = [float(s.get("w", 1)) for s in sc["shots"]]
         edges = [round((a + d * sum(wt[:k]) / sum(wt)) * FPS) for k in range(len(wt) + 1)]
         for k, sh in enumerate(sc["shots"]):
             f = tmp / f"s{i:02d}_{k}.mp4"
             jobs.append((sh, (edges[k + 1] - edges[k]) / FPS, f))
-            order.append(f)
     with ThreadPoolExecutor(4) as ex:
-        list(ex.map(lambda j: shot(*j), jobs))
+        order = list(ex.map(lambda j: shot(*j), jobs))
     (tmp / "list.txt").write_text("".join(f"file '{f}'\n" for f in order))
     ass, hits, blacks = subs(spec, tl, total)
     (tmp / "s.ass").write_text(ass, encoding="utf-8")
@@ -205,10 +211,14 @@ def main(path):
     fa += (f"{lab}amix=inputs={len(tl)}:normalize=0,apad=whole_dur={total:.3f},asplit[vo][sc];[1:a]volume={spec.get('music_volume', .5)}[mu];"
            "[mu][sc]sidechaincompress=threshold=0.03:ratio=3.5:attack=60:release=600[du];[vo][du]amix=inputs=2:normalize=0,loudnorm=I=-15:TP=-1.5:LRA=9[ao];")
     bl = "".join(f",drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:enable='between(t,{a:.2f},{b:.2f})'" for a, b in blacks)
-    fv = (f"[0:v]drawbox=x=0:y=1180:w=iw:h=740:color=black@0.18:t=fill{bl},ass={tmp / 's.ass'}:fontsdir={ROOT / 'fonts'},"
+    from PIL import Image                                   # 자막 뒤만 자연스럽게 어두워지는 그늘 (띠 자국 없이)
+    al = np.interp(np.arange(H), [0, 260, 420, 980, 1330, H], [70, 60, 0, 0, 135, 175]).astype("uint8")
+    Image.fromarray(np.dstack([np.zeros((H, W, 3), "uint8"), np.repeat(al[:, None], W, 1)])).save(tmp / "scrim.png")
+    cmd += ["-loop", "1", "-i", str(tmp / "scrim.png")]
+    fv = (f"[0:v][{len(tl) + 2}:v]overlay=shortest=1{bl},ass={tmp / 's.ass'}:fontsdir={ROOT / 'fonts'},"
           f"fade=t=out:st={total - .7:.2f}:d=0.7,format=yuv420p[vo2]")
     mp4 = out / f"{spec['slug']}.mp4"
-    run(cmd + ["-filter_complex", fa + fv, "-map", "[vo2]", "-map", "[ao]", "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+    run(cmd + ["-filter_complex", fa + fv, "-map", "[vo2]", "-map", "[ao]", "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "veryfast" if "--draft" in sys.argv else "medium", "-crf", "23", "-maxrate", "6M", "-bufsize", "12M",
                "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-movflags", "+faststart", str(mp4)])
     run(["ffmpeg", "-v", "error", "-y", "-ss", str(spec.get("thumb_at", 1.2)), "-i", str(mp4), "-frames:v", "1", "-q:v", "2", str(out / f"{spec['slug']}_thumb.jpg")])
     base = f"https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/{spec['slug']}/{spec['slug']}"
