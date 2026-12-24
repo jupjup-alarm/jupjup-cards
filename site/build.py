@@ -1318,7 +1318,10 @@ def og_card(n, dst):
 def site_assets(n):
     """분양 홈페이지 자료 (photos/site/{key}/index.json — ① 조사 담당이 고른 것을 tools/site_photos.py로 받은 것, 2026-11-02).
     공고 json에 photo·plans·layouts가 없으면 여기서 채우고, 커뮤니티·인테리어·조감도는 '단지 둘러보기' 갤러리, E모델하우스·VR은 링크로."""
+    # "assets_from": 같은 단지를 다른 번호로 받아 둔 사진 폴더를 빌려 씀 (2026-12-24, LH 번호·통합 공고 번호로 받은 경우)
     f = REPO / "photos" / "site" / n["key"] / "index.json"
+    if not f.exists() and n.get("assets_from"):
+        f = REPO / "photos" / "site" / n["assets_from"] / "index.json"
     if not f.exists():
         return None
     try:

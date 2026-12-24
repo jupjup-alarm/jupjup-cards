@@ -22,6 +22,8 @@ ROWS = [{"공고ID": i, "공고명": n, COL: L + i + TAIL} for i, n in (
 assert c.lh_urls({"단지명": "시흥거모 A-10블록 공공분양"}, L + "0000061220", ROWS)[0] == L + "0000061230" + TAIL
 assert c.lh_urls({"단지명": "수원당수지구 B-3블록 공공분양주택 394세대"}, "", ROWS) == [L + "0000061239" + TAIL]
 assert c.lh_urls({"단지명": "검단 서해그랑블 라비에 620세대"}, "", ROWS) == []
+assert c.brand_root("https://www.lynn.co.kr") and c.brand_root("https://www.lottecastle.co.kr/")
+assert not c.brand_root("https://pg2.lynn.co.kr") and not c.brand_root("https://hillstate.co.kr/s/gd") and not c.brand_root("https://ic-yemizi.com/")
 
 with tempfile.TemporaryDirectory() as td:
     T = Path(td)

@@ -216,11 +216,25 @@ def junk_reason(path, src="", label=""):
     return ""
 
 
+# 브랜드 첫 화면은 여러 단지 사진이 섞여 있어 훑지 않음 (2026-12-24: 파주 우미 린 주소에서 다른 단지 조감도가 들어옴)
+BRAND_HOSTS = {"lynn.co.kr", "lottecastle.co.kr", "prugio.com", "xi.co.kr", "hillstate.co.kr", "raemian.co.kr", "iparkapt.com",
+               "e-pyunhansesang.com", "thesharp.co.kr", "forena.co.kr", "doosanweve.co.kr"}
+
+
+def brand_root(url):
+    from urllib.parse import urlsplit
+    p = urlsplit(url)
+    return (p.hostname or "").removeprefix("www.") in BRAND_HOSTS and p.path.rstrip("/") in ("", "/index.html", "/main") and not p.query
+
+
 def auto_site(key, url, idx):
     """분양 홈페이지를 site_assets.py로 훑어 분류별 상위 몇 장을 photos/site/<key>/에 넣는다 (검수 전 표시)."""
     out = CACHE / key
     man_p = out / "manifest.json"
     tries = (idx.get("auto_site") or {}).get("tries", 0) + 1
+    if brand_root(url):
+        idx["auto_site"] = {"date": today(), "url": url, "tries": 9, "v": CRAWL_V, "result": "브랜드 첫 화면 — 단지 전용 주소 필요"}
+        return 0
     r, weak = crawl_site(url, out)
     via = ""
     if weak:
