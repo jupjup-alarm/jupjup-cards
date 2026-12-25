@@ -2,9 +2,9 @@
 
 원고: site/data/after/<slug>.json — {slug, name, match(단지명 찾는 글자), title, dek, card, answer, read:[[소제목,[문단…]]], related}
 회차·세대수·경쟁률·가격은 코드가 청약홈 자료(applyhome.json · analysis/raw.json · apt_hist.json)에서 모은다 — 손으로 적지 않는다.
-시안 단계: AFTER_DRAFT=1 일 때만 만든다 (공개 빌드에는 안 나옴).
+2026-12-25 사용자 승인으로 공개. 글(read)은 단지마다 다른 사실로 직접 쓴다 — 숫자만 바꾼 같은 문장으로 단지를 늘리지 않는다.
 """
-import json, os, re
+import json, re
 from pathlib import Path
 
 D = Path(__file__).resolve().parent / "data"
@@ -44,13 +44,20 @@ def rounds(match):
     return out
 
 
+def links():
+    """공고번호 → 분양 그 후 주소 (공고 상세에서 연결)."""
+    out = {}
+    for p in sorted((D / "after").glob("*.json")):
+        g = json.loads(p.read_text())
+        out.update({r["no"]: f"/after/{g['slug']}/" for r in rounds(g["match"])})
+    return out
+
+
 def won(m):
     return (f"{m // 10000}억" + (f"{m % 10000:,}만원" if m % 10000 else "원")) if m else "—"
 
 
 def build(E, write, common, today):
-    if os.environ.get("AFTER_DRAFT") != "1":
-        return []
     out = []
     for p in sorted((D / "after").glob("*.json")):
         g = json.loads(p.read_text())
@@ -68,11 +75,24 @@ def build(E, write, common, today):
         g["method_h"] = "이렇게 모았어요"
         g["method"] = ["청약홈에 올라온 첫 분양·무순위·임의공급 공고를 단지 이름으로 찾아 공고일 순서로 이었어요.", "평균 경쟁률은 접수 건수를 공급 세대수로 나눈 값이에요. 첫 분양은 1순위만 계산했어요.", "불법행위로 다시 공급된 집은 성격이 달라 뺐어요."]
         g["caveat"] = "같은 세대가 여러 번 나왔는지, 왜 계약되지 않았는지는 청약홈 자료에 나오지 않아요. 새 공고가 나오면 이 기록에 이어서 붙여요."
-        g["published"] = str(today)
+        g.setdefault("published", "2026-12-25")
+        g["updated"] = max(g["published"], last["date"])
+        g["nos"] = [r["no"] for r in rs]
         out.append(g)
+    if not out:
+        return []
+    out.sort(key=lambda g: g["updated"] + g["slug"], reverse=True)
     for g in out:
         title = f"{g['title']} · 줍줍알람"
         h = E.get_template("analysis.html").render(g=g, more=[x for x in out if x is not g][:4], **common, page_url=g["url"], title=title, desc=g["dek"], og="/og-default.jpg",
-                                                   crumb=[("홈", "/"), ("분양 그 후", ""), (g["name"], "")], nav="analysis")
-        write(g["url"], h.replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1), title, g["dek"], "page", str(today))
+                                                   crumb=[("홈", "/"), ("분양 그 후", "/after/"), (g["name"], "")], nav="analysis")
+        write(g["url"], h, title, g["dek"], "page", g["updated"])
+    title = "분양 그 후 — 청약 뒤 몇 세대가 다시 나왔나 · 줍줍알람"
+    desc = "첫 분양 경쟁률부터 무순위·임의공급까지, 한 단지의 공고를 끝까지 이어서 기록해요."
+    base = common.get("BASE", "https://jupjupalarm.com")
+    ld = [{"@type": "BlogPosting", "headline": g["title"], "url": base + g["url"], "datePublished": g["published"]} for g in out]
+    h = E.get_template("analysis_index.html").render(posts=out, blog_ld=ld, idx_h="분양 그 후",
+        idx_p="경쟁률이 높았던 단지도 다시 나와요. 첫 분양부터 무순위·임의공급까지 한 단지의 공고를 이어서 기록해요.",
+        **common, page_url="/after/", title=title, desc=desc, og="/og-default.jpg", crumb=[("홈", "/"), ("분양 그 후", "")], nav="analysis")
+    write("/after/", h, title, desc, "list", max(g["updated"] for g in out))
     return out

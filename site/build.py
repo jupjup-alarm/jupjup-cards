@@ -23,7 +23,7 @@ import guides as GUIDES
 import tools as TOOLS_PAGES   # 도구 (/tools/) — 2026-11-20
 import report as REPORT       # 월간 청약 결산 (/report/) — 2026-11-20
 import cases as CASES         # 상황별 풀이 (/case/) — 2026-12-25
-import after as AFTER         # 분양 그 후 (/after/) 시안 — 2026-12-25
+import after as AFTER         # 분양 그 후 (/after/) — 2026-12-25
 import analysis as ANALYSIS   # 줍줍 분석 (/analysis/) — 2026-11-22
 from markupsafe import Markup
 sys.path.append(str(Path(__file__).resolve().parent.parent / "tools"))
@@ -1996,6 +1996,7 @@ def main():
             sgg_pages.setdefault((n["sido"], n["sigungu"]), []).append(n)
     sgg_pages = {k: v for k, v in sgg_pages.items() if len(v) >= 3}
 
+    AFTER_LINKS = AFTER.links()   # 공고번호 → /after/ (2026-12-25)
     def crumb_for(n):
         c = [("홈", "/"), (n["sido"], f"/region/{n['sido_slug']}/")]
         if n["sigungu"]:
@@ -2247,6 +2248,7 @@ def main():
         if n["status"] in ("waiting", "announced") and not n.get("is_pre") and not n.get("moved") and not n.get("analysis"):
             thin_apt = True
         n["noindex"] = thin_apt
+        n["after_url"] = AFTER_LINKS.get(n["key"])
         h = apt_tpl.render(n=n, **common, page_url=n["url"], title=title, desc=desc, og=n["imgs"]["og"], noindex=thin_apt)
         h = chipnav(h, n)
         write(n["url"], h, title, desc, "apt", n["modified"], index=not thin_apt)
@@ -2849,7 +2851,7 @@ def main():
     WEEKS = REPORT.build_weeks(E, notices, write, common, TODAY, d)        # /week/ — 주간 정리
     ANALYSES = ANALYSIS.build(E, write, common, TODAY)                     # /analysis/ — 줍줍 분석 글 (2026-11-22)
     CASES.build(E, write, common, TODAY)                                   # /case/ — 상황별 풀이 (2026-12-25)
-    AFTER.build(E, write, common, TODAY)                                   # /after/ — 시안, AFTER_DRAFT=1 일 때만
+    AFTER.build(E, write, common, TODAY)                                   # /after/ — 분양 그 후 (2026-12-25)
     HAS_SCORES = REPORT.build_scores(E, notices, write, common, TODAY, d)   # /scores/ — 가점 데이터가 있을 때만
     HAS_WATCH = REPORT.build_watch(E, notices, write, common, TODAY, d, won)   # /mujeonwi-watch/ — 1순위 미달 단지 (2026-11-22)
 

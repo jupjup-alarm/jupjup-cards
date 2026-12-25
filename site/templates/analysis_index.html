@@ -20,12 +20,12 @@
     {% if posts|length > 1 %}
     <ul class="an-list">{% for p in posts[1:] %}
       <li><a href="{{ p.url }}">
-        <span class="an-mini"><b class="num">{{ p.stat.big }}</b><small>{{ p.stat.short or p.stat.label }}</small></span>
+        <span class="an-mini"><b class="num">{{ p.stat.mini or p.stat.big }}</b><small>{{ p.stat.short or p.stat.label }}</small></span>
         <span class="an-txt"><span class="an-tag">{{ p.tag }}</span><strong>{{ p.title }}</strong><span class="an-meta"><time datetime="{{ p.published }}">{{ p.published|replace('-', '.') }}</time></span></span>
       </a></li>{% endfor %}
     </ul>
     {% endif %}
-    <p class="rp-nav" style="margin-top:18px"><a href="/report/">월간 청약 결산</a><a href="/competition/">청약 경쟁률</a><a href="/lotto/">줍줍 공고</a></p>
+    <p class="rp-nav" style="margin-top:18px"><a href="/after/">분양 그 후</a><a href="/report/">월간 청약 결산</a><a href="/competition/">청약 경쟁률</a><a href="/lotto/">줍줍 공고</a></p>
   </div>
 </main>
 {% endblock %}
