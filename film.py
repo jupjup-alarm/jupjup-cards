@@ -10,6 +10,7 @@
 """
 import hashlib
 import json
+import re
 import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
@@ -249,7 +250,9 @@ def subs(spec, tl, total):
             + st.format("Tag", "Pretendard Medium", 28, "60", 1, 1, 1, 9, 60, 62, 300) + st.format("End", "Pretendard Medium", 34, "60", 0, 1, 1, 2, 80, 80, 425)
             + "\n[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n")
     ev, hits, blacks = [], [], []
-    add = lambda a, b, s, t, l=1: ev.append(f"Dialogue: {l},{ts(a)},{ts(b)},{s},,0,0,0,,{t}")
+    # 태그({\\fad(…,…)}) 안의 쉼표는 두고, 보이는 글자에서만 숨 표시 쉼표를 뺀다
+    clean = lambda t: "".join(p if p.startswith("{") else reel.shown(p) for p in re.split(r"(\{[^}]*\})", t))
+    add = lambda a, b, s, t, l=1: ev.append(f"Dialogue: {l},{ts(a)},{ts(b)},{s},,0,0,0,,{clean(t) if s in ('Sub', 'Title') else t}")
     for i, (sc, (a, d, g)) in enumerate(zip(spec["scenes"], tl)):
         vs = a + reel.lead(i)
         phs = list(reel.phrases_of(sc["say"], vs, g["s1"] - g["s0"], list(g["spans"]), end=a + d))

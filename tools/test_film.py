@@ -30,6 +30,12 @@ for k in ("beep", "busy", "ring"):
     e = film.effect(k, 2)
     assert 0.2 < np.abs(e).max() <= 1 and np.isfinite(e).all(), k
 
+# 숨 표시 쉼표는 화면에 안 보이고, 숫자 쉼표는 남는다 (2026-12-25 사용자 지적)
+import reel  # noqa: E402
+assert reel.shown("집주인이, 비밀번호까지") == "집주인이 비밀번호까지" and reel.shown("보증금 9,500만 원이,") == "보증금 9,500만 원이"
+assert not any("," in x for x in by("Sub") + by("Title")), by("Sub") + by("Title")
+assert "\\fad(" in ass
+
 # 같은 옷·장소·색·컷이 겹치면 멈춤 (2026-12-25 "매번 같은 옷에 같은 배경" 지적)
 def ep(slug, outfit, place, color, *shots, date=""):
     return {"slug": slug, "date": date, "look": {"outfit": outfit, "place": place, "color": color}, "scenes": [{"shots": [{"img": x} for x in shots]}]}

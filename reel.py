@@ -221,7 +221,7 @@ def say_html(text, t0, dur, th, spans=None, fast=False, end=None):
                 num = any(c.isdigit() for c in w)
                 cls = "w wn" if num else "w"
                 style = f' style="--hl:{th["hl"]}"' if num else ""
-                ws.append(("<br>" if n_ == brk else "") + f'<span class="{cls}" data-w="{at:.2f}"{style}>{unit(esc(w))}</span>')
+                ws.append(("<br>" if n_ == brk else "") + f'<span class="{cls}" data-w="{at:.2f}"{style}>{unit(esc(shown(w)))}</span>')
             out.append(f'<div class="ph" data-a="{a:.2f}" data-b="{b:.2f}">{" ".join(ws)}</div>')
         return f'<div class="say fast">{"".join(out)}</div>'
     out = []
@@ -229,7 +229,7 @@ def say_html(text, t0, dur, th, spans=None, fast=False, end=None):
         num = any(c.isdigit() for c in w)
         cls = "w wn" if num else "w"
         style = f' style="--hl:{th["hl"]}"' if num else ""
-        out.append(f'<span class="{cls}" data-w="{at:.2f}"{style}>{unit(esc(w))}</span>')
+        out.append(f'<span class="{cls}" data-w="{at:.2f}"{style}>{unit(esc(shown(w)))}</span>')
     return f'<div class="say">{" ".join(out)}</div>'
 
 
@@ -392,6 +392,11 @@ def glued(prev, nxt):
     return bool(GLUE_UNIT.match(nxt) and GLUE_NUM.search(prev))
 
 
+def shown(text):
+    """화면에 보이는 자막: 대본의 쉼표는 목소리가 숨 쉬는 표시일 뿐이라 지운다 (2026-12-25 사용자 지적). 9,500만 같은 숫자 쉼표는 남긴다."""
+    return re.sub(r"\s*,(?!\d)", "", str(text))
+
+
 def line_break(words, one_line=15):
     """자막 두 줄 나누기 (2026-11-05 사용자 결정 — 모든 자막): 한 줄에 다 들어가면 그대로,
     넘치면 두 줄 길이가 비슷하면서 말이 끊기는 자리(쉼표·조사 뒤)에서 나눈다. 반환: 둘째 줄이 시작하는 단어 번호 또는 None."""
@@ -496,8 +501,8 @@ def story_html(sc, th, start, end, first_shot=None):
         ws = [w for w, _ in ph]
         k = line_break(ws)
         if k is None:
-            return unit(esc(" ".join(ws)))
-        return unit(esc(" ".join(ws[:k]))) + "<br>" + unit(esc(" ".join(ws[k:])))
+            return unit(esc(shown(" ".join(ws))))
+        return unit(esc(shown(" ".join(ws[:k])))) + "<br>" + unit(esc(shown(" ".join(ws[k:]))))
     caps = "".join(f'<div class="cap seg{" red" if dim and k in dim_k else ""}" data-a="{(start if k == 0 else a):.3f}" data-b="{(end if k == len(phs) - 1 else b):.3f}">'
                    f'<span>{cap_text(ph)}</span></div>'
                    for k, (a, b, ph) in enumerate(phs))
