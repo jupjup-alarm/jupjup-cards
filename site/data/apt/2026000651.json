@@ -89,5 +89,7 @@
   "영등포자이 디그니티 분양"
  ],
  "key": "2026000651",
- "source": "applyhome"
+ "source": "applyhome",
+ "map": "maps/65aba8112180.png",
+ "map_alt": "영등포자이 디그니티 위치 지도"
 }
