@@ -1,0 +1,270 @@
+{
+ "key": "2026000608",
+ "images": [
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "m_notice",
+   "file": "photos/site/2026000608/overview-auto-1.jpg",
+   "src": "https://the-h-banpo124.com/m/assets/images/sub/m_notice.jpg",
+   "w": 720,
+   "h": 533,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000608/overview-auto-2.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/sub/place_zoom.jpg",
+   "w": 2400,
+   "h": 1615,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "분양일정",
+   "file": "photos/site/2026000608/overview-auto-3.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/sub/schedule.jpg",
+   "w": 1100,
+   "h": 672,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "디에이치 반포124 입지 지도 - 구반포역, 동작역, 신반포역, 고속터미",
+   "file": "photos/site/2026000608/location-auto-1.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/main/renew/loc-map.jpg",
+   "w": 1920,
+   "h": 717,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "입지환경",
+   "file": "photos/site/2026000608/location-auto-2.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/sub/location.jpg",
+   "w": 1100,
+   "h": 1203,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "입지환경",
+   "file": "photos/site/2026000608/location-auto-3.jpg",
+   "src": "https://the-h-banpo124.com/m/assets/images/sub/m_location.jpg",
+   "w": 720,
+   "h": 1385,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "2BL 커뮤니티 평면 투시도",
+   "file": "photos/site/2026000608/community-auto-1.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/main/renew/club-2bl.png",
+   "w": 843,
+   "h": 593,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "7BL 커뮤니티 평면 투시도",
+   "file": "photos/site/2026000608/community-auto-2.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/main/renew/club-7bl.png",
+   "w": 896,
+   "h": 543,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "2BL",
+   "file": "photos/site/2026000608/community-auto-3.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/sub/community_01.jpg?v=1",
+   "w": 302,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "m_community_01",
+   "file": "photos/site/2026000608/community-auto-4.jpg",
+   "src": "https://the-h-banpo124.com/m/assets/images/sub/m_community_01.jpg?v=1",
+   "w": 271,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "7BL",
+   "file": "photos/site/2026000608/community-auto-5.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/sub/community_02.jpg?v=1",
+   "w": 243,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "m_community_02",
+   "file": "photos/site/2026000608/community-auto-6.jpg",
+   "src": "https://the-h-banpo124.com/m/assets/images/sub/m_community_02.jpg?v=1",
+   "w": 219,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026000608/interior-auto-1.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/main/renew/gallery-bg.jpg",
+   "w": 960,
+   "h": 1000,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "단지배치도",
+   "file": "photos/site/2026000608/siteplan-auto-1.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/sub/place.jpg",
+   "w": 1100,
+   "h": 1330,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "단지배치도",
+   "file": "photos/site/2026000608/siteplan-auto-2.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/sub/m_place.jpg",
+   "w": 604,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "101동~110동 동호수배치도",
+   "file": "photos/site/2026000608/dongho-auto-1.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/sub/architecture_01.jpg",
+   "w": 1100,
+   "h": 1631,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "dongho",
+   "kind": "dongho",
+   "label": "111동~119동 동호수배치도",
+   "file": "photos/site/2026000608/dongho-auto-2.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/sub/architecture_02.jpg",
+   "w": 1100,
+   "h": 1671,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "plan",
+   "file": "photos/site/2026000608/plan-auto-1.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/main/renew/plan-bg.jpg",
+   "w": 960,
+   "h": 1000,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "59A 타입 평면안내",
+   "file": "photos/site/2026000608/plan-auto-2.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/sub/59A.jpg",
+   "w": 1408,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "m_unit_59a",
+   "file": "photos/site/2026000608/plan-auto-3.jpg",
+   "src": "https://the-h-banpo124.com/m/assets/images/sub/m-59A.jpg",
+   "w": 588,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "59B 타입 평면안내",
+   "file": "photos/site/2026000608/plan-auto-4.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/sub/59B.jpg",
+   "w": 1408,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "m_unit_59b",
+   "file": "photos/site/2026000608/plan-auto-5.jpg",
+   "src": "https://the-h-banpo124.com/m/assets/images/sub/m-59B.jpg",
+   "w": 588,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "plan",
+   "kind": "plan",
+   "label": "80A 타입 평면안내",
+   "file": "photos/site/2026000608/plan-auto-6.jpg",
+   "src": "https://the-h-banpo124.com/assets/images/sub/80A.jpg",
+   "w": 1408,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  }
+ ],
+ "links": [],
+ "name": "디에이치 반포124 1,801세대 · 1/4~1/7 접수",
+ "row": 286,
+ "homepage": "https://the-h-banpo124.com",
+ "auto_site": {
+  "date": "2026-12-26",
+  "url": "https://the-h-banpo124.com",
+  "tries": 1,
+  "v": 2,
+  "result": "23장 (overview 3, siteplan 2, dongho 2, plan 6, community 6, interior 1, location 3) · 못 쓰는 그림 5장 거름"
+ },
+ "updated": "2026-12-26 06:29"
+}

@@ -1587,12 +1587,12 @@
   "key": "2026000651",
   "row": 281,
   "count": 15,
-  "usable": 15,
-  "pics": 15,
-  "unchecked": 15,
+  "usable": 9,
+  "pics": 9,
+  "unchecked": 0,
   "pending": 0,
   "photos": 3,
-  "checked": 0
+  "checked": 15
  },
  "해링턴 플레이스 문래 무순위 128세대 · 12/28 하루 접수": {
   "key": "2026910327",
@@ -1604,5 +1604,49 @@
   "pending": 0,
   "photos": 1,
   "checked": 14
+ },
+ "장애인 자립특화형 주택 '여기가' (김포) · 12/28 마감": {
+  "key": "lh0000061239",
+  "row": 290,
+  "count": 23,
+  "usable": 6,
+  "pics": 3,
+  "unchecked": 3,
+  "pending": 17,
+  "photos": 4,
+  "checked": 0
+ },
+ "동작 보라매역 프리센트 재공급 2세대 · 12/29~30 접수": {
+  "key": "2026930054",
+  "row": 288,
+  "count": 19,
+  "usable": 13,
+  "pics": 13,
+  "unchecked": 13,
+  "pending": 6,
+  "photos": 8,
+  "checked": 0
+ },
+ "서대문포레스트힐 중앙하이츠 77세대 · 1/4~1/7 접수": {
+  "key": "2026000652",
+  "row": 287,
+  "count": 20,
+  "usable": 16,
+  "pics": 16,
+  "unchecked": 16,
+  "pending": 4,
+  "photos": 6,
+  "checked": 0
+ },
+ "디에이치 반포124 1,801세대 · 1/4~1/7 접수": {
+  "key": "2026000608",
+  "row": 286,
+  "count": 23,
+  "usable": 23,
+  "pics": 23,
+  "unchecked": 23,
+  "pending": 0,
+  "photos": 2,
+  "checked": 0
  }
 }
