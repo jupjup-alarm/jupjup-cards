@@ -117,7 +117,7 @@
   {% endif %}
     </div>
   </div>
-  <p class="trust"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{{ n.source_name or '청약홈' }} {{ '모집공고' if not n.is_rental else '모집공고' }}{% if n.notice_date %}({{ n.notice_date|d }}){% endif %} 원문 대조 · <a href="{{ editor.url }}">{{ editor.team }} {{ editor.name }}</a> 편집 (<a href="/about/#criteria">판정 기준</a>) · 최종 수정 <time datetime="{{ n.modified[:10] }}">{{ n.modified|d }}</time></span></p>
+  <p class="trust"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{{ n.source_name or '청약홈' }} {{ '모집공고' if not n.is_rental else '모집공고' }}{% if n.notice_date %}({{ n.notice_date|d }}){% endif %} {{ '원문 대조' if n.has_notice_text else '공식 데이터 기준' }} · <a href="{{ editor.url }}">{{ editor.team }} {{ editor.name }}</a> 편집 (<a href="/about/#criteria">판정 기준</a>) · 최종 수정 <time datetime="{{ n.modified[:10] }}">{{ n.modified|d }}</time></span></p>
   </div>
 {% endif %}
 {% endset %}
@@ -489,7 +489,7 @@
     <h2 id="h-price">{% if n.h2.price %}<span class="k">{{ n.h2.price }}</span> <span class="t">분양가·공급 세대</span>{% else %}분양가·공급 세대{% endif %}</h2>
     <div class="tbl">
       <table class="num fit">
-        <caption>{{ n.price_label|replace('최고 ', '') }}은 타입별 최고가 기준. 층·호별 금액은 공고문 참고.</caption>
+        <caption>{{ n.price_label|replace('최고 ', '') }} — 타입별 최고가 기준. 층·호별 금액은 공고문 참고.</caption>
         <thead><tr><th scope="col" style="text-align:left">타입</th>{% if n.areas %}<th scope="col">전용면적</th>{% endif %}{% if n.has_special %}<th scope="col">특별공급</th>{% endif %}{% if n.has_general %}<th scope="col">{{ '무순위 공급' if n.kind == 'mujeonwi' else '일반공급' }}</th>{% endif %}<th scope="col">{{ n.price_label }}</th></tr></thead>
         <tbody>
         {% for m in n.models %}<tr{% if n.models|length > 4 and loop.index > 3 %} class="fx"{% endif %}><th scope="row">{{ m.type }}</th>{% if n.areas %}<td>{% if n.areas[m.type] %}{{ n.areas[m.type].excl|m2 }}{% else %}—{% endif %}</td>{% endif %}{% if n.has_special %}<td>{{ m.special }}세대</td>{% endif %}{% if n.has_general %}<td>{{ m.general }}세대</td>{% endif %}<td class="max">{% if n.price_ranges and n.price_ranges[m.type] %}{{ n.price_ranges[m.type] }}{% else %}{{ m.max|won }}{% endif %}</td></tr>

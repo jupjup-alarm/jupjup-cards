@@ -571,7 +571,8 @@ def build_notice(e, row, regions, problems):
     n["developer"] = e.get("developer") or bs[0]
     n["builder"] = e.get("builder") or (bs[1] if len(bs) > 1 and bs[1] != bs[0] else "")
     n["phone"] = phone(e.get("phone") or r.get("문의"))
-    n["fetched_at"] = (DATA_FETCHED or "")
+    n["fetched_at"] = r.get("받은 시각") or DATA_FETCHED or ""   # 2026-12-25 공고마다 자료를 받은 시각 (예전엔 첫 행 값이 모든 공고에 나왔음)
+    n["has_notice_text"] = (DATA / "notice_text" / f"{n['key']}.txt").exists()   # 신뢰 문구 "공고문 대조"는 공고문 글자가 있을 때만
     # 지역 슬러그
     sido, sgg = e["region"]["sido"], e["region"].get("sigungu")
     n["sido"], n["sigungu"] = sido, sgg
@@ -1860,7 +1861,7 @@ def nowrap_units(html_text):
 
 
 def content_hash(n):
-    skip = {"fetched_at"}
+    skip = {"fetched_at", "has_notice_text"}
     keep = {k: v for k, v in n.items() if k not in skip}
     return hashlib.sha1(json.dumps(keep, ensure_ascii=False, sort_keys=True, default=str).encode()).hexdigest()[:16]
 

@@ -166,6 +166,25 @@
    "owner": "주식회사 아모로워터"
   },
   {
+   "key": "2026000608",
+   "title": "디에이치 반포124 일반분양 1,801세대 (반포주공1단지 재건축)",
+   "rcpt": [
+    "2027-01-04",
+    "2027-01-07"
+   ],
+   "url": "https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000608&pblancNo=2026000608",
+   "homepage": "https://the-h-banpo124.com",
+   "need": [
+    "notice",
+    "pamphlet",
+    "site"
+   ],
+   "save_as": "2026000608.pdf",
+   "pamphlet_as": "2026000608-pamphlet.pdf",
+   "site_as": "2026000608-site.txt",
+   "owner": "반포주공1단지주택재건축정비사업조합"
+  },
+  {
    "key": "2026000651",
    "title": "영등포자이 디그니티 조합원 취소분 4세대 (양평동)",
    "rcpt": [
