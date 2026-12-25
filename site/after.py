@@ -26,7 +26,7 @@ def rounds(match):
             m = re.search(r"평균 약\s*([\d.]+)대 1", x.get("경쟁률(청약홈 공식)") or "")
             if m:
                 g["rate"] = float(m.group(1))
-            p = re.findall(r"최고 (?:(\d+)억)?([\d,]*)만?원", x["주택형별 공급·최고 분양가"])
+            p = re.findall(r"(?:최고|공급금액) (?:(\d+)억)?([\d,]*)만?원", x["주택형별 공급·최고 분양가"])
             if p:
                 g["price"] = max(int(a or 0) * 10000 + int((b or "0").replace(",", "") or 0) for a, b in p)
     for g in got.values():   # 1순위 평균 경쟁률 = 1순위 접수 합 ÷ 일반공급 합

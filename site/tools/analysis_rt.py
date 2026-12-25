@@ -103,7 +103,7 @@ def main():
     lawd.update(OLD)
     only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else ["trade", "rent", "mdl", "hist"]
     MS = months()
-    fails = []
+    fails, halt = [], False
     for kind in ("trade", "rent"):
         if kind not in only:
             continue
@@ -130,6 +130,14 @@ def main():
                 time.sleep(0.05)
             print(f"{kind} {c} {nm} 누적 {len(out)}", flush=True)
         cols = ["sgg", "dong", "apt", "area", "date", "built", "floor"] + (["price_man", "direct"] if kind == "trade" else ["deposit_man", "monthly_man", "contract"])
+        # 2026-12-25: 일부라도 실패했거나 전보다 크게 줄었으면 저장하지 않는다 (빈 자료가 '오늘 받음'으로 덮이면 모든 시세가 틀어짐)
+        bad = [x for x in fails if x.startswith(kind)]
+        old = OUT / f"rt_{kind}.json.gz"
+        before = len(json.load(gzip.open(old))["rows"]) if old.exists() else 0
+        if bad or len(out) < before * .9:
+            print(f"::error::{kind}: 저장 안 함 — 실패 {len(bad)}건, {before:,} → {len(out):,}행", bad[:10])
+            halt = True
+            continue
         with gzip.open(OUT / f"rt_{kind}.json.gz", "wt", encoding="utf-8") as g:
             json.dump({"fetched": dt.date.today().isoformat(), "months": MS, "cols": cols, "rows": out}, g, ensure_ascii=False, separators=(",", ":"))
         print(f"{kind}: {len(out)}건 저장")
@@ -149,6 +157,8 @@ def main():
         print(f"분양정보 2022~ {len(h)}건")
     if fails:
         print("실패:", len(fails), fails[:20])
+    if halt:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

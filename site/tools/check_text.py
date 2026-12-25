@@ -12,28 +12,38 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import facts as F
 
-MONEY = re.compile(r"(약 )?((?:\d+억(?:\s?[\d,]+만)?|[\d,]+만)(?:\s?[\d,]+천?)?원?)(대|쯤| 안팎| 가까이| 넘게)?")
+MONEY = re.compile(r"(약 )?((?:\d+억(?:\s?\d천만|\s?[\d,]+만)?|(?<!\d)\d천만|[\d,]+만)\s?(?:[\d,]+천?)?원?)(대|쯤| 안팎| 가까이| 넘게)?")
 BAN = ["무조건", "역대급", "강력 추천", "꼭 넣으세요", "오를 것", "대박", "독자가 보낸", "사연을 보내"]
 split = lambda t: [s.strip() for s in re.split(r"(?<=[.?!])\s", t) if s.strip()]
 shape = lambda s: re.sub(r"[\d,.]+", "#", re.sub(r"\{[^}]*\}", "#", s))
 
 
 def val(s):
-    s = s.replace(" ", "").replace("원", "")
+    """'1억 5천만원'·'5억9,021만' → 만원"""
+    s = re.sub(r"(\d)천만", lambda m: m.group(1) + "000만", s.replace(" ", "").replace("원", ""))
     m = re.match(r"(?:(\d+)억)?(?:([\d,]+)만)?", s)
     return int(m.group(1) or 0) * 10000 + int((m.group(2) or "0").replace(",", ""))
 
 
-def sources(k, d, X):
+def near(x, b, loose):
+    """글의 금액 x가 근거 b를 적은 것으로 볼 수 있나. '약·쯤'이면 적은 자릿수에서 반올림한 만큼만, '대'면 그 자리 안."""
+    if not loose:
+        return abs(x - b) <= 6
+    u = 1
+    while u < 10000 and x % (u * 10) == 0:
+        u *= 10
+    return x <= b < x + u if loose == "대" else abs(x - b) <= max(u / 2, 6) + (u / 2 if loose in (" 가까이", " 넘게") else 0)
+
+
+def sources(k, d, X, text=""):
+    """이 공고의 근거 금액. 실거래는 글에 이름이 나온 단지 것만 — 시군구 거래를 다 넣으면 아무 숫자나 통과한다 (2026-12-25)."""
     v = set()
     if k in X:
         v |= {t["price"] for t in F.types(X[k])}
         ts = F.types(X[k])
         v |= {round(c["price"]) for c in F.trades(d, F.dong_of(X[k]["공급위치"]), {t["area"] for t in ts})}
         for a in {t["area"] for t in ts}:
-            for r in F.trades_all(d, a):
-                v.add(r)
-            v |= {round(m) for m in F.medians(d, a)}
+            v |= F.named(d, a, text)
     f = F.D / f"nearby/{k}.json"
     if f.exists():
         n = json.loads(f.read_text())
@@ -60,7 +70,7 @@ LAW = {20000, 40000, 60000, 150000, 250000}   # 주담대 한도·가격선 (가
 def check(k, X, others):
     d = json.loads((F.D / f"apt/{k}.json").read_text()); a = d.get("analysis") or {}
     texts = [("한마디", d.get("take", ""))] + [("분석", p) for p in a.get("paras", [])] + [("항목", " ".join(p)) for p in a.get("points", [])] + [("FAQ", q[1]) for q in d.get("faq", [])]
-    bad, warn, src = [], [], sources(k, d, X)
+    bad, warn, src = [], [], sources(k, d, X, " ".join(t for _, t in texts) + " ".join(a.get("basis", [])))
     own = {t["price"] for t in F.types(X[k])} if k in X else set()
     nf = F.D / f"notice_text/{k}.txt"
     if own and nf.exists():   # 층별 공급금액(원 단위)도 이 집의 값
@@ -70,12 +80,13 @@ def check(k, X, others):
         for s in split(t):
             if len(MONEY.findall(s)):
                 for m in MONEY.finditer(s):
-                    x = val(m.group(2)); tol = max(60, x * .02) if (m.group(1) or m.group(3)) else 6
-                    if "기사 기준" in s or "보도" in s or x < 300 or any(abs(x - b) <= tol for b in base) or any(abs(abs(p - b) - x) <= tol for p in own for b in base):
+                    x, loose = val(m.group(2)), m.group(3) or m.group(1) or ""
+                    ok = lambda b: near(x, b, loose)
+                    if "기사 기준" in s or "보도" in s or x < 300 or any(ok(b) for b in base) or any(ok(abs(p - b)) for p in own for b in base):
                         continue
-                    if any(abs(p * r - x) <= tol for p in own for r in (.05, .1, .2, .3, .6)):
+                    if any(ok(p * r) for p in own for r in (.05, .1, .2, .3, .6)):
                         continue
-                    if k not in X and any(abs(abs(p - b) - x) <= tol for p in base for b in base):
+                    if k not in X and any(ok(abs(p - b)) for p in base for b in base):
                         continue
                     (bad if k in X else warn).append(f"{w}: 금액 {m.group(0).strip()} 근거를 못 찾음 — {s[:60]}")
             plain = re.sub(r"\{[^}]*\}|\d{4}년( \d+월)?|\d+㎡|\b\d{2,3}[A-Z]+", "", s)

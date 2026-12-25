@@ -13,7 +13,7 @@
   public/               Cloudflare Pages가 그대로 배포 (빌드 명령 없음)
 검사에 실패하면 종료 코드 1 — 그때는 푸시하지 않는다.
 """
-import argparse, datetime as dt, hashlib, html, json, os, re, shutil, sys
+import argparse, datetime as dt, functools, hashlib, html, json, os, re, shutil, sys
 from pathlib import Path
 from xml.sax.saxutils import escape as xesc
 
@@ -464,7 +464,7 @@ def parse_models(text):
         name, rest = m.group(1).strip(), m.group(2)
         gen = re.search(r"일반\s*([\d,]+)", rest)
         spe = re.search(r"특공\s*([\d,]+)", rest)
-        price = re.search(r"최고\s*([\d억,만\s]+원)", rest)
+        price = re.search(r"(?:최고|공급금액)\s*([\d억,만\s]+원)", rest)
         out.append({
             "type": name,
             "general": int(gen.group(1).replace(",", "")) if gen else 0,
@@ -663,7 +663,9 @@ def build_notice(e, row, regions, problems):
             if f1a:
                 sch.append({"label": "1순위 접수", "start": f1a, "end": f1b})
             if n["rcpt"][1] and n["rcpt"][1] > (f1b or ""):
-                sch.append({"label": "2순위 접수", "start": n["rcpt"][1], "end": n["rcpt"][1]})
+                raw_ = json.loads(r.get("원본(JSON)") or "{}")   # 2순위를 이틀 받는 공공분양은 첫날이 빠졌었다
+                s2 = [v for k_, v in raw_.items() if v and re.fullmatch(r"GNRL_RNK2_\w+_RCPTDE", k_)]
+                sch.append({"label": "2순위 접수", "start": min(s2) if s2 and min(s2) > (f1b or "") else n["rcpt"][1], "end": n["rcpt"][1]})
         where = e.get("announce_where") or "청약홈"
         sch.append({"label": "당첨자 발표", "start": n["announce"], "end": n["announce"], "note": f"{where}에서 확인"})
         if n["contract"][0]:
@@ -874,13 +876,31 @@ def dday(n):
 
 
 # ───────────────────────── 이미지 ─────────────────────────
+IMG_SRC = {}      # 나온 그림 → 만든 원본 (data/img_src.json) — 파일 이름이 순번(tour-1)이라 원본이 바뀌면 옛 그림이 남던 것 (2026-12-25, 51장)
+IMG_NEW = {}
+
+
+@functools.lru_cache(None)
+def src_sig(src_rel):
+    return f"{src_rel}|{hashlib.sha1((REPO / src_rel).read_bytes()).hexdigest()[:12]}"
+
+
+def img_same(dst, sig):
+    """dst가 바로 이 원본으로 만든 것이면 True. 이번 빌드 기록도 남긴다."""
+    k = dst.relative_to(PUB).as_posix()
+    if not IMG_SRC and (DATA / "img_src.json").exists():
+        IMG_SRC.update(json.loads((DATA / "img_src.json").read_text()))
+    IMG_NEW[k] = sig
+    return dst.exists() and IMG_SRC.get(k) == sig
+
+
 def img_out(src_rel, dst, width, quality=78, force=False):
     from PIL import Image
     src = REPO / src_rel
     if not src.exists():
         return None
     dst.parent.mkdir(parents=True, exist_ok=True)
-    if dst.exists() and not force and dst.stat().st_mtime >= src.stat().st_mtime:
+    if img_same(dst, f"{src_sig(src_rel)}|{width}|{quality}") and not force:
         from PIL import Image as I
         with I.open(dst) as im:
             return im.size
@@ -896,7 +916,7 @@ def og_from(src_rel, dst, pos=None):
     from PIL import Image
     src = REPO / src_rel
     tag = dst.with_suffix(".pos")
-    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime and tag.exists() and tag.read_text() == str(pos):
+    if img_same(dst, f"{src_sig(src_rel)}|{pos}"):
         return
     im = Image.open(src).convert("RGB")
     W, H = 1200, 630
@@ -2994,6 +3014,7 @@ def main():
     write_sitemaps(now)
     write_rss(notices, now)
     write_llms()
+    (DATA / "img_src.json").write_text(json.dumps(IMG_NEW, ensure_ascii=False, indent=0, sort_keys=True))
     (PUB / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /data/\nDisallow: /drafts/\n\nSitemap: {BASE}/sitemap.xml\n")
     (PUB / "_headers").write_text(HEADERS)
     redirects = json.loads((DATA / "redirects.json").read_text()) if (DATA / "redirects.json").exists() else []

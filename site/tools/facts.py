@@ -32,7 +32,7 @@ def won(m):
 def types(x):
     out = []
     for ln in (x.get("주택형별 공급·최고 분양가") or "").split("\n"):
-        m = re.match(r"\s*(\d+)(\w*):\s*(.*?)세대, 최고 (.+)", ln)
+        m = re.match(r"\s*(\d+)(\w*):\s*(.*?)세대, (?:최고|공급금액) (.+)", ln)
         if m:
             g, s = re.search(r"일반 (\d+)", m.group(3)), re.search(r"특공 (\d+)", m.group(3))
             out.append({"t": m.group(1) + m.group(2), "area": int(m.group(1)), "gen": int(g.group(1)) if g else 0, "sp": int(s.group(1)) if s else 0, "price": man(m.group(4))})
@@ -103,6 +103,27 @@ def medians(d, area, months=6, tol=7):
         if r[4] >= lo and not r[8] and abs(r[3] - area) <= tol and here(d, r[0]):
             g.setdefault((r[2], round(r[3])), []).append(r[7])
     return {st.median(v) for v in g.values()}
+
+
+def named(d, area, text, months=13, tol=7):
+    """검수용: 글에 이름이 나온 단지의 거래 금액과 최근 여섯 달·한 해 가운데값(만원)."""
+    sq = lambda s: re.sub(r"[^0-9A-Za-z가-힣]", "", re.sub(r"\\(.*?\\)", "", s or ""))
+    T, g, v = sq(text), {}, set()
+    lo = int((TODAY - dt.timedelta(days=30 * months)).strftime("%Y%m%d")); half = int((TODAY - dt.timedelta(days=185)).strftime("%Y%m%d"))
+    for r in _load():
+        if r[4] >= lo and abs(r[3] - area) <= tol and here(d, r[0]):
+            g.setdefault((r[2], round(r[3])), []).append(r)
+    for (n, _), rs in g.items():
+        if len(sq(n)) >= 2 and sq(n) in T:
+            v |= {r[7] for r in rs}
+            for sub in ([r for r in rs if not r[8]], [r for r in rs if not r[8] and r[4] >= half], rs):
+                if sub:
+                    v.add(round(st.median(r[7] for r in sub)))
+    if "전세" in text or "월세" in text or "보증금" in text:
+        global _R
+        _R = _R or _rt("rent")
+        v |= {r[q] for r in _R if r[4] >= lo and abs(r[3] - area) <= tol and here(d, r[0]) and len(sq(r[2])) >= 2 and (sq(r[2]) in T or sq(re.sub(r"\\(.*?\\)", "", d.get("complex") or d["title"]))[:7] in sq(r[2])) for q in (7, 8)}
+    return v
 
 
 def signals(k, x, d):
