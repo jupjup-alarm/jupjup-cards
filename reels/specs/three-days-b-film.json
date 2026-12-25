@@ -53,6 +53,11 @@
      "clip": "photos/film/three-days-v2/05-boxes.mp4",
      "ss": 0,
      "x": 0.5
+    },
+    {
+     "clip": "photos/film/three-days-v2/05c-window.mp4",
+     "ss": 0,
+     "x": 0.5
     }
    ],
    "date": "2019년"
@@ -62,6 +67,11 @@
    "shots": [
     {
      "clip": "photos/film/three-days-v2/07-office.mp4",
+     "ss": 0,
+     "x": 0.5
+    },
+    {
+     "clip": "photos/film/three-days-v2/02b-door.mp4",
      "ss": 0,
      "x": 0.5
     },
@@ -110,6 +120,11 @@
    "shots": [
     {
      "clip": "photos/film/three-days-v2/10-laptop.mp4",
+     "ss": 0,
+     "x": 0.5
+    },
+    {
+     "clip": "photos/film/three-days-v2/10b-close.mp4",
      "ss": 0,
      "x": 0.5
     }
