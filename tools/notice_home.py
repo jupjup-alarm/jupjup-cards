@@ -128,7 +128,11 @@ def run(row):
         with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
             f.write(r.content)
             f.flush()
-            text, how = ni.text_of(Path(f.name))
+            try:
+                text, how = ni.text_of(Path(f.name))
+            except (Exception, SystemExit) as e:  # noqa: BLE001 — 읽을 수 없는 다른 PDF 하나 때문에 이 공고를 놓치지 않게
+                print(f"   읽지 못한 PDF 건너뜀: {unquote(u)[-50:]} ({type(e).__name__})")
+                continue
         why = matches(row, text)
         if why and (not best or len(text) > len(best[0])):   # 축약본보다 전문
             best = (text, how, why, u, hashlib.md5(r.content).hexdigest(), len(r.content))
