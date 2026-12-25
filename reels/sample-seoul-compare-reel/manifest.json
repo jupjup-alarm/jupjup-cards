@@ -7,10 +7,11 @@
  "voice": "voices/1b0b5941ef13/",
  "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/sample-seoul-compare-reel/sample-seoul-compare-reel.mp4",
  "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/sample-seoul-compare-reel/sample-seoul-compare-reel_thumb.jpg",
- "size_mb": 7.45,
+ "size_mb": 7.44,
  "warnings": [
   "원고 대조 안 함: reel_from_plan.py make로 만든 원고가 아님",
   "확대(Real-ESRGAN x4): 2장 — birdseye-s1.jpg, interior-s1-14.jpg",
+  "full.mp3 장면 경계가 장면별 음성과 어긋남(장면 [2]) → 장면별 파일 사용",
   "호흡: 장면 1 대본에 없는 곳에서 0.30초 쉼 (③ 대본 쉼표 위치 확인)",
   "호흡: 장면 2 대본에 없는 곳에서 0.25초 쉼 (③ 대본 쉼표 위치 확인)",
   "사진: 컷 11개 · 서로 다른 사진 5장",
