@@ -96,7 +96,7 @@ def shot(sh, dur, out, grade=GRADES["night"]):
             sp = min(sp, max(0.7, seconds(clip_file(sh["clip"])) / dur))
         # 만든 영상(초당 24장)을 느리게 틀면 끊겨 보이므로 사이 장면을 채워 넣는다
         mid = "minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1," if sh["clip"].endswith(".mp4") else ""
-        vf = (f"{mid}setpts=(PTS-STARTPTS)/{sp},fps={FPS},tpad=stop_mode=clone:stop_duration=3,scale=-2:{round(H * z / 2) * 2}:flags=lanczos,"
+        vf = (f"{mid}setpts=(PTS-STARTPTS)/{sp},fps={FPS},tpad=stop_mode=clone:stop_duration=3,scale={round(W * z / 2) * 2}:{round(H * z / 2) * 2}:force_original_aspect_ratio=increase:flags=lanczos,"
               f"crop={W}:{H}:'max(0,min(iw-{W},iw*{x}-{W // 2}))':'(ih-{H})*{sh.get('y', 0.35)}',unsharp=5:5:0.5,"
               f"zoompan=z='1+0.035*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS},{grade},format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(sh.get("ss", 0)), "-i", str(clip_file(sh["clip"])), "-vf", vf]
