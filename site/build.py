@@ -24,6 +24,7 @@ import tools as TOOLS_PAGES   # 도구 (/tools/) — 2026-11-20
 import report as REPORT       # 월간 청약 결산 (/report/) — 2026-11-20
 import cases as CASES         # 상황별 풀이 (/case/) — 2026-12-25
 import after as AFTER         # 분양 그 후 (/after/) — 2026-12-25
+import elig as ELIG           # 자격 빈칸을 법령으로 채우기 — 2026-12-25
 import analysis as ANALYSIS   # 줍줍 분석 (/analysis/) — 2026-11-22
 from markupsafe import Markup
 sys.path.append(str(Path(__file__).resolve().parent.parent / "tools"))
@@ -510,6 +511,14 @@ def load():
 REQUIRED = ["title", "kind", "region", "take", "faq", "eligibility"]
 
 
+def first_row(r):
+    """무순위·임의공급 행 → 같은 단지 첫 분양 행 (이름에서 차수·괄호를 뺀 값이 같고 규제 정보가 있는 것)."""
+    nz = lambda s: re.sub(r"\(.*?\)|\s|무순위|임의공급|잔여세대|\d+차", "", s or "")
+    c = [x for x in json.loads((DATA / "applyhome.json").read_text())["rows"]
+         if x["주택관리번호"] != r["주택관리번호"] and nz(x["주택명"]) == nz(r["주택명"]) and ELIG.flags(x)] if r else []
+    return min(c, key=lambda x: x["모집공고일"]) if c else None
+
+
 def build_notice(e, row, regions, problems):
     key = e["key"]
     miss = [f for f in REQUIRED if not e.get(f)]
@@ -584,6 +593,14 @@ def build_notice(e, row, regions, problems):
     if n.get("lease"):
         n["lease"] = fill(n["lease"])
     n["comp"] = parse_comp(r.get("경쟁률(청약홈 공식)"))
+    # 2026-12-25: 자격 빈칸('공고문 기준 적용')을 청약홈 규제 정보 + 법령으로 계산해 채움 (공고문 값이 있으면 그 값 우선)
+    if r and not n.get("is_pre"):
+        n["eligibility"] = ELIG.fill(e["eligibility"], r, e["region"].get("sigungu"), first_row(r) if e["kind"] == "mujeonwi" else None)
+        n["elig_calc"] = any(len(q) > 2 and q[2] in (ELIG.TAG, "첫 분양 기준") for q in n["eligibility"])
+        if "확인" in str((e.get("account") or [""])[0]):
+            fl = ELIG.flags(r)
+            if fl and fl["metro"]:
+                n["account"] = ["필요", "1순위 가입 " + ("2년" if fl["hot"] or fl["adj"] else "1년") + (" · 납입 횟수" if fl["kook"] else " · 예치금")]
     n["source_url"] = e.get("source_url") or r.get("청약홈 상세(공식 공고)")
     n["homepage"] = e.get("homepage") or r.get("홈페이지") or ""
     bs = (r.get("시행·시공") or "").split(" / ")
