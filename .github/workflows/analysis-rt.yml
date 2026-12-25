@@ -1,12 +1,10 @@
 # 줍줍 분석 2차 원자료 (2026-11-22) — site/tools/analysis_rt.py → site/data/analysis/rt_*.json.gz·mdl.json·apt_hist.json
-# 비밀 DATA_GO_KR_KEY. 스크립트가 바뀌어 푸시되면 한 번 (손으로는 workflow_dispatch). 매매·전월세 수도권 × 2025-01~ 이라 1시간쯤 걸림.
+# 비밀 DATA_GO_KR_KEY. 매달 3~6일 중 한 번 자동, 손으로는 workflow_dispatch.
+# 2026-12-25: 푸시로는 돌지 않음(하루 조회 한도를 두 번 쓰는 일 막기).
 name: analysis-rt
 on:
-  push:
-    branches: [main]
-    paths: [site/tools/analysis_rt.py, .github/workflows/analysis-rt.yml]
   schedule:   # 2026-12-25: 공고 분석(site/tools/facts.py)이 이 자료를 쓰므로 매달 3일 03:23 KST에 새로 받음
-    - cron: "23 18 2 * *"
+    - cron: "23 18 2-5 * *"   # 3일에 실패하면 4·5·6일에 다시, 받았으면 바로 끝
   workflow_dispatch:
 permissions:
   contents: write
@@ -16,7 +14,7 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,7 +25,7 @@ jobs:
       - name: fetch
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
-        run: python3 site/tools/analysis_rt.py
+        run: python3 site/tools/analysis_rt.py --once-a-month
       - name: commit
         run: |
           git config user.name "jupjup-bot"

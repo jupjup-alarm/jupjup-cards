@@ -146,6 +146,7 @@
     <p class="note">청약홈 공식 1순위 경쟁률·당첨 가점 기준 · <a href="/competition/">다른 단지 결과</a> · <a href="/scores/">당첨 가점 커트라인</a></p>
   </section>
   {% endif %}
+  {% if n.after_url and not n.history %}<p class="note"><a href="{{ n.after_url }}">{{ n.complex or n.title }} — 첫 분양부터 모든 회차와 실거래 보기 →</a></p>{% endif %}
   {% if n.history %}
   <section class="hist-card" aria-labelledby="h-hist">
     <h2 id="h-hist">{{ n.complex or n.title }} 공고 이력</h2>
@@ -559,7 +560,7 @@
   <section class="sec an" aria-labelledby="h-an">
     <p class="an-k">줍줍알람 분석{% if n.status not in ('open', 'upcoming') and n.analysis.made %} · {{ n.analysis.made|d }} 작성{% endif %}</p>
     <h2 id="h-an">{{ an.h or "이 공고, 숫자로 보면" }}</h2>
-    {% for p in an.paras %}<p>{{ p }}</p>{% endfor %}
+    {% for p in an.paras %}{% if p[:3] == '## ' %}<h3>{{ p[3:] }}</h3>{% else %}<p>{{ p }}</p>{% endif %}{% endfor %}
     {% if an.points %}<ul class="an-pts">{% for pt in an.points %}<li><b>{{ pt[0] }}</b> {{ pt[1] }}</li>{% endfor %}</ul>{% endif %}
     <p class="note">{% if an.basis %}근거: {{ an.basis|join(' · ') }}. {% endif %}숫자 비교는 공개 자료로 계산했어요{% if an.made %} ({{ an.made|replace('-', '.') }} 작성){% endif %}.</p>
   </section>

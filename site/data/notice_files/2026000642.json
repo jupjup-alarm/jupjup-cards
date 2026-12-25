@@ -1,0 +1,19 @@
+{
+ "key": "2026000642",
+ "source": "분양 홈페이지 (tools/notice_home.py)",
+ "files": [
+  {
+   "name": "2026000642.pdf",
+   "kind": "notice",
+   "md5": "1c4d23449233dc8f5eec876e4c5f4289",
+   "bytes": 1329120,
+   "got": "ok",
+   "text_by": "pdftotext",
+   "url": "https://sales.g-well.co.kr/yjdg/home/img/gong_02.pdf",
+   "match": "단지 이름·공고일",
+   "date": "2026-12-25"
+  }
+ ],
+ "changed": true,
+ "checked": "2026-12-25 06:26"
+}

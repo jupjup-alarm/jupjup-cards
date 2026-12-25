@@ -29,6 +29,7 @@ jobs:
             photos
             maps
             pamphlets
+            tools
       - name: today?
         id: chk
         run: |
@@ -38,13 +39,18 @@ jobs:
         run: pip install -q jinja2 pillow markdown
       - if: steps.chk.outputs.go == '1'
         name: build
-        run: TZ=Asia/Seoul python3 site/build.py --today $(TZ=Asia/Seoul date +%F) | tail -3
+        # 2026-12-25: '| tail'이 빌드 실패를 가려, 지워진 사이트를 그대로 푸시할 수 있었다
+        shell: bash
+        run: |
+          set -o pipefail
+          TZ=Asia/Seoul python3 site/build.py --today $(TZ=Asia/Seoul date +%F) | tail -5
+          test -s site/public/index.html && test -s site/public/sitemap.xml && test "$(find site/public -name index.html | wc -l)" -ge 300
       - if: steps.chk.outputs.go == '1'
         name: commit
         run: |
           git config user.name "jupjup-bot"
           git config user.email "bot@jupjupalarm.com"
-          git add site/public site/build-report.json site/data/analysis/lock.json
+          git add site/public site/build-report.json site/data/analysis/lock.json site/data/state.json site/data/page_lastmod.json site/data/img_src.json
           git diff --cached --quiet && exit 0
           git commit -m "site: 줍줍 분석 예약 공개 $(TZ=Asia/Seoul date +%F)"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 15; done

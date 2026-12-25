@@ -11,6 +11,7 @@
 """
 import datetime as dt, gzip, json, os, sys, time, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
@@ -103,14 +104,21 @@ def main():
     lawd.update(OLD)
     only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else ["trade", "rent", "mdl", "hist"]
     MS = months()
-    fails = []
+    if "--once-a-month" in sys.argv:   # 매달 3~6일에 돌되 이번 달에 받았으면 끝
+        got = [json.load(gzip.open(OUT / f"rt_{x}.json.gz"))["fetched"] for x in ("trade", "rent") if (OUT / f"rt_{x}.json.gz").exists()]
+        if len(got) == 2 and min(got)[:7] == dt.date.today().isoformat()[:7]:
+            return print("이번 달 자료 있음:", got)
+    fails, halt = [], False
     for kind in ("trade", "rent"):
         if kind not in only:
             continue
         seen, out = set(), []
         for c, nm in lawd.items():
-            for ym in MS:
-                items, ok = rt(kind, c, ym, k)
+            with ThreadPoolExecutor(4) as p:   # 2026-12-25: 한 달씩 차례로 받으면 4시간을 넘김 → 한 시군구의 달들을 4개씩 (rt_recent.py와 같은 수)
+                got = list(p.map(lambda ym: rt(kind, c, ym, k), MS))
+            if not any(ok for _, ok in got):   # 2026-12-25: 국토부 서버에 아예 연결이 안 되던 날 4시간을 헛돌았음 → 바로 멈추고 다음 날 다시
+                sys.exit(f"::error::{kind} {nm}: 모든 달 실패 — 서버에 연결되지 않아 멈춤 (저장 안 함)")
+            for ym, (items, ok) in zip(MS, got):
                 if not ok:
                     fails.append(f"{kind} {c} {ym}")
                 for it in items:
@@ -127,9 +135,16 @@ def main():
                         continue
                     seen.add(sig)
                     out.append(row)
-                time.sleep(0.05)
             print(f"{kind} {c} {nm} 누적 {len(out)}", flush=True)
         cols = ["sgg", "dong", "apt", "area", "date", "built", "floor"] + (["price_man", "direct"] if kind == "trade" else ["deposit_man", "monthly_man", "contract"])
+        # 2026-12-25: 일부라도 실패했거나 전보다 크게 줄었으면 저장하지 않는다 (빈 자료가 '오늘 받음'으로 덮이면 모든 시세가 틀어짐)
+        bad = [x for x in fails if x.startswith(kind)]
+        old = OUT / f"rt_{kind}.json.gz"
+        before = len(json.load(gzip.open(old))["rows"]) if old.exists() else 0
+        if bad or len(out) < before * .9:
+            print(f"::error::{kind}: 저장 안 함 — 실패 {len(bad)}건, {before:,} → {len(out):,}행", bad[:10])
+            halt = True
+            continue
         with gzip.open(OUT / f"rt_{kind}.json.gz", "wt", encoding="utf-8") as g:
             json.dump({"fetched": dt.date.today().isoformat(), "months": MS, "cols": cols, "rows": out}, g, ensure_ascii=False, separators=(",", ":"))
         print(f"{kind}: {len(out)}건 저장")
@@ -149,6 +164,8 @@ def main():
         print(f"분양정보 2022~ {len(h)}건")
     if fails:
         print("실패:", len(fails), fails[:20])
+    if halt:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,19 @@
+{
+ "key": "2026000608",
+ "source": "분양 홈페이지 (tools/notice_home.py)",
+ "files": [
+  {
+   "name": "2026000608.pdf",
+   "kind": "notice",
+   "md5": "dbe7fe91d91f68bd658f73dd7ed489aa",
+   "bytes": 2133791,
+   "got": "ok",
+   "text_by": "pdftotext",
+   "url": "https://the-h-banpo124.com/assets/pdf/%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0%EC%A0%84%EB%AC%B8.pdf",
+   "match": "주택관리번호",
+   "date": "2026-12-25"
+  }
+ ],
+ "changed": true,
+ "checked": "2026-12-25 06:25"
+}

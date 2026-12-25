@@ -675,6 +675,7 @@ html:has(body.np){scroll-padding-top:72px}
 /* 2026-11-23 아이폰 캡처 점검 반영 */
 /* ① 타임라인 날짜가 '11.' '23(월)'로 쪼개지지 않게 */
 .np .np-tl .d{white-space:nowrap}
+.np .np-tl .d .y{display:block;font-size:12px;font-weight:700;line-height:1.3;color:var(--np-sub)}
 /* 모바일: 날짜 칸을 모든 줄에서 같은 폭(왼쪽 날짜 기둥)으로 → 단계 이름이 같은 위치에서 시작. 기간은 '~' 앞에서 두 줄 */
 @media (max-width:720px){.np .np-tl li{display:grid;grid-template-columns:var(--tl-d,6.4em) minmax(0,1fr);gap:2px 14px;align-items:baseline}.np .np-tl .d{white-space:normal}.np .np-tl .d time{white-space:nowrap}}
 /* ② 일정 표의 '오늘·다음' 배지: 빨간 바탕에 흰 글자 (위 .tl .now) · 현재 줄 강조는 각지게 */
@@ -812,3 +813,7 @@ html:has(body.np){scroll-padding-top:72px}
 .np .vd-why li{color:var(--np-ink2)}
 .np .vd-by{color:var(--np-sub)}
 @media (max-width:720px){.np .page .vd-card{margin-left:-20px;margin-right:-20px;padding:18px 20px 12px}}
+/* 2026-12-25 일정 첫머리: 다음에 접수하는 곳 */
+.np .wk-lead{list-style:none;margin:0;padding:0}
+.np .wk-lead li{padding:10px 0;border-top:1px solid var(--np-rule);line-height:1.7}
+.np .wk-lead b{margin-right:8px;font-variant-numeric:tabular-nums}

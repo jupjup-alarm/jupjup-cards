@@ -1,0 +1,19 @@
+{
+ "key": "2026000628",
+ "source": "분양 홈페이지 (tools/notice_home.py)",
+ "files": [
+  {
+   "name": "2026000628.pdf",
+   "kind": "notice",
+   "md5": "015f33c9a18ceb163f301866ba22fb48",
+   "bytes": 1225865,
+   "got": "ok",
+   "text_by": "pdftotext",
+   "url": "https://xn--950bq1na867j8gaq3fuf78e378a.com/sub/web/gongo_full.pdf?v=261224",
+   "match": "주택관리번호",
+   "date": "2026-12-25"
+  }
+ ],
+ "changed": true,
+ "checked": "2026-12-25 06:24"
+}

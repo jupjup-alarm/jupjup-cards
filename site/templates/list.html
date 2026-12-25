@@ -10,7 +10,7 @@
       {% if intro %}<p>{{ intro }}</p>{% endif %}
       {% if summary %}<p>{{ summary }}</p>{% endif %}
       {# 2026-11-04 리디자인 4단계: 상태별 숫자 칸 (빌드가 날마다 채움) #}
-      {% set g_open = groups|selectattr(0, 'equalto', '지금 접수 중')|list %}{% set g_up = groups|selectattr(0, 'equalto', '접수 예정')|list %}
+      {% set g_open = groups|selectattr(0, 'equalto', '지금 접수 중')|list %}{% set g_up = groups|selectattr(0, 'in', ['접수 예정', '다가오는 접수'])|list %}
       {% if g_open or g_up %}
       <div class="lstat num">
         <a href="#g-open"><span>접수 중</span><b class="c-g">{{ g_open[0][1]|length if g_open else 0 }}곳</b></a>
@@ -68,7 +68,7 @@
     {{ cp_ad('home', 'ad-home') }}
     {% endif %}
     {% for label, lst in groups if not lotto %}
-    <section class="lsec lbox"{% if label == '지금 접수 중' %} id="g-open"{% elif label == '접수 예정' %} id="g-up"{% endif %}>
+    <section class="lsec lbox"{% if label == '지금 접수 중' %} id="g-open"{% elif label in ['접수 예정', '다가오는 접수'] %} id="g-up"{% endif %}>
       <h2>{{ label }} <small>{{ lst|length }}곳</small></h2>
       {% if lst %}<ul class="hm-rows">{% for n in lst %}{{ nrow(n) }}{% endfor %}</ul>
       {% else %}<p class="empty">{{ empty or '공고가 없어요.' }}</p>{% endif %}

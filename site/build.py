@@ -13,7 +13,7 @@
   public/               Cloudflare Pages가 그대로 배포 (빌드 명령 없음)
 검사에 실패하면 종료 코드 1 — 그때는 푸시하지 않는다.
 """
-import argparse, datetime as dt, hashlib, html, json, os, re, shutil, sys
+import argparse, datetime as dt, functools, hashlib, html, json, os, re, shutil, sys
 from pathlib import Path
 from xml.sax.saxutils import escape as xesc
 
@@ -390,7 +390,8 @@ CHIPS = {"h-sch": "일정", "h-chk": "30초 체크", "h-gap": "시세 비교", "
 
 
 # 2026-12-25 사용자 승인: 공고 상세 순서 — 한마디 → 신청 자격 → 가격·필요한 돈 → 일정 → 분석·시세 → 나머지
-SEC_ORDER = ["h-elig", "h-chk", "h-fit", "h-price", "h-fund", "h-rent", "h-calc", "h-sch", "h-an", "h-gap", "h-near", "h-odds", "h-trap", "h-hist"]
+# 2026-12-25 사용자 지적 "왤케 콘텐츠가 없음": 분석 글이 8화면 아래에 있어 비어 보였다 → 한마디 바로 뒤로
+SEC_ORDER = ["h-an", "h-elig", "h-chk", "h-fit", "h-price", "h-fund", "h-rent", "h-calc", "h-sch", "h-gap", "h-near", "h-odds", "h-trap", "h-hist"]
 
 
 def reorder(h):
@@ -464,7 +465,7 @@ def parse_models(text):
         name, rest = m.group(1).strip(), m.group(2)
         gen = re.search(r"일반\s*([\d,]+)", rest)
         spe = re.search(r"특공\s*([\d,]+)", rest)
-        price = re.search(r"최고\s*([\d억,만\s]+원)", rest)
+        price = re.search(r"(?:최고|공급금액)\s*([\d억,만\s]+원)", rest)
         out.append({
             "type": name,
             "general": int(gen.group(1).replace(",", "")) if gen else 0,
@@ -513,6 +514,8 @@ REQUIRED = ["title", "kind", "region", "take", "faq", "eligibility"]
 
 def first_row(r):
     """무순위·임의공급 행 → 같은 단지 첫 분양 행 (이름에서 차수·괄호를 뺀 값이 같고 규제 정보가 있는 것)."""
+    if r and "불법행위 재공급" in (r.get("원본(JSON)") or ""):   # 계약취소 재공급은 제한을 세는 방법이 공고마다 달라 계산하지 않는다
+        return None
     nz = lambda s: re.sub(r"\(.*?\)|\s|무순위|임의공급|잔여세대|\d+차", "", s or "")
     c = [x for x in json.loads((DATA / "applyhome.json").read_text())["rows"]
          if x["주택관리번호"] != r["주택관리번호"] and nz(x["주택명"]) == nz(r["주택명"]) and ELIG.flags(x)] if r else []
@@ -595,7 +598,8 @@ def build_notice(e, row, regions, problems):
     n["comp"] = parse_comp(r.get("경쟁률(청약홈 공식)"))
     # 2026-12-25: 자격 빈칸('공고문 기준 적용')을 청약홈 규제 정보 + 법령으로 계산해 채움 (공고문 값이 있으면 그 값 우선)
     if r and not n.get("is_pre"):
-        n["eligibility"] = ELIG.fill(e["eligibility"], r, e["region"].get("sigungu"), first_row(r) if e["kind"] == "mujeonwi" else None)
+        n["eligibility"] = ELIG.fill(e["eligibility"], r, e["region"].get("sigungu"), first_row(r) if e["kind"] == "mujeonwi" else None,
+                                       (DATA / "notice_text" / f"{key}.txt").read_text() if (DATA / "notice_text" / f"{key}.txt").exists() else "")
         n["elig_calc"] = any(len(q) > 2 and q[2] in (ELIG.TAG, "첫 분양 기준") for q in n["eligibility"])
         if "확인" in str((e.get("account") or [""])[0]):
             fl = ELIG.flags(r)
@@ -660,7 +664,9 @@ def build_notice(e, row, regions, problems):
             if f1a:
                 sch.append({"label": "1순위 접수", "start": f1a, "end": f1b})
             if n["rcpt"][1] and n["rcpt"][1] > (f1b or ""):
-                sch.append({"label": "2순위 접수", "start": n["rcpt"][1], "end": n["rcpt"][1]})
+                raw_ = json.loads(r.get("원본(JSON)") or "{}")   # 2순위를 이틀 받는 공공분양은 첫날이 빠졌었다
+                s2 = [v for k_, v in raw_.items() if v and re.fullmatch(r"GNRL_RNK2_\w+_RCPTDE", k_)]
+                sch.append({"label": "2순위 접수", "start": min(s2) if s2 and min(s2) > (f1b or "") else n["rcpt"][1], "end": n["rcpt"][1]})
         where = e.get("announce_where") or "청약홈"
         sch.append({"label": "당첨자 발표", "start": n["announce"], "end": n["announce"], "note": f"{where}에서 확인"})
         if n["contract"][0]:
@@ -697,6 +703,8 @@ def np_timeline(n):
         hit = [x for x in sch if re.search(pat, x.get("label", "")) and not (label != "입주" and x.get("month"))]
         if label == "모집공고":
             hit = [x for x in hit if not re.search(r"발표|접수|계약", x["label"])]
+        if label == "입주":   # '예비입주자 접수·서류'는 입주가 아님
+            hit = [x for x in hit if not re.search(r"예비|접수|서류|발표|계약|공고", x["label"])]
         if not hit:
             continue
         if label == "접수":
@@ -705,6 +713,10 @@ def np_timeline(n):
             out.append({"label": label, "start": a["start"], "end": b.get("end") or b["start"], "month": None})
         else:
             x = hit[0]
+            if label == "당첨자 발표":   # 2026-12-25: '서류심사 대상자 발표'(1.26)가 당첨자 발표(5.28) 자리에 나오던 것 — 서류 발표는 건너뜀
+                x = next((y for y in hit if "서류" not in y["label"]), None)
+                if not x:
+                    continue
             out.append({"label": label, "start": x.get("start"), "end": x.get("end") or x.get("start"), "month": x.get("month")})
     if len(out) < 3:
         return []
@@ -871,13 +883,31 @@ def dday(n):
 
 
 # ───────────────────────── 이미지 ─────────────────────────
+IMG_SRC = {}      # 나온 그림 → 만든 원본 (data/img_src.json) — 파일 이름이 순번(tour-1)이라 원본이 바뀌면 옛 그림이 남던 것 (2026-12-25, 51장)
+IMG_NEW = {}
+
+
+@functools.lru_cache(None)
+def src_sig(src_rel):
+    return f"{src_rel}|{hashlib.sha1((REPO / src_rel).read_bytes()).hexdigest()[:12]}"
+
+
+def img_same(dst, sig):
+    """dst가 바로 이 원본으로 만든 것이면 True. 이번 빌드 기록도 남긴다."""
+    k = dst.relative_to(PUB).as_posix()
+    if not IMG_SRC and (DATA / "img_src.json").exists():
+        IMG_SRC.update(json.loads((DATA / "img_src.json").read_text()))
+    IMG_NEW[k] = sig
+    return dst.exists() and IMG_SRC.get(k) == sig
+
+
 def img_out(src_rel, dst, width, quality=78, force=False):
     from PIL import Image
     src = REPO / src_rel
     if not src.exists():
         return None
     dst.parent.mkdir(parents=True, exist_ok=True)
-    if dst.exists() and not force and dst.stat().st_mtime >= src.stat().st_mtime:
+    if img_same(dst, f"{src_sig(src_rel)}|{width}|{quality}") and not force:
         from PIL import Image as I
         with I.open(dst) as im:
             return im.size
@@ -893,7 +923,7 @@ def og_from(src_rel, dst, pos=None):
     from PIL import Image
     src = REPO / src_rel
     tag = dst.with_suffix(".pos")
-    if dst.exists() and dst.stat().st_mtime >= src.stat().st_mtime and tag.exists() and tag.read_text() == str(pos):
+    if img_same(dst, f"{src_sig(src_rel)}|{pos}"):
         return
     im = Image.open(src).convert("RGB")
     W, H = 1200, 630
@@ -1005,7 +1035,7 @@ def make_decide_rental(n, src):
         pct = float(pm.group(1))
         cards.append({"k": "월세", "sig": "g" if pct <= 60 else ("y" if pct <= 85 else "r"), "head": head, "sub": n["rent_level"] + " (공고 기준)"})
     else:
-        cards.append({"k": "월세", "sig": "n", "head": head, "sub": "주변 시세와 비교는 확인 중이에요"})
+        cards.append({"k": "월세", "sig": "n", "head": head, "sub": (n.get("analysis") or {}).get("h") or "이 공고는 주변 월세와 비교하지 않았어요"})
     rule.append("월세: 주변 시세(또는 공고의 시중시세)의 60% 이하면 좋음, 85% 이하면 보통, 그보다 비싸면 주의, 비교 전이면 표시 없음")
     d = src.get("door") or {}
     if d.get("head"):
@@ -1070,7 +1100,10 @@ def make_decide(n, notices):
     elif gap.get("verdict"):
         cards.append({"k": "시세 차이", "sig": "r", "head": gap["verdict"], "sub": "근거는 아래 '시세와 비교하면'"})
     else:
-        cards.append({"k": "시세 차이", "sig": "n", "head": "비교 시세 확인 중", "sub": "근거 단지를 찾으면 채워요"})
+        # 2026-12-25: '확인 중'은 분석 글이 이미 비교를 끝낸 공고에도 떠 있었음 → 분석 제목을 보여 줌
+        ah = (n.get("analysis") or {}).get("h")
+        cards.append({"k": "시세 차이", "sig": "n", "head": "분석에서 비교했어요" if ah else "비교한 시세 없음",
+                      "sub": ah or "이 공고는 주변 시세와 비교하지 않았어요"})
     rule.append("시세 차이: 분양가가 주변 시세의 70% 이하면 좋음, 90% 이하면 보통, 그보다 비싸거나 차익 기대가 낮으면 주의")
     # ② 문턱 — 사람이 판정 (지역·소득·자산 조건 수)
     d = src.get("door") or {}
@@ -1087,6 +1120,10 @@ def make_decide(n, notices):
     if one_day:
         head += " · 하루 접수"
     sub = f"최근 수도권 줍줍 {len(rates)}곳 경쟁률 가운데값 {med:.1f}대 1" if med is not None else (src.get("comp_sub") or "")
+    prev = [x for x in notices if x is not n and x.get("complex") and x.get("complex") == n.get("complex") and x.get("comp") and REPORT._avg(x) is not None and x["rcpt"][0] < n["rcpt"][0]]
+    if prev:   # 앞 차수 결과가 있으면 다른 단지 평균보다 먼저 (0.4대 1이던 단지에 '가운데값 11대 1'만 보이던 것)
+        p_ = max(prev, key=lambda x: x["rcpt"][0])
+        sub = f"이 단지 {sd(p_['rcpt'][0])} 접수 평균 {REPORT._f(REPORT._avg(p_))}대 1" + (f" · 수도권 줍줍 가운데값 {med:.1f}대 1" if med is not None else "")
     cards.append({"k": "경쟁률", "sig": sig, "head": head, "sub": sub})
     rule.append("경쟁률: 공급이 5세대 이하면 주의, 30세대 이하면 보통, 그보다 많으면 좋음")
     # ④ 자금 — 계약금
@@ -1750,7 +1787,7 @@ HOME_TITLE = "줍줍알람 - 놓치기 쉬운 청약 공고 알림"
 HOME_DESC = "줍줍(무순위)부터 공공분양·임대까지, 청약 공고의 일정·분양가·자격을 공식 데이터로 쉽게 정리해요."
 FIXED_META = {
     "/type/": ("유형별 청약 공고 — 줍줍·분양·임대", "무순위(줍줍), 민간분양, 공공분양, 신혼희망타운, 공공임대 공고를 유형별로 모아 접수 일정과 자격을 정리해요."),
-    "/type/mujeonwi/": ("줍줍·무순위 청약 공고 — 접수일·분양가·자격", "청약통장 없이 추첨으로 뽑는 줍줍(무순위)·임의공급 공고를 모아 접수일, 분양가, 신청 자격을 정리해요."),
+    "/type/mujeonwi/": ("줍줍 일정·무순위 청약 공고 — 접수일·분양가", "청약통장 없이 추첨으로 뽑는 줍줍(무순위)·임의공급 공고를 모아 접수일, 분양가, 신청 자격을 정리해요."),
     "/type/private/": ("민간분양 청약 일정 — 아파트 분양 공고 모음", "민간 건설사 아파트 분양 공고의 접수일, 분양가, 가점·추첨 비율과 자격을 청약홈 공식 데이터로 정리해요."),
     "/type/public/": ("공공분양 청약 일정 — LH·SH·GH 분양 공고", "LH·SH·GH 공공분양과 토지임대부 공고의 접수일, 분양가, 소득·자산 기준을 공식 데이터로 정리해요."),
     "/type/newlywed/": ("신혼희망타운 청약 일정 — 공고 모음", "신혼부부·예비신혼부부·한부모가족 대상 신혼희망타운 공고의 접수일, 분양가, 소득·자산 기준을 정리해요."),
@@ -1762,7 +1799,7 @@ FIXED_META = {
     "/mujeonwi-watch/": ("줍줍 나올 수 있는 단지 — 1순위 미달 주택형 모음", "청약홈 공식 경쟁률에서 1순위 미달이 난 최근 단지와 주택형, 계약 일정, 다시 올라온 무순위 공고를 모았어요."),
     "/lotto/": ("로또 청약 — 시세보다 싸게 나온 공고", "주변 실거래보다 분양가가 낮게 나온 청약 공고를 비교 단지, 거래 시점과 함께 모았어요."),
     "/cheongyak/": ("청약 한눈에 — 접수 중·예정 분양 공고 정리", "지금 접수 중이거나 곧 열리는 아파트 분양·줍줍 공고의 마감일, 최고 분양가, 공급 세대와 줍줍알람 판단을 매일 모아요."),
-    "/schedule/this-week/": ("이번 주 청약 일정 — 아파트 분양·줍줍", "이번 주와 다음 주에 접수하는 아파트 분양, 줍줍(무순위), 공공분양, 임대 공고를 날짜순으로 정리해요."),
+    "/schedule/this-week/": ("이번주 청약 일정 — 줍줍·아파트 분양 접수일", "이번 주와 다음 주에 접수하는 아파트 분양, 줍줍(무순위), 공공분양, 임대 공고를 날짜순으로 정리해요."),
 }
 
 
@@ -2262,6 +2299,10 @@ def main():
             tail = "·".join(seo["words"][:3])
             desc = re.sub(r"(일정·분양가·자격과 공식 공고 링크를 한 번에|신청 자격·일정과 공식 공고 링크를 한 번에|주택 목록·면적·자격·신청 방법을 한 번에)\.$",
                           f"{n.get('complex') or n['title']} {tail}까지 공식 공고 기준으로 정리.", desc)
+        # 2026-12-25: 어느 공고나 같은 꼬리말 대신 그 공고 분석의 결론을 검색 설명에
+        h_ = ((n.get("analysis") or {}).get("h") or "").strip()
+        if h_ and not n.get("moved"):
+            desc = re.sub(r"(?<=\. )[^.]*(?:한 번에|기준으로 정리)\.$", "", desc).strip() + f" {h_}."
         n["page_title"], n["desc"] = title, desc
         gl = guides_for(n)  # 가장 맞는 칼럼은 신청 자격 아래 '처음이라면' 링크, 나머지는 FAQ 뒤 가이드 섹션
         n["guide_link"] = gl[0] if gl else guide_for(n)
@@ -2541,7 +2582,7 @@ def main():
         c = len([x for x in live_s if x["rcpt"][0] == di])
         v_week.append({"iso": di, "dow": "월화수목금토일"[dt.date.fromisoformat(di).weekday()], "day": int(di[8:]), "n": c,
                        "past": di < t0, "today": di == t0, "href": f"#d-{di}" if di in have else "/schedule/this-week/"})
-    h = home_tpl.render(home_data=home_data, home_picks=home_picks, home_feature=home_feature, home_cols=home_cols, home_starter=home_starter, n_cols=len(_an), home_an=ANALYSIS.load(TODAY)[:4], tiles=tiles, v_dates=v_dates, v_week=v_week, home_takes=home_takes, home_guides=home_guides, n_guides=n_guides, groups=home_groups, page_url="/", title=title, desc=desc, og=home_og, due=due, home_week=home_week, n_week=n_week,
+    h = home_tpl.render(home_after=AFTER.cards()[:8], home_data=home_data, home_picks=home_picks, home_feature=home_feature, home_cols=home_cols, home_starter=home_starter, n_cols=len(_an), home_an=ANALYSIS.load(TODAY)[:4], tiles=tiles, v_dates=v_dates, v_week=v_week, home_takes=home_takes, home_guides=home_guides, n_guides=n_guides, groups=home_groups, page_url="/", title=title, desc=desc, og=home_og, due=due, home_week=home_week, n_week=n_week,
                         week_label=f"{d(wk0.isoformat())} ~ {d(week_end.isoformat())}", t1=t1,
                         regions_used=regions_used, region_slug=regions["sido"], sido_map=sido_map, hub_quick=hub_quick, n_open=n_open, n_up=n_up,
                         tbl=home_tbl, tbl_cap=f"청약 공고 접수 중·예정 {n_open + n_up}곳 중 {len(home_tbl)}곳 — {d(TODAY.isoformat())} 기준 · 청약홈·LH·마이홈 공식 데이터", **common)
@@ -2587,10 +2628,17 @@ def main():
     # 2026-12-11 홈 개편 v5: 홈에 있던 접수 중·다가오는 접수·공고 예정·발표 대기·최근 발표 목록을 이 페이지로 옮김
     groups += [g for g in home_groups if g[0] != "이번 주 접수"]
     links = [(f"{int(k[5:])}월 전체 일정", f"/schedule/{k}/") for k in mkeys]
+    # 첫머리에 답부터: 다음 접수일마다 어디가 시작하는지 (2026-12-25 — 목록까지 내려가야 답이 보이던 것)
+    days_ = {}
+    for x in sorted((x for x in notices if x["status"] == "upcoming" and x["rcpt"][0] > TODAY.isoformat()), key=lambda x: (x["is_rental"], -(x.get("units") or 0))):
+        days_.setdefault(x["rcpt"][0], []).append(x)
+    lead_ = "".join(f"<li><b>{d(k)}</b> " + ", ".join(f'<a href="{x["url"]}">{html.escape(x.get("complex") or x["title"])}</a>' for x in v[:6]) + (f" 외 {len(v) - 6}곳" if len(v) > 6 else "") + "</li>"
+                    for k, v in sorted(days_.items())[:6])
+    secs_wk = [{"h2": "다음에 접수하는 곳", "small": f"{d(TODAY.isoformat())} 기준", "html": Markup(f'<ul class="wk-lead">{lead_}</ul>'), "top": True}] if lead_ else []
     list_page("/schedule/this-week/", "이번 주 청약 일정", f"이번 주 청약 일정 — 아파트 분양·줍줍 {len(this_wk)}곳 · 줍줍알람",
               f"이번 주({drange(wk_start.isoformat(), week_end.isoformat())}) 청약 일정과 다음 주 아파트 분양 일정 미리보기. 줍줍(무순위)·민간분양·공공분양·임대 {len(this_wk)}곳의 접수일·분양가·자격을 한눈에.",
               groups, "월요일부터 일요일까지 접수를 시작하는 공고예요. 다음 주 공고도 미리 확인하세요. 아래에는 지금 접수 중인 공고, 그 뒤에 접수할 공고, 당첨자 발표를 기다리는 공고까지 모았어요.",
-              [("홈", "/"), ("청약 일정", None)], links, empty="이번 주에 접수를 시작하는 공고가 없어요.", tbl_label="이번 주·다음 주",
+              [("홈", "/"), ("청약 일정", None)], links, empty="이번 주에 접수를 시작하는 공고가 없어요.", tbl_label="이번 주·다음 주", sections=secs_wk,
               og_t=("청약 일정", "이번 주", "청약 일정", "접수일 · 분양가 · 자격 한눈에"))
 
     # 지역 청약 리포트 (2026-11-22 사용자 결정 — 애드센스 '독창적인 콘텐츠 부족': 지역 목록을 그 지역 숫자로 만든 분석 페이지로).
@@ -2680,7 +2728,7 @@ def main():
                   f"{sido} 청약 일정 — 아파트 분양·줍줍 접수 중·예정 {len(open_n)}곳 · 줍줍알람",
                   f"{sido} 청약 일정과 {sido} 아파트 분양 공고 {len(lst)}곳 중 접수 중·예정 {len(open_n)}곳." + (f" 다음 접수 시작 {d(nearest)}." if nearest else "") + " 줍줍(무순위)·민간분양·공공분양·신혼희망타운 분양가와 자격.",
                   grouped(lst), intro, [("홈", "/"), ("지역", "/region/")], tbl_label=f"{sido} 청약 공고", sections=[r_ for r_ in [region_report(lst, sido)] if r_], og_t=(sido, f"{sido} 청약 공고", "한눈에 보기", "아파트 분양 · 줍줍 · 임대 — 접수일 · 분양가 · 자격"), links=
-                  [(f"{a} 공고", f"/region/{slug}/{b}/") for a, b in sub] + HUB_LINKS.get(f"/region/{slug}/", []))
+                  [(f"{a} 공고", f"/region/{slug}/{b}/") for a, b in sub] + HUB_LINKS.get(f"/region/{slug}/", []) + [(f"{g['name']} 분양 기록", g["url"]) for g in AFTER.cards() if g["area"] == sido][:6])
     for (sido, sgg), lst in sgg_pages.items():
         slug, sslug = regions["sido"][sido], regions["sigungu"][sido][sgg]
         open_n = [x for x in lst if x["status"] in ("open", "upcoming")]
@@ -2731,6 +2779,8 @@ def main():
             t_ = f"{kw} 일정 — 접수 중·예정 {len(open_n)}곳 · 줍줍알람"
             ds_ = f"{kw} 공고 {len(lst)}곳 중 접수 중·예정 {len(open_n)}곳" + (f"({', '.join(sidos)})" if sidos else "") + ". 접수일·분양가·자격을 공식 데이터로 정리."
         h1_, links_, secs_, h1_kw_ = f"{label} 청약 공고", None, None, None
+        if k == "mujeonwi":
+            h1_ = "줍줍 일정·무순위 청약 공고"   # 네이버 웹문서에서 '줍줍 일정'이 가장 높다(12/25 5위)
         if k == "rental":   # 검색은 '행복주택'(월 47,500)으로 한다 — 이름·제목 앞에 (2026-11-02 SEO 전략 v2, 주소는 유지)
             h1_ = "행복주택·공공임대 모집 공고"
             t_ = f"행복주택·공공임대 모집 공고 — 접수 중·예정 {len(open_n)}곳 · 줍줍알람"
@@ -2739,7 +2789,7 @@ def main():
             links_ = [(lb, u) for lb, u in (("행복주택 자격·소득 기준", "/guide/happy-house/"), ("청년 임대주택 종류 비교", "/guide/youth-rental/"),
                                             ("LH 임대주택 유형", "/guide/lh-rental-types/")) if u.split("/")[2] in gby]
         if k == "mujeonwi":
-            links_ = [("줍줍 나올 수 있는 단지", "/mujeonwi-watch/"), ("서울 줍줍·무순위", "/region/seoul/mujeonwi/"), ("로또 청약 (시세보다 싼 공고)", "/lotto/"),
+            links_ = [("분양 그 후 — 줍줍까지 온 단지 기록", "/after/"), ("줍줍 나올 수 있는 단지", "/mujeonwi-watch/"), ("서울 줍줍·무순위", "/region/seoul/mujeonwi/"), ("로또 청약 (시세보다 싼 공고)", "/lotto/"),
                       ("무순위 자격 총정리", "/guide/mujeonwi/"), ("청약 경쟁률", "/competition/")]
             secs_ = mu_sections([r for r in crow if r["n"]["kind"] == "mujeonwi"])
             h1_kw_ = cnt if (o_ or u_) else None
@@ -2977,6 +3027,8 @@ def main():
     finalize_pages()   # 2026-12-11 애드센스 재심사 구조 개선 ①②
     write_sitemaps(now)
     write_rss(notices, now)
+    write_llms()
+    (DATA / "img_src.json").write_text(json.dumps(IMG_NEW, ensure_ascii=False, indent=0, sort_keys=True))
     (PUB / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /data/\nDisallow: /drafts/\n\nSitemap: {BASE}/sitemap.xml\n")
     (PUB / "_headers").write_text(HEADERS)
     redirects = json.loads((DATA / "redirects.json").read_text()) if (DATA / "redirects.json").exists() else []
@@ -3093,6 +3145,24 @@ def finalize_pages():
     print(f"finalize: 광고 코드 뺀 검색 제외 페이지 {cut_ads}쪽 · 뺀 링크 {cut_links}개")
 
 
+def write_llms():
+    """llms.txt (2026-12-25 사용자 결정) — AI가 읽을 안내. 검색 대상 페이지만, 사이트맵과 같은 기준으로 만든다. 구글은 쓰지 않는다고 밝혔다."""
+    sec = [("청약 일정·목록", lambda u: re.match(r"/(schedule/this-week|type|region|competition|scores|lotto|mujeonwi-watch|cheongyak)/", u)),
+           ("단지별 분양 기록 (첫 분양부터 무순위까지)", lambda u: u.startswith("/after/")), ("공고 (일정·분양가·자격·분석)", lambda u: u.startswith("/apt/")),
+           ("데이터 분석 칼럼", lambda u: u.startswith(("/analysis/", "/report/"))), ("상황별 풀이", lambda u: u.startswith("/case/")),
+           ("청약 가이드", lambda u: u.startswith("/guide/")), ("계산기", lambda u: u.startswith("/tools/")), ("운영 원칙·출처", lambda u: u in ("/about/", "/sources/", "/editor/"))]
+    clean = lambda s: re.sub(r"\s+", " ", html.unescape(s or "")).strip()
+    out = ["# 줍줍알람 (jupjupalarm.com)", "", "> 서울·경기·인천 아파트 청약, 무순위(줍줍), 공공임대 공고를 청약홈·LH·국토교통부 공식 데이터로 정리하고 분석하는 한국어 사이트예요.", "",
+           "- 분양가·일정·경쟁률은 청약홈 공공데이터, 실거래는 국토교통부 자료예요. 공고마다 기준 날짜와 출처를 적어요.",
+           "- 글은 AI가 쓰고 다른 AI가 원자료와 대조해요. 책임자는 최수빈이에요.",
+           "- 청약 조건은 정정될 수 있으니 인용할 때 기준 날짜를 함께 적고, 신청 전에는 공식 공고문을 봐야 해요.", f"- 사이트맵: {BASE}/sitemap.xml · RSS: {BASE}/rss.xml"]
+    for name, ok in sec:
+        us = sorted((u for u, p in PAGES.items() if p["index"] and ok(u)), key=lambda u: (PAGES[u]["lastmod"] or "", u), reverse=True)
+        if us:
+            out += ["", f"## {name}", ""] + [f"- [{clean(PAGES[u]['title']).replace(' · 줍줍알람', '')}]({BASE}{u}): {clean(PAGES[u]['desc'])}" for u in us]
+    (PUB / "llms.txt").write_text("\n".join(out) + "\n")
+
+
 def write_sitemaps(now):
     groups = {"apt": [], "list": [], "page": []}
     # 2026-12-11: 수정 날짜가 없는 페이지(소개·약관·허브)는 본문(<main>) 해시가 바뀐 날을 lastmod로 (data/page_lastmod.json)
@@ -3134,7 +3204,9 @@ def rfc_dt(iso):
 def write_rss(notices, now):
     # 공고 최근 30건 + 가이드 칼럼 전부 (2026-11-02 — 처음엔 공고만 넣어 가이드가 빠져 있었음)
     items = [{"title": n["page_title"], "url": n["url"], "desc": n["desc"], "date": n["modified"]}
-             for n in sorted(notices, key=lambda n: n["modified"], reverse=True)[:30]]
+             for n in sorted((n for n in notices if PAGES.get(n["url"], {}).get("index")), key=lambda n: n["modified"], reverse=True)[:30]]   # 검색 제외 공고는 빼고
+    items += [{"title": p["title"], "url": u, "desc": p["desc"], "date": p["lastmod"]} for u, p in PAGES.items()
+              if p["index"] and p["lastmod"] and re.fullmatch(r"/(after|case|analysis)/[^/]+/", u)]   # 2026-12-25 단지 기록·풀이·칼럼도
     for g in GUIDES.load():
         u = f"/guide/{g['slug']}/"
         if u in PAGES:   # 실제로 발행된 칼럼만
