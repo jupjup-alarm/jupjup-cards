@@ -2,7 +2,7 @@
 
 실행: python3 tools/cast.py <목록.json>      목록: [{"out": "photos/film/<편>/1.jpg", "prompt": "영어 장면", "refs": ["photos/cast/lead.jpg"], "seed": 1}]
 - 모델: FLUX.2 [klein] 4B (Apache 2.0, 상업 이용 가능) 를 이 컴퓨터 CPU로 직접 돌림 — 키·한도·요금 없음.
-- refs 에 인물 기준 사진을 넣으면 얼굴을 유지한 채 옷·장소만 바뀐다 (최대 4장). 실제 사람 사진은 넣지 않는다 — 가상 인물만.
+- refs 에 인물 기준 사진을 넣으면 얼굴을 유지한 채 옷·장소만 바뀐다 (최대 4장). 주인공은 lead.jpg(얼굴) + lead-body.jpg(체형) 두 장을 같이 — 얼굴만 넣으면 머리가 크고 어깨가 좁게 나온다 (2026-12-25). 실제 사람 사진은 넣지 않는다 — 가상 인물만.
 - 이미 있는 out 은 건너뜀 (--force 로 다시).
 """
 import argparse
