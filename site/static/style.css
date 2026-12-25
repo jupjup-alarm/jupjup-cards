@@ -1903,3 +1903,5 @@ a[data-past]:hover{background:inherit;text-decoration:none}
 .hub-chg{padding-left:1.1em}
 .hub-chg li{margin:6px 0;line-height:1.6}
 .hub-sub{display:block;font-weight:400;font-size:12px;color:var(--ink-sub)}
+
+.elig-n{margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--muted,#6b7280)}
