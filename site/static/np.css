@@ -812,3 +812,7 @@ html:has(body.np){scroll-padding-top:72px}
 .np .vd-why li{color:var(--np-ink2)}
 .np .vd-by{color:var(--np-sub)}
 @media (max-width:720px){.np .page .vd-card{margin-left:-20px;margin-right:-20px;padding:18px 20px 12px}}
+/* 2026-12-25 일정 첫머리: 다음에 접수하는 곳 */
+.np .wk-lead{list-style:none;margin:0;padding:0}
+.np .wk-lead li{padding:10px 0;border-top:1px solid var(--np-rule);line-height:1.7}
+.np .wk-lead b{margin-right:8px;font-variant-numeric:tabular-nums}

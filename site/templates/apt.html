@@ -146,6 +146,7 @@
     <p class="note">청약홈 공식 1순위 경쟁률·당첨 가점 기준 · <a href="/competition/">다른 단지 결과</a> · <a href="/scores/">당첨 가점 커트라인</a></p>
   </section>
   {% endif %}
+  {% if n.after_url and not n.history %}<p class="note"><a href="{{ n.after_url }}">{{ n.complex or n.title }} — 첫 분양부터 모든 회차와 실거래 보기 →</a></p>{% endif %}
   {% if n.history %}
   <section class="hist-card" aria-labelledby="h-hist">
     <h2 id="h-hist">{{ n.complex or n.title }} 공고 이력</h2>

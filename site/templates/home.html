@@ -86,6 +86,18 @@
     </div>
   </section>
 
+  {% if home_after %}
+  <section class="hv-sec" aria-labelledby="h-af">
+    <div class="np-sh"><h2 id="h-af">분양 그 후 — 단지별 기록</h2><a href="/after/">전체 →</a></div>
+    <div class="hv-tools">
+    {% for g in home_after %}
+      <a class="hv-card" href="{{ g.url }}"><span class="k">{{ g.area }}</span><span class="tt">{{ g.name }}</span><span class="ds">{{ g.title }}</span></a>
+    {% endfor %}
+      <a class="hv-card" href="/case/"><span class="k">풀이</span><span class="tt">상황별 청약 풀이</span><span class="ds">공고문으로 답을 찾은 글</span></a>
+    </div>
+  </section>
+  {% endif %}
+
   <section class="hv-sec" aria-labelledby="h-tl">
     <div class="np-sh"><h2 id="h-tl">청약 계산기</h2><a href="/tools/">전체 →</a></div>
     <div class="hv-tools">

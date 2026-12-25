@@ -1753,7 +1753,7 @@ HOME_TITLE = "줍줍알람 - 놓치기 쉬운 청약 공고 알림"
 HOME_DESC = "줍줍(무순위)부터 공공분양·임대까지, 청약 공고의 일정·분양가·자격을 공식 데이터로 쉽게 정리해요."
 FIXED_META = {
     "/type/": ("유형별 청약 공고 — 줍줍·분양·임대", "무순위(줍줍), 민간분양, 공공분양, 신혼희망타운, 공공임대 공고를 유형별로 모아 접수 일정과 자격을 정리해요."),
-    "/type/mujeonwi/": ("줍줍·무순위 청약 공고 — 접수일·분양가·자격", "청약통장 없이 추첨으로 뽑는 줍줍(무순위)·임의공급 공고를 모아 접수일, 분양가, 신청 자격을 정리해요."),
+    "/type/mujeonwi/": ("줍줍 일정·무순위 청약 공고 — 접수일·분양가", "청약통장 없이 추첨으로 뽑는 줍줍(무순위)·임의공급 공고를 모아 접수일, 분양가, 신청 자격을 정리해요."),
     "/type/private/": ("민간분양 청약 일정 — 아파트 분양 공고 모음", "민간 건설사 아파트 분양 공고의 접수일, 분양가, 가점·추첨 비율과 자격을 청약홈 공식 데이터로 정리해요."),
     "/type/public/": ("공공분양 청약 일정 — LH·SH·GH 분양 공고", "LH·SH·GH 공공분양과 토지임대부 공고의 접수일, 분양가, 소득·자산 기준을 공식 데이터로 정리해요."),
     "/type/newlywed/": ("신혼희망타운 청약 일정 — 공고 모음", "신혼부부·예비신혼부부·한부모가족 대상 신혼희망타운 공고의 접수일, 분양가, 소득·자산 기준을 정리해요."),
@@ -1765,7 +1765,7 @@ FIXED_META = {
     "/mujeonwi-watch/": ("줍줍 나올 수 있는 단지 — 1순위 미달 주택형 모음", "청약홈 공식 경쟁률에서 1순위 미달이 난 최근 단지와 주택형, 계약 일정, 다시 올라온 무순위 공고를 모았어요."),
     "/lotto/": ("로또 청약 — 시세보다 싸게 나온 공고", "주변 실거래보다 분양가가 낮게 나온 청약 공고를 비교 단지, 거래 시점과 함께 모았어요."),
     "/cheongyak/": ("청약 한눈에 — 접수 중·예정 분양 공고 정리", "지금 접수 중이거나 곧 열리는 아파트 분양·줍줍 공고의 마감일, 최고 분양가, 공급 세대와 줍줍알람 판단을 매일 모아요."),
-    "/schedule/this-week/": ("이번 주 청약 일정 — 아파트 분양·줍줍", "이번 주와 다음 주에 접수하는 아파트 분양, 줍줍(무순위), 공공분양, 임대 공고를 날짜순으로 정리해요."),
+    "/schedule/this-week/": ("이번주 청약 일정 — 줍줍·아파트 분양 접수일", "이번 주와 다음 주에 접수하는 아파트 분양, 줍줍(무순위), 공공분양, 임대 공고를 날짜순으로 정리해요."),
 }
 
 
@@ -2265,6 +2265,10 @@ def main():
             tail = "·".join(seo["words"][:3])
             desc = re.sub(r"(일정·분양가·자격과 공식 공고 링크를 한 번에|신청 자격·일정과 공식 공고 링크를 한 번에|주택 목록·면적·자격·신청 방법을 한 번에)\.$",
                           f"{n.get('complex') or n['title']} {tail}까지 공식 공고 기준으로 정리.", desc)
+        # 2026-12-25: 어느 공고나 같은 꼬리말 대신 그 공고 분석의 결론을 검색 설명에
+        h_ = ((n.get("analysis") or {}).get("h") or "").strip()
+        if h_ and not n.get("moved"):
+            desc = re.sub(r"(?<=\. )[^.]*(?:한 번에|기준으로 정리)\.$", "", desc).strip() + f" {h_}."
         n["page_title"], n["desc"] = title, desc
         gl = guides_for(n)  # 가장 맞는 칼럼은 신청 자격 아래 '처음이라면' 링크, 나머지는 FAQ 뒤 가이드 섹션
         n["guide_link"] = gl[0] if gl else guide_for(n)
@@ -2544,7 +2548,7 @@ def main():
         c = len([x for x in live_s if x["rcpt"][0] == di])
         v_week.append({"iso": di, "dow": "월화수목금토일"[dt.date.fromisoformat(di).weekday()], "day": int(di[8:]), "n": c,
                        "past": di < t0, "today": di == t0, "href": f"#d-{di}" if di in have else "/schedule/this-week/"})
-    h = home_tpl.render(home_data=home_data, home_picks=home_picks, home_feature=home_feature, home_cols=home_cols, home_starter=home_starter, n_cols=len(_an), home_an=ANALYSIS.load(TODAY)[:4], tiles=tiles, v_dates=v_dates, v_week=v_week, home_takes=home_takes, home_guides=home_guides, n_guides=n_guides, groups=home_groups, page_url="/", title=title, desc=desc, og=home_og, due=due, home_week=home_week, n_week=n_week,
+    h = home_tpl.render(home_after=AFTER.cards()[:8], home_data=home_data, home_picks=home_picks, home_feature=home_feature, home_cols=home_cols, home_starter=home_starter, n_cols=len(_an), home_an=ANALYSIS.load(TODAY)[:4], tiles=tiles, v_dates=v_dates, v_week=v_week, home_takes=home_takes, home_guides=home_guides, n_guides=n_guides, groups=home_groups, page_url="/", title=title, desc=desc, og=home_og, due=due, home_week=home_week, n_week=n_week,
                         week_label=f"{d(wk0.isoformat())} ~ {d(week_end.isoformat())}", t1=t1,
                         regions_used=regions_used, region_slug=regions["sido"], sido_map=sido_map, hub_quick=hub_quick, n_open=n_open, n_up=n_up,
                         tbl=home_tbl, tbl_cap=f"청약 공고 접수 중·예정 {n_open + n_up}곳 중 {len(home_tbl)}곳 — {d(TODAY.isoformat())} 기준 · 청약홈·LH·마이홈 공식 데이터", **common)
@@ -2590,10 +2594,17 @@ def main():
     # 2026-12-11 홈 개편 v5: 홈에 있던 접수 중·다가오는 접수·공고 예정·발표 대기·최근 발표 목록을 이 페이지로 옮김
     groups += [g for g in home_groups if g[0] != "이번 주 접수"]
     links = [(f"{int(k[5:])}월 전체 일정", f"/schedule/{k}/") for k in mkeys]
+    # 첫머리에 답부터: 다음 접수일마다 어디가 시작하는지 (2026-12-25 — 목록까지 내려가야 답이 보이던 것)
+    days_ = {}
+    for x in sorted((x for x in notices if x["status"] == "upcoming" and x["rcpt"][0] > TODAY.isoformat()), key=lambda x: (x["is_rental"], -(x.get("units") or 0))):
+        days_.setdefault(x["rcpt"][0], []).append(x)
+    lead_ = "".join(f"<li><b>{d(k)}</b> " + ", ".join(f'<a href="{x["url"]}">{html.escape(x.get("complex") or x["title"])}</a>' for x in v[:6]) + (f" 외 {len(v) - 6}곳" if len(v) > 6 else "") + "</li>"
+                    for k, v in sorted(days_.items())[:6])
+    secs_wk = [{"h2": "다음에 접수하는 곳", "small": f"{d(TODAY.isoformat())} 기준", "html": Markup(f'<ul class="wk-lead">{lead_}</ul>'), "top": True}] if lead_ else []
     list_page("/schedule/this-week/", "이번 주 청약 일정", f"이번 주 청약 일정 — 아파트 분양·줍줍 {len(this_wk)}곳 · 줍줍알람",
               f"이번 주({drange(wk_start.isoformat(), week_end.isoformat())}) 청약 일정과 다음 주 아파트 분양 일정 미리보기. 줍줍(무순위)·민간분양·공공분양·임대 {len(this_wk)}곳의 접수일·분양가·자격을 한눈에.",
               groups, "월요일부터 일요일까지 접수를 시작하는 공고예요. 다음 주 공고도 미리 확인하세요. 아래에는 지금 접수 중인 공고, 그 뒤에 접수할 공고, 당첨자 발표를 기다리는 공고까지 모았어요.",
-              [("홈", "/"), ("청약 일정", None)], links, empty="이번 주에 접수를 시작하는 공고가 없어요.", tbl_label="이번 주·다음 주",
+              [("홈", "/"), ("청약 일정", None)], links, empty="이번 주에 접수를 시작하는 공고가 없어요.", tbl_label="이번 주·다음 주", sections=secs_wk,
               og_t=("청약 일정", "이번 주", "청약 일정", "접수일 · 분양가 · 자격 한눈에"))
 
     # 지역 청약 리포트 (2026-11-22 사용자 결정 — 애드센스 '독창적인 콘텐츠 부족': 지역 목록을 그 지역 숫자로 만든 분석 페이지로).
@@ -2683,7 +2694,7 @@ def main():
                   f"{sido} 청약 일정 — 아파트 분양·줍줍 접수 중·예정 {len(open_n)}곳 · 줍줍알람",
                   f"{sido} 청약 일정과 {sido} 아파트 분양 공고 {len(lst)}곳 중 접수 중·예정 {len(open_n)}곳." + (f" 다음 접수 시작 {d(nearest)}." if nearest else "") + " 줍줍(무순위)·민간분양·공공분양·신혼희망타운 분양가와 자격.",
                   grouped(lst), intro, [("홈", "/"), ("지역", "/region/")], tbl_label=f"{sido} 청약 공고", sections=[r_ for r_ in [region_report(lst, sido)] if r_], og_t=(sido, f"{sido} 청약 공고", "한눈에 보기", "아파트 분양 · 줍줍 · 임대 — 접수일 · 분양가 · 자격"), links=
-                  [(f"{a} 공고", f"/region/{slug}/{b}/") for a, b in sub] + HUB_LINKS.get(f"/region/{slug}/", []))
+                  [(f"{a} 공고", f"/region/{slug}/{b}/") for a, b in sub] + HUB_LINKS.get(f"/region/{slug}/", []) + [(f"{g['name']} 분양 기록", g["url"]) for g in AFTER.cards() if g["area"] == sido][:6])
     for (sido, sgg), lst in sgg_pages.items():
         slug, sslug = regions["sido"][sido], regions["sigungu"][sido][sgg]
         open_n = [x for x in lst if x["status"] in ("open", "upcoming")]
@@ -2734,6 +2745,8 @@ def main():
             t_ = f"{kw} 일정 — 접수 중·예정 {len(open_n)}곳 · 줍줍알람"
             ds_ = f"{kw} 공고 {len(lst)}곳 중 접수 중·예정 {len(open_n)}곳" + (f"({', '.join(sidos)})" if sidos else "") + ". 접수일·분양가·자격을 공식 데이터로 정리."
         h1_, links_, secs_, h1_kw_ = f"{label} 청약 공고", None, None, None
+        if k == "mujeonwi":
+            h1_ = "줍줍 일정·무순위 청약 공고"   # 네이버 웹문서에서 '줍줍 일정'이 가장 높다(12/25 5위)
         if k == "rental":   # 검색은 '행복주택'(월 47,500)으로 한다 — 이름·제목 앞에 (2026-11-02 SEO 전략 v2, 주소는 유지)
             h1_ = "행복주택·공공임대 모집 공고"
             t_ = f"행복주택·공공임대 모집 공고 — 접수 중·예정 {len(open_n)}곳 · 줍줍알람"
@@ -2742,7 +2755,7 @@ def main():
             links_ = [(lb, u) for lb, u in (("행복주택 자격·소득 기준", "/guide/happy-house/"), ("청년 임대주택 종류 비교", "/guide/youth-rental/"),
                                             ("LH 임대주택 유형", "/guide/lh-rental-types/")) if u.split("/")[2] in gby]
         if k == "mujeonwi":
-            links_ = [("줍줍 나올 수 있는 단지", "/mujeonwi-watch/"), ("서울 줍줍·무순위", "/region/seoul/mujeonwi/"), ("로또 청약 (시세보다 싼 공고)", "/lotto/"),
+            links_ = [("분양 그 후 — 줍줍까지 온 단지 기록", "/after/"), ("줍줍 나올 수 있는 단지", "/mujeonwi-watch/"), ("서울 줍줍·무순위", "/region/seoul/mujeonwi/"), ("로또 청약 (시세보다 싼 공고)", "/lotto/"),
                       ("무순위 자격 총정리", "/guide/mujeonwi/"), ("청약 경쟁률", "/competition/")]
             secs_ = mu_sections([r for r in crow if r["n"]["kind"] == "mujeonwi"])
             h1_kw_ = cnt if (o_ or u_) else None
@@ -2980,6 +2993,7 @@ def main():
     finalize_pages()   # 2026-12-11 애드센스 재심사 구조 개선 ①②
     write_sitemaps(now)
     write_rss(notices, now)
+    write_llms()
     (PUB / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /data/\nDisallow: /drafts/\n\nSitemap: {BASE}/sitemap.xml\n")
     (PUB / "_headers").write_text(HEADERS)
     redirects = json.loads((DATA / "redirects.json").read_text()) if (DATA / "redirects.json").exists() else []
@@ -3096,6 +3110,24 @@ def finalize_pages():
     print(f"finalize: 광고 코드 뺀 검색 제외 페이지 {cut_ads}쪽 · 뺀 링크 {cut_links}개")
 
 
+def write_llms():
+    """llms.txt (2026-12-25 사용자 결정) — AI가 읽을 안내. 검색 대상 페이지만, 사이트맵과 같은 기준으로 만든다. 구글은 쓰지 않는다고 밝혔다."""
+    sec = [("청약 일정·목록", lambda u: re.match(r"/(schedule/this-week|type|region|competition|scores|lotto|mujeonwi-watch|cheongyak)/", u)),
+           ("단지별 분양 기록 (첫 분양부터 무순위까지)", lambda u: u.startswith("/after/")), ("공고 (일정·분양가·자격·분석)", lambda u: u.startswith("/apt/")),
+           ("데이터 분석 칼럼", lambda u: u.startswith(("/analysis/", "/report/"))), ("상황별 풀이", lambda u: u.startswith("/case/")),
+           ("청약 가이드", lambda u: u.startswith("/guide/")), ("계산기", lambda u: u.startswith("/tools/")), ("운영 원칙·출처", lambda u: u in ("/about/", "/sources/", "/editor/"))]
+    clean = lambda s: re.sub(r"\s+", " ", html.unescape(s or "")).strip()
+    out = ["# 줍줍알람 (jupjupalarm.com)", "", "> 서울·경기·인천 아파트 청약, 무순위(줍줍), 공공임대 공고를 청약홈·LH·국토교통부 공식 데이터로 정리하고 분석하는 한국어 사이트예요.", "",
+           "- 분양가·일정·경쟁률은 청약홈 공공데이터, 실거래는 국토교통부 자료예요. 공고마다 기준 날짜와 출처를 적어요.",
+           "- 글은 AI가 쓰고 다른 AI가 원자료와 대조해요. 책임자는 최수빈이에요.",
+           "- 청약 조건은 정정될 수 있으니 인용할 때 기준 날짜를 함께 적고, 신청 전에는 공식 공고문을 봐야 해요.", f"- 사이트맵: {BASE}/sitemap.xml · RSS: {BASE}/rss.xml"]
+    for name, ok in sec:
+        us = sorted((u for u, p in PAGES.items() if p["index"] and ok(u)), key=lambda u: (PAGES[u]["lastmod"] or "", u), reverse=True)
+        if us:
+            out += ["", f"## {name}", ""] + [f"- [{clean(PAGES[u]['title']).replace(' · 줍줍알람', '')}]({BASE}{u}): {clean(PAGES[u]['desc'])}" for u in us]
+    (PUB / "llms.txt").write_text("\n".join(out) + "\n")
+
+
 def write_sitemaps(now):
     groups = {"apt": [], "list": [], "page": []}
     # 2026-12-11: 수정 날짜가 없는 페이지(소개·약관·허브)는 본문(<main>) 해시가 바뀐 날을 lastmod로 (data/page_lastmod.json)
@@ -3137,7 +3169,9 @@ def rfc_dt(iso):
 def write_rss(notices, now):
     # 공고 최근 30건 + 가이드 칼럼 전부 (2026-11-02 — 처음엔 공고만 넣어 가이드가 빠져 있었음)
     items = [{"title": n["page_title"], "url": n["url"], "desc": n["desc"], "date": n["modified"]}
-             for n in sorted(notices, key=lambda n: n["modified"], reverse=True)[:30]]
+             for n in sorted((n for n in notices if PAGES.get(n["url"], {}).get("index")), key=lambda n: n["modified"], reverse=True)[:30]]   # 검색 제외 공고는 빼고
+    items += [{"title": p["title"], "url": u, "desc": p["desc"], "date": p["lastmod"]} for u, p in PAGES.items()
+              if p["index"] and p["lastmod"] and re.fullmatch(r"/(after|case|analysis)/[^/]+/", u)]   # 2026-12-25 단지 기록·풀이·칼럼도
     for g in GUIDES.load():
         u = f"/guide/{g['slug']}/"
         if u in PAGES:   # 실제로 발행된 칼럼만
