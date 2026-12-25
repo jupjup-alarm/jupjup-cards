@@ -1,6 +1,18 @@
 {
- "updated": "2026-12-25 07:18:07",
+ "updated": "2026-12-25 11:32:25",
  "items": [
+  {
+   "id": "r603388d52b",
+   "row": 6033,
+   "created": "2026-12-25 11:32:24",
+   "kind": "역전",
+   "shop": "coupang",
+   "name": "치토스 매콤달콤한맛, 82g, 16개",
+   "priceLine": "1개당 1,017원 → 759원 (25% 더 쌈)",
+   "pair": "12개 12,200원 → 16개 12,140원",
+   "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
+   "partners": "https://link.coupang.com/a/jK88E0CNKn"
+  },
   {
    "id": "gf11f95d",
    "row": 0,
@@ -12,30 +24,6 @@
    "pair": null,
    "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
    "partners": null
-  },
-  {
-   "id": "r51485fa7ef",
-   "row": 5148,
-   "created": "2026-12-23 08:55:47",
-   "kind": "역전",
-   "shop": "coupang",
-   "name": "클룹 애사비소다 오리지널 제로, 250ml, 24개",
-   "priceLine": "1개당 1,350원 → 749원 (45% 더 쌈)",
-   "pair": "10개 13,500원 → 24개 17,980원",
-   "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
-   "partners": "https://link.coupang.com/a/jHEeOK3DTE"
-  },
-  {
-   "id": "r5124fd0d1e",
-   "row": 5124,
-   "created": "2026-12-23 08:35:00",
-   "kind": "역전",
-   "shop": "coupang",
-   "name": "센카 퍼펙트 휩 프레시 클렌징 폼",
-   "priceLine": "1개당 9,690원 → 5,967원 (38% 더 쌈)",
-   "pair": "1개 9,690원 → 3개 17,900원",
-   "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
-   "partners": "https://link.coupang.com/a/jHCKJOuckm"
   }
  ]
 }
