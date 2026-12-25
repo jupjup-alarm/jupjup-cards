@@ -83,6 +83,11 @@
    "say": "진짜 집이고, 비밀번호도 맞았는데. 대체, 어떻게 된 걸까요?",
    "shots": [
     {
+     "clip": "photos/film/fake-owner-v2/08b-floor.mp4",
+     "ss": 0,
+     "x": 0.5
+    },
+    {
      "clip": "photos/film/fake-owner-v2/08-face.mp4",
      "ss": 0,
      "x": 0.5
@@ -130,13 +135,19 @@
     {
      "clip": "photos/film/fake-owner-v2/11-laptop.mp4",
      "ss": 0,
+     "x": 0.5
+    },
+    {
+     "clip": "photos/film/fake-owner-v2/11b-close.mp4",
+     "ss": 0,
      "x": 0.5,
-     "w": 1.5
+     "w": 1.05
     },
     {
      "clip": "photos/film/fake-owner-v2/12-friend.mp4",
      "ss": 0,
-     "x": 0.5
+     "x": 0.5,
+     "w": 1.35
     }
    ],
    "mood": "warm",

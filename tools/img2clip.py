@@ -142,7 +142,7 @@ def main():
             out = Path(j["out"])
             out.parent.mkdir(parents=True, exist_ok=True)
             p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{w}x{h}", "-r", "24", "-i", "-",
-                                  "-c:v", "libx264", "-crf", "14", "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
+                                  "-c:v", "libx264", "-crf", "18", "-preset", "slow", "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
             p.communicate(fr.tobytes())
             say(f"영상 {out}", t)
 
