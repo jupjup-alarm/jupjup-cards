@@ -88,10 +88,18 @@ def deals(match):
     sys.path.insert(0, str(D.parent / "tools"))
     import facts as F
     norm = lambda s: re.sub(r"[^0-9A-Za-z가-힣]", "", re.sub(r"\(.*?\)", "", s or ""))
-    k, lo, g = norm(match), int(str(F.TODAY).replace("-", "")) - 10000, {}
-    for r in F._load():
-        if len(k) >= 5 and k in norm(r[2]) and r[4] >= lo and not r[8]:
-            g.setdefault(round(r[3]), []).append(r)
+    global _BY   # 단지마다 거래 전체를 다시 훑지 않게 이름별로 한 번만 묶는다 (빌드 시간의 절반을 쓰던 것)
+    if "_BY" not in globals():
+        lo, raw_ = int(str(F.TODAY).replace("-", "")) - 10000, {}
+        for r in F._load():
+            if r[4] >= lo and not r[8]:
+                raw_.setdefault(r[2], []).append(r)
+        _BY = [(norm(n), v) for n, v in raw_.items()]
+    k, g = norm(match), {}
+    for n, v in _BY if len(k) >= 5 else []:
+        if k in n:
+            for r in v:
+                g.setdefault(round(r[3]), []).append(r)
     return [(a, len(v), round(st.median(x[7] for x in v)), min(x[7] for x in v), max(x[7] for x in v), max(x[4] for x in v)) for a, v in sorted(g.items())]
 
 
