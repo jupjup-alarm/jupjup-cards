@@ -1,5 +1,27 @@
 {
- "updated": "2026-12-25 09:09:23",
+ "updated": "2026-12-25 11:32:57",
  "date": "2026-12-25",
- "items": []
+ "items": [
+  {
+   "id": "r6033",
+   "row": 6033,
+   "at": "2026-12-25 11:32",
+   "name": "치토스 매콤달콤한맛, 82g, 16개",
+   "price": 12140,
+   "disc": 49,
+   "link": "https://link.coupang.com/a/jK88E0CNKn",
+   "tier": "역전",
+   "pid": "1271016993",
+   "pair": "12개 12,200원 → 16개 12,140원",
+   "pct": 25,
+   "unit": "개당 759원",
+   "ua": "개",
+   "per_a": 1017,
+   "per_b": 759,
+   "grade": "초특가",
+   "list_price": 24000,
+   "list_pct": 49,
+   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/1271016993.jpg"
+  }
+ ]
 }
