@@ -513,6 +513,8 @@ REQUIRED = ["title", "kind", "region", "take", "faq", "eligibility"]
 
 def first_row(r):
     """무순위·임의공급 행 → 같은 단지 첫 분양 행 (이름에서 차수·괄호를 뺀 값이 같고 규제 정보가 있는 것)."""
+    if r and "불법행위 재공급" in (r.get("원본(JSON)") or ""):   # 계약취소 재공급은 제한을 세는 방법이 공고마다 달라 계산하지 않는다
+        return None
     nz = lambda s: re.sub(r"\(.*?\)|\s|무순위|임의공급|잔여세대|\d+차", "", s or "")
     c = [x for x in json.loads((DATA / "applyhome.json").read_text())["rows"]
          if x["주택관리번호"] != r["주택관리번호"] and nz(x["주택명"]) == nz(r["주택명"]) and ELIG.flags(x)] if r else []
@@ -595,7 +597,8 @@ def build_notice(e, row, regions, problems):
     n["comp"] = parse_comp(r.get("경쟁률(청약홈 공식)"))
     # 2026-12-25: 자격 빈칸('공고문 기준 적용')을 청약홈 규제 정보 + 법령으로 계산해 채움 (공고문 값이 있으면 그 값 우선)
     if r and not n.get("is_pre"):
-        n["eligibility"] = ELIG.fill(e["eligibility"], r, e["region"].get("sigungu"), first_row(r) if e["kind"] == "mujeonwi" else None)
+        n["eligibility"] = ELIG.fill(e["eligibility"], r, e["region"].get("sigungu"), first_row(r) if e["kind"] == "mujeonwi" else None,
+                                       (DATA / "notice_text" / f"{key}.txt").read_text() if (DATA / "notice_text" / f"{key}.txt").exists() else "")
         n["elig_calc"] = any(len(q) > 2 and q[2] in (ELIG.TAG, "첫 분양 기준") for q in n["eligibility"])
         if "확인" in str((e.get("account") or [""])[0]):
             fl = ELIG.flags(r)

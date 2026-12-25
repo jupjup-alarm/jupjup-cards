@@ -52,15 +52,38 @@ def rules(f, sigungu):
     return o
 
 
-def fill(rows, row, sigungu, first=None):
+def notice(text):
+    """공고문 첫 장 '단지 주요정보' 표 → 실제 값 (청약홈 표준 서식). 없으면 {}."""
+    o = {}
+    flat = re.sub(r"\s+", " ", text[:60000])
+    m = re.search(r"재당첨 ?제한 전매 ?제한 거주 ?의무 ?기간(?: 분양가상한제)?(?: 택지유형)? (없음|미적용|해당없음|\d+ ?년) (?:최초 당첨자 ?발표일 ?\([^)]*\) ?로?부터 ?)?(없음|해당없음|\d+ ?(?:년|개월)|소유권[^없미]{0,60}?까지)(.{0,90}?) (없음|미적용|해당없음|\d+ ?년)(?= )", flat)
+    if m:
+        nz = lambda s: "없음" if s in ("미적용", "해당없음") else s.replace(" 년", "년").strip()
+        o["재당첨"], o["전매"], o["거주의무"] = nz(m.group(1)), nz(m.group(2)), nz(m.group(4))
+    m = re.search(r"무순위\(사후\) ?입주자모집공고일 현재 (.{1,14}?)에 거주하는 무주택세대구성원", flat)
+    if m:
+        o["거주지역"] = "전국 어디에 살아도 신청 가능" if m.group(1) in ("전국", "국내") else re.sub(r"[‘’'\"]", "", m.group(1)) + "에 사는 사람만"
+    m = re.search(r"주택유형 +해당지역 +기타지역[^\n]*\n\s*(?:민영|국민)[^\s]* +([^\n]{4,60}?거주자)", text)
+    if m:
+        z = re.sub(r"입주자 ?모집공고일 ?(현재|기준)?", "", re.sub(r"\s+", " ", m.group(1))).replace("경기도 ", "").replace("특별시", "").replace("광역시", "").strip()
+        if not re.search(r"수도권|(?<!\d)년 이상|(?<!\d)개월 이상", z) and len(z) < 30:   # 글자가 빠진 표는 쓰지 않는다
+            o["거주지역"] = z.replace(" 계속 거주자", " 산 사람") + "에게 먼저 배정"
+    return o
+
+
+def fill(rows, row, sigungu, first=None, text=""):
     """자격 표의 빈칸을 채운 새 표. first = 같은 단지 첫 분양의 청약홈 행(무순위에는 규제 정보가 없어서)."""
     f = flags(row or {}); src = TAG
     base = f is None and first is not None
     if base:
         f, src = flags(first), "첫 분양 기준"
-    if not f:
+    real = notice(text)
+    if not f and not real:
         return rows
-    v, out = rules(f, sigungu), []
+    v, out = dict(rules(f, sigungu) if f else {}), []
+    if base and v:   # 무순위의 재당첨 제한은 규제지역일 때만 붙는다 (분양가상한제여도 비규제지역 무순위는 '없음' — 공고문 10건으로 확인, test_elig.py 2026-12-25)
+        v["재당첨"] = "10년" if f["hot"] else "7년" if f["adj"] else "없음"
+    v.update(real)
     for r in rows:
         k, val = r[0], str(r[1])
         if "공고문 기준 적용" not in val:
@@ -72,13 +95,15 @@ def fill(rows, row, sigungu, first=None):
             p.append(("전매 제한 " if p or "거주" in k else "") + v["전매"])
         if ("거주의무" in k or "거주 의무" in k) and v.get("거주의무"):
             p.append(("거주의무 " if p else "") + v["거주의무"])
-        if not p and not base:
+        if not p and (not base or real.get("거주지역")):
             if "통장" in k and "소득" not in k:
-                p.append(v.get("통장"))
+                p.append(None if base or not f else v.get("통장"))
             elif re.search(r"거주지역|해당지역|지역 우선|신청 지역", k) and "소득" not in k:
-                p.append(v.get("거주지역"))
+                p.append(real.get("거주지역") if base or not f else v.get("거주지역"))
             elif re.search(r"^(신청 자격|신청 대상|대상)$", k):
-                p.append(v.get("대상"))
+                p.append(None if base or not f else v.get("대상"))
         p = [x for x in p if x]
-        out.append([k, " · ".join(p), src] if p else r)
+        used = [n for n in ("재당첨", "전매", "거주의무", "거주지역") if n in k.replace(" ", "") or (n == "거주지역" and "해당지역" in k)]
+        tag = [] if real and used and all(n in real for n in used) else [src]
+        out.append([k, " · ".join(p)] + tag if p else r)
     return out

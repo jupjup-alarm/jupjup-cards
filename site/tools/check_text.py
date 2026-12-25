@@ -39,13 +39,17 @@ def sources(k, d, X):
         v |= {round(c["price"] / 1e4) for c in n.get("comps", []) if c.get("price")}
         if n["stats"].get("top"):
             v.add(round((n["stats"]["top"].get("price") or 0) / 1e4))
+    for r in d.get("rent_models") or []:
+        v |= {round((r.get(q) or 0) / 1e4) for q in ("deposit", "monthly")}
+    if f.exists() and json.loads(f.read_text()).get("kind") == "rent":
+        v |= {round((c.get(q) or 0) / 1e4) for c in json.loads(f.read_text()).get("comps", []) for q in ("deposit", "monthly")}
     for t in (json.dumps(d.get("gap") or "", ensure_ascii=False),):
         v |= {val(m.group(2)) for m in MONEY.finditer(t)}
     f = F.D / f"notice_text/{k}.txt"
     if f.exists():
         t = f.read_text()
         v |= {round(int(x.replace(",", "")) / 10) for x in re.findall(r"(?<![\d,])\d{1,3},\d{3}(?![\d,])", t)}          # 천원
-        v |= {round(int(x.replace(",", "")) / 1e4) for x in re.findall(r"(?<![\d,])\d{1,3}(?:,\d{3}){2}(?![\d,])", t)}  # 원
+        v |= {round(int(x.replace(",", "")) / 1e4) for x in re.findall(r"(?<![\d,])\d{1,3}(?:,\d{3}){2,3}(?![\d,])", t)}  # 원
     return {x for x in v if x}
 
 
@@ -57,17 +61,22 @@ def check(k, X, others):
     texts = [("한마디", d.get("take", ""))] + [("분석", p) for p in a.get("paras", [])] + [("항목", " ".join(p)) for p in a.get("points", [])] + [("FAQ", q[1]) for q in d.get("faq", [])]
     bad, warn, src = [], [], sources(k, d, X)
     own = {t["price"] for t in F.types(X[k])} if k in X else set()
+    nf = F.D / f"notice_text/{k}.txt"
+    if own and nf.exists():   # 층별 공급금액(원 단위)도 이 집의 값
+        own |= {round(int(x.replace(",", "")) / 1e4) for x in re.findall(r"(?<![\d,])\d{1,3}(?:,\d{3}){2,3}(?![\d,])", nf.read_text()) if min(own) * .8 <= int(x.replace(",", "")) / 1e4 <= max(own)}
     base = src | LAW
     for w, t in texts:
         for s in split(t):
-            if len(MONEY.findall(s)) and k in X:
+            if len(MONEY.findall(s)):
                 for m in MONEY.finditer(s):
                     x = val(m.group(2)); tol = max(60, x * .02) if (m.group(1) or m.group(3)) else 6
                     if "기사 기준" in s or "보도" in s or x < 300 or any(abs(x - b) <= tol for b in base) or any(abs(abs(p - b) - x) <= tol for p in own for b in base):
                         continue
                     if any(abs(p * r - x) <= tol for p in own for r in (.05, .1, .2, .3, .6)):
                         continue
-                    bad.append(f"{w}: 금액 {m.group(0).strip()} 근거를 못 찾음 — {s[:60]}")
+                    if k not in X and any(abs(abs(p - b) - x) <= tol for p in base for b in base):
+                        continue
+                    (bad if k in X else warn).append(f"{w}: 금액 {m.group(0).strip()} 근거를 못 찾음 — {s[:60]}")
             plain = re.sub(r"\{[^}]*\}|\d{4}년( \d+월)?|\d+㎡|\b\d{2,3}[A-Z]+", "", s)
             if len(re.findall(r"\d[\d,.]*(?:억\s?[\d,]*만?)?", plain)) >= 4:
                 warn.append(f"{w}: 숫자가 많은 문장 — {s[:60]}")
@@ -106,7 +115,7 @@ def main():
     n = 0
     for k in sorted(keys):
         bad, warn = check(k, X, others); n += len(bad)
-        print(f"\n■ {k} {'틀림 ' + str(len(bad)) if bad else '금액 근거 ✔'} · 고칠 곳 {len(warn)}")
+        print(f"\n■ {k} {'틀림 ' + str(len(bad)) if bad else '금액 근거 ✔' if k in X else '임대 — 금액은 일부만 대조, 별도 검수 필요'} · 고칠 곳 {len(warn)}")
         for b in bad:
             print("  ✗", b)
         for w in warn[:8]:
