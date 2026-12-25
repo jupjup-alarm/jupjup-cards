@@ -26,8 +26,8 @@ FPS, W, H, SR = 30, 1080, 1920, 44100
 # 편마다 색을 다르게 (2026-12-25 "같은 옷에 같은 배경" 지적): 원고의 look.color 로 고른다
 _END = "vignette=PI/6,noise=alls=4:allf=t"
 GRADES = {
-    "summer": "eq=contrast=0.97:saturation=0.97:gamma=1.1,curves=r='0/0.015 0.5/0.52 1/1':b='0/0.02 0.5/0.48 1/0.94'," + _END.replace("PI/6", "PI/8"),
-    "spring": "eq=contrast=0.97:saturation=0.96:gamma=1.08,curves=r='0/0.03 0.5/0.515 1/1':g='0/0.02 0.5/0.505 1/0.99':b='0/0.03 0.5/0.495 1/0.97'," + _END.replace("PI/6", "PI/8"),
+    "summer": "eq=contrast=1.02:saturation=0.98,curves=r='0/0.01 0.5/0.51 1/0.98':b='0/0.02 0.5/0.485 1/0.93'," + _END.replace("PI/6", "PI/8"),
+    "spring": "eq=contrast=1.02:saturation=0.97,curves=r='0/0.03 0.5/0.515 1/1':g='0/0.02 0.5/0.505 1/0.99':b='0/0.03 0.5/0.495 1/0.97'," + _END.replace("PI/6", "PI/8"),
     "autumn": "eq=contrast=1.06:saturation=0.95:gamma=1.04,curves=r='0/0.02 0.5/0.53 1/1':b='0/0.01 0.5/0.46 1/0.9'," + _END,
     "winter": "eq=contrast=1.05:saturation=0.8:gamma=1.08,curves=r='0/0.01 0.5/0.49 1/0.97':b='0/0.03 0.5/0.52 1/1'," + _END,
 }

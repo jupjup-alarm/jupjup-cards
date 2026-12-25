@@ -48,4 +48,13 @@ assert len(film.check_look(one, [ep("b", "하늘색 셔츠", "원룸", "summer",
 assert film.check_look(one, [ep("b", "x", "y", "spring", "9.jpg"), ep("c", "z", "w", "summer", "8.jpg")]) == []   # 색은 바로 앞 편만 봄
 assert any("같은 컷 2번" in x for x in film.check_look(ep("a", "x", "y", "night", "1.jpg", "1.jpg"), []))
 assert "look" in film.check_look({"slug": "a", "scenes": []}, [])[0]
+
+# 밝은 장면은 눌러서 하얗게 날아가지 않고, 밤 장면은 밝아지지 않는다 (2026-12-25 "너무 밝다")
+sys.path.insert(0, str(Path(__file__).parent))
+import img2clip  # noqa: E402
+ramp = np.repeat(np.linspace(.45, 1.1, 160, dtype="float32")[None, :, None], 96, 0)[None].repeat(3, 3)
+o = img2clip.tone(ramp)
+assert o.max() <= .89 and o.mean() < ramp.clip(0, 1).mean() - .1 and (np.diff(o[0, 48, :, 0]) > -4e-3).all(), (o.max(), o.mean())
+night = np.full((1, 96, 160, 3), .12, "float32")
+assert img2clip.tone(night).mean() <= .1201
 print("test_film OK")

@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 MODEL = "black-forest-labs/FLUX.2-klein-4B"
-STYLE = ("Cinematic film still, photorealistic, shot on 35mm, shallow depth of field, natural skin texture, "
+STYLE = ("Cinematic film still, photorealistic, shot on 35mm, shallow depth of field, natural skin texture, soft balanced exposure with detail in the highlights, not overexposed, "
          "realistic Korean setting, no text, no letters, no logo, no watermark.")
 
 
