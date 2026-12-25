@@ -22,6 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import guides as GUIDES
 import tools as TOOLS_PAGES   # 도구 (/tools/) — 2026-11-20
 import report as REPORT       # 월간 청약 결산 (/report/) — 2026-11-20
+import cases as CASES         # 상황별 풀이 (/case/) — 2026-12-25
+import after as AFTER         # 분양 그 후 (/after/) 시안 — 2026-12-25
 import analysis as ANALYSIS   # 줍줍 분석 (/analysis/) — 2026-11-22
 from markupsafe import Markup
 sys.path.append(str(Path(__file__).resolve().parent.parent / "tools"))
@@ -2846,6 +2848,8 @@ def main():
     REPORTS = REPORT.build(E, notices, write, common, BASE, TODAY, won, KINDS, d)
     WEEKS = REPORT.build_weeks(E, notices, write, common, TODAY, d)        # /week/ — 주간 정리
     ANALYSES = ANALYSIS.build(E, write, common, TODAY)                     # /analysis/ — 줍줍 분석 글 (2026-11-22)
+    CASES.build(E, write, common, TODAY)                                   # /case/ — 상황별 풀이 (2026-12-25)
+    AFTER.build(E, write, common, TODAY)                                   # /after/ — 시안, AFTER_DRAFT=1 일 때만
     HAS_SCORES = REPORT.build_scores(E, notices, write, common, TODAY, d)   # /scores/ — 가점 데이터가 있을 때만
     HAS_WATCH = REPORT.build_watch(E, notices, write, common, TODAY, d, won)   # /mujeonwi-watch/ — 1순위 미달 단지 (2026-11-22)
 
