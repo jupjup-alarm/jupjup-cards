@@ -2240,6 +2240,10 @@ def main():
         #   공고 이력·줍줍알람 판단이 없으면 검색 제외(noindex·사이트맵 제외). 페이지·분석 글은 그대로 열림.
         if (n["status"] == "announced" and not n.get("moved") and not n.get("history") and not n.get("vd")):
             thin_apt = True
+        # 2026-12-25 사용자 승인: 접수가 끝났는데(발표 대기·완료) '줍줍알람 분석'이 없는 공고는 공고 이력이 있어도 검색 제외.
+        #   분석을 채우면 다음 빌드에서 자동으로 다시 색인 대상. 공고 전 페이지(pre·moved)는 그대로.
+        if n["status"] in ("waiting", "announced") and not n.get("is_pre") and not n.get("moved") and not n.get("analysis"):
+            thin_apt = True
         n["noindex"] = thin_apt
         h = apt_tpl.render(n=n, **common, page_url=n["url"], title=title, desc=desc, og=n["imgs"]["og"], noindex=thin_apt)
         h = chipnav(h, n)
