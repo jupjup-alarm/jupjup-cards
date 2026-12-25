@@ -12,14 +12,16 @@
    "say": "집주인이, 비밀번호까지 알려 줬습니다. 그런데 집주인이 아니었습니다.",
    "shots": [
     {
-     "img": "photos/film/fake-owner/1-keypad-x4.jpg",
-     "move": "in",
-     "w": 1.5,
+     "clip": "photos/film/fake-owner-v2/01-hook.mp4",
+     "ss": 0,
+     "x": 0.5,
+     "w": 1.4,
      "sfx": "beep"
     },
     {
-     "img": "photos/film/fake-owner/3-villain-x4.jpg",
-     "move": "in"
+     "clip": "photos/film/fake-owner-v2/02-villain.mp4",
+     "ss": 0,
+     "x": 0.5
     }
    ],
    "title": true,
@@ -34,13 +36,14 @@
    "say": "시세보다 싼 방이었습니다. 직접 문을 열고 들어가, 집도 봤습니다.",
    "shots": [
     {
-     "clip": "coverr-asian-man-using-his-smartphone-while-standing-on-a-quay-4825",
-     "ss": 5,
-     "x": 0.55
+     "clip": "photos/film/fake-owner-v2/03-street.mp4",
+     "ss": 0,
+     "x": 0.5
     },
     {
-     "img": "photos/film/fake-owner/2-doorway-x4.jpg",
-     "move": "in"
+     "clip": "photos/film/fake-owner-v2/04-room.mp4",
+     "ss": 0,
+     "x": 0.5
     }
    ]
   },
@@ -48,20 +51,14 @@
    "say": "집주인은 만나지 않고 계약하자고 했고, 중개사도 문제없다고 했습니다.",
    "shots": [
     {
-     "clip": "coverr-asian-man-talking-on-a-smartphone-8505",
-     "ss": 8,
-     "x": 0.58,
-     "sfx": "ring"
-    },
-    {
-     "clip": "coverr-person-typing-on-a-keyboard-2802",
-     "ss": 1,
+     "clip": "photos/film/fake-owner-v2/05b-call.mp4",
+     "ss": 0,
      "x": 0.5
     },
     {
-     "clip": "coverr-asian-man-stands-in-the-street-at-night-5550",
-     "ss": 1,
-     "x": 0.47
+     "clip": "photos/film/fake-owner-v2/05-agency.mp4",
+     "ss": 0,
+     "x": 0.5
     }
    ]
   },
@@ -69,12 +66,14 @@
    "say": "그래서 계약금을 보냈습니다. 그리고, 연락이 끊겼습니다.",
    "shots": [
     {
-     "img": "photos/film/fake-owner/6-transfer-x4.jpg",
-     "move": "in"
+     "clip": "photos/film/fake-owner-v2/06-send.mp4",
+     "ss": 0,
+     "x": 0.5
     },
     {
-     "img": "photos/film/fake-owner/4-door-x4.jpg",
-     "move": "in",
+     "clip": "photos/film/fake-owner-v2/07-knock.mp4",
+     "ss": 0,
+     "x": 0.5,
      "sfx": "busy"
     }
    ],
@@ -84,13 +83,9 @@
    "say": "진짜 집이고, 비밀번호도 맞았는데. 대체, 어떻게 된 걸까요?",
    "shots": [
     {
-     "img": "photos/film/fake-owner/2-doorway-x4.jpg",
-     "move": "out"
-    },
-    {
-     "clip": "coverr-asian-guy-putting-his-glasses-on-333",
-     "ss": 0.6,
-     "x": 0.41
+     "clip": "photos/film/fake-owner-v2/08-face.mp4",
+     "ss": 0,
+     "x": 0.5
     }
    ],
    "mood": "none"
@@ -99,23 +94,15 @@
    "say": "그들은 먼저, 진짜 집주인에게 세입자인 척했습니다. 그렇게 비밀번호를 알아낸 다음, 당신에게는 집주인인 척한 겁니다.",
    "shots": [
     {
-     "img": "photos/film/fake-owner/3-villain-x4.jpg",
-     "move": "out"
+     "clip": "photos/film/fake-owner-v2/09b-owner.mp4",
+     "ss": 0,
+     "x": 0.5,
+     "sfx": "ring"
     },
     {
-     "img": "photos/film/fake-owner/3-villain-x4.jpg",
-     "move": "right",
-     "z": 1.7,
-     "y": 0.97
-    },
-    {
-     "clip": "coverr-person-typing-on-a-keyboard-2802",
-     "ss": 11,
-     "x": 0.45
-    },
-    {
-     "img": "photos/film/fake-owner/1-keypad-x4.jpg",
-     "move": "in"
+     "clip": "photos/film/fake-owner-v2/09-pretend.mp4",
+     "ss": 0,
+     "x": 0.5
     },
     {
      "clip": "coverr-old-man-closing-a-door-240",
@@ -129,19 +116,8 @@
    "say": "확인된 피해자만, 90명. 대부분 20대와 30대였습니다.",
    "shots": [
     {
-     "clip": "coverr-scary-hallway-7141",
-     "ss": 2,
-     "x": 0.5,
-     "z": 1.08
-    },
-    {
-     "clip": "coverr-asian-man-stands-in-the-street-at-night-5550",
-     "ss": 9,
-     "x": 0.49
-    },
-    {
-     "clip": "coverr-asian-man-posing-on-the-street-5910",
-     "ss": 1,
+     "clip": "photos/film/fake-owner-v2/10-victims.mp4",
+     "ss": 0,
      "x": 0.5
     }
    ],
@@ -152,20 +128,15 @@
    "say": "돈 보내기 전에, 이거 하나만 보세요. 등기부에 적힌 주인 이름과, 계좌 이름이 같은지. 방 구하는 친구에게, 꼭 보내 주세요.",
    "shots": [
     {
-     "clip": "coverr-asian-guy-putting-his-glasses-on-333",
-     "ss": 5,
+     "clip": "photos/film/fake-owner-v2/11-laptop.mp4",
+     "ss": 0,
+     "x": 0.5,
+     "w": 1.5
+    },
+    {
+     "clip": "photos/film/fake-owner-v2/12-friend.mp4",
+     "ss": 0,
      "x": 0.5
-    },
-    {
-     "clip": "coverr-asian-man-using-his-smartphone-while-standing-on-a-quay-4825",
-     "ss": 10,
-     "x": 0.55,
-     "w": 1.6
-    },
-    {
-     "img": "photos/film/fake-owner/1-keypad-x4.jpg",
-     "move": "out",
-     "w": 1.1
     }
    ],
    "mood": "warm",
@@ -175,5 +146,11 @@
     "hold": 0.5
    }
   }
- ]
+ ],
+ "look": {
+  "outfit": "하늘색 반팔 셔츠 + 배낭",
+  "place": "여름 원룸·중개사무소",
+  "color": "summer"
+ },
+ "date": "2026-12-25"
 }
