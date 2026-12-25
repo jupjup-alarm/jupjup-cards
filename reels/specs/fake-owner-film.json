@@ -15,7 +15,7 @@
      "clip": "photos/film/fake-owner-v2/01-hook.mp4",
      "ss": 0,
      "x": 0.5,
-     "w": 1.75,
+     "w": 1.5,
      "sfx": "beep"
     },
     {
@@ -38,16 +38,14 @@
     {
      "clip": "photos/film/fake-owner-v2/03-street.mp4",
      "ss": 0,
-     "x": 0.42,
-     "w": 1.5,
-     "z": 1.18,
-     "y": 0.45
+     "x": 0.5,
+     "w": 1.75
     },
     {
      "clip": "photos/film/fake-owner-v2/04-room.mp4",
      "ss": 0,
      "x": 0.5,
-     "w": 2.75
+     "w": 2.65
     }
    ]
   },
@@ -89,14 +87,12 @@
     {
      "clip": "photos/film/fake-owner-v2/08b-floor.mp4",
      "ss": 0,
-     "x": 0.5,
-     "w": 1.95
+     "x": 0.5
     },
     {
      "clip": "photos/film/fake-owner-v2/08-face.mp4",
      "ss": 0,
-     "x": 0.5,
-     "w": 2.6
+     "x": 0.5
     }
    ],
    "mood": "none"
@@ -130,6 +126,11 @@
      "clip": "photos/film/fake-owner-v2/10-victims.mp4",
      "ss": 0,
      "x": 0.5
+    },
+    {
+     "clip": "photos/film/fake-owner-v2/10b-report.mp4",
+     "ss": 0,
+     "x": 0.5
     }
    ],
    "reveal": "90명",
@@ -142,18 +143,19 @@
      "clip": "photos/film/fake-owner-v2/11-laptop.mp4",
      "ss": 0,
      "x": 0.5,
-     "w": 2.5
+     "w": 2.7
     },
     {
-     "img": "photos/film/fake-owner-v2/11b-close.jpg",
-     "move": "in",
-     "w": 2.6
+     "clip": "photos/film/fake-owner-v2/11b-close.mp4",
+     "ss": 0,
+     "x": 0.5,
+     "w": 2.75
     },
     {
      "clip": "photos/film/fake-owner-v2/12-friend.mp4",
      "ss": 0,
      "x": 0.5,
-     "w": 3.7
+     "w": 3.3
     }
    ],
    "mood": "warm",

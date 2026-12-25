@@ -1,6 +1,6 @@
 """둘째 축(film.py) — 장면 사진(가상 인물)을 2초쯤 움직이는 영상으로 (2026-12-25).
 
-실행: python3 tools/img2clip.py <목록.json>    목록: [{"img": "photos/film/<편>/1.jpg", "out": "photos/film/<편>/1.mp4", "prompt": "영어 움직임", "seed": 1}]
+실행: python3 tools/img2clip.py <목록.json>    목록: [{"img": "photos/film/<편>/1.jpg", "out": "photos/film/<편>/1.mp4", "prompt": "영어 움직임", "seed": 1, "frames": 41}]
 - 모델: Wan2.2-TI2V-5B(Apache 2.0)를 사진 → 영상 4단계로 줄인 Turbo 판을 CPU로 직접 돌림 — 키·한도·요금 없음. 704×1280 한 컷에 7~9분.
 - 실제 사람 사진은 넣지 않는다 — tools/cast.py 로 만든 가상 인물만.
 """
@@ -100,7 +100,7 @@ def main():
     CACHE.mkdir(parents=True, exist_ok=True)
     key = lambda *x: CACHE / (hashlib.md5(repr(x).encode()).hexdigest()[:16] + ".pt")
     ek = [key("글", j["prompt"]) for j in jobs]
-    zk = [key("움직임", NET, SIGMAS, j["prompt"], Path(j["img"]).stat().st_size, j.get("seed", 1), a.size, a.frames) for j in jobs]
+    zk = [key("움직임", NET, SIGMAS, j["prompt"], Path(j["img"]).stat().st_size, j.get("seed", 1), a.size, j.get("frames", a.frames)) for j in jobs]
     say = lambda what, t: print(f"{what} {time.time() - t:.0f}초", flush=True)
     # 메모리(15GB)를 넘지 않게 글 → 움직임 → 영상 순서로 모델을 하나씩만 올린다. 중간 결과는 저장해 두어 끊겨도 이어서 한다
     with torch.inference_mode():
@@ -131,7 +131,7 @@ def main():
                 px = torch.from_numpy(np.asarray(im).copy()).permute(2, 0, 1)[None, :, None].float() / 127.5 - 1
                 cond = (vae.encode(px.to(bf)).latent_dist.mode().float() - mean) / std
                 g = torch.Generator().manual_seed(j.get("seed", 1))
-                shape = (1, cond.shape[1], (a.frames - 1) // 4 + 1, cond.shape[3], cond.shape[4])
+                shape = (1, cond.shape[1], (j.get("frames", a.frames) - 1) // 4 + 1, cond.shape[3], cond.shape[4])
                 x = torch.randn(shape, generator=g)
                 keep = torch.ones(shape[2:])
                 keep[0] = 0                                 # 첫 장면은 사진 그대로 두고 그 뒤만 그린다
