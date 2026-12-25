@@ -29,4 +29,17 @@ assert len(y) == 6 * film.SR and np.isfinite(y).all() and np.abs(y).max() <= .81
 for k in ("beep", "busy", "ring"):
     e = film.effect(k, 2)
     assert 0.2 < np.abs(e).max() <= 1 and np.isfinite(e).all(), k
+
+# 같은 옷·장소·색·컷이 겹치면 멈춤 (2026-12-25 "매번 같은 옷에 같은 배경" 지적)
+def ep(slug, outfit, place, color, *shots, date=""):
+    return {"slug": slug, "date": date, "look": {"outfit": outfit, "place": place, "color": color}, "scenes": [{"shots": [{"img": x} for x in shots]}]}
+
+
+one = ep("a", "하늘색 셔츠", "원룸", "summer", "1.jpg", "2.jpg")
+assert film.check_look(one, []) == []
+assert film.check_look(one, [ep("b", "노란 니트", "이삿날 골목", "spring", "3.jpg")]) == []
+assert len(film.check_look(one, [ep("b", "하늘색 셔츠", "원룸", "summer", "2.jpg")])) == 4                    # 옷·장소·컷·색
+assert film.check_look(one, [ep("b", "x", "y", "spring", "9.jpg"), ep("c", "z", "w", "summer", "8.jpg")]) == []   # 색은 바로 앞 편만 봄
+assert any("같은 컷 2번" in x for x in film.check_look(ep("a", "x", "y", "night", "1.jpg", "1.jpg"), []))
+assert "look" in film.check_look({"slug": "a", "scenes": []}, [])[0]
 print("test_film OK")

@@ -22,8 +22,16 @@ import reel
 ROOT = Path(__file__).resolve().parent
 CACHE = Path.home() / ".cache" / "coverr"
 FPS, W, H, SR = 30, 1080, 1920, 44100
-GRADE = ("eq=contrast=1.04:saturation=0.84:brightness=0.02:gamma=1.16,curves=r='0/0.01 0.5/0.51 1/0.98':g='0/0.015 0.5/0.5 1/0.97':b='0/0.045 0.5/0.49 1/0.90',"
-         "vignette=PI/6,noise=alls=4:allf=t")
+# 편마다 색을 다르게 (2026-12-25 "같은 옷에 같은 배경" 지적): 원고의 look.color 로 고른다
+_END = "vignette=PI/6,noise=alls=4:allf=t"
+GRADES = {
+    "summer": "eq=contrast=1.05:saturation=1.02:gamma=1.04,curves=r='0/0.015 0.5/0.52 1/1':b='0/0.02 0.5/0.48 1/0.94'," + _END.replace("PI/6", "PI/8"),
+    "spring": "eq=contrast=1.02:saturation=0.98:gamma=1.06,curves=r='0/0.03 0.5/0.515 1/1':g='0/0.02 0.5/0.505 1/0.99':b='0/0.03 0.5/0.495 1/0.97'," + _END.replace("PI/6", "PI/8"),
+    "autumn": "eq=contrast=1.06:saturation=0.95:gamma=1.04,curves=r='0/0.02 0.5/0.53 1/1':b='0/0.01 0.5/0.46 1/0.9'," + _END,
+    "winter": "eq=contrast=1.05:saturation=0.8:gamma=1.08,curves=r='0/0.01 0.5/0.49 1/0.97':b='0/0.03 0.5/0.52 1/1'," + _END,
+}
+GRADES["night"] = ("eq=contrast=1.04:saturation=0.84:brightness=0.02:gamma=1.16,curves=r='0/0.01 0.5/0.51 1/0.98':g='0/0.015 0.5/0.5 1/0.97':b='0/0.045 0.5/0.49 1/0.90',"
+                   + _END)
 
 
 def run(cmd):
@@ -33,6 +41,8 @@ def run(cmd):
 
 
 def clip_file(cid):
+    if cid.endswith(".mp4"):                                # 우리가 만든 인물 영상 (tools/img2clip.py)
+        return ROOT / cid
     f = CACHE / f"{cid}.mp4"
     if not f.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -40,16 +50,52 @@ def clip_file(cid):
     return f
 
 
-def shot(sh, dur, out):
+def seconds(f):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(f)], capture_output=True, text=True).stdout)
+
+
+def check_look(spec, others):
+    """같은 사람은 좋지만 같은 옷·같은 장소·같은 색·같은 컷은 안 됨 (2026-12-25 사용자 지적). 문제 목록을 돌려준다.
+    others: 최근 편들의 원고 (새 것부터)."""
+    bad = []
+    lk = spec.get("look") or {}
+    miss = [k for k in ("outfit", "place", "color") if not lk.get(k)]
+    if miss:
+        return [f"look 에 {', '.join(miss)} 없음 — 예: {{\"outfit\": \"하늘색 반팔 셔츠\", \"place\": \"원룸·중개사무소\", \"color\": \"summer\"}}"]
+    if lk["color"] not in GRADES:
+        bad.append(f"look.color '{lk['color']}' 없음 — {', '.join(GRADES)}")
+    src = lambda s: [x.get("clip") or x["img"] for sc in s["scenes"] for x in sc["shots"]]
+    mine = src(spec)
+    bad += [f"한 편에 같은 컷 {mine.count(x)}번: {x}" for x in sorted(set(mine)) if mine.count(x) > 1]
+    for o in others[:4]:
+        ol = o.get("look") or {}
+        for k, name in (("outfit", "옷"), ("place", "장소")):
+            if ol.get(k) == lk[k]:
+                bad.append(f"{o['slug']} 편과 {name}이 같음: {lk[k]}")
+        bad += [f"{o['slug']} 편에 쓴 컷: {x}" for x in sorted(set(mine) & set(src(o)))]
+    if others and (others[0].get("look") or {}).get("color") == lk["color"]:
+        bad.append(f"바로 앞 편({others[0]['slug']})과 색이 같음: {lk['color']}")
+    return bad
+
+
+def recent(spec, folder=ROOT / "reels" / "specs"):
+    """이 편을 뺀 둘째 축 원고 — '올리는 날'(date)이 늦은 것부터."""
+    al = [json.loads(f.read_text(encoding="utf-8")) for f in folder.glob("*-film.json")]
+    return sorted((o for o in al if o["slug"] != spec["slug"] and o.get("look")), key=lambda o: o.get("date", ""), reverse=True)
+
+
+def shot(sh, dur, out, grade=GRADES["night"]):
     """컷 하나 → 1080×1920. 영상은 세로로 잘라 아주 천천히 밀고 들어가고, 사진은 카메라가 움직이는 것처럼."""
     n = max(2, round(dur * FPS))
     if sh.get("clip"):
         z = float(sh.get("z", 1.0))
         x = float(sh.get("x", 0.5))
         sp = float(sh.get("speed", 1.0))
-        vf = (f"setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale=-2:{round(H * z / 2) * 2}:flags=lanczos,"
+        if sh["clip"].endswith(".mp4"):                     # 만든 영상은 짧으니 컷 길이에 맞춰 아주 조금 느리게, 그래도 모자라면 마지막 장면을 잡아 둠
+            sp = min(sp, max(0.7, seconds(clip_file(sh["clip"])) / dur))
+        vf = (f"setpts=(PTS-STARTPTS)/{sp},fps={FPS},tpad=stop_mode=clone:stop_duration=3,scale=-2:{round(H * z / 2) * 2}:flags=lanczos,"
               f"crop={W}:{H}:'max(0,min(iw-{W},iw*{x}-{W // 2}))':'(ih-{H})*{sh.get('y', 0.35)}',unsharp=5:5:0.5,"
-              f"zoompan=z='1+0.035*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS},{GRADE},format=yuv420p")
+              f"zoompan=z='1+0.035*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS},{grade},format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(sh.get("ss", 0)), "-i", str(clip_file(sh["clip"])), "-vf", vf]
     else:
         mv = sh.get("move", "in")
@@ -59,7 +105,7 @@ def shot(sh, dur, out):
         # 손으로 든 카메라처럼 아주 조금 흔들림
         shake_x, shake_y = "+3*sin(on/17)+2*sin(on/7.3)", "+3*cos(on/21)+2*sin(on/9.1)"
         vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase:flags=lanczos,crop={W * 2}:{H * 2},"
-              f"zoompan=z='{z}':x='{px}{shake_x}':y='(ih-ih/zoom)*{sh.get('y', 0.5)}{shake_y}':d={n}:s={W}x{H}:fps={FPS},{GRADE},format=yuv420p")
+              f"zoompan=z='{z}':x='{px}{shake_x}':y='(ih-ih/zoom)*{sh.get('y', 0.5)}{shake_y}':d={n}:s={W}x{H}:fps={FPS},{grade},format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(ROOT / sh["img"]), "-vf", vf]
     key = hashlib.md5(json.dumps([sh, n, vf], sort_keys=True).encode()).hexdigest()[:10]
     c = out.parent / f"c-{key}.mp4"                      # 안 바뀐 컷은 다시 만들지 않음
@@ -243,6 +289,10 @@ def subs(spec, tl, total):
 
 def main(path):
     spec = json.loads(Path(path).read_text(encoding="utf-8"))
+    bad = check_look(spec, recent(spec))
+    if bad:
+        raise SystemExit("화면이 겹침 (옷·장소·색·컷을 바꿀 것):\n- " + "\n- ".join(bad))
+    grade = GRADES[spec["look"]["color"]]
     out = ROOT / "reels" / spec["slug"]
     tmp = out / "_film"
     tmp.mkdir(parents=True, exist_ok=True)
@@ -256,7 +306,7 @@ def main(path):
             f = tmp / f"s{i:02d}_{k}.mp4"
             jobs.append((sh, (edges[k + 1] - edges[k]) / FPS, f))
     with ThreadPoolExecutor(4) as ex:
-        order = list(ex.map(lambda j: shot(*j), jobs))
+        order = list(ex.map(lambda j: shot(*j, grade), jobs))
     (tmp / "list.txt").write_text("".join(f"file '{f}'\n" for f in order))
     ass, hits, blacks = subs(spec, tl, total)
     (tmp / "s.ass").write_text(ass, encoding="utf-8")
