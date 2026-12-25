@@ -560,7 +560,7 @@
   <section class="sec an" aria-labelledby="h-an">
     <p class="an-k">줍줍알람 분석{% if n.status not in ('open', 'upcoming') and n.analysis.made %} · {{ n.analysis.made|d }} 작성{% endif %}</p>
     <h2 id="h-an">{{ an.h or "이 공고, 숫자로 보면" }}</h2>
-    {% for p in an.paras %}<p>{{ p }}</p>{% endfor %}
+    {% for p in an.paras %}{% if p[:3] == '## ' %}<h3>{{ p[3:] }}</h3>{% else %}<p>{{ p }}</p>{% endif %}{% endfor %}
     {% if an.points %}<ul class="an-pts">{% for pt in an.points %}<li><b>{{ pt[0] }}</b> {{ pt[1] }}</li>{% endfor %}</ul>{% endif %}
     <p class="note">{% if an.basis %}근거: {{ an.basis|join(' · ') }}. {% endif %}숫자 비교는 공개 자료로 계산했어요{% if an.made %} ({{ an.made|replace('-', '.') }} 작성){% endif %}.</p>
   </section>

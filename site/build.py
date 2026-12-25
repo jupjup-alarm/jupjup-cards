@@ -390,7 +390,8 @@ CHIPS = {"h-sch": "일정", "h-chk": "30초 체크", "h-gap": "시세 비교", "
 
 
 # 2026-12-25 사용자 승인: 공고 상세 순서 — 한마디 → 신청 자격 → 가격·필요한 돈 → 일정 → 분석·시세 → 나머지
-SEC_ORDER = ["h-elig", "h-chk", "h-fit", "h-price", "h-fund", "h-rent", "h-calc", "h-sch", "h-an", "h-gap", "h-near", "h-odds", "h-trap", "h-hist"]
+# 2026-12-25 사용자 지적 "왤케 콘텐츠가 없음": 분석 글이 8화면 아래에 있어 비어 보였다 → 한마디 바로 뒤로
+SEC_ORDER = ["h-an", "h-elig", "h-chk", "h-fit", "h-price", "h-fund", "h-rent", "h-calc", "h-sch", "h-gap", "h-near", "h-odds", "h-trap", "h-hist"]
 
 
 def reorder(h):
@@ -1110,6 +1111,10 @@ def make_decide(n, notices):
     if one_day:
         head += " · 하루 접수"
     sub = f"최근 수도권 줍줍 {len(rates)}곳 경쟁률 가운데값 {med:.1f}대 1" if med is not None else (src.get("comp_sub") or "")
+    prev = [x for x in notices if x is not n and x.get("complex") and x.get("complex") == n.get("complex") and x.get("comp") and REPORT._avg(x) is not None and x["rcpt"][0] < n["rcpt"][0]]
+    if prev:   # 앞 차수 결과가 있으면 다른 단지 평균보다 먼저 (0.4대 1이던 단지에 '가운데값 11대 1'만 보이던 것)
+        p_ = max(prev, key=lambda x: x["rcpt"][0])
+        sub = f"이 단지 {sd(p_['rcpt'][0])} 접수 평균 {REPORT._f(REPORT._avg(p_))}대 1" + (f" · 수도권 줍줍 가운데값 {med:.1f}대 1" if med is not None else "")
     cards.append({"k": "경쟁률", "sig": sig, "head": head, "sub": sub})
     rule.append("경쟁률: 공급이 5세대 이하면 주의, 30세대 이하면 보통, 그보다 많으면 좋음")
     # ④ 자금 — 계약금

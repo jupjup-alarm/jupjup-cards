@@ -14,7 +14,7 @@ import facts as F
 
 MONEY = re.compile(r"(약 )?((?:\d+억(?:\s?\d천만|\s?[\d,]+만)?|(?<!\d)\d천만|[\d,]+만)\s?(?:[\d,]+천?)?원?)(대|쯤| 안팎| 가까이| 넘게)?")
 BAN = ["무조건", "역대급", "강력 추천", "꼭 넣으세요", "오를 것", "대박", "독자가 보낸", "사연을 보내"]
-split = lambda t: [s.strip() for s in re.split(r"(?<=[.?!])\s", t) if s.strip()]
+split = lambda t: [] if t.startswith("## ") else [s.strip() for s in re.split(r"(?<=[.?!])\s", t) if s.strip()]
 shape = lambda s: re.sub(r"[\d,.]+", "#", re.sub(r"\{[^}]*\}", "#", s))
 
 

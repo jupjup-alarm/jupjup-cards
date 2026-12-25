@@ -1,0 +1,19 @@
+{
+ "key": "2026000652",
+ "source": "분양 홈페이지 (tools/notice_home.py)",
+ "files": [
+  {
+   "name": "2026000652.pdf",
+   "kind": "notice",
+   "md5": "ed463388533d0296c98e808a91241fff",
+   "bytes": 961087,
+   "got": "ok",
+   "text_by": "pdftotext",
+   "url": "https://xn--vk1bl9g61ckuid4b2wg2pem2dc7p5qlzjd7yf58i.com/free/recruit1.pdf",
+   "match": "주택관리번호",
+   "date": "2026-12-25"
+  }
+ ],
+ "changed": true,
+ "checked": "2026-12-25 06:25"
+}

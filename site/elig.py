@@ -52,6 +52,32 @@ def rules(f, sigungu):
     return o
 
 
+def cols(text):
+    """'단지 주요정보' 표를 칸 자리로 읽는다 — 값이 두세 줄로 나뉘면 줄 순서로는 재당첨·전매가 뒤바뀐다 (2026-12-25 영종)."""
+    ls = text[:60000].split("\n")
+    for i, l in enumerate(ls):
+        if re.search(r"재당첨 ?제한\s{2,}전매 ?제한\s{2,}거주 ?의무", l):
+            break
+    else:
+        return {}
+    mid = lambda m: (m.start() + m.end()) / 2
+    head = [(mid(m), re.sub(r"\s", "", m.group(0))) for m in re.finditer(r"\S+(?: \S+)*", l)]
+    got = {h: "" for _, h in head}
+    for l2 in ls[i + 1:i + 9]:
+        if re.search(r"구분|공고일|유의사항", l2):
+            break
+        for m in re.finditer(r"\S+(?: \S+)*", l2):
+            h = min(head, key=lambda x: abs(x[0] - mid(m)))[1]
+            got[h] += " " + m.group(0)
+    o = {}
+    for h, v in got.items():
+        k = "재당첨" if "재당첨" in h else "전매" if "전매" in h else "거주의무" if "거주" in h else None
+        m = re.search(r"없음|미적용|해당 ?없음|\d+ ?(?:년|개월)|소유권이전등기[^\s*]*까지", v)
+        if k and m:
+            o[k] = "없음" if re.match(r"없음|미적용|해당", m.group(0)) else m.group(0).replace(" ", "")
+    return o
+
+
 def notice(text):
     """공고문 첫 장 '단지 주요정보' 표 → 실제 값 (청약홈 표준 서식). 없으면 {}."""
     o = {}
@@ -60,6 +86,7 @@ def notice(text):
     if m:
         nz = lambda s: "없음" if s in ("미적용", "해당없음") else s.replace(" 년", "년").strip()
         o["재당첨"], o["전매"], o["거주의무"] = nz(m.group(1)), nz(m.group(2)), nz(m.group(4))
+    o.update(cols(text))
     m = re.search(r"무순위\(사후\) ?입주자모집공고일 현재 (.{1,14}?)에 거주하는 무주택세대구성원", flat)
     if m:
         o["거주지역"] = "전국 어디에 살아도 신청 가능" if m.group(1) in ("전국", "국내") else re.sub(r"[‘’'\"]", "", m.group(1)) + "에 사는 사람만"

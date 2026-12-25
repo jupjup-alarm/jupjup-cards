@@ -1,0 +1,37 @@
+# 분양 홈페이지에 공개된 입주자모집공고 PDF를 글자로 받아 둔다 (2026-12-25 — Mac 없이). 모델 없음. 규칙은 tools/notice_home.py 머리말.
+name: notice-home
+on:
+  schedule:
+    - cron: "10 21 * * *"   # 06:10 KST — 아침 ⑦ 전
+    - cron: "10 9 * * *"    # 18:10 KST — 정정공고
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: notice-home
+  cancel-in-progress: false
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /site/data/applyhome.json
+            /site/data/notice_text/
+            /site/data/notice_files/
+      - run: sudo apt-get install -y -q poppler-utils && pip install -q requests beautifulsoup4 pypdf pillow
+      - run: TZ=Asia/Seoul python3 tools/notice_home.py
+      - name: 올리기
+        run: |
+          git config user.name "jupjup-bot"
+          git config user.email "bot@jupjupalarm.com"
+          git add site/data/notice_text site/data/notice_files
+          git diff --cached --quiet && exit 0
+          git commit -m "data: 분양 홈페이지 공고문 $(TZ=Asia/Seoul date +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 10; done
+          exit 1
