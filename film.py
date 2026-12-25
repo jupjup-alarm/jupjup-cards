@@ -110,7 +110,8 @@ def shot(sh, dur, out, grade=GRADES["night"]):
         vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase:flags=lanczos,crop={W * 2}:{H * 2},"
               f"zoompan=z='{z}':x='{px}{shake_x}':y='(ih-ih/zoom)*{sh.get('y', 0.5)}{shake_y}':d={n}:s={W}x{H}:fps={FPS},{grade},format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(ROOT / sh["img"]), "-vf", vf]
-    key = hashlib.md5(json.dumps([sh, n, vf], sort_keys=True).encode()).hexdigest()[:10]
+    src = clip_file(sh["clip"]) if sh.get("clip") else ROOT / sh["img"]
+    key = hashlib.md5(json.dumps([sh, n, vf, src.stat().st_size], sort_keys=True).encode()).hexdigest()[:10]   # 같은 이름으로 다시 만든 컷도 알아챔
     c = out.parent / f"c-{key}.mp4"                      # 안 바뀐 컷은 다시 만들지 않음
     if not c.exists():
         run(cmd + ["-an", "-frames:v", str(n), "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", str(c) + ".tmp.mp4"])
