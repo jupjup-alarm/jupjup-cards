@@ -703,6 +703,8 @@ def np_timeline(n):
         hit = [x for x in sch if re.search(pat, x.get("label", "")) and not (label != "입주" and x.get("month"))]
         if label == "모집공고":
             hit = [x for x in hit if not re.search(r"발표|접수|계약", x["label"])]
+        if label == "입주":   # '예비입주자 접수·서류'는 입주가 아님
+            hit = [x for x in hit if not re.search(r"예비|접수|서류|발표|계약|공고", x["label"])]
         if not hit:
             continue
         if label == "접수":
@@ -711,6 +713,10 @@ def np_timeline(n):
             out.append({"label": label, "start": a["start"], "end": b.get("end") or b["start"], "month": None})
         else:
             x = hit[0]
+            if label == "당첨자 발표":   # 2026-12-25: '서류심사 대상자 발표'(1.26)가 당첨자 발표(5.28) 자리에 나오던 것 — 서류 발표는 건너뜀
+                x = next((y for y in hit if "서류" not in y["label"]), None)
+                if not x:
+                    continue
             out.append({"label": label, "start": x.get("start"), "end": x.get("end") or x.get("start"), "month": x.get("month")})
     if len(out) < 3:
         return []
@@ -1029,7 +1035,7 @@ def make_decide_rental(n, src):
         pct = float(pm.group(1))
         cards.append({"k": "월세", "sig": "g" if pct <= 60 else ("y" if pct <= 85 else "r"), "head": head, "sub": n["rent_level"] + " (공고 기준)"})
     else:
-        cards.append({"k": "월세", "sig": "n", "head": head, "sub": "주변 시세와 비교는 확인 중이에요"})
+        cards.append({"k": "월세", "sig": "n", "head": head, "sub": (n.get("analysis") or {}).get("h") or "이 공고는 주변 월세와 비교하지 않았어요"})
     rule.append("월세: 주변 시세(또는 공고의 시중시세)의 60% 이하면 좋음, 85% 이하면 보통, 그보다 비싸면 주의, 비교 전이면 표시 없음")
     d = src.get("door") or {}
     if d.get("head"):
@@ -1094,7 +1100,10 @@ def make_decide(n, notices):
     elif gap.get("verdict"):
         cards.append({"k": "시세 차이", "sig": "r", "head": gap["verdict"], "sub": "근거는 아래 '시세와 비교하면'"})
     else:
-        cards.append({"k": "시세 차이", "sig": "n", "head": "비교 시세 확인 중", "sub": "근거 단지를 찾으면 채워요"})
+        # 2026-12-25: '확인 중'은 분석 글이 이미 비교를 끝낸 공고에도 떠 있었음 → 분석 제목을 보여 줌
+        ah = (n.get("analysis") or {}).get("h")
+        cards.append({"k": "시세 차이", "sig": "n", "head": "분석에서 비교했어요" if ah else "비교한 시세 없음",
+                      "sub": ah or "이 공고는 주변 시세와 비교하지 않았어요"})
     rule.append("시세 차이: 분양가가 주변 시세의 70% 이하면 좋음, 90% 이하면 보통, 그보다 비싸거나 차익 기대가 낮으면 주의")
     # ② 문턱 — 사람이 판정 (지역·소득·자산 조건 수)
     d = src.get("door") or {}
