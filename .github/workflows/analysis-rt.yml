@@ -5,6 +5,8 @@ on:
   push:
     branches: [main]
     paths: [site/tools/analysis_rt.py, .github/workflows/analysis-rt.yml]
+  schedule:   # 2026-12-25: 공고 분석(site/tools/facts.py)이 이 자료를 쓰므로 매달 3일 03:23 KST에 새로 받음
+    - cron: "23 18 2 * *"
   workflow_dispatch:
 permissions:
   contents: write

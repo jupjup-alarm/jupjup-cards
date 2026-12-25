@@ -117,7 +117,7 @@
   {% endif %}
     </div>
   </div>
-  <p class="trust"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{{ n.source_name or '청약홈' }} {{ '모집공고' if not n.is_rental else '모집공고' }}{% if n.notice_date %}({{ n.notice_date|d }}){% endif %} {{ '원문 대조' if n.has_notice_text else '공식 데이터 기준' }} · <a href="{{ editor.url }}">{{ editor.team }} {{ editor.name }}</a> 편집 (<a href="/about/#criteria">판정 기준</a>) · 최종 수정 <time datetime="{{ n.modified[:10] }}">{{ n.modified|d }}</time></span></p>
+  <p class="trust"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>{{ n.source_name or '청약홈' }} {{ '모집공고' if not n.is_rental else '모집공고' }}{% if n.notice_date %}({{ n.notice_date|d }}){% endif %} {{ '원문 대조' if n.has_notice_text else '공식 데이터 기준' }} · <a href="{{ editor.url }}">{{ editor.team }}</a> 편집 (<a href="/about/#criteria">판정 기준</a>) · 최종 수정 <time datetime="{{ n.modified[:10] }}">{{ n.modified|d }}</time></span></p>
   </div>
 {% endif %}
 {% endset %}
@@ -169,7 +169,7 @@
     <p class="vd-top"><span class="vd-tag">줍줍알람 판단</span><span class="vd-lv" role="img" aria-label="5단계 중 {{ w.level }}단계"><span class="vd-dots" aria-hidden="true">{% for i in range(1, 6) %}<i{% if i <= w.level %} class="on"{% endif %}></i>{% endfor %}</span><b>{{ w.level }}단계 · {{ w.label }}</b></span></p>
     <h2 id="h-vd">{{ w.head }}</h2>
     <ul class="vd-why">{% for r in w.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
-    <p class="vd-by"><a href="{{ editor.url }}">{{ editor.team }} {{ editor.name }}</a> · <time datetime="{{ w.made }}">{{ w.made|d }}</time> 판단 · <a href="/about/#alarm">단계 기준 보기</a></p>
+    <p class="vd-by"><a href="{{ editor.url }}">{{ editor.team }}</a> · <time datetime="{{ w.made }}">{{ w.made|d }}</time> 판단 · <a href="/about/#alarm">단계 기준 보기</a></p>
   </section>
   {% endif %}
 {% endset %}

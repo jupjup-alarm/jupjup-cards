@@ -388,6 +388,23 @@ CHIPS = {"h-sch": "일정", "h-chk": "30초 체크", "h-gap": "시세 비교", "
          "h-tour": "단지 사진", "h-loc": "위치", "h-elig": "신청 자격", "h-faq": "자주 묻는 질문"}
 
 
+# 2026-12-25 사용자 승인: 공고 상세 순서 — 한마디 → 신청 자격 → 가격·필요한 돈 → 일정 → 분석·시세 → 나머지
+SEC_ORDER = ["h-elig", "h-chk", "h-fit", "h-price", "h-fund", "h-rent", "h-calc", "h-sch", "h-an", "h-gap", "h-near", "h-odds", "h-trap", "h-hist"]
+
+
+def reorder(h):
+    secs = {}
+    for m in re.finditer(r'<section class="[^"]*"[^>]*aria-labelledby="([\w-]+)"[^>]*>.*?</section>', h, re.S):
+        if m.group(0).count("<section") == 1:
+            secs[m.group(1)] = m.group(0)
+    if "take-h" not in secs or "h-elig" not in secs:
+        return h
+    mv = [secs[k] for k in SEC_ORDER if k in secs]
+    for s in mv:
+        h = h.replace(s, "", 1)
+    return h.replace(secs["take-h"], secs["take-h"] + "\n  " + "\n  ".join(mv), 1)
+
+
 def chipnav(h, n):
     ids = [i for i in re.findall(r'<h2 id="([\w-]+)"', h) if i in CHIPS]
     if len(ids) < 3:
@@ -1877,8 +1894,9 @@ def card(n):
 EDITOR = {"name": "최수빈", "team": "줍줍알람 편집팀", "url": "/editor/"}
 ALARM_LEVELS = {5: "먼저 챙겨 볼 공고", 4: "조건 맞으면 챙겨 볼 공고", 3: "일부에게 맞는 공고",
                 2: "꼼꼼히 따져 볼 공고", 1: "대부분 넘겨도 되는 공고"}
-AUTHOR_LD = {"@type": "Person", "name": EDITOR["name"], "description": EDITOR["team"], "url": BASE + EDITOR["url"],
-             "worksFor": {"@type": "Organization", "name": "줍줍알람", "url": BASE + "/"}}
+# 2026-12-25: 글은 AI가 쓰고 AI가 검수하므로(/editor/ 설명) 글쓴이를 개인이 아니라 편집팀으로 표시
+AUTHOR_LD = {"@type": "Organization", "name": EDITOR["team"], "url": BASE + EDITOR["url"],
+             "parentOrganization": {"@type": "Organization", "name": "줍줍알람", "url": BASE + "/"}}
 
 
 def main():
@@ -2250,6 +2268,8 @@ def main():
         n["noindex"] = thin_apt
         n["after_url"] = AFTER_LINKS.get(n["key"])
         h = apt_tpl.render(n=n, **common, page_url=n["url"], title=title, desc=desc, og=n["imgs"]["og"], noindex=thin_apt)
+        if n["status"] in ("open", "upcoming"):
+            h = reorder(h)
         h = chipnav(h, n)
         write(n["url"], h, title, desc, "apt", n["modified"], index=not thin_apt)
 

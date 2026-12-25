@@ -9,7 +9,7 @@
       <span class="g-eyebrow"><i></i>{{ g.sec or '줍줍 분석' }} · {{ g.tag }}</span>
       <h1 class="g-h1">{{ g.title }}</h1>
       <p class="g-dek">{{ g.dek }}</p>
-      <p class="g-meta"><b><a href="{{ editor.url }}">{{ editor.team }} {{ editor.name }}</a></b><span><time datetime="{{ g.published }}">{{ g.published|replace('-', '.') }} 발행</time></span><span>{{ g.basis }}</span></p>
+      <p class="g-meta"><b><a href="{{ editor.url }}">{{ editor.team }}</a></b><span><time datetime="{{ g.published }}">{{ g.published|replace('-', '.') }} 발행</time></span><span>{{ g.basis }}</span></p>
     </header>
     <div class="an-big"><b class="num">{{ g.stat.big }}</b><span>{{ g.stat.label }}</span></div>
     {% if g.answer %}
