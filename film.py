@@ -25,8 +25,8 @@ FPS, W, H, SR = 30, 1080, 1920, 44100
 # 편마다 색을 다르게 (2026-12-25 "같은 옷에 같은 배경" 지적): 원고의 look.color 로 고른다
 _END = "vignette=PI/6,noise=alls=4:allf=t"
 GRADES = {
-    "summer": "eq=contrast=1.05:saturation=1.02:gamma=1.04,curves=r='0/0.015 0.5/0.52 1/1':b='0/0.02 0.5/0.48 1/0.94'," + _END.replace("PI/6", "PI/8"),
-    "spring": "eq=contrast=1.02:saturation=0.98:gamma=1.06,curves=r='0/0.03 0.5/0.515 1/1':g='0/0.02 0.5/0.505 1/0.99':b='0/0.03 0.5/0.495 1/0.97'," + _END.replace("PI/6", "PI/8"),
+    "summer": "eq=contrast=0.97:saturation=0.97:gamma=1.1,curves=r='0/0.015 0.5/0.52 1/1':b='0/0.02 0.5/0.48 1/0.94'," + _END.replace("PI/6", "PI/8"),
+    "spring": "eq=contrast=0.97:saturation=0.96:gamma=1.08,curves=r='0/0.03 0.5/0.515 1/1':g='0/0.02 0.5/0.505 1/0.99':b='0/0.03 0.5/0.495 1/0.97'," + _END.replace("PI/6", "PI/8"),
     "autumn": "eq=contrast=1.06:saturation=0.95:gamma=1.04,curves=r='0/0.02 0.5/0.53 1/1':b='0/0.01 0.5/0.46 1/0.9'," + _END,
     "winter": "eq=contrast=1.05:saturation=0.8:gamma=1.08,curves=r='0/0.01 0.5/0.49 1/0.97':b='0/0.03 0.5/0.52 1/1'," + _END,
 }
@@ -93,7 +93,9 @@ def shot(sh, dur, out, grade=GRADES["night"]):
         sp = float(sh.get("speed", 1.0))
         if sh["clip"].endswith(".mp4"):                     # 만든 영상은 짧으니 컷 길이에 맞춰 아주 조금 느리게, 그래도 모자라면 마지막 장면을 잡아 둠
             sp = min(sp, max(0.7, seconds(clip_file(sh["clip"])) / dur))
-        vf = (f"setpts=(PTS-STARTPTS)/{sp},fps={FPS},tpad=stop_mode=clone:stop_duration=3,scale=-2:{round(H * z / 2) * 2}:flags=lanczos,"
+        # 만든 영상(초당 24장)을 느리게 틀면 끊겨 보이므로 사이 장면을 채워 넣는다
+        mid = "minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1," if sh["clip"].endswith(".mp4") else ""
+        vf = (f"{mid}setpts=(PTS-STARTPTS)/{sp},fps={FPS},tpad=stop_mode=clone:stop_duration=3,scale=-2:{round(H * z / 2) * 2}:flags=lanczos,"
               f"crop={W}:{H}:'max(0,min(iw-{W},iw*{x}-{W // 2}))':'(ih-{H})*{sh.get('y', 0.35)}',unsharp=5:5:0.5,"
               f"zoompan=z='1+0.035*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s={W}x{H}:fps={FPS},{grade},format=yuv420p")
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(sh.get("ss", 0)), "-i", str(clip_file(sh["clip"])), "-vf", vf]
@@ -281,7 +283,8 @@ def subs(spec, tl, total):
             add(max(a, p0), p1 - .04, "Title" if sc.get("title") else "Sub", r"{\fad(%d,110)}" % (0 if p0 <= .2 else 140) + txt)
         if sc.get("date"):
             add(a + .15, a + min(d, 3.4), "Date", r"{\fad(500,500)}" + sc["date"])
-    add(0, total, "Tag", "재연")
+    ai = any(str(x.get("clip", "")).endswith(".mp4") or x.get("img") for sc in spec["scenes"] for x in sc.get("shots", []))
+    add(0, total, "Tag", "재연 (AI 영상)" if ai else "재연")        # 만든 장면은 만든 것이라고 밝힌다
     if spec.get("end_note"):
         add(total - 3.6, total, "End", r"{\fad(500,0)}" + spec["end_note"].replace("\n", "\\N"))
     return head + "\n".join(ev) + "\n", hits, blacks

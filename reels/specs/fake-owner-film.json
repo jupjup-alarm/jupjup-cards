@@ -15,7 +15,7 @@
      "clip": "photos/film/fake-owner-v2/01-hook.mp4",
      "ss": 0,
      "x": 0.5,
-     "w": 1.4,
+     "w": 1.75,
      "sfx": "beep"
     },
     {
@@ -38,12 +38,16 @@
     {
      "clip": "photos/film/fake-owner-v2/03-street.mp4",
      "ss": 0,
-     "x": 0.5
+     "x": 0.42,
+     "w": 1.5,
+     "z": 1.18,
+     "y": 0.45
     },
     {
      "clip": "photos/film/fake-owner-v2/04-room.mp4",
      "ss": 0,
-     "x": 0.5
+     "x": 0.5,
+     "w": 2.75
     }
    ]
   },
@@ -85,12 +89,14 @@
     {
      "clip": "photos/film/fake-owner-v2/08b-floor.mp4",
      "ss": 0,
-     "x": 0.5
+     "x": 0.5,
+     "w": 1.95
     },
     {
      "clip": "photos/film/fake-owner-v2/08-face.mp4",
      "ss": 0,
-     "x": 0.5
+     "x": 0.5,
+     "w": 2.6
     }
    ],
    "mood": "none"
@@ -135,19 +141,19 @@
     {
      "clip": "photos/film/fake-owner-v2/11-laptop.mp4",
      "ss": 0,
-     "x": 0.5
+     "x": 0.5,
+     "w": 2.5
     },
     {
-     "clip": "photos/film/fake-owner-v2/11b-close.mp4",
-     "ss": 0,
-     "x": 0.5,
-     "w": 1.05
+     "img": "photos/film/fake-owner-v2/11b-close.jpg",
+     "move": "in",
+     "w": 2.6
     },
     {
      "clip": "photos/film/fake-owner-v2/12-friend.mp4",
      "ss": 0,
      "x": 0.5,
-     "w": 1.35
+     "w": 3.7
     }
    ],
    "mood": "warm",
