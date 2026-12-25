@@ -61,10 +61,21 @@ def dong_of(addr):
     return L[0] if L else (m.group(1) if m else "")
 
 
+def _rt(kind):
+    """전체 실거래에 매주 새로 받는 최근 석 달(data/rt_recent)을 겹쳐 쓴다 (2026-12-25 — 한 달 묵은 자료만 보던 것)."""
+    d = json.load(gzip.open(D / f"analysis/rt_{kind}.json.gz"))
+    f = D.parents[1] / f"data/rt_recent/{kind}.json.gz"
+    if f.exists():
+        n = json.load(gzip.open(f))
+        if n["fetched"] > d["fetched"] and int(n["from"]) <= int(d["fetched"].replace("-", "")[:6]):   # 빈 달이 없을 때만
+            return [r for r in d["rows"] if r[4] < int(n["from"]) * 100] + n["rows"]
+    return d["rows"]
+
+
 def _load():
     global _T
     if _T is None:
-        _T = json.load(gzip.open(D / "analysis/rt_trade.json.gz"))["rows"]
+        _T = _rt("trade")
     return _T
 
 
@@ -85,6 +96,15 @@ def trades_all(d, area, months=8, tol=7):
     return {r[7] for r in _load() if r[4] >= lo and abs(r[3] - area) <= tol and here(d, r[0])}
 
 
+def medians(d, area, months=6, tol=7):
+    """검수용: 같은 시군구 단지·면적별 최근 여섯 달 가운데값(직거래 제외, 만원)."""
+    lo, g = int((TODAY - dt.timedelta(days=30 * months + 5)).strftime("%Y%m%d")), {}
+    for r in _load():
+        if r[4] >= lo and not r[8] and abs(r[3] - area) <= tol and here(d, r[0]):
+            g.setdefault((r[2], round(r[3])), []).append(r[7])
+    return {st.median(v) for v in g.values()}
+
+
 def signals(k, x, d):
     S, facts = [], {}
     ts = types(x)
@@ -99,7 +119,16 @@ def signals(k, x, d):
     dong = dong_of(x["공급위치"]); sgg = d["region"].get("sigungu") or ""
     comps = trades(d, dong, {t_["area"] for t_ in ts})
     facts["비교"] = comps[:10]
-    comps = [c for c in comps if abs(c["area"] - top["area"]) <= 7]
+    # 이미 지은 단지면 그 단지 자체의 거래가 옆 단지보다 먼저다 (2026-12-25 영등포자이 취소분에서 놓쳤던 것)
+    sq = lambda s: re.sub(r"[^0-9A-Za-z가-힣]", "", re.sub(r"\(.*?\)", "", s or ""))
+    me = sq(d.get("complex") or x["주택명"])
+    mine = sorted((r for r in _load() if len(me) >= 4 and me in sq(r[2]) and not r[8] and here(d, r[0])), key=lambda r: r[4])
+    for size in sorted({round(t_["area"]) for t_ in ts}):
+        m = [r for r in mine if abs(r[3] - size) <= 2 and r[4] >= int((TODAY - dt.timedelta(days=365)).strftime("%Y%m%d"))]
+        if m:
+            mid = st.median(r[7] for r in m); near_t = [t_ for t_ in ts if abs(t_["area"] - size) <= 2]
+            add("같은단지", 97, f"{size}㎡ 분양가 {' · '.join(t_['t'] + ' ' + won(t_['price']) for t_ in near_t)} ↔ 이 단지 실거래 가운데값 {won(mid)} (1년 {len(m)}건, {won(min(r[7] for r in m))}~{won(max(r[7] for r in m))}, 마지막 {str(m[-1][4])[:4]}.{str(m[-1][4])[4:6]}) → 최고가끼리 {won(abs(max(t_['price'] for t_ in near_t) - max(r[7] for r in m)))} {'높음' if max(t_['price'] for t_ in near_t) > max(r[7] for r in m) else '낮음'}")
+    comps = [c for c in comps if abs(c["area"] - top["area"]) <= 7 and me not in sq(c["name"])]
     new = [c for c in comps if c["built"] >= TODAY.year - 12 and c["n"] >= 2] or [c for c in comps if c["n"] >= 2][:2]
     if new:
         ref = sorted(new, key=lambda c: (-c["n"]))[0]
@@ -192,7 +221,7 @@ def area(d, x, size):
     if len(D_) >= 4:
         ys = sorted(D_.values()); out.append(f"아파트 나이 — {dong} 거래 단지 {len(ys)}곳의 준공 가운데값 {ys[len(ys) // 2]}년, 2020년 이후 준공 {sum(y >= 2020 for y in ys)}곳")
     if _R is None:
-        _R = json.load(gzip.open(D / "analysis/rt_rent.json.gz"))["rows"]
+        _R = _rt("rent")
     half = _ym(5); tr, je = {}, {}
     for r in A:
         if r[4] >= half and abs(r[3] - size) <= 8 and (r[1] == dong or not dong):

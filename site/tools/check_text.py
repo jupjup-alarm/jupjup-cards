@@ -33,6 +33,7 @@ def sources(k, d, X):
         for a in {t["area"] for t in ts}:
             for r in F.trades_all(d, a):
                 v.add(r)
+            v |= {round(m) for m in F.medians(d, a)}
     f = F.D / f"nearby/{k}.json"
     if f.exists():
         n = json.loads(f.read_text())
