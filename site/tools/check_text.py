@@ -71,6 +71,8 @@ def check(k, X, others):
     d = json.loads((F.D / f"apt/{k}.json").read_text()); a = d.get("analysis") or {}
     texts = [("한마디", d.get("take", ""))] + [("분석", p) for p in a.get("paras", [])] + [("항목", " ".join(p)) for p in a.get("points", [])] + [("FAQ", q[1]) for q in d.get("faq", [])]
     bad, warn, src = [], [], sources(k, d, X, " ".join(t for _, t in texts) + " ".join(a.get("basis", [])))
+    if isinstance(a.get("basis"), str) or isinstance(a.get("paras"), str):   # 글자마다 '·'가 찍혀 나옴 (2026-12-25)
+        bad.append("analysis의 basis·paras는 목록이어야 해요 (지금은 글 한 줄)")
     own = {t["price"] for t in F.types(X[k])} if k in X else set()
     nf = F.D / f"notice_text/{k}.txt"
     if own and nf.exists():   # 층별 공급금액(원 단위)도 이 집의 값
