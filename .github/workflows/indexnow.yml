@@ -1,22 +1,39 @@
-# 사이트(site/public)가 바뀐 푸시마다 IndexNow로 네이버·빙에 바뀐 주소를 알림 (2026-11-02 SEO 기획안)
+# 실제로 열린 페이지만 IndexNow로 네이버·빙·얀덱스에 알림 (2026-12-25 다시 만듦 — site/tools/indexnow.py 머리말)
+# 푸시 때는 배포를 최대 45분 기다리고, 30분마다 한 번 더 돌아 늦게 열린 페이지를 챙긴다.
 name: indexnow
 on:
   push:
     branches: [main]
-    paths: ["site/public/**"]
+    paths: ["site/public/sitemap-*.xml"]
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch:
 concurrency:
   group: indexnow
   cancel-in-progress: false
 jobs:
   ping:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v5
         with:
-          fetch-depth: 50
-      - uses: actions/setup-python@v6
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /site/tools/indexnow.py
+            /site/static/*.txt
+            /site/public/sitemap*.xml
+      - uses: actions/cache/restore@v4
         with:
-          python-version: "3.12"
+          path: .indexnow/state.json
+          key: indexnow-none
+          restore-keys: indexnow-
       - run: pip install -q requests
-      - run: python3 site/tools/indexnow.py "${{ github.event.before }}" "${{ github.sha }}"
+      - name: 알리기
+        run: python3 site/tools/indexnow.py --state .indexnow/state.json ${{ github.event_name == 'push' && '--wait 45' || '' }}
+      - uses: actions/cache/save@v4
+        if: always() && hashFiles('.indexnow/state.json') != ''
+        with:
+          path: .indexnow/state.json
+          key: indexnow-${{ github.run_id }}-${{ github.run_attempt }}
