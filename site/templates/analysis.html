@@ -6,10 +6,10 @@
   <article class="g-art an-art">
     {{ crumbs(crumb) }}
     <header class="g-head">
-      <span class="g-eyebrow"><i></i>줍줍 분석 · {{ g.tag }}</span>
+      <span class="g-eyebrow"><i></i>{{ g.sec or '줍줍 분석' }} · {{ g.tag }}</span>
       <h1 class="g-h1">{{ g.title }}</h1>
       <p class="g-dek">{{ g.dek }}</p>
-      <p class="g-meta"><b><a href="{{ editor.url }}">{{ editor.team }} {{ editor.name }}</a></b><span><time datetime="{{ g.published }}">{{ g.published|replace('-', '.') }} 발행</time></span><span>{{ g.basis }}</span></p>
+      <p class="g-meta"><b><a href="{{ editor.url }}">{{ editor.team }}</a></b><span><time datetime="{{ g.published }}">{{ g.published|replace('-', '.') }} 발행</time></span><span>{{ g.basis }}</span></p>
     </header>
     <div class="an-big"><b class="num">{{ g.stat.big }}</b><span>{{ g.stat.label }}</span></div>
     {% if g.answer %}
@@ -28,12 +28,13 @@
       {% endfor %}
       {% if g.tips %}<section class="an-tips" id="tips"><h2>{{ g.tips.h }}</h2><ol>{% for t in g.tips["items"] %}<li><b>{{ t[0] }}</b>{{ t[1] }}</li>{% endfor %}</ol></section>{% endif %}
       {% if g.faq %}<h2 id="faq">자주 묻는 질문</h2><div class="an-faq">{% for q in g.faq %}<details{% if loop.first %} open{% endif %}><summary>{{ q[0] }}</summary><p>{{ q[1] }}</p></details>{% endfor %}</div>{% endif %}
-      <h2>이렇게 집계했어요</h2>
+      <h2>{{ g.method_h or '이렇게 집계했어요' }}</h2>
       <ul class="an-method">{% for m in g.method %}<li>{{ m }}</li>{% endfor %}</ul>
+      {% if g.sources %}<ul class="an-method">{% for s in g.sources %}<li><a href="{{ s[1] }}" rel="noopener" target="_blank">{{ s[0] }}</a></li>{% endfor %}</ul>{% endif %}
       {% if g.caveat %}<p class="an-caveat">{{ g.caveat }}</p>{% endif %}
     </div>
     {% if g.related %}<nav class="an-rel" aria-label="관련 페이지"><h2>같이 보면 좋아요</h2><ul>{% for r in g.related %}<li><a href="{{ r.u }}">{{ r.t }} ›</a></li>{% endfor %}</ul></nav>{% endif %}
-    {% if more %}<section class="an-more"><h2>다른 분석</h2><ul class="an-list">{% for p in more %}<li><a href="{{ p.url }}"><span class="an-mini"><b class="num">{{ p.stat.big }}</b><small>{{ p.stat.short or p.stat.label }}</small></span><span class="an-txt"><span class="an-tag">{{ p.tag }}</span><strong>{{ p.title }}</strong></span></a></li>{% endfor %}</ul></section>{% endif %}
+    {% if more %}<section class="an-more"><h2>{{ g.more_h or '다른 분석' }}</h2><ul class="an-list">{% for p in more %}<li><a href="{{ p.url }}"><span class="an-mini"><b class="num">{{ p.stat.mini or p.stat.big }}</b><small>{{ p.stat.short or p.stat.label }}</small></span><span class="an-txt"><span class="an-tag">{{ p.tag }}</span><strong>{{ p.title }}</strong></span></a></li>{% endfor %}</ul></section>{% endif %}
   </article>
   {# 2026-11-23 사용자 결정: PC 오른쪽이 비지 않게 — 목차(읽는 장 표시) + 쿠팡 PC 배너, 목차 없는 글은 다른 분석 3편. 본문 폭은 그대로 #}
   <aside class="g-toc an-rail" aria-label="목차와 광고">
@@ -41,7 +42,7 @@
     <p>이 글의 순서</p>
     <ol>{% for s in g.sections %}<li><a href="#s{{ loop.index }}"><span class="n">{{ '%02d'|format(loop.index) }}</span>{{ s.h }}</a></li>{% endfor %}{% if g.tips %}<li><a href="#tips"><span class="n">+</span>{{ g.tips.h }}</a></li>{% endif %}{% if g.faq %}<li><a href="#faq"><span class="n">Q</span>자주 묻는 질문</a></li>{% endif %}</ol>
     {% elif more %}
-    <p>다른 분석</p>
+    <p>{{ g.more_h or '다른 분석' }}</p>
     <ol>{% for p in more[:3] %}<li><a href="{{ p.url }}"><span class="n num">{{ p.stat.big }}</span>{{ p.title }}</a></li>{% endfor %}</ol>
     {% endif %}
     <div class="an-rail-ad">{{ cp_ad('pc', 'ad-pc') }}</div>

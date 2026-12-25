@@ -10,7 +10,10 @@
    "w": 1920,
    "h": 1000,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "ok": true,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업"
   },
   {
    "cat": "birdseye",
@@ -21,7 +24,11 @@
    "w": 1920,
    "h": 1000,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업",
+   "why": "광고 그림"
   },
   {
    "cat": "location",
@@ -32,7 +39,10 @@
    "w": 1100,
    "h": 1591,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": true,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업"
   },
   {
    "cat": "location",
@@ -43,7 +53,10 @@
    "w": 640,
    "h": 1302,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": true,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업"
   },
   {
    "cat": "location",
@@ -54,7 +67,10 @@
    "w": 1100,
    "h": 2018,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": true,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -65,7 +81,10 @@
    "w": 981,
    "h": 2400,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "ok": true,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -76,7 +95,11 @@
    "w": 496,
    "h": 2400,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업",
+   "why": "휴대폰용 중복"
   },
   {
    "cat": "dongho",
@@ -87,7 +110,10 @@
    "w": 1100,
    "h": 1686,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": true,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업"
   },
   {
    "cat": "dongho",
@@ -98,7 +124,11 @@
    "w": 640,
    "h": 1594,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업",
+   "why": "휴대폰용 중복"
   },
   {
    "cat": "plan",
@@ -109,7 +139,11 @@
    "w": 1100,
    "h": 1328,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업",
+   "why": "마감재 안내"
   },
   {
    "cat": "plan",
@@ -120,51 +154,68 @@
    "w": 640,
    "h": 1848,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업",
+   "why": "마감재 안내"
   },
   {
    "cat": "plan",
    "kind": "plan",
-   "label": "59㎡A 평형정보",
+   "label": "59㎡A",
    "file": "photos/site/2026000651/plan-auto-3.jpg",
    "src": "https://xi.co.kr/Files/apt_area_kind/20230224_122518_991001.jpg",
    "w": 1100,
    "h": 1990,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": true,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "plan",
-   "label": "59㎡B 평형정보",
+   "label": "59㎡B",
    "file": "photos/site/2026000651/plan-auto-4.jpg",
    "src": "https://xi.co.kr/Files/apt_area_kind/20230224_122525_924001.jpg",
    "w": 1100,
    "h": 2210,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업",
+   "why": "이번 공고에 없는 타입"
   },
   {
    "cat": "plan",
    "kind": "plan",
-   "label": "59㎡C 평형정보",
+   "label": "59㎡C",
    "file": "photos/site/2026000651/plan-auto-5.jpg",
    "src": "https://xi.co.kr/Files/apt_area_kind/20230224_122533_097001.jpg",
    "w": 1100,
    "h": 1990,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": true,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "plan",
-   "label": "84㎡A 평형정보",
+   "label": "84㎡A",
    "file": "photos/site/2026000651/plan-auto-6.jpg",
    "src": "https://xi.co.kr/Files/apt_area_kind/20230224_122540_645001.jpg",
    "w": 1100,
    "h": 1990,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": true,
+   "checked": "2026-12-25",
+   "checked_by": "정기 작업"
   }
  ],
  "links": [],

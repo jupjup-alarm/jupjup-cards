@@ -22,6 +22,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import guides as GUIDES
 import tools as TOOLS_PAGES   # 도구 (/tools/) — 2026-11-20
 import report as REPORT       # 월간 청약 결산 (/report/) — 2026-11-20
+import cases as CASES         # 상황별 풀이 (/case/) — 2026-12-25
+import after as AFTER         # 분양 그 후 (/after/) — 2026-12-25
 import analysis as ANALYSIS   # 줍줍 분석 (/analysis/) — 2026-11-22
 from markupsafe import Markup
 sys.path.append(str(Path(__file__).resolve().parent.parent / "tools"))
@@ -386,6 +388,23 @@ CHIPS = {"h-sch": "일정", "h-chk": "30초 체크", "h-gap": "시세 비교", "
          "h-tour": "단지 사진", "h-loc": "위치", "h-elig": "신청 자격", "h-faq": "자주 묻는 질문"}
 
 
+# 2026-12-25 사용자 승인: 공고 상세 순서 — 한마디 → 신청 자격 → 가격·필요한 돈 → 일정 → 분석·시세 → 나머지
+SEC_ORDER = ["h-elig", "h-chk", "h-fit", "h-price", "h-fund", "h-rent", "h-calc", "h-sch", "h-an", "h-gap", "h-near", "h-odds", "h-trap", "h-hist"]
+
+
+def reorder(h):
+    secs = {}
+    for m in re.finditer(r'<section class="[^"]*"[^>]*aria-labelledby="([\w-]+)"[^>]*>.*?</section>', h, re.S):
+        if m.group(0).count("<section") == 1:
+            secs[m.group(1)] = m.group(0)
+    if "take-h" not in secs or "h-elig" not in secs:
+        return h
+    mv = [secs[k] for k in SEC_ORDER if k in secs]
+    for s in mv:
+        h = h.replace(s, "", 1)
+    return h.replace(secs["take-h"], secs["take-h"] + "\n  " + "\n  ".join(mv), 1)
+
+
 def chipnav(h, n):
     ids = [i for i in re.findall(r'<h2 id="([\w-]+)"', h) if i in CHIPS]
     if len(ids) < 3:
@@ -571,7 +590,8 @@ def build_notice(e, row, regions, problems):
     n["developer"] = e.get("developer") or bs[0]
     n["builder"] = e.get("builder") or (bs[1] if len(bs) > 1 and bs[1] != bs[0] else "")
     n["phone"] = phone(e.get("phone") or r.get("문의"))
-    n["fetched_at"] = (DATA_FETCHED or "")
+    n["fetched_at"] = r.get("받은 시각") or DATA_FETCHED or ""   # 2026-12-25 공고마다 자료를 받은 시각 (예전엔 첫 행 값이 모든 공고에 나왔음)
+    n["has_notice_text"] = (DATA / "notice_text" / f"{n['key']}.txt").exists()   # 신뢰 문구 "공고문 대조"는 공고문 글자가 있을 때만
     # 지역 슬러그
     sido, sgg = e["region"]["sido"], e["region"].get("sigungu")
     n["sido"], n["sigungu"] = sido, sgg
@@ -1860,7 +1880,7 @@ def nowrap_units(html_text):
 
 
 def content_hash(n):
-    skip = {"fetched_at"}
+    skip = {"fetched_at", "has_notice_text"}
     keep = {k: v for k, v in n.items() if k not in skip}
     return hashlib.sha1(json.dumps(keep, ensure_ascii=False, sort_keys=True, default=str).encode()).hexdigest()[:16]
 
@@ -1874,8 +1894,9 @@ def card(n):
 EDITOR = {"name": "최수빈", "team": "줍줍알람 편집팀", "url": "/editor/"}
 ALARM_LEVELS = {5: "먼저 챙겨 볼 공고", 4: "조건 맞으면 챙겨 볼 공고", 3: "일부에게 맞는 공고",
                 2: "꼼꼼히 따져 볼 공고", 1: "대부분 넘겨도 되는 공고"}
-AUTHOR_LD = {"@type": "Person", "name": EDITOR["name"], "description": EDITOR["team"], "url": BASE + EDITOR["url"],
-             "worksFor": {"@type": "Organization", "name": "줍줍알람", "url": BASE + "/"}}
+# 2026-12-25: 글은 AI가 쓰고 AI가 검수하므로(/editor/ 설명) 글쓴이를 개인이 아니라 편집팀으로 표시
+AUTHOR_LD = {"@type": "Organization", "name": EDITOR["team"], "url": BASE + EDITOR["url"],
+             "parentOrganization": {"@type": "Organization", "name": "줍줍알람", "url": BASE + "/"}}
 
 
 def main():
@@ -1993,6 +2014,7 @@ def main():
             sgg_pages.setdefault((n["sido"], n["sigungu"]), []).append(n)
     sgg_pages = {k: v for k, v in sgg_pages.items() if len(v) >= 3}
 
+    AFTER_LINKS = AFTER.links()   # 공고번호 → /after/ (2026-12-25)
     def crumb_for(n):
         c = [("홈", "/"), (n["sido"], f"/region/{n['sido_slug']}/")]
         if n["sigungu"]:
@@ -2239,8 +2261,15 @@ def main():
         #   공고 이력·줍줍알람 판단이 없으면 검색 제외(noindex·사이트맵 제외). 페이지·분석 글은 그대로 열림.
         if (n["status"] == "announced" and not n.get("moved") and not n.get("history") and not n.get("vd")):
             thin_apt = True
+        # 2026-12-25 사용자 승인: 접수가 끝났는데(발표 대기·완료) '줍줍알람 분석'이 없는 공고는 공고 이력이 있어도 검색 제외.
+        #   분석을 채우면 다음 빌드에서 자동으로 다시 색인 대상. 공고 전 페이지(pre·moved)는 그대로.
+        if n["status"] in ("waiting", "announced") and not n.get("is_pre") and not n.get("moved") and not n.get("analysis"):
+            thin_apt = True
         n["noindex"] = thin_apt
+        n["after_url"] = AFTER_LINKS.get(n["key"])
         h = apt_tpl.render(n=n, **common, page_url=n["url"], title=title, desc=desc, og=n["imgs"]["og"], noindex=thin_apt)
+        if n["status"] in ("open", "upcoming"):
+            h = reorder(h)
         h = chipnav(h, n)
         write(n["url"], h, title, desc, "apt", n["modified"], index=not thin_apt)
 
@@ -2841,6 +2870,8 @@ def main():
     REPORTS = REPORT.build(E, notices, write, common, BASE, TODAY, won, KINDS, d)
     WEEKS = REPORT.build_weeks(E, notices, write, common, TODAY, d)        # /week/ — 주간 정리
     ANALYSES = ANALYSIS.build(E, write, common, TODAY)                     # /analysis/ — 줍줍 분석 글 (2026-11-22)
+    CASES.build(E, write, common, TODAY)                                   # /case/ — 상황별 풀이 (2026-12-25)
+    AFTER.build(E, write, common, TODAY)                                   # /after/ — 분양 그 후 (2026-12-25)
     HAS_SCORES = REPORT.build_scores(E, notices, write, common, TODAY, d)   # /scores/ — 가점 데이터가 있을 때만
     HAS_WATCH = REPORT.build_watch(E, notices, write, common, TODAY, d, won)   # /mujeonwi-watch/ — 1순위 미달 단지 (2026-11-22)
 
