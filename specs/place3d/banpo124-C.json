@@ -1,0 +1,1 @@
+{"key": "banpo124", "lon": 126.9868, "lat": 37.5037, "radius": 2300, "site": {"name": "디에이치 클래스트 아파트"}, "look": "dusk", "sec": 3, "fps": 24, "sun_az": 60, "cam": [{"t": 0, "az": 70, "dist": 1450, "alt": 330, "look": [-60, 0, 20]}, {"t": 3, "az": 84, "dist": 1250, "alt": 420, "look": [-60, 0, 20]}], "reveal": [-2, -1], "labels": []}

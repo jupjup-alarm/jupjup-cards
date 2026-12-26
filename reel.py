@@ -38,6 +38,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -449,6 +450,23 @@ def phrases_of(text, t0, dur, spans=None, end=None, maxw=8):
     return res
 
 
+CLIPS = []      # 움직이는 컷(place3d 등 mp4) — 렌더할 때 프레임으로 풀어 시각에 맞춰 끼운다 (2026-12-26)
+
+
+def clip_id(path):
+    if not path or engine() == "pil" or not (ROOT / path).exists():
+        return None                 # 크롬 없는 세션은 멈춘 그림(img)으로
+    if path not in CLIPS:
+        CLIPS.append(path)
+    return CLIPS.index(path)
+
+
+CLIP_JS = """async (t)=>{for(const el of document.querySelectorAll('.clip')){if(el.style.visibility!=='visible')continue;
+ const a=+el.dataset.a,b=+el.dataset.b,n=CLIP_N[+el.dataset.clip],sp=Math.min(1,(n/30)/Math.max(.1,b-a));
+ const k=Math.max(0,Math.min(n-1,Math.floor((t-a)*30*sp))),u=`http://clip.local/${el.dataset.clip}/${k}.jpg`;
+ if(el.dataset.u!==u){el.dataset.u=u;el.src=u;await el.decode();}}}"""
+
+
 def story_html(sc, th, start, end, first_shot=None):
     """이야기형 장면 (2026-11-05 사용자 결정 — 분양통식): 한 구절 = 한 컷.
     풀화면 사진이 구절마다 끊겨 바뀌고(앞으로 걸어 들어가는 움직임), 화면 가운데 작은 자막 상자에 지금 말하는 구절,
@@ -469,6 +487,8 @@ def story_html(sc, th, start, end, first_shot=None):
     for a, b in segs:
         n = max(1, round((b - a) / 2.2))
         cuts += [(a + (b - a) * j / n, a + (b - a) * (j + 1) / n) for j in range(n)]
+    if len(shots) == 1 and sc["type"] != "end" and clip_id(shots[0].get("clip")) is not None:
+        cuts = [(start, end)]        # 움직이는 컷 하나뿐인 장면은 끊지 않고 이어서
     dim = bool(sc.get("dim"))
     dim_k = [k for k, (_, _, ph) in enumerate(phs) if ph[-1][0].rstrip("\"'”’)").endswith("?")] or [0]   # 어둡게: 질문 구절(없으면 첫 구절)만
     blur = sc["type"] == "end"
@@ -490,8 +510,11 @@ def story_html(sc, th, start, end, first_shot=None):
             org, z0, dz = STORY_CUTS[(k + sc.get("_i", 0)) % len(STORY_CUTS)]
             if sh.get("fit") == "contain":   # 평면도는 잘리지 않게 전체가 보이도록
                 org, z0, dz = "50% 80%", 1.0, 0.02
+            cid = None if blur else clip_id(sh.get("clip"))
+            if cid is not None:              # 움직이는 컷: 카메라가 이미 움직이므로 확대하지 않음
+                org, z0, dz = "50% 50%", 1.0, 0.0
             cred = sh.get("credit") or ("© NAVER Corp." if str(sh.get("img")).startswith("maps/") else "")
-            back += (f'<img class="shot seg{" blurend" if blur else ""}" data-a="{a:.3f}" data-b="{b:.3f}" data-ss="{start:.3f}" data-o="{org}" data-z="{z0}" data-dz="{dz}" '
+            back += (f'<img class="shot seg{" blurend" if blur else ""}{" clip" if cid is not None else ""}" data-clip="{cid if cid is not None else ""}" data-a="{a:.3f}" data-b="{b:.3f}" data-ss="{start:.3f}" data-o="{org}" data-z="{z0}" data-dz="{dz}" '
                      f'src="{photo_uri(sh.get("img"))}" alt="" style="object-position:{esc(sh.get("pos") or ("center 82%" if sh.get("fit") == "contain" else "center 45%"))}{";object-fit:contain;background:#fff" if sh.get("fit") == "contain" else ""}">'
                      + (f'<div class="scred seg" data-a="{a:.3f}" data-b="{b:.3f}">{esc(cred)}</div>' if cred else ""))
         SHOT_LAST[0] = prev
@@ -1357,15 +1380,27 @@ def main(path):
       with sync_playwright() as p:
           b = p.chromium.launch(executable_path=exe)
           pg = b.new_page(viewport={"width": W, "height": H})
+          cdir = Path(tempfile.mkdtemp(prefix="clip-"))
+          for k, c in enumerate(CLIPS):
+              (cdir / str(k)).mkdir()
+              subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(ROOT / c), "-vf", f"fps=30,scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                              "-q:v", "2", "-start_number", "0", str(cdir / str(k) / "%d.jpg")], check=True)
+          if CLIPS:
+              pg.route("http://clip.local/**", lambda rt: rt.fulfill(path=str(cdir / rt.request.url.split("clip.local/")[1])))
           pg.set_content(page)
+          pg.evaluate(f"window.CLIP_N={[len(list((cdir / str(k)).iterdir())) for k in range(len(CLIPS))]}")
           pg.evaluate("document.fonts.ready")
           pg.wait_for_timeout(300)
           pg.evaluate(FIT_JS)   # 내용이 아래 캐릭터·캡션 자리까지 내려가면 글자를 조금씩 줄임
           for f in range(n):
               pg.evaluate(f"renderAt({f / FPS:.4f})")
+              if CLIPS:
+                  pg.evaluate(CLIP_JS, f / FPS)
               pg.screenshot(path=str(frames / f"{f:05d}.jpg"), type="jpeg", quality=92)
           for i, s in enumerate(starts):
               pg.evaluate(f"renderAt({s:.3f})")
+              if CLIPS:
+                  pg.evaluate(CLIP_JS, s)
               fp = out / f"_still{i}.jpg"
               pg.screenshot(path=str(fp), type="jpeg", quality=90)
               stills.append(fp)

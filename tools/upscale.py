@@ -28,7 +28,7 @@ MAX_LONG = int(os.environ.get("UPSCALE_MAX_LONG", "2400"))
 WEIGHTS_URL = "https://github.com/xinntao/Real-ESRGAN/releases/download/v0.1.0/RealESRGAN_x4plus.pth"
 WEIGHTS_SHA = "4fa0d38905f75ac06eb49a7951b426670021be3018265fd191d2125df9d682f1"
 WEIGHTS = Path(os.environ.get("REALESRGAN_WEIGHTS", Path.home() / ".cache/realesrgan/RealESRGAN_x4plus.pth"))
-SKIP_PREFIX = ("maps/", "photos/sat/")
+SKIP_PREFIX = ("maps/", "photos/sat/", "photos/place3d/")
 SUFFIX = "-x4"
 
 _model = None

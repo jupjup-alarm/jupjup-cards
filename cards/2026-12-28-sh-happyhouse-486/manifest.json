@@ -1,0 +1,73 @@
+{
+  "slug": "2026-12-28-sh-happyhouse-486",
+  "title": "SH 2026년 3차 행복주택 486호",
+  "series": "임대알람",
+  "count": 8,
+  "urls": [
+    "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/cards/2026-12-28-sh-happyhouse-486/01.jpg",
+    "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/cards/2026-12-28-sh-happyhouse-486/02.jpg",
+    "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/cards/2026-12-28-sh-happyhouse-486/03.jpg",
+    "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/cards/2026-12-28-sh-happyhouse-486/04.jpg",
+    "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/cards/2026-12-28-sh-happyhouse-486/05.jpg",
+    "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/cards/2026-12-28-sh-happyhouse-486/06.jpg",
+    "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/cards/2026-12-28-sh-happyhouse-486/07.jpg",
+    "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/cards/2026-12-28-sh-happyhouse-486/08.jpg"
+  ],
+  "warnings": {
+    "02": [
+      "zoom 0.85"
+    ],
+    "03": [
+      "zoom 0.85"
+    ],
+    "04": [
+      "zoom 0.85"
+    ],
+    "05": [
+      "zoom 0.85"
+    ],
+    "06": [
+      "zoom 0.85"
+    ],
+    "07": [
+      "zoom 0.85"
+    ],
+    "08": [
+      "zoom 0.88"
+    ]
+  },
+  "boards": [
+    {
+      "file": "2026-12-28-sh-happyhouse-486-01.dc.html",
+      "title": "SH 2026년 3차 행복주택 486호 1/8"
+    },
+    {
+      "file": "2026-12-28-sh-happyhouse-486-02.dc.html",
+      "title": "SH 2026년 3차 행복주택 486호 2/8"
+    },
+    {
+      "file": "2026-12-28-sh-happyhouse-486-03.dc.html",
+      "title": "SH 2026년 3차 행복주택 486호 3/8"
+    },
+    {
+      "file": "2026-12-28-sh-happyhouse-486-04.dc.html",
+      "title": "SH 2026년 3차 행복주택 486호 4/8"
+    },
+    {
+      "file": "2026-12-28-sh-happyhouse-486-05.dc.html",
+      "title": "SH 2026년 3차 행복주택 486호 5/8"
+    },
+    {
+      "file": "2026-12-28-sh-happyhouse-486-06.dc.html",
+      "title": "SH 2026년 3차 행복주택 486호 6/8"
+    },
+    {
+      "file": "2026-12-28-sh-happyhouse-486-07.dc.html",
+      "title": "SH 2026년 3차 행복주택 486호 7/8"
+    },
+    {
+      "file": "2026-12-28-sh-happyhouse-486-08.dc.html",
+      "title": "SH 2026년 3차 행복주택 486호 8/8"
+    }
+  ]
+}
