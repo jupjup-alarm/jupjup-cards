@@ -1,0 +1,1 @@
+{"key": "sh-oneedition", "lon": 127.03828, "lat": 37.50788, "radius": 1500, "site": {}, "built": true, "curtain": 14, "look": "dusk", "exposure": 0.35, "sec": 1, "fps": 24, "sun_az": -95, "lens": 30, "cam": [{"t": 0, "az": 15, "dist": 330, "alt": 275, "look": [0, 0, 0]}, {"t": 1, "az": 15, "dist": 330, "alt": 275, "look": [0, 0, 0]}], "reveal": [-2, -1]}

@@ -65,6 +65,15 @@
 - **홈페이지 사진 카드** (2026-11-02): plan 카드는 평면도 말고도 `photos/site/<key>/`의 커뮤니티·조감도·동호배치도에 쓸 수 있다. 사진(index.json `photo: true` — 커뮤니티·조감도 컷)은 `"fit": "cover"`(칸을 꽉 채움, 선택 `"pos": "center 40%"`), 그림(평면·배치·동호·커뮤니티 평면)은 fit 없이. 예: `{"type":"plan","eyebrow":"커뮤니티","title":"단지 안에 이런 게 있어요","image":"photos/site/2026940241/community-2.jpg","fit":"cover","credit":"이미지: <사업주체> 분양 홈페이지 · 실제와 다를 수 있음"}`
 - 원고의 문구·숫자는 바꾸지 말 것. 칸 배치만 정리한다.
 
+## 3D 동네 화면 — `tools/place3d.py` (2026-12-26 사용자 결정 "위성지도 같은 퀄리티 말고")
+- 실제 지형·건물·도로 자료(Overture Maps·OpenStreetMap, AWS 높이 자료)로 동네를 3D로 세우고 Blender(CPU)로 그린다. 키·요금 없음. 준비: `python3.13 -m pip install --break-system-packages bpy pyarrow shapely mapbox_earcut numpy pillow`
+- `python3.13 tools/place3d.py init <key> <경도,위도> [--built] [--look dusk]` → `specs/place3d/<key>-clip·near·side.json` (가까운 역 이름·카메라 자동). 그림 한 장 약 1분(`--jpg`), 4초 영상 12~18분(`--mp4`, 끊기면 같은 명령으로 이어서). **한 번에 하나만** (메모리).
+- 우리 단지는 이미 지어졌으면 주황색 건물(`--built`), 아니면 빛나는 땅으로만 표시 — 없는 아파트 동을 지어내지 않는다. 칠해진 곳이 정말 우리 단지인지 네이버 지도로 꼭 확인.
+- 실제 항공사진 입히기 (2026-12-26): 설정에 `"aerial"`(국토지리정보원 항공사진 조각과 EPSG:5179 범위)과 `"look": "day"`를 주면 땅·지붕·나무 자리가 실제 사진으로 바뀐다. 사진은 정식으로 내려받거나 인증키로 받은 것만 게시물에 쓴다(출처 "항공사진 국토지리정보원" 필수, 원본 파일은 저장소에 올리지 않는다). 완성 그림의 인스타 게시와 해외 서버 처리는 대장이 국토지리정보원에 전화로 확인함(12/26, 가능). 건물 옆면은 그린 것이다.
+- 출처 필수: `3D 그림 · 실제와 다를 수 있음 · © OpenStreetMap·Overture Maps`. 높이 자료가 없는 건물은 어림한 높이, 최근 새로 지은 단지는 자료에 없을 수 있음. 구글어스 화면은 상업·홍보에 쓸 수 없어 금지, 위성사진(photos/sat/)도 릴스 풀화면에 쓰지 않는다.
+- 릴스에서 움직이는 컷: story 장면 shots에 `{"img": "….jpg", "clip": "….mp4", "credit": …}`. 그 장면에 clip 하나만 넣으면 끊지 않고 이어서 나온다 (크롬 없는 세션은 img로).
+- 캐러셀(단지 여러 곳 임대 공고, 주 2편·4편 시험)은 `specs/2026-12-28-sh-happyhouse-486.json`처럼 — 표지 노을 3D + 단지마다 `plan` 카드. S열에는 manifest의 jpg 주소들(카드 영상으로 바꾸지 않음).
+
 ## 렌더링
 - 실행 환경 (2026-11-14): 클라우드 세션 기본 python3는 3.11 — reel.py·render.py는 3.11에서도 돌게 유지할 것 (f-string 안에 따옴표·역슬래시 금지, 3.12 전용 문법 쓰지 않기). Playwright가 "Executable doesn't exist … chromium_headless_shell-NNNN"으로 멈추면 설치된 Playwright와 /opt/pw-browsers의 크로미움 버전이 다른 것 — 임시 폴더에 /opt/pw-browsers/* 를 링크하고 없는 번호 이름을 설치된 번호로 링크한 뒤 `PLAYWRIGHT_BROWSERS_PATH=<그 폴더>`로 실행 (`playwright install` 금지).
 ```bash
@@ -84,7 +93,7 @@ git add specs cards && git commit -m "cards: <slug>" && git push origin HEAD:mai
 ```
 main에 푸시가 거절되면 `cards` 브랜치에 푸시하고 `CARDS_BRANCH=cards`로 다시 렌더링해 주소를 맞춘다.
 
-## 카드 영상 — `cardreel.py` (2026-11-03 사용자 결정)
+## 카드 영상 — `cardreel.py` (2026-11-03 사용자 결정) — 2026-12-26 캐러셀 시험에는 쓰지 않음
 - 인스타 카드뉴스는 캐러셀 대신 **카드 영상 릴스**로 올린다 (새 계정이라 캐러셀 도달이 1~5명 — 릴스는 비팔로워에게 추천됨, @donnamu_grow 카드 영상 175만 회 형식).
 - 카드를 render.py로 만든 뒤 `python3 cardreel.py cards/<slug>` → `reels/<slug>-cards/<slug>-cards.mp4`(1080×1920, 표지 2.4초·카드마다 3.1초, 밀어 넘기기 + 작은 효과음), `<slug>-cards_thumb.jpg`, `manifest.json`.
 - '오늘의 발행 플랜' S열에는 카드 jpg 주소 대신 그 manifest의 video + 줄바꿈 + cover를 넣는다 (시트 스크립트가 .mp4를 보고 릴스로 게시). 실패하면 예전처럼 jpg 주소. 올리기: `git add specs cards photos reels`.
