@@ -1,0 +1,18 @@
+{
+ "key": "2026930054",
+ "source": "ego lite (사용자 브라우저)",
+ "files": [
+  {
+   "name": "2026930054.pdf",
+   "kind": "notice",
+   "md5": "ba8e9cb3e62e2f6cbb039c5d90fe79b5",
+   "bytes": 393298,
+   "got": "ok",
+   "text_by": "pypdf",
+   "cands": 0
+  }
+ ],
+ "pamphlet_none": "2026-12-26",
+ "checked": "2026-12-26 19:12",
+ "changed": true
+}

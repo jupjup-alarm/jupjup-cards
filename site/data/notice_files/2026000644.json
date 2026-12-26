@@ -1,0 +1,27 @@
+{
+ "key": "2026000644",
+ "source": "ego lite (사용자 브라우저)",
+ "files": [
+  {
+   "name": "2026000644.pdf",
+   "kind": "notice",
+   "md5": "3b5ce52185d671d8ad028db89c59c1a5",
+   "bytes": 1593794,
+   "got": "ok",
+   "text_by": "pypdf",
+   "cands": 1
+  },
+  {
+   "name": "2026000644-pamphlet.pdf",
+   "kind": "pamphlet",
+   "md5": "a53fb6f2ed5b1188b80a893559488957",
+   "bytes": 18646292,
+   "got": "ok",
+   "cands": 25,
+   "folder": "pamphlets/2026000644/1"
+  }
+ ],
+ "site": "2026-12-26",
+ "checked": "2026-12-26 19:13",
+ "changed": true
+}
