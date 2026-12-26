@@ -1,7 +1,22 @@
 {
  "tab": "오늘의 발행 플랜",
- "dumped_at": "2026-12-26 18:07",
+ "dumped_at": "2026-12-27 03:23",
  "rows": [
+  {
+   "_row": 559,
+   "날짜": "2026-12-28",
+   "단지명": "서울공릉·서울양원S1BL 행복주택 예비입주자 모집 (대학생·청년·신혼부부·고령자 · 금회 228호 · 1/4~1/6 접수)",
+   "분류": "LH임대",
+   "채널": "인스타",
+   "포맷": "릴스",
+   "상태": "검수대기",
+   "인스타 카드뉴스 최종본(③)": "썸네일: 서울 월 12만원대 / 주변보다 40만원 싸게\n(영상 완성본 있음 — reels/specs/sample-seoul-compare-reel.json)",
+   "예약 시각(선택)": "2026-12-28 17:00",
+   "인스타 이미지 URL": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/sample-seoul-compare-reel/sample-seoul-compare-reel.mp4\nhttps://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/sample-seoul-compare-reel/sample-seoul-compare-reel_thumb.jpg",
+   "숏츠 대본(장면별 ---)": "서울에 월세 12만 원대부터인 집이 나왔대요. 주변보다 40만 원쯤 싸대요.\n---\n보증금까지 월세로 쳐도, 25만 원이랑 65만 원 차이래요.\n---\n이게 어떻게 가능할까요?\n---\nLH 행복주택이거든요. 무주택 대학생이랑 청년이면 넣을 수 있고, 신혼부부랑 어르신 자리도 있대요.\n---\n접수는 1월 4일부터 사흘뿐이래요. 단지 이름이랑 공고 정리는, 댓글에 '서울'이라고 남겨 주세요.",
+   "내레이션 음성": "voices/1b0b5941ef13/ (5개)",
+   "기획 메모": "[실험:E1224R-A] [스타일:이야기] [포맷:A] [주제:단지] [훅:금액]"
+  },
   {
    "_row": 584,
    "날짜": "2026-12-26",
