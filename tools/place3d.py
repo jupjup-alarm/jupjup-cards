@@ -5,7 +5,7 @@
          … specs/place3d/<key>-clip.json --out /tmp/c --spp 8 --mp4 photos/place3d/<key>/clip.mp4   (12~18분, 백그라운드로)
 실행: python3.13 tools/place3d.py <설정.json> --out <폴더> [--still 0,40,95] [--scale 100] [--spp 16]
 - 자료: 건물·도로·물·토지 = Overture Maps(OpenStreetMap 포함, 상업 이용 가능·출처 표기), 높이 = AWS Terrain Tiles.
-  항공사진(선택) = 국토지리정보원 영상지도 (공공누리 1유형): 설정에 "aerial":[{"img":파일,"box":[x0,y0,x1,y1]}] (EPSG:5179 미터), "look":"day" 와 함께.
+  항공사진(보류, 국외 반출 허가 확인 전 사용 금지) = 국토지리정보원 영상지도: 설정에 "aerial":[{"img":파일,"box":[x0,y0,x1,y1]}] (EPSG:5179 미터), "look":"day" 와 함께.
   처음 한 번 ~/.cache/place3d/<key>/ 에 받아 두고 다시 쓴다. 키·요금 없음.
 - 그리기: Blender(bpy) Cycles, CPU. 필요: python3.13 -m pip install --break-system-packages bpy pyarrow shapely mapbox_earcut
 - 우리 단지는 '빛나는 땅'으로만 표시한다. 아직 없는 아파트 동 모양을 지어내지 않는다.
