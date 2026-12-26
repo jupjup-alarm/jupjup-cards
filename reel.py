@@ -297,6 +297,15 @@ def num_of(v):
     return eok + cheon * 0.1 + man / 10000 + won / 1e8
 
 
+def facts_px(label, value, big):
+    """요약 카드 값 글자 크기 — 칸(880px)에 한 줄로 들어가는 가장 큰 크기 (두 렌더러가 같이 씀)."""
+    from PIL import ImageFont
+    f = lambda w, px: ImageFont.truetype(str(ROOT / "fonts" / w), px)
+    top, lab = (50 if str(label).isdigit() else 80 if big else 62), 46 if big else 40
+    room = 880 - 26 - (58 if str(label).isdigit() else f("Pretendard-Bold.otf", lab).getlength(str(label)))
+    return max(34, min(top, int(room / (f("Pretendard-Black.otf", 100).getlength(str(value)) / 100))))
+
+
 def proof_html(pf, th, start, end):
     """증거 카드 (2026-11-03): 말로만 하지 않고 근거를 화면에 띄운다. 장면 중간에 튀어나옴.
     kind compare = 비교 막대(이 집 vs 옆 단지 실거래), doc = 공고문 요약 메모(형광펜), image = 평면도·조감도·배치도."""
@@ -306,20 +315,18 @@ def proof_html(pf, th, start, end):
     POP_TIMES.append(at)
     kind = pf.get("kind")
     src = f'<div class="pfsrc">{esc(pf.get("src") or "")}</div>' if pf.get("src") else ""
-    if engine() == "pil" and (kind == "facts" or pf.get("badge")):   # 크롬 없는 판은 예전 카드 모양으로
-        if kind == "facts":
-            pf = {"kind": "doc", "head": pf.get("head") or "", "src": pf.get("src"), "lines": [f"{a} {b}" for a, b in pf.get("rows") or []] + ([pf["follow"]] if pf.get("follow") else [])}
-            kind = "doc"
-        else:
-            pf = {**pf, "head": pf["badge"]}
-            pf.pop("badge")
+    if engine() == "pil" and pf.get("badge"):   # 크롬 없는 판은 예전 비교 카드 모양으로
+        pf = {**pf, "head": pf["badge"]}
+        pf.pop("badge")
         src = f'<div class="pfsrc">{esc(pf.get("src") or "")}</div>' if pf.get("src") else ""
     if kind == "facts":   # 읽히는 요약 카드 (2026-12-24: 깨알 공고문 캡처 대신 숫자 2~4줄)
-        rows = "".join(f'<div class="ffrow{" step" if str(a).isdigit() else ""}"><span class="ffl">{esc(a)}</span><span class="ffv{" sm" if len(str(b)) > 14 else ""}">{unit(esc(b))}</span></div>'
-                       for a, b in (pf.get("rows") or [])[:4])
+        its = (pf.get("rows") or [])[:4]
+        big = len(its) <= 3 and not any(str(a).isdigit() for a, _ in its)      # 접수일·월세·보증금만이면 더 크게 (2026-12-26)
+        rows = "".join(f'<div class="ffrow{" step" if str(a).isdigit() else ""}"><span class="ffl">{esc(a)}</span>'
+                       f'<span class="ffv" style="font-size:{facts_px(a, b, big)}px">{unit(esc(b))}</span></div>' for a, b in its)
         head = f'<div class="ffhead">{esc(pf["head"])}</div>' if pf.get("head") else ""
         follow = f'<div class="fffollow">{esc(pf["follow"])}</div>' if pf.get("follow") else ""
-        return f'<div class="pf facts in pop" data-in="{at:.2f}">{head}{rows}{src}{follow}</div>'
+        return f'<div class="pf facts{" big" if big else ""} in pop" data-in="{at:.2f}">{head}{rows}{src}{follow}</div>'
     if kind == "compare" and pf.get("badge"):   # 큰 비교 (2026-12-24: '주변보다 N만원 싸게' 편 5편 모두 3만 6천 회 이상)
         its = (pf.get("items") or [])[:2]
         ns = [it.get("n") if it.get("n") is not None else num_of(it.get("value")) for it in its]
@@ -807,11 +814,11 @@ html,body{word-break:keep-all;width:1080px;height:1920px;overflow:hidden;backgro
 .ffhead{font-size:44px;font-weight:900;margin-bottom:14px}
 .ffrow{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:15px 0;border-top:3px solid #EEF1F5}
 .ffl{font-size:40px;font-weight:700;color:#5B6472;white-space:nowrap}
-.ffv{font-family:'Pretendard Display';font-size:62px;line-height:1.12;text-align:right}
-.ffv.sm{font-size:46px}
+.ffv{font-family:'Pretendard Display';font-size:62px;line-height:1.12;text-align:right;white-space:nowrap}
+.facts.big .ffl{font-size:46px}  /* 2026-12-26: 접수일·월세·보증금만 있는 카드는 더 크게 */
 .ffrow.step{justify-content:flex-start;gap:26px;align-items:center}
 .ffrow.step .ffl{background:#FF5233;color:#fff;width:58px;height:58px;line-height:58px;border-radius:50%;text-align:center;font-weight:900;font-size:36px;flex:none}
-.ffrow.step .ffv{text-align:left;font-size:50px}
+.ffrow.step .ffv{text-align:left}
 .facts .pfsrc{color:#5B6472;opacity:1}
 .fffollow{margin:18px -40px -34px;padding:22px 40px;background:#FF5233;color:#fff;font-size:42px;font-weight:900;text-align:center;border-radius:0 0 30px 30px}
 .pf.bigcmp{background:rgba(10,14,28,.93);color:#fff;padding:34px 38px}
@@ -1353,6 +1360,8 @@ def main(path):
         sys.exit("원고와 다름 — 렌더하지 않음:\n - " + "\n - ".join(diff))
     if diff is None:
         WARN.append("원고 대조 안 함: reel_from_plan.py make로 만든 원고가 아님")
+    if os.environ.get("REEL_KEEP_NOTICE") != "1":      # 예전 편을 그대로 다시 만들 때만 1
+        WARN.extend(reel_from_plan.no_captures(spec))
     upscale_spec(spec)
     out = ROOT / "reels" / slug
     frames = out / "_frames"
