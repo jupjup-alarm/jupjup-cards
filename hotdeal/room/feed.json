@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26 09:00:33",
+ "updated": "2026-12-26 11:33:26",
  "date": "2026-12-26",
  "items": [
   {
@@ -48,27 +48,6 @@
    "pid": "256738242",
    "grade": "초특가",
    "img": "https://ads-partners.coupang.com/image1/iCK3SlXCKanxge8eiOAzJZaif54gjv3Yf51qNICFVKA43xDX9XJCETC7khmJqVOgslSu491hEgc-1R_g-GXACmRir4sgxFCpUx5poklwiLL8clnKhS0yOJmIcXezutrHMWgakKlogCghpV-cGpomEX5p6bGytOvoWCCA1_YsQjSCOCLqDokpXXp6wMsNr08iJZBSlc9iUhvxPcyLEHSHcrGwb77oiuImbBrks1H36GaNQc12igIC0_GAHM-8Ng8ndXfN0BytNoBYJpIhIvzLIKOaVaYYig1aon94KEcpDoVlNqRHF9_wV1DHmeZZqXRCu8elES3LjS_snIPnhNRs2A4QeileYD_7TpvRkRX0g6ASOf8or_O8fA0Z-SEKjEaLTcvlcob2RozQr52fpHPFI1Hnz-JHklkZB4d2Sy3IiFkJaDX0KZdk6NtwXpw8zhWDnkMFyJGlarb2yPU8wpJmY6lRzJHNTrcHXSKSygjUkIc7ohNO-WFaTjnb768wz6SpnmOYM5Y6Y6X0neNTT0pz5OWIsxVRgBPaAnUbZt_jrike8wDZ3HZrYLiqm7-wcNm3DKw="
-  },
-  {
-   "id": "r6033",
-   "row": 6033,
-   "at": "2026-12-25 11:32",
-   "name": "치토스 매콤달콤한맛, 82g, 16개",
-   "price": 12140,
-   "disc": 49,
-   "link": "https://link.coupang.com/a/jK88E0CNKn",
-   "tier": "역전",
-   "pid": "1271016993",
-   "pair": "12개 12,200원 → 16개 12,140원",
-   "pct": 25,
-   "unit": "개당 759원",
-   "ua": "개",
-   "per_a": 1017,
-   "per_b": 759,
-   "grade": "초특가",
-   "list_price": 24000,
-   "list_pct": 49,
-   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/1271016993.jpg"
   }
  ]
 }
