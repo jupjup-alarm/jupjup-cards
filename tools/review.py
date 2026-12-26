@@ -15,6 +15,8 @@ API 크레딧이 끝나 실행기(runner/s0.py qc)의 Sonnet 검수가 11/13부�
   다른 단지(라벨에 다른 단지 이름)·워터마크·장식·스톡 사진(모델 인물·가족·마트·일반 도시 풍경·소품·무늬·로고)은 false.
   모르면 false.
 - name_shown: 단지 이름 글자가 크게 보이면 true (작은 블록 표시 'A-54블록'·건설회사 로고는 false — 2026-11-17 사용자 결정 "건설회사 로고는 나와도 돼")
+- label: 평면도(cat plan)는 그림에 적힌 타입명 그대로 ("59A", 한 장에 둘이면 "59A·59A-1") — 사이트 평면도 탭 이름이 된다.
+  "평면도"라고만 쓰지 말 것 (2026-12-26 사용자 지적). 타입이 안 적힌 그림은 list의 src(원본 파일 이름)·공고문 주택형 순서로 확인.
 - full: 세로 영상 배경으로 꽉 채워도 볼 만한 사진·조감도면 true (흰 바탕 그림·평면도·표·지도 그림은 false)
 """
 import argparse
@@ -99,7 +101,7 @@ def cmd_list(a):
                   for s in range(0, len(todo), 18)]
         res.append({"key": key, "name": idx.get("name", ""), "deadline": dl.get(key, ""), "sheets": sheets,
                     "items": [{"n": k + 1, "file": im["file"].split("/")[-1], "cat": im["cat"], "from": im.get("from", ""),
-                               "label": (im.get("label") or "")[:40], "size": f"{im.get('w')}x{im.get('h')}"}
+                               "label": (im.get("label") or "")[:40], "src": (im.get("src") or "").split("/")[-1][-40:], "size": f"{im.get('w')}x{im.get('h')}"}
                               for k, im in enumerate(todo)]})
         if len(res) >= a.max_keys:
             break
@@ -127,6 +129,8 @@ def cmd_apply(a):
                 im["cat"] = x["cat"]
             im.update(checked=today(), ok=bool(x.get("ok")) and not junk, name_shown=bool(x.get("name_shown")),
                       full=bool(x.get("full")), label=x.get("label") or im.get("label", ""), checked_by="정기 작업")
+            if im["ok"] and im["cat"] == "plan" and not any(c.isdigit() for c in im["label"]):
+                print(f"평면도 타입명 없음: {key} {im['file'].split('/')[-1]} (label '{im['label']}') — 59A처럼 타입명을 넣을 것", file=sys.stderr)
             done += 1
             bad += not im["ok"]
         idx_p.write_text(json.dumps(idx, ensure_ascii=False, indent=1))

@@ -101,7 +101,7 @@
    "checked_by": "정기 작업"
   },
   {
-   "cat": "plan",
+   "cat": "siteplan",
    "kind": "plan",
    "label": "단지배치도",
    "file": "photos/site/2026000574/plan-auto-1.jpg",
@@ -117,7 +117,7 @@
    "checked_by": "정기 작업"
   },
   {
-   "cat": "plan",
+   "cat": "etc",
    "kind": "plan",
    "label": "타입 위치도",
    "file": "photos/site/2026000574/plan-auto-2.jpg",
@@ -149,7 +149,7 @@
    "checked_by": "정기 작업"
   },
   {
-   "cat": "plan",
+   "cat": "etc",
    "kind": "plan",
    "label": "타입 위치도",
    "file": "photos/site/2026000574/plan-auto-4.jpg",
@@ -181,7 +181,7 @@
    "checked_by": "정기 작업"
   },
   {
-   "cat": "plan",
+   "cat": "etc",
    "kind": "plan",
    "label": "타입 위치도",
    "file": "photos/site/2026000574/plan-auto-6.jpg",

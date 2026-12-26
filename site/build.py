@@ -1396,6 +1396,46 @@ def og_card(n, dst):
     tag.write_text(key, encoding="utf-8")
 
 
+def plan_type(im, nums):
+    """평면도 그림의 타입명('59A') — 라벨에 숫자가 있으면 그것, 없으면 원본 파일 이름(unit_58-A.jpg)에서. 모르면 ''."""
+    label = re.sub(r"\s*(평면도?|타입)\s*$", "", (im.get("label") or "").strip())
+    if re.search(r"\d{2}", label):
+        return label
+    stem = re.sub(r"\.\w+$", "", (im.get("src") or "").split("?")[0].split("/")[-1])
+    for m in re.finditer(r"(?<!\d)(\d{2,3})[-_]?([A-Za-z]\d?)?(?![A-Za-z0-9])", stem):
+        if m.group(1) in nums:   # 이 공고에 있는 면적일 때만 (img_12 같은 순번을 타입으로 읽지 않게)
+            return m.group(1) + (m.group(2) or "").upper()
+    return ""
+
+
+def index_plans(n, ims):
+    """평면도 탭 (2026-12-26 "평면도에 59·74·84 타이틀이 안 들어감"): 탭 이름은 타입명, 같은 타입은 큰 그림 한 장만, 이번에 공급하는 면적 먼저.
+    타입을 모르는 그림은 '평면 N' — build-report의 plan_untyped에 나오니 index.json label을 타입명으로 고친다."""
+    nums = {m.group() for x in (n.get("models") or []) + (n.get("rent_models") or []) if (m := re.search(r"\d{2,3}", str(x.get("type") or "")))}
+    out, at = [], {}
+    for im in ims:
+        t = plan_type(im, nums)
+        k = (im.get("block"), t)
+        if t and k in at:
+            if im.get("w", 0) > at[k][1].get("w", 0):
+                at[k][1] = im
+            continue
+        out.append([t, im])
+        if t:
+            at[k] = out[-1]
+    if nums:
+        out.sort(key=lambda x: not (set(re.findall(r"\d{2,3}", x[0])) & nums))
+    out = out[:8]
+    left = [im["file"] for t, im in out if not t]
+    if left:
+        PLAN_UNTYPED[n["key"]] = left
+    return [{"type": t or (f"평면 {i}" if len(out) > 1 else "평면도"), "image": im["file"], "alt": f"{n['title']} {t} 평면도".replace("  ", " ")}
+            for i, (t, im) in enumerate(out, 1)]
+
+
+PLAN_UNTYPED = {}
+
+
 def site_assets(n):
     """분양 홈페이지 자료 (photos/site/{key}/index.json — ① 조사 담당이 고른 것을 tools/site_photos.py로 받은 것, 2026-11-02).
     공고 json에 photo·plans·layouts가 없으면 여기서 채우고, 커뮤니티·인테리어·조감도는 '단지 둘러보기' 갤러리, E모델하우스·VR은 링크로."""
@@ -1446,8 +1486,7 @@ def site_assets(n):
                 n["photo"] = {"image": alt["file"], "credit": f"이미지: {owner if '홈페이지' in owner else owner + ' 분양 홈페이지'} {word} · 실제와 다를 수 있음",
                               "alt": f"{n['title']} {word}", "pos": "center 50%"}
     if not n.get("plans"):
-        n["plans"] = [{"type": (im["label"] if im["label"] and im["label"] != im["cat"] else f"평면 {i}"), "image": im["file"], "alt": f"{n['title']} {im['label']} 평면도"}
-                      for i, im in enumerate((im for im in ims if im["cat"] == "plan"), 1)][:8]
+        n["plans"] = index_plans(n, [im for im in ims if im["cat"] == "plan"])
     if not n.get("layouts"):
         lay = [im for im in ims if im["cat"] == "siteplan"][:2] + [im for im in ims if im["cat"] == "dongho"][:2]
         n["layouts"] = [{"kind": "동호배치도" if im["cat"] == "dongho" else "단지 배치도", "image": im["file"],
@@ -3071,7 +3110,8 @@ def main():
     report = {"built_at": now.isoformat(timespec="seconds"), "today": TODAY.isoformat(), "pages": len(PAGES),
               "notices": len(notices), "problems": problems, "errors": errs,
               "seo_gaps": {k: [f"{a} ({b:,})" for a, b in v] for k, v in SEO_GAPS.items()},
-              "sheet_assets": {n["key"]: n["_sheet_assets"] for n in notices if n.get("_sheet_assets")}}
+              "sheet_assets": {n["key"]: n["_sheet_assets"] for n in notices if n.get("_sheet_assets")},
+              "plan_untyped": PLAN_UNTYPED}
     (SITE / "build-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1))
     if not a.no_state:
         (DATA / "state.json").write_text(json.dumps(state, ensure_ascii=False, indent=1, sort_keys=True))

@@ -590,7 +590,7 @@
               <div><dt>{{ '타입 전체' if p.total else '이번 공급' }}</dt><dd>{% if p.total %}{{ p.total }}세대{% if mm %}<small>{{ '무순위' if n.kind == 'mujeonwi' else '이번 공급' }} {{ mm[0].general + mm[0].special }}세대</small>{% endif %}{% elif mm %}{{ mm[0].general + mm[0].special }}세대{% else %}—{% endif %}</dd></div>
             </dl>
             {% endif %}
-            <figcaption><span>이미지: {{ n.image_credit_owner }} 제공 평면도</span><a href="{{ p.src }}" target="_blank" rel="noopener">크게 보기</a></figcaption>
+            <figcaption><span>{% if not p.type.startswith('평면') %}<b>{{ p.type }}</b> · {% endif %}이미지: {{ n.image_credit_owner }} 제공 평면도</span><a href="{{ p.src }}" target="_blank" rel="noopener">크게 보기</a></figcaption>
           </div>
         </figure>
       {% endfor %}

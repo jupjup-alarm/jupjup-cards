@@ -212,9 +212,9 @@
    "full": false
   },
   {
-   "cat": "plan",
+   "cat": "siteplan",
    "kind": "plan",
-   "label": "단지설계",
+   "label": "단지배치도",
    "file": "photos/site/2026940247/plan-auto-2.jpg",
    "src": "http://detre-sw1.co.kr/html/images/sub/plan_img.jpg",
    "w": 950,

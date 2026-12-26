@@ -145,9 +145,9 @@
    "from": "auto"
   },
   {
-   "cat": "plan",
+   "cat": "interior",
    "kind": "plan",
-   "label": "plan",
+   "label": "거실",
    "file": "photos/site/2026940272/plan-auto-1.jpg",
    "src": "https://su-raon.com/resources/img/main/img_unit01_02.jpg",
    "w": 570,
@@ -169,9 +169,9 @@
    "auto_junk": "색이 거의 없음"
   },
   {
-   "cat": "plan",
+   "cat": "interior",
    "kind": "plan",
-   "label": "plan",
+   "label": "주방",
    "file": "photos/site/2026940272/plan-auto-3.jpg",
    "src": "https://su-raon.com/resources/img/main/img_unit02_02.jpg",
    "w": 570,
@@ -195,18 +195,19 @@
   {
    "cat": "plan",
    "kind": "plan",
-   "label": "plan",
+   "label": "분위기 사진",
    "file": "photos/site/2026940272/plan-auto-5.jpg",
    "src": "https://su-raon.com/resources/img/sub/visual_sub04.jpg",
    "w": 1920,
    "h": 1020,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false
   },
   {
    "cat": "plan",
    "kind": "plan",
-   "label": "plan",
+   "label": "59A",
    "file": "photos/site/2026940272/plan-auto-6.jpg",
    "src": "https://su-raon.com/resources/img/sub/unit01.jpg",
    "w": 1100,
