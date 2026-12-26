@@ -1,7 +1,28 @@
 {
- "updated": "2026-12-25 21:06:22",
- "date": "2026-12-25",
+ "updated": "2026-12-26 09:00:33",
+ "date": "2026-12-26",
  "items": [
+  {
+   "id": "r6399",
+   "row": 6399,
+   "at": "2026-12-26 09:00",
+   "name": "롯데웰푸드 청포도 캔디, 323g, 3개",
+   "price": 6990,
+   "disc": 21,
+   "link": "https://link.coupang.com/a/jMDbUDC9Dw",
+   "tier": "역전",
+   "pid": "7070261132",
+   "pair": "2개 6,330원 → 3개 6,990원",
+   "pct": 26,
+   "unit": "개당 2,330원",
+   "ua": "개",
+   "per_a": 3165,
+   "per_b": 2330,
+   "grade": "초특가",
+   "list_price": 8830,
+   "list_pct": 21,
+   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/7070261132.jpg"
+  },
   {
    "id": "r6100",
    "row": 6100,
