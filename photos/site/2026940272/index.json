@@ -10,7 +10,12 @@
    "w": 1580,
    "h": 543,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "location",
@@ -21,7 +26,12 @@
    "w": 590,
    "h": 740,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "location",
@@ -32,7 +42,12 @@
    "w": 590,
    "h": 740,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "location",
@@ -43,7 +58,12 @@
    "w": 590,
    "h": 740,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "community",
@@ -54,7 +74,12 @@
    "w": 480,
    "h": 1080,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "community",
@@ -65,7 +90,12 @@
    "w": 480,
    "h": 1080,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "community",
@@ -76,7 +106,12 @@
    "w": 480,
    "h": 1080,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "community",
@@ -87,7 +122,12 @@
    "w": 480,
    "h": 1080,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "community",
@@ -98,7 +138,12 @@
    "w": 480,
    "h": 1080,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "community",
@@ -109,7 +154,12 @@
    "w": 1920,
    "h": 1020,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "community",
@@ -120,7 +170,12 @@
    "w": 1049,
    "h": 2139,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -131,7 +186,12 @@
    "w": 726,
    "h": 2400,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -142,7 +202,12 @@
    "w": 733,
    "h": 2400,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -153,7 +218,12 @@
    "w": 570,
    "h": 1080,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -166,7 +236,11 @@
    "photo": false,
    "from": "auto",
    "ok": false,
-   "auto_junk": "색이 거의 없음"
+   "auto_junk": "색이 거의 없음",
+   "checked": "2026-12-27",
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -177,7 +251,12 @@
    "w": 570,
    "h": 1080,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -190,7 +269,11 @@
    "photo": false,
    "from": "auto",
    "ok": false,
-   "auto_junk": "색이 거의 없음"
+   "auto_junk": "색이 거의 없음",
+   "checked": "2026-12-27",
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -202,7 +285,11 @@
    "h": 1020,
    "photo": false,
    "from": "auto",
-   "ok": false
+   "ok": false,
+   "checked": "2026-12-27",
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -213,7 +300,12 @@
    "w": 1100,
    "h": 1704,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   }
  ],
  "links": [],

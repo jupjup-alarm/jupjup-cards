@@ -720,7 +720,7 @@
   {
    "cat": "interior",
    "kind": "인테리어",
-   "label": "화성동탄2 A-54블록 행복주택 투시도 21B(대학생,청년,주거급여수급자)",
+   "label": "화성동탄2 A-54블록 행복주택 투시도 21B(대학생,청년,주거급여수급자",
    "file": "photos/site/lh2015122300020958/interior-a-54-21b.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=50639342",
    "crop": "",
@@ -730,12 +730,17 @@
    "block": "화성동탄2 A-54블록 행복주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 21.14㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 전기쿡탑(2구), 냉장고, 옷장, 책상이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
    "kind": "인테리어",
-   "label": "화성동탄2 A-54블록 행복주택 투시도 26A(대학생,청년,주거급여수급자)",
+   "label": "화성동탄2 A-54블록 행복주택 투시도 26A(대학생,청년,주거급여수급자",
    "file": "photos/site/lh2015122300020958/interior-a-54-26a.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=50639345",
    "crop": "",
@@ -745,7 +750,12 @@
    "block": "화성동탄2 A-54블록 행복주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 26.18㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 전기쿡탑(2구), 드레스룸이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -760,7 +770,12 @@
    "block": "화성동탄2 A-82블록 행복주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 16.65㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 냉장고(소형), 가스쿡탑(2구형), 옷장, 책상겸 식탁이 있음. - 주거약자용 세대 편의시설은 안전손잡이(현관, 욕실). 욕실 좌식샤워시설, 야간 센서(천장형). 욕실 비상콜이 설치되어 있으며,",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -775,7 +790,12 @@
    "block": "화성동탄2 A-82블록 행복주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 16.65㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 냉장고(소형), 가스쿡탑(2구형), 옷장, 책상겸 식탁이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -790,7 +810,12 @@
    "block": "화성동탄2 A-82블록 행복주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 26.26㎡로 거실/침실, 알파룸, 주방, 욕실로 구성되어 있음. - 주거약자용 세대 편의시설은 안전손잡이(현관, 욕실). 욕실 좌식샤워시설, 야간 센서(천장형). 욕실 비상콜이 설치되어 있으며, 욕실의 단차를 없애고 욕실 출입문(미닫이)이 확대되어 있습니다.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -805,7 +830,12 @@
    "block": "화성동탄2 A4-1블록 행복주택",
    "lh_tab": "투시도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -820,7 +850,12 @@
    "block": "화성동탄2 A4-1블록 행복주택",
    "lh_tab": "투시도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -835,7 +870,12 @@
    "block": "화성동탄2 A4-1블록 행복주택",
    "lh_tab": "투시도",
    "desc": "",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -850,7 +890,12 @@
    "block": "화성동탄2 A57-1블록 행복주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 16.70㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 냉장고(소형), 가스쿡탑(2구형), 냉장고장, 책상이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -865,7 +910,12 @@
    "block": "화성동탄2 A57-1블록 행복주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 21.14㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 냉장고(소형), 가스쿡탑(2구형), 냉장고장, 책상이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -880,7 +930,12 @@
    "block": "화성동탄2 A57-1블록 행복주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 26.06㎡로 거실/침실, 주방, 욕실로 구성되어 있음",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -895,7 +950,12 @@
    "block": "화성동탄2 A77-1블록 행복주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 21.70㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 냉장고(소형), 가스쿡탑(2구형), 책상, 책장이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -910,7 +970,12 @@
    "block": "화성동탄2 A77-1블록 행복주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 26.03㎡로 거실/침실, 주방, 욕실로 구성되어 있음",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -925,7 +990,12 @@
    "block": "화성동탄2 A77-1블록 행복주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 26.03㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 주거약자형 편의시설은 안전 손잡이(현관입구 , 욕실), 욕실 비상콜이 설치되어있습니다.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -940,7 +1010,12 @@
    "block": "화성동탄(2) C26블록",
    "lh_tab": "투시도",
    "desc": "- 전용면적 16.86㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 냉장고(소형), 가스쿡탑(2구형), 책상(서랍장 포함)이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -955,7 +1030,12 @@
    "block": "화성동탄(2) C26블록",
    "lh_tab": "투시도",
    "desc": "- 전용면적 21.81㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 냉장고(소형), 가스쿡탑(2구형), 책상(서랍장 포함)이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -970,7 +1050,12 @@
    "block": "화성동탄(2) C26블록",
    "lh_tab": "투시도",
    "desc": "- 주거약자형 주택이며, 전용면적 31.97㎡로 거실/침실, 방1, 주방, 욕실로 구성되어 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -985,7 +1070,12 @@
    "block": "화성동탄2 지원6-2블록 지역전략산업지원주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 20.94㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 냉장고(소형), 전기쿡탑(2구형), 냉장고장, 책상, 선반이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -1000,7 +1090,12 @@
    "block": "화성동탄2 지원6-2블록 지역전략산업지원주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 20.94㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 냉장고(소형), 전기쿡탑(2구형), 냉장고장, 책상, 선반이 있음. - 주거약자용 편의시설은 안전손잡이(현관, 욕실), 욕실 여닫이문, 욕실 접이식의자, 욕실 비상콜, 풋라이트, 마루굽틀 경사로",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -1015,7 +1110,12 @@
    "block": "화성동탄2 지원6-2블록 지역전략산업지원주택",
    "lh_tab": "투시도",
    "desc": "- 전용면적 28.92㎡로 거실/침실, 주방, 욕실로 구성되어 있음",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -1030,7 +1130,12 @@
    "block": "화성동탄2 A-53블록 행복주택",
    "lh_tab": "단지배치도",
    "desc": "화성동탄2 A53블록은 6개 동 700세대로 구성되어있습니다.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -1045,7 +1150,12 @@
    "block": "화성동탄2 A-54블록 행복주택",
    "lh_tab": "단지배치도",
    "desc": "화성동탄2 A54블록은 12개 동 1,350세대로 구성되어있습니다.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -1060,7 +1170,12 @@
    "block": "화성동탄2 A-82블록 행복주택",
    "lh_tab": "단지배치도",
    "desc": "화성동탄2 A82블록은 3개 동 820세대로 구성되어있습니다.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -1075,7 +1190,12 @@
    "block": "화성동탄2 A4-1블록 행복주택",
    "lh_tab": "단지배치도",
    "desc": "위 단지배치도는 청약자의 이해를 돕기 위한 개략도로 실제와 차이가 있을 수 있습니다.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -1090,7 +1210,12 @@
    "block": "화성동탄2 A57-1블록 행복주택",
    "lh_tab": "단지배치도",
    "desc": "동탄2 A57-1블록 행복주택은 6개동 850세대로 구성되어있습니다.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -1105,7 +1230,12 @@
    "block": "화성동탄2 A77-1블록 행복주택",
    "lh_tab": "단지배치도",
    "desc": "화성동탄2 A77-1블록은 5개 동 900세대로 구성되어있습니다.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -1120,7 +1250,12 @@
    "block": "화성동탄(2) C26블록",
    "lh_tab": "단지배치도",
    "desc": "화성동탄2 C26블록은 6개 동 608세대로 구성되어있습니다.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -1135,7 +1270,12 @@
    "block": "화성동탄2 지원6-2블록 지역전략산업지원주택",
    "lh_tab": "단지배치도",
    "desc": "동탄2 지원6-2BL 단지배치도입니다. 1개 동(101동) 280세대로 구성되어있습니다.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "dongho",
@@ -1150,7 +1290,12 @@
    "block": "화성동탄2 A-53블록 행복주택",
    "lh_tab": "동호배치도",
    "desc": "화성동탄2 A53블록은 6개 동 700세대로 구성되어있습니다.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "dongho",
@@ -1165,7 +1310,12 @@
    "block": "화성동탄2 A77-1블록 행복주택",
    "lh_tab": "동호배치도",
    "desc": "화성동탄2 A77-1블록은 5개 동 900세대로 구성되어있습니다.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -1180,7 +1330,12 @@
    "block": "화성동탄2 A-53블록 행복주택",
    "lh_tab": "평면도",
    "desc": "- 전용면적 21.92㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 전기쿡탑 2구형, 소형냉장고, 냉장고장,  책상이 있음. - 주거약자용 편의시설은 안전손잡이(현관, 욕실), 욕실용접이식의자, 욕실 입구 야간센서등, 비상콜(욕실, 거실)이 있고 욕실 출입문(미",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -1195,7 +1350,12 @@
    "block": "화성동탄2 A-53블록 행복주택",
    "lh_tab": "평면도",
    "desc": "- 전용면적 36.86㎡로 거실, 방1, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 전기쿡탑 3구형, 냉장고장이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -1210,7 +1370,12 @@
    "block": "화성동탄2 A-53블록 행복주택",
    "lh_tab": "평면도",
    "desc": "- 전용면적 36.80㎡로 거실, 방2, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 전기쿡탑 3구형, 냉장고장이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -1225,12 +1390,17 @@
    "block": "화성동탄2 A-54블록 행복주택",
    "lh_tab": "평면도",
    "desc": "- 전용면적 21.33㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 전기쿡탑(2구), 냉장고, 옷장, 책상이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "화성동탄2 A-54블록 행복주택 평면도 21B(대학생,청년,주거급여수급자)",
+   "label": "화성동탄2 A-54블록 행복주택 평면도 21B(대학생,청년,주거급여수급자",
    "file": "photos/site/lh2015122300020958/plan-a-54-21b.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=50639341",
    "crop": "",
@@ -1240,12 +1410,17 @@
    "block": "화성동탄2 A-54블록 행복주택",
    "lh_tab": "평면도",
    "desc": "- 전용면적 21.14㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 전기쿡탑(2구), 냉장고, 옷장, 책상이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "평면도",
-   "label": "화성동탄2 A-54블록 행복주택 평면도 26A(대학생,청년,주거급여수급자)",
+   "label": "화성동탄2 A-54블록 행복주택 평면도 26A(대학생,청년,주거급여수급자",
    "file": "photos/site/lh2015122300020958/plan-a-54-26a.jpg",
    "src": "https://apply.lh.or.kr/lhapply/lhFile.do?fileid=50639344",
    "crop": "",
@@ -1255,7 +1430,12 @@
    "block": "화성동탄2 A-54블록 행복주택",
    "lh_tab": "평면도",
    "desc": "- 전용면적 26.18㎡로 거실/침실, 주방, 욕실로 구성되어 있음 - 빌트인 생활용품으로는 전기쿡탑(2구), 드레스룸이 있음.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",

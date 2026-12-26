@@ -11,19 +11,29 @@
    "w": 2362,
    "h": 1669,
    "md5": "8ed0e943cbccc0c24714210df49b2c0a",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
    "kind": "단지배치도",
-   "label": "",
+   "label": "siteplan",
    "file": "photos/site/2026000644/siteplan.jpg",
    "src": "https://apply.lh.or.kr/upload/Files/upload_dec/2026/HSL/12/14/2026121069879682.jpg",
    "crop": "",
    "w": 2362,
    "h": 2102,
    "md5": "1d449eb3e31acd08bc042bb89e035ec8",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   }
  ],
  "links": [],

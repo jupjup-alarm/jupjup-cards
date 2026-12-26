@@ -14,7 +14,12 @@
    "block": "블록1",
    "lh_tab": "단지조감도",
    "desc": "이천갈산3단지 국민임대주택 단지조감도 입니다. 6개 동으로 구성되어 있습니다.",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -29,7 +34,12 @@
    "block": "",
    "lh_tab": "팸플릿 zip",
    "desc": "이천시_갈산3_단지배치도.jpg",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "dongho",
@@ -44,7 +54,12 @@
    "block": "블록1",
    "lh_tab": "동호배치도",
    "desc": "이천갈산3단지 국민임대주택 동호배치도 입니다. 6개동, 445세대로 구성되어 있습니다. 301동은 90세대, 302동은 82세대, 303동은 68세대, 304동은 70세대, 305동은 65세대, 306동은 70세대로 배치되어 있습니다.",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -59,7 +74,12 @@
    "block": "",
    "lh_tab": "팸플릿 zip",
    "desc": "이천시_갈산3_46형평면도.jpg",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -74,7 +94,12 @@
    "block": "",
    "lh_tab": "팸플릿 zip",
    "desc": "이천시_갈산3_51형평면도.jpg",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "aerial",

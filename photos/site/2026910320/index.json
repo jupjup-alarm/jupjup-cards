@@ -606,7 +606,7 @@
    "checked_by": "정기 작업"
   },
   {
-   "cat": "plan",
+   "cat": "location",
    "kind": "plan",
    "label": "plan",
    "file": "photos/site/2026910320/plan-auto-2.jpg",
@@ -614,7 +614,12 @@
    "w": 1920,
    "h": 1012,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -627,7 +632,11 @@
    "photo": false,
    "from": "auto",
    "ok": false,
-   "auto_junk": "색이 거의 없음"
+   "auto_junk": "색이 거의 없음",
+   "checked": "2026-12-27",
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "etc",
@@ -638,7 +647,12 @@
    "w": 949,
    "h": 2400,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "etc",
@@ -649,7 +663,12 @@
    "w": 233,
    "h": 2400,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "etc",
@@ -660,7 +679,12 @@
    "w": 261,
    "h": 2400,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-27",
+   "ok": false,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   }
  ],
  "links": [],
