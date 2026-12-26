@@ -5,7 +5,8 @@
          … specs/place3d/<key>-clip.json --out /tmp/c --spp 8 --mp4 photos/place3d/<key>/clip.mp4   (12~18분, 백그라운드로)
 실행: python3.13 tools/place3d.py <설정.json> --out <폴더> [--still 0,40,95] [--scale 100] [--spp 16]
 - 자료: 건물·도로·물·토지 = Overture Maps(OpenStreetMap 포함, 상업 이용 가능·출처 표기), 높이 = AWS Terrain Tiles.
-  항공사진(선택) = 국토지리정보원 (원본은 저장소에 올리지 않기): 설정에 "aerial":[{"img":파일,"box":[x0,y0,x1,y1]}] (EPSG:5179 미터), "look":"day" 와 함께.
+  항공사진(선택) = 국토지리정보원 (원본은 저장소에 올리지 않기): 설정에 "aerial":[{"img":파일,"box":[x0,y0,x1,y1]}] (EPSG:5179 미터, 다른 좌표계는 "crs")
+  또는 도엽 폴더 "aerial":"~/.cache/ngii" (index.json = [{img,box,crs}]), "look":"day" 와 함께.
   처음 한 번 ~/.cache/place3d/<key>/ 에 받아 두고 다시 쓴다. 키·요금 없음.
 - 그리기: Blender(bpy) Cycles, CPU. 필요: python3.13 -m pip install --break-system-packages bpy pyarrow shapely mapbox_earcut
 - 우리 단지는 '빛나는 땅'으로만 표시한다. 아직 없는 아파트 동 모양을 지어내지 않는다.
@@ -105,21 +106,41 @@ def fetch(cfg, cache):
 
 
 def aerial(cfg):
-    """항공사진 조각들: [{"img": 파일, "box": [x0,y0,x1,y1]}] — box 는 EPSG:5179(국토지리정보원 영상지도 좌표) 미터."""
-    return [a for a in cfg.get("aerial", []) if Path(a["img"]).exists()]
+    """항공사진 조각들: [{"img": 파일, "box": [x0,y0,x1,y1]}] — box 는 미터, 좌표계는 "crs"(없으면 EPSG:5179 영상지도, 내려받은 정사영상은 EPSG:5186)."""
+    src = cfg.get("aerial", [])
+    if not isinstance(src, str):
+        return [a for a in src if Path(a["img"]).exists()]
+    d = Path(src).expanduser()          # 폴더 이름만 적으면 그 안의 index.json 에서 이 동네에 걸치는 도엽을 고른다
+    if not (d / "index.json").exists():
+        raise SystemExit(f"항공사진 폴더가 없음: {d} (index.json 과 도엽 jpg 를 넣을 것 — 저장소에는 올리지 않기)")
+    idx, R, out = json.loads((d / "index.json").read_text(encoding="utf-8")), cfg["radius"], []
+    for a in (idx.values() if isinstance(idx, dict) else idx):
+        e, n = to_tm(cfg["lon"], cfg["lat"], a["crs"])
+        x0, y0, x1, y1 = a["box"]
+        if x0 < e + R and x1 > e - R and y0 < n + R and y1 > n - R:
+            out.append({**a, "img": str(d / a["img"])})
+    if not out:
+        raise SystemExit("이 동네를 덮는 항공사진 도엽이 없음")
+    return out
 
 
-def to5179(lon, lat):
-    """경도·위도 → EPSG:5179 (GRS80 횡메르카토르, 중앙 127.5°E 38°N, 축척 0.9996)."""
+# 횡메르카토르(GRS80, 원점 위도 38°): 중앙 경도, 축척, 더하는 동·북쪽 값
+TM = {"5179": (127.5, .9996, 1000000, 2000000),      # 인증키로 받는 영상지도
+      "5186": (127.0, 1.0, 200000, 600000)}          # 내려받는 정사영상 파일 (중부원점)
+
+
+def to_tm(lon, lat, crs="5179"):
+    """경도·위도 → 한국 평면좌표 미터 (crs 는 "5179"·"EPSG:5186"처럼)."""
+    lon0, k0, fe, fn = TM[str(crs).split(":")[-1]]
     a, f = 6378137.0, 1 / 298.257222101
     e2 = f * (2 - f); ep = e2 / (1 - e2)
     M = lambda p: a * ((1 - e2 / 4 - 3 * e2**2 / 64 - 5 * e2**3 / 256) * p - (3 * e2 / 8 + 3 * e2**2 / 32 + 45 * e2**3 / 1024) * np.sin(2 * p)
                        + (15 * e2**2 / 256 + 45 * e2**3 / 1024) * np.sin(4 * p) - 35 * e2**3 / 3072 * np.sin(6 * p))
-    p, l = np.radians(lat), np.radians(np.asarray(lon) - 127.5)
+    p, l = np.radians(lat), np.radians(np.asarray(lon) - lon0)
     N = a / np.sqrt(1 - e2 * np.sin(p) ** 2); T = np.tan(p) ** 2; C = ep * np.cos(p) ** 2; A = l * np.cos(p)
     x = N * (A + (1 - T + C) * A**3 / 6 + (5 - 18 * T + T**2 + 72 * C - 58 * ep) * A**5 / 120)
     y = M(p) - M(np.radians(38.0)) + N * np.tan(p) * (A**2 / 2 + (5 - T + 9 * C + 4 * C**2) * A**4 / 24)
-    return 1000000 + .9996 * x, 2000000 + .9996 * y
+    return fe + k0 * x, fn + k0 * y
 
 
 def drape(im, aer, w, R, PX):
@@ -128,11 +149,11 @@ def drape(im, aer, w, R, PX):
     lat = lambda y: w.cfg["lat"] + y / w.ky
     n = im.width
     c = [(-R, R), (R, R), (-R, -R)]        # 이 동네 크기에서는 두 좌표계 차이가 1차식으로 충분 (오차 1m 안쪽)
-    E = [to5179(lon(x), lat(y)) for x, y in c]
     cover = Image.new("L", (n, n), 0)
     for a in aer:
         t = Image.open(a["img"]).convert("RGB")
         x0, y0, x1, y1 = a["box"]
+        E = [to_tm(lon(x), lat(y), a.get("crs", "5179")) for x, y in c]
         sx, sy = t.width / (x1 - x0), t.height / (y1 - y0)
         q = [((e - x0) * sx, (y1 - m) * sy) for e, m in E]
         co = [(q[1][0] - q[0][0]) / n, (q[2][0] - q[0][0]) / n, q[0][0], (q[1][1] - q[0][1]) / n, (q[2][1] - q[0][1]) / n, q[0][1]]
@@ -140,7 +161,11 @@ def drape(im, aer, w, R, PX):
         m = Image.new("L", t.size, 255).transform((n, n), Image.AFFINE, co, Image.NEAREST)
         im.paste(big, (0, 0), m)
         cover.paste(255, (0, 0), m)
-    lut = [min(255, int(255 * (v / 255) ** .92 * k)) for k in (1.10, 1.03, 1.02) for v in range(256)]      # 항공사진 특유의 초록 기운을 빼고 조금 밝게
+    c8 = np.asarray(im)[::8, ::8][np.asarray(cover)[::8, ::8] > 0]
+    med = np.median(c8, 0) if len(c8) else np.array([100.] * 3)
+    g = min(1.45, max(1.0, 95 / med.mean()))                                       # 내려받은 정사영상은 어두워서 가운데 밝기를 맞춘다
+    tint = np.clip((med.mean() / med) ** .35, .88, 1.15)                               # 초록·푸른 기운도 가운데 색으로 조금만
+    lut = [min(255, int(255 * min(1, v / 255 * g * k) ** .92)) for k in tint * (1.06, 1.03, 1.02) for v in range(256)]
     im.paste(im.point(lut), (0, 0), cover)
     return im, cover
 
@@ -606,7 +631,7 @@ def build(w, look):
         new = rng.uniform(-R, R, (int(4 * R * R * .016), 2))
         iy, ix = px(new)
         c = a8[iy, ix].astype(int)
-        green = (cv8[iy, ix] > 0) & (c[:, 1] > c[:, 0] + 8) & (c[:, 1] > c[:, 2] + 6) & (c.sum(1) < 270) & (c.sum(1) > 60)
+        green = (cv8[iy, ix] > 0) & (c[:, 1] > c[:, 0] + 8) & (c[:, 1] > c[:, 2] + 6) & (c.sum(1) < 300) & (c.sum(1) > 60)
         tree_pts = [old[cv8[px(old)] == 0], new[green]]
     P = np.concatenate(tree_pts) if tree_pts else np.zeros((0, 2))
     if len(P):
