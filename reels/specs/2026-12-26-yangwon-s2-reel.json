@@ -1,0 +1,150 @@
+{
+ "slug": "2026-12-26-yangwon-s2-reel",
+ "title": "중랑 월 46만원대 신혼 행복주택 11호",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/b4c234e30969/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "중랑 월 46만원대",
+   "신혼 행복주택 11호"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021143/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "pamphlets/lh2015122300021143/lh/cand-01.jpg",
+   "credit": "이미지: LH 공고 팸플릿 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/lh2015122300021143/location-b1-2-crop.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/lh2015122300021143/location-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/lh2015122300021143/interior-b1-46a.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "fit": "contain"
+  },
+  {
+   "img": "photos/site/lh2015122300021143/plan-b1-46a.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "fit": "contain"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "중랑에 월 46만 원대 행복주택이 나왔대요. 접수는 1월 4일부터 사흘이래요.",
+   "word": "월 46만 원대",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021143/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "pamphlets/lh2015122300021143/lh/cand-01.jpg",
+     "credit": "이미지: LH 공고 팸플릿 · 실제와 다를 수 있음"
+    }
+   ],
+   "title": [
+    "중랑 월 46만원대",
+    "신혼 행복주택 11호"
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 전용 46㎡부터인 집이라고 합니다.",
+   "word": "46㎡",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021143/interior-b1-46a.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain"
+    },
+    {
+     "img": "photos/site/lh2015122300021143/plan-b1-46a.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021143/location-b1-2-crop.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/site/lh2015122300021143/location-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "LH 신혼희망타운 행복주택 예비입주자 모집이거든요. 46형은 보증금 1억 2,400만 원대에 월 46만 5,330원이래요.",
+   "word": "46만 5,330원",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021143/plan-b1-46ahs.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain"
+    },
+    {
+     "img": "photos/site/lh2015122300021143/interior-b1-46ahs.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain"
+    },
+    {
+     "img": "photos/site/lh2015122300021143/dongho-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021143/notice-schedule.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.12.22)"
+   }
+  },
+  {
+   "type": "story",
+   "say": "신혼부부나 예비신혼부부, 한부모가족이면 되고, 11호를 뽑는대요. 단지 이름이랑 공고 정리는, 댓글에 '중랑'이라고 남겨 주세요.",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021143/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "pos": "30% 50%"
+    },
+    {
+     "img": "photos/site/lh2015122300021143/location-b1-3.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain"
+    }
+   ],
+   "proof": {
+    "kind": "image",
+    "img": "photos/site/lh2015122300021143/notice-qual-crop.jpg",
+    "credit": "자료: LH 입주자모집공고(2026.12.22)"
+   }
+  }
+ ],
+ "_plan": {
+  "row": 591,
+  "date": "2026-12-26",
+  "name": "서울양원S2BL 신혼희망타운 행복주택 예비입주자 모집 (신혼부부·한부모 11호 · 1/4~1/6 접수)",
+  "key": "lh2015122300021143"
+ }
+}
