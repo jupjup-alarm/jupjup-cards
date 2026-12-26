@@ -7,8 +7,10 @@
  "voice": "voices/b4c234e30969/",
  "video": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-26-yangwon-s2-reel/2026-12-26-yangwon-s2-reel.mp4",
  "cover": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-26-yangwon-s2-reel/2026-12-26-yangwon-s2-reel_thumb.jpg",
- "size_mb": 11.95,
+ "size_mb": 11.36,
  "warnings": [
+  "공고문 캡처 → 요약 카드: 장면 4",
+  "공고문 캡처 → 요약 카드: 장면 5",
   "확대(Real-ESRGAN x4): 9장 — birdseye-b1.jpg, cand-01.jpg, location-b1-2-crop.jpg, location-b1.jpg, interior-b1-46a.jpg, plan-b1-46a.jpg, plan-b1-46ahs.jpg, dongho-b1.jpg …",
   "full.mp3 장면 경계가 장면별 음성과 어긋남(장면 [3, 4, 5]) → 장면별 파일 사용",
   "호흡: 장면 4 대본에 없는 곳에서 0.31초 쉼 (③ 대본 쉼표 위치 확인)",
