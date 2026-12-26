@@ -660,7 +660,7 @@ html:has(body.np){scroll-padding-top:72px}
 .np .an-list a:hover strong,.np .an-list a:hover b:not(.an-mini b){text-decoration:underline;text-underline-offset:4px}
 .np .an-mini{background:var(--np-paper2)!important;border-radius:0!important}
 .np .an-big{background:transparent!important;border-radius:0!important;border-top:2px solid var(--np-ink);border-bottom:1px solid var(--np-rule);padding:14px 0}
-.np .an-tag{border-radius:0!important;background:transparent!important;padding:0!important;color:var(--np-acc)!important}
+.np .an-tag{border-radius:0!important;background:transparent!important;padding:1px 6px!important;color:var(--np-acc)!important}
 .np .an-tips,.np .an-method,.np .an-caveat,.np .an-note{background:transparent!important;border:0!important;border-left:3px solid var(--np-acc)!important;border-radius:0!important;padding:4px 0 4px 18px!important}
 .np .np-sh h2{font:inherit;margin:0;letter-spacing:inherit}
 
@@ -694,7 +694,12 @@ html:has(body.np){scroll-padding-top:72px}
 .np .page .take > div::before,.np .page .take > div::after{display:none!important}
 /* ⑤ 분석 숫자: '119'와 '%'가 갈라지지 않게, 설명은 숫자 아래로 */
 .np .an-stat{flex-wrap:wrap;gap:4px 10px}
-.np .an-stat b,.np .an-big b,.np .an-mini b{white-space:nowrap}
+.np .an-stat b,.np .an-big b{white-space:nowrap}
+/* 목록의 작은 숫자 칸(92px·모바일 76px): '32일 · 33개월'처럼 두 덩어리면 띄어쓰기에서 두 줄로 — 칸 밖으로 넘쳐 제목을 가리던 것 (2026-12-26) */
+.np .an-mini{grid-template-columns:minmax(0,1fr);align-content:center;gap:4px;overflow:hidden}
+.np .an-mini b{white-space:normal;word-break:keep-all;font-size:19px}
+.np .an-mini small{word-break:keep-all;text-wrap:balance}
+@media (max-width:520px){.np .an-mini{padding:4px}.np .an-mini b{font-size:16px}}
 .np .an-stat small,.np .an-big small,.np .an-big span{word-break:keep-all;flex:1 1 12em;min-width:0}
 /* 큰 숫자·날짜 칸 공통: 숫자 덩어리는 한 줄 */
 .np .np-facts .facts dd > .ln,.np .dz-hv b,.np .fsum b,.np .nb-val,.np .np-strip b{white-space:nowrap}

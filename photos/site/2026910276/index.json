@@ -152,9 +152,9 @@
    "full": false
   },
   {
-   "cat": "plan",
+   "cat": "interior",
    "kind": "plan",
-   "label": "plan",
+   "label": "견본주택 실내",
    "file": "photos/site/2026910276/plan-auto-5.jpg",
    "src": "http://www.geomdan-sclass.com/html/sub5/img/img2_1.jpg",
    "w": 828,
@@ -167,9 +167,9 @@
    "full": false
   },
   {
-   "cat": "plan",
+   "cat": "interior",
    "kind": "plan",
-   "label": "plan",
+   "label": "견본주택 실내",
    "file": "photos/site/2026910276/plan-auto-6.jpg",
    "src": "http://www.geomdan-sclass.com/html/sub5/img/img3_1.jpg",
    "w": 691,

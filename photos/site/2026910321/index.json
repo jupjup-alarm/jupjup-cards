@@ -624,7 +624,8 @@
    "w": 1300,
    "h": 482,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "ok": false
   },
   {
    "cat": "plan",
