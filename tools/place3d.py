@@ -5,6 +5,7 @@
          … specs/place3d/<key>-clip.json --out /tmp/c --spp 8 --mp4 photos/place3d/<key>/clip.mp4   (12~18분, 백그라운드로)
 실행: python3.13 tools/place3d.py <설정.json> --out <폴더> [--still 0,40,95] [--scale 100] [--spp 16]
 - 자료: 건물·도로·물·토지 = Overture Maps(OpenStreetMap 포함, 상업 이용 가능·출처 표기), 높이 = AWS Terrain Tiles.
+  항공사진(선택) = 국토지리정보원 영상지도 (공공누리 1유형): 설정에 "aerial":[{"img":파일,"box":[x0,y0,x1,y1]}] (EPSG:5179 미터), "look":"day" 와 함께.
   처음 한 번 ~/.cache/place3d/<key>/ 에 받아 두고 다시 쓴다. 키·요금 없음.
 - 그리기: Blender(bpy) Cycles, CPU. 필요: python3.13 -m pip install --break-system-packages bpy pyarrow shapely mapbox_earcut
 - 우리 단지는 '빛나는 땅'으로만 표시한다. 아직 없는 아파트 동 모양을 지어내지 않는다.
@@ -101,6 +102,47 @@ def fetch(cfg, cache):
         ax, ay = fx - ix, (fy - iy)[:, None]
         z_ = (mos[np.ix_(iy, ix)] * (1 - ax) + mos[np.ix_(iy, ix + 1)] * ax) * (1 - ay) + (mos[np.ix_(iy + 1, ix)] * (1 - ax) + mos[np.ix_(iy + 1, ix + 1)] * ax) * ay
         np.save(dem, z_)
+
+
+def aerial(cfg):
+    """항공사진 조각들: [{"img": 파일, "box": [x0,y0,x1,y1]}] — box 는 EPSG:5179(국토지리정보원 영상지도 좌표) 미터."""
+    return [a for a in cfg.get("aerial", []) if Path(a["img"]).exists()]
+
+
+def to5179(lon, lat):
+    """경도·위도 → EPSG:5179 (GRS80 횡메르카토르, 중앙 127.5°E 38°N, 축척 0.9996)."""
+    a, f = 6378137.0, 1 / 298.257222101
+    e2 = f * (2 - f); ep = e2 / (1 - e2)
+    M = lambda p: a * ((1 - e2 / 4 - 3 * e2**2 / 64 - 5 * e2**3 / 256) * p - (3 * e2 / 8 + 3 * e2**2 / 32 + 45 * e2**3 / 1024) * np.sin(2 * p)
+                       + (15 * e2**2 / 256 + 45 * e2**3 / 1024) * np.sin(4 * p) - 35 * e2**3 / 3072 * np.sin(6 * p))
+    p, l = np.radians(lat), np.radians(np.asarray(lon) - 127.5)
+    N = a / np.sqrt(1 - e2 * np.sin(p) ** 2); T = np.tan(p) ** 2; C = ep * np.cos(p) ** 2; A = l * np.cos(p)
+    x = N * (A + (1 - T + C) * A**3 / 6 + (5 - 18 * T + T**2 + 72 * C - 58 * ep) * A**5 / 120)
+    y = M(p) - M(np.radians(38.0)) + N * np.tan(p) * (A**2 / 2 + (5 - T + 9 * C + 4 * C**2) * A**4 / 24)
+    return 1000000 + .9996 * x, 2000000 + .9996 * y
+
+
+def drape(im, aer, w, R, PX):
+    """항공사진을 땅 그림 위에 제자리로 펴 바른다 (북쪽이 위, 한 변 2R 미터)."""
+    lon = lambda x: w.cfg["lon"] + x / w.kx
+    lat = lambda y: w.cfg["lat"] + y / w.ky
+    n = im.width
+    c = [(-R, R), (R, R), (-R, -R)]        # 이 동네 크기에서는 두 좌표계 차이가 1차식으로 충분 (오차 1m 안쪽)
+    E = [to5179(lon(x), lat(y)) for x, y in c]
+    cover = Image.new("L", (n, n), 0)
+    for a in aer:
+        t = Image.open(a["img"]).convert("RGB")
+        x0, y0, x1, y1 = a["box"]
+        sx, sy = t.width / (x1 - x0), t.height / (y1 - y0)
+        q = [((e - x0) * sx, (y1 - m) * sy) for e, m in E]
+        co = [(q[1][0] - q[0][0]) / n, (q[2][0] - q[0][0]) / n, q[0][0], (q[1][1] - q[0][1]) / n, (q[2][1] - q[0][1]) / n, q[0][1]]
+        big = t.transform((n, n), Image.AFFINE, co, Image.BICUBIC)
+        m = Image.new("L", t.size, 255).transform((n, n), Image.AFFINE, co, Image.NEAREST)
+        im.paste(big, (0, 0), m)
+        cover.paste(255, (0, 0), m)
+    lut = [min(255, int(255 * (v / 255) ** .92 * k)) for k in (1.10, 1.03, 1.02) for v in range(256)]      # 항공사진 특유의 초록 기운을 빼고 조금 밝게
+    im.paste(im.point(lut), (0, 0), cover)
+    return im, cover
 
 
 def blur(a, r):
@@ -293,6 +335,7 @@ def build(w, look):
         return nt.n("ShaderNodeBsdfPrincipled", Base_Color=color, Roughness=rough, Metallic=metal,
                     **({"Emission_Color": emit, "Emission_Strength": strength} if emit is not None else {}), **kw).outputs[0]
 
+    photo = not dusk and bool(aerial(w.cfg))
     # 외벽: UV = (가로 m, 층). 창문·층 띠·켜진 창을 계산으로 그린다
     def facade(name, wx, fill_w, fill_h, walls, glass, lit):
         nt = NT(name)
@@ -314,18 +357,34 @@ def build(w, look):
         for i, c in enumerate(walls):
             el[i].position, el[i].color = i / len(walls), (*c, 1)
         warm = nt.mix(wn.outputs[1], (1.0, .62, .28), (1.0, .85, .62))
+        if photo:      # 창마다 하늘 비침·커튼이 조금씩 다르다
+            glass = nt.mix(nt.math("POWER", wn.outputs[0], 2.5), glass, (.42, .45, .46))
         col = nt.mix(win, ramp.outputs[0], glass)
         ro = nt.math("SUBTRACT", .82, nt.math("MULTIPLY", win, .68))
         glow = nt.math("ADD", .25, nt.math("MULTIPLY", nt.math("FRACT", nt.math("MULTIPLY", wn.outputs[0], 71.0)), 1.0 if name == "off" else 1.9))
         return nt.out(pbr(nt, col, ro, warm, nt.math("MULTIPLY", on, glow if dusk else 0.0)))
 
-    apt = facade("apt", 3.4, .62, .52, [(.46, .41, .35), (.54, .51, .46), (.36, .33, .30), (.50, .43, .33), (.31, .33, .37)], (.05, .07, .10), .30)
-    low = facade("low", 2.6, .46, .48, [(.36, .21, .15), (.55, .50, .44), (.42, .40, .38), (.60, .56, .50), (.30, .22, .18)], (.05, .06, .08), .26)
-    off = facade("off", 1.8, .90, .80, [(.20, .22, .25), (.32, .33, .34), (.14, .18, .24), (.42, .42, .42)], (.06, .10, .15), .36)
-    hl = facade("hl", 3.4, .62, .52, [(.95, .36, .05), (.90, .33, .05)], (.10, .06, .04), .30)
+    if photo:      # 낮 실사판: 밝은 외벽, 넓은 창과 얇은 층 띠 (한국 아파트 비율)
+        apt = facade("apt", 3.4, .84, .56, [(.66, .64, .60), (.72, .70, .67), (.58, .56, .53), (.68, .63, .55), (.52, .54, .57)], (.13, .17, .20), 0)
+        low = facade("low", 3.4, .56, .46, [(.40, .27, .21), (.62, .58, .52), (.50, .48, .46), (.68, .65, .60), (.44, .36, .31)], (.10, .13, .16), 0)
+        off = facade("off", 1.7, .92, .84, [(.30, .34, .38), (.42, .44, .46), (.22, .28, .34), (.55, .56, .57)], (.12, .18, .24), 0)
+        hl = facade("hl", 3.4, .84, .56, [(.95, .36, .05), (.90, .33, .05)], (.13, .13, .13), 0)
+    else:
+      apt = facade("apt", 3.4, .62, .52, [(.46, .41, .35), (.54, .51, .46), (.36, .33, .30), (.50, .43, .33), (.31, .33, .37)], (.05, .07, .10), .30)
+      low = facade("low", 2.6, .46, .48, [(.36, .21, .15), (.55, .50, .44), (.42, .40, .38), (.60, .56, .50), (.30, .22, .18)], (.05, .06, .08), .26)
+      off = facade("off", 1.8, .90, .80, [(.20, .22, .25), (.32, .33, .34), (.14, .18, .24), (.42, .42, .42)], (.06, .10, .15), .36)
+      hl = facade("hl", 3.4, .62, .52, [(.95, .36, .05), (.90, .33, .05)], (.10, .06, .04), .30)
     nt = NT("roof")
     rnd = nt.n("ShaderNodeAttribute", {"attribute_name": "rnd"}).outputs["Fac"]
     roof = nt.out(pbr(nt, nt.mix(nt.math("GREATER_THAN", rnd, .82), nt.mix(rnd, (.20, .19, .18), (.42, .40, .37)), (.12, .24, .17)), .9))
+    aer = aerial(w.cfg)
+    if aer:        # 지붕에도 항공사진을 위에서 내려 비춘다 (그림은 아래에서 땅과 함께 만든다)
+        nt = NT("roof_photo")
+        at = nt.n("ShaderNodeMapping", {"vector_type": "TEXTURE"}, Vector=nt.n("ShaderNodeNewGeometry").outputs["Position"])
+        at.inputs["Location"].default_value = (-w.R, -w.R, 0)
+        at.inputs["Scale"].default_value = (2 * w.R, 2 * w.R, 1)
+        roof_tex = nt.n("ShaderNodeTexImage", Vector=at.outputs[0])
+        roof = nt.out(pbr(nt, roof_tex.outputs[0], .9))
 
     # 건물
     V, F, L, UV, A, M = [], [], [], [], [], []
@@ -350,6 +409,8 @@ def build(w, look):
                 bays = np.maximum(np.round(seg / 3.4), 1) * 3.4      # 벽마다 창 칸이 딱 떨어지게
                 h = z1 - z0
                 o = np.zeros(n)
+                if photo and mat in (0, 4):      # 짧은 옆벽(측벽)은 창 없이
+                    h = np.where((seg < 13) & (seg > 5), 0, h)
                 UV.append(np.stack([np.c_[o, o], np.c_[bays, o], np.c_[bays, o + h], np.c_[o, o + h]], 1).reshape(-1, 2))
                 A.append(np.full(n, r)); M.append(np.full(n, mat))
                 nv += 2 * n
@@ -385,7 +446,7 @@ def build(w, look):
     mesh("bld", np.concatenate(V), np.concatenate(F), np.concatenate(L), [apt, low, off, roof, hl], np.concatenate(UV), np.concatenate(A), np.concatenate(M))
 
     # 땅: 토지 종류·도로를 그림 한 장으로 칠해 지형에 덮는다
-    PX = .8
+    PX = .8 if not aer else max(.4, 2 * R / 8192)
     n = int(2 * R / PX)
     im = Image.new("RGB", (n, n), (104, 100, 94))
     em = Image.new("L", (n // 2, n // 2), 0)
@@ -433,7 +494,7 @@ def build(w, look):
         elif c in ("tertiary", "residential"):
             de.line(T(l.coords, PX * 2), fill=45, width=2)
     em = em.filter(ImageFilter.GaussianBlur(5))
-    for p in ([] if built else parts(w.site)):
+    for p in ([] if built or aer else parts(w.site)):
         d.polygon(T(p.exterior.coords), fill=(150, 124, 94))
         de.polygon(T(p.exterior.coords, PX * 2), fill=26)
         x0, y0, x1, y1 = p.bounds       # 흙·콘크리트 얼룩 (공사 터 느낌, 건물 모양은 그리지 않음)
@@ -442,6 +503,8 @@ def build(w, look):
             if p.contains(q):
                 k_ = rng.uniform(.84, 1.10)
                 d.polygon(T(q.exterior.coords), fill=tuple(int(v * k_) for v in (150, 124, 94)))
+    if aer:
+        im, cover = drape(im, aer, w, R, PX)
     noise = np.random.default_rng(1).normal(0, 5, (n // 4, n // 4))
     noise = np.asarray(Image.fromarray(noise.astype(np.float32)).resize((n, n), Image.BILINEAR))
     arr = np.clip(np.asarray(im).astype(np.int16) + noise[..., None].astype(np.int16), 0, 255).astype(np.uint8)
@@ -449,8 +512,11 @@ def build(w, look):
     tmp.mkdir(exist_ok=True)
     Image.fromarray(arr).save(tmp / "ground.jpg", quality=92)
     em.save(tmp / "emit.png")
+    g_im = bpy.data.images.load(str(tmp / "ground.jpg"))
+    if aer:
+        roof_tex.image = g_im
     nt = NT("ground")
-    gc = nt.n("ShaderNodeTexImage", {"image": bpy.data.images.load(str(tmp / "ground.jpg"))}).outputs[0]
+    gc = nt.n("ShaderNodeTexImage", {"image": g_im}).outputs[0]
     e_im = bpy.data.images.load(str(tmp / "emit.png"))
     e_im.colorspace_settings.name = "Non-Color"
     ge = nt.n("ShaderNodeTexImage", {"image": e_im}).outputs[0]
@@ -533,6 +599,15 @@ def build(w, look):
                 P = rng.uniform((x0, y0), (x1, y1), (int((x1 - x0) * (y1 - y0) * .006), 2))
                 if len(P):
                     tree_pts.append(P[shapely.contains_xy(p, *P.T)])
+    if aer:        # 항공사진이 있는 곳은 사진 속 나무 자리에만 심는다
+        a8, cv8 = np.asarray(im), np.asarray(cover)
+        px = lambda Q: (((R - Q[:, 1]) / PX).astype(int).clip(0, n - 1), ((Q[:, 0] + R) / PX).astype(int).clip(0, n - 1))
+        old = np.concatenate(tree_pts) if tree_pts else np.zeros((0, 2))
+        new = rng.uniform(-R, R, (int(4 * R * R * .016), 2))
+        iy, ix = px(new)
+        c = a8[iy, ix].astype(int)
+        green = (cv8[iy, ix] > 0) & (c[:, 1] > c[:, 0] + 8) & (c[:, 1] > c[:, 2] + 6) & (c.sum(1) < 270) & (c.sum(1) > 60)
+        tree_pts = [old[cv8[px(old)] == 0], new[green]]
     P = np.concatenate(tree_pts) if tree_pts else np.zeros((0, 2))
     if len(P):
         ok = ~(shapely.contains_xy(fu, *P.T) | shapely.contains_xy(road_u, *P.T) | shapely.contains_xy(w.water, *P.T) | (shapely.contains_xy(w.site, *P.T) & (not built)))
@@ -544,7 +619,13 @@ def build(w, look):
         bpy.data.objects.remove(ico)
         nt = NT("tree")
         oi = nt.n("ShaderNodeObjectInfo").outputs["Random"]
-        tm = nt.out(pbr(nt, nt.mix(oi, (.030, .062, .018), (.085, .115, .032)), .95))
+        leaf = nt.mix(oi, (.030, .062, .018), (.085, .115, .032))
+        if photo:      # 잎 색은 그 자리 사진 색에서
+            at = nt.n("ShaderNodeMapping", {"vector_type": "TEXTURE"}, Vector=nt.n("ShaderNodeObjectInfo").outputs["Location"])
+            at.inputs["Location"].default_value = (-R, -R, 0)
+            at.inputs["Scale"].default_value = (2 * R, 2 * R, 1)
+            leaf = nt.mix(.6, leaf, nt.n("ShaderNodeTexImage", {"image": g_im}, Vector=at.outputs[0]).outputs[0])
+        tm = nt.out(pbr(nt, leaf, .95))
         kinds = 5
         which = rng.integers(0, kinds, len(P))
         for kd in range(kinds):
@@ -576,7 +657,7 @@ def build(w, look):
     cars = rng.choice(len(lanes), int(min(ln.sum() / 32, 6000)), p=ln / ln.sum()) if len(lanes) else np.zeros(0, int)
     c0, cv, cl = rng.random(len(cars)), rng.uniform(11, 19, len(cars)), rng.uniform(.25, .85, len(cars))
     obs = {}
-    for nm, col in (("head", (1.0, .86, .62)), ("tail", (1.0, .05, .02))):
+    for nm, col in (("head", (.55, .55, .55) if photo else (1.0, .86, .62)), ("tail", (.16, .17, .19) if photo else (1.0, .05, .02))):
         nt = NT(nm)
         cmt = nt.out(nt.n("ShaderNodeEmission", Color=col, Strength=9.0 if dusk else .6).outputs[0], fog=False)
         B = np.array([(x, y, z) for z in (0, 1.1) for x, y in ((-1.9, -.9), (1.9, -.9), (1.9, .9), (-1.9, .9))])
@@ -644,6 +725,7 @@ def build(w, look):
 
 
 CREDIT = "3D 그림 · 실제와 다를 수 있음 · © OpenStreetMap·Overture Maps"
+CREDIT_AIR = "3D 그림 · 실제와 다를 수 있음 · 항공사진 국토지리정보원 · © OpenStreetMap·Overture Maps"
 
 
 def paint(cfg, im, pts, sec):
