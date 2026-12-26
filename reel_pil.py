@@ -210,7 +210,7 @@ def parse(page):
 
 def proof_model(n):
     c = n["cls"]
-    pf = {"in": fnum(n, "data-in"), "kind": "cmp" if "cmp" in c else "doc" if "doc" in c else "img"}
+    pf = {"in": fnum(n, "data-in"), "kind": "cmp" if "cmp" in c else "doc" if "doc" in c else "facts" if "facts" in c else "img"}
     src = [clean(text_of(x)) for x in find(n, "pfsrc")]
     pf["src"] = src[0] if src else ""
     if pf["kind"] == "cmp":
@@ -222,6 +222,11 @@ def proof_model(n):
             pf["rows"].append({"label": clean(text_of(find(r, "pfl")[0])), "g": fnum(g, "data-g"), "w": fnum(g, "data-w"),
                                "bar": color(style_of(g, "background")), "value": clean(text_of(v)),
                                "vcol": color(style_of(v, "color"))})
+    elif pf["kind"] == "facts":
+        one = lambda x, k: clean(text_of(find(x, k)[0])) if find(x, k) else ""
+        pf.update(head=one(n, "ffhead"), follow=one(n, "fffollow"), big="big" in c)
+        pf["rows"] = [{"label": one(r, "ffl"), "value": one(r, "ffv"), "step": "step" in r["cls"],
+                       "px": float(style_of(find(r, "ffv")[0], "font-size").replace("px", ""))} for r in find(n, "ffrow")]
     elif pf["kind"] == "doc":
         hd = find(n, "pfdochead")[0]
         tag = find(hd, "pfdoctag")[0]
@@ -456,11 +461,53 @@ def paste_clip(frame, im, x, y):
 PF_W = 960
 
 
+def facts_card(pf):
+    """읽히는 요약 카드 (2026-12-26: 크롬 판 .pf.facts와 같은 모양 — 왼쪽 이름, 오른쪽 큰 숫자, 아래 팔로우 띠)."""
+    px, y = 40, 34
+    navy, gray = (15, 30, 61, 255), (91, 100, 114, 255)
+    fh, fl, fs, ff = font(900, 44), font(700, 46 if pf["big"] else 40), font(500, 26), font(900, 42)
+    card = rrect((PF_W, 900), 30, (255, 255, 255, 255))
+    d = ImageDraw.Draw(card)
+    if pf["head"]:
+        draw_text(d, px, y + baseline(fh, 53), pf["head"], fh, navy)
+        y += 53 + 14
+    for r in pf["rows"]:
+        fv = font(900, r["px"])
+        h = max(r["px"] * 1.12, 58 if r["step"] else 52)
+        d.rectangle((px, y, PF_W - px, y + 2), fill=(238, 241, 245, 255))
+        base = y + 18 + baseline(fv, h)
+        if r["step"]:
+            d.ellipse((px, y + 18, px + 58, y + 76), fill=(255, 82, 51, 255))
+            d.text((px + 29, y + 47), r["label"], font=font(900, 36), fill="white", anchor="mm")
+            draw_text(d, px + 84, base, r["value"], fv, navy)
+        else:
+            draw_text(d, px, base, r["label"], fl, gray)
+            draw_text(d, PF_W - px - tlen(r["value"], fv), base, r["value"], fv, navy)
+        y += 18 + h + 15
+    if pf["src"]:
+        y += 10
+        for rw in wrap(pf["src"], fs, PF_W - 2 * px):
+            draw_text(d, px, y + baseline(fs, 31), rw, fs, gray)
+            y += 31
+    if pf["follow"]:
+        y = int(y + 18)
+        d.rectangle((0, y, PF_W, y + 94), fill=(255, 82, 51, 255))
+        d.text((PF_W / 2, y + 47), pf["follow"], font=ff, fill="white", anchor="mm")
+        y += 94
+    else:
+        y += 34
+    out = Image.new("RGBA", (PF_W, int(math.ceil(y))), (0, 0, 0, 0))
+    out.paste(card.crop((0, 0) + out.size), (0, 0), rrect(out.size, 30, (255, 255, 255, 255)))
+    return out
+
+
 def proof_card(pf, t, hl_rgb=None):
     """카드 한 장 (RGBA). 막대·형광펜은 시각 t 기준."""
     pad_x, pad_y = 34, 30
     inner = PF_W - 2 * pad_x
     kind = pf["kind"]
+    if kind == "facts":
+        return facts_card(pf)
     ops = []           # (y, 그리기 함수) — 높이를 먼저 잰 뒤 그림
     y = pad_y
     if kind == "img":

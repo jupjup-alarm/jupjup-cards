@@ -143,16 +143,47 @@ def images(key):
     return out
 
 
+def facts_of(key, name, says, site=True):
+    import rentcmp
+    return rentcmp.facts(key, name, " ".join(says), site)
+
+
+def no_captures(spec):
+    """공고문 캡처(notice-*.jpg)를 요약 카드로 바꾸고 바꾼 것을 알려 줌 (2026-12-26 사용자 승인 — 작아서 안 읽힘). reel.py가 렌더 전에 부름."""
+    cap = lambda x: Path(str((x.get("img") if isinstance(x, dict) else x) or "")).name.startswith("notice-")
+    scenes, notes = spec.get("scenes") or [], []
+    hit = [k for k, s in enumerate(scenes) if cap(s.get("proof") or {})]
+    if hit:
+        ref = spec.get("_plan") or {}
+        key = ref.get("key") or Path(scenes[hit[0]]["proof"]["img"]).parent.name
+        mid, last = facts_of(key, ref.get("name", ""), [s.get("say") or "" for s in scenes])
+        used = [s.get("proof") for s in scenes]
+        for k in hit:
+            c = last if k == len(scenes) - 1 else mid
+            if c and c not in used:
+                scenes[k]["proof"] = c
+                used.append(c)
+                notes.append(f"공고문 캡처 → 요약 카드: 장면 {k + 1}")
+            else:
+                del scenes[k]["proof"]
+                notes.append(f"공고문 캡처 뺌: 장면 {k + 1} ({'같은 카드가 이미 있음' if c else '카드에 쓸 숫자 없음'})")
+    for d, f in [(s, "shots") for s in scenes] + [(spec, "pool")]:
+        keep = [x for x in d.get(f) or [] if not cap(x)]
+        if len(keep) < len(d.get(f) or []) and (keep or f == "pool"):
+            d[f] = keep
+            notes.append(f"공고문 캡처 뺌: {f}")
+    return notes
+
+
 def wants(txt):
     return [c for c, pat in CATS if re.search(pat, txt)]
 
 
-def layout(key, exp):
+def layout(key, exp, name=""):
     """장면마다 그림 배정: 풀화면은 사진부터, 그림(평면·배치)은 사진이 모자랄 때만. 같은 그림은 덜 쓴 것부터."""
     ims = images(key)
     notes = []
     photos, draws = [i for i in ims if i["full"]], [i for i in ims if not i["full"] and i["cat"] != "notice"]
-    notices = {Path(i["img"]).stem: i for i in ims if i["cat"] == "notice"}
     pick = lambda pool, cats, n, skip=(): sorted((i for i in pool if i["img"] not in skip),
                                                  key=lambda i: (i["use"], i["cat"] not in cats, i["cat"] not in ("birdseye", "overview"), i["cat"] == "location"))[:n]
     clean = lambda i: {"img": i["img"], "credit": i["credit"]}
@@ -162,7 +193,9 @@ def layout(key, exp):
     scenes, proof_used = [], set()
     n_sc = len(exp["scenes"])
     import rentcmp
-    mid, last = rentcmp.facts(key)
+    mid, last = facts_of(key, name, [s["say"] for s in exp["scenes"]])      # 공고문 캡처는 쓰지 않음 (2026-12-26)
+    if not last:
+        notes.append("요약 카드 없음: 접수일이나 금액을 자료에서 못 찾음")
     cheap = None
     for k, s in enumerate(exp["scenes"]):
         first = [i for i in photos if i["cat"] in ("birdseye", "overview")] if k == 0 else big      # 첫 컷은 늘 조감도·투시도
@@ -182,31 +215,23 @@ def layout(key, exp):
         elif k == n_sc - 1 and last:
             pf = last
         elif s["proof"]:
-            if "공고" in s["proof"] and mid:
+            if "공고" in s["proof"]:
                 x, mid = mid, None
-            elif "공고" in s["proof"]:
-                x = notices.get("notice-mark") or notices.get("notice-price")
             else:
                 x = next(iter(pick(draws, wants(s["proof"]), 1, proof_used)), None)
             pf = x
-        elif k == n_sc - 1:
-            pf = notices.get("notice-schedule")
         if pf:
             if "img" in pf:
                 proof_used.add(pf["img"])
                 pf = {"kind": "image", **clean(pf)}
             d["proof"] = pf
         scenes.append(d)
-    if mid and last:                            # 요약 카드를 아직 안 썼으면 '어떻게 가능' 다음 장면에
-        t = next((d for d in scenes[2:-1] if not d.get("dim")), None)
-        if t:
-            t["proof"] = mid
-    elif not last and notices and not any(Path((x.get("proof") or {}).get("img", "")).name.startswith("notice-") for x in scenes):
-        x = notices.get("notice-mark") or notices.get("notice-price")
-        t = next((d for d in scenes[1:] if "proof" not in d and not d.get("dim")), None)
-        if x and t:
-            t["proof"] = {"kind": "image", **clean(x)}
-    n = len({i["img"] for i in ims})
+    if mid:                                     # 요약 카드를 아직 안 썼으면 금액·모집을 말하는 가운데 장면에 (평면도 카드가 있는 장면은 피함)
+        free = [d for d in scenes[2:-1] if not d.get("dim")]
+        free.sort(key=lambda d: ("proof" in d, not re.search(r"보증금|임대료|월세|분양가|만\s?원|모집|뽑", d["say"])))
+        if free:
+            free[0]["proof"] = mid
+    n = len({i["img"] for i in ims if i["cat"] != "notice"})
     if n < 6:
         notes.append(f"그림 {n}장 — 임대 6장·분양 8장 기준 미달, 취소 검토")
     return scenes, [clean(i) for i in big], notes
@@ -238,8 +263,8 @@ def compare(spec, r):
             if "국토부 실거래가" in str(pf.get("src")) and "환산" in str(pf.get("src")) and same(pf) != same(want):
                 bad.append(f"장면 {k} 월세 비교가 계산값과 다름 ({why})")
         if pf.get("kind") == "facts":
-            import rentcmp
-            if pf not in rentcmp.facts(key_of(get(r, "name"))):
+            name, says = get(r, "name"), [x["say"] for x in e["scenes"]]      # make 뒤에 사이트 글이 생겨도 멈추지 않게 둘 다 봄
+            if not any(pf in facts_of(key_of(name), name, says, site) for site in (True, False)):
                 bad.append(f"장면 {k} 요약 카드가 공고 자료와 다름")
         for im in [x.get("img") for x in a.get("shots") or []] + [pf.get("img")]:
             if im and not (ROOT / im).exists():
@@ -310,7 +335,7 @@ def cmd_make(a):
     if not re.fullmatch(r"[a-z0-9-]+", a.short):
         sys.exit("약칭은 영문 소문자·숫자·하이픈만")
     key = a.key or key_of(get(r, "name"))
-    scenes, pool, notes = layout(key, e) if key else ([], [], ["단지 key를 못 찾음 — --key로 주세요"])
+    scenes, pool, notes = layout(key, e, get(r, "name")) if key else ([], [], ["단지 key를 못 찾음 — --key로 주세요"])
     if not scenes:
         sys.exit("만들 수 없음: " + " / ".join(notes))
     slug = f"{get(r, 'date')}-{a.short}-reel"
