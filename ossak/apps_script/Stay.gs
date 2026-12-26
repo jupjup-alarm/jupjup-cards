@@ -110,10 +110,15 @@ function stayIgPost_(sh, r) {
     stayIgMe_();
     if (imgs.length < 2 || imgs.length > 10) throw new Error('사진 수를 확인해 주세요: ' + imgs.length);
     if (!text || text.length > 2200) throw new Error('캡션 길이를 확인해 주세요');
+    if (/\.mp4$/i.test(imgs[0])) {   // 릴스: L열에 영상 주소, 다음 줄에 표지 주소
+      creation = api_('post', IG + '/' + uid + '/media', { media_type: 'REELS', video_url: imgs[0], cover_url: imgs[1], caption: text, share_to_feed: 'true', access_token: t }).id;
+      waitIg_(creation, t, 40, 5000);
+    } else {
     const kids = imgs.map(u => api_('post', IG + '/' + uid + '/media', { image_url: u, is_carousel_item: 'true', access_token: t }).id);
     kids.forEach(k => waitIg_(k, t));
     creation = api_('post', IG + '/' + uid + '/media', { media_type: 'CAROUSEL', children: kids.join(','), caption: text, access_token: t }).id;
     waitIg_(creation, t);
+    }
   } catch (e) { stayFail_(sh, r, e); return; }
   let id;
   try { id = api_('post', IG + '/' + uid + '/media_publish', { creation_id: creation, access_token: t }).id; }
