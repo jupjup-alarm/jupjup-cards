@@ -658,7 +658,7 @@ def paint(cfg, im, pts, sec):
         a = min(1, max(0, (sec - lb.get("t", 0)) / .3))
         x, y, gx, gy = x * W, y * H, gx * W, gy * H
         w, h = d.textlength(lb["text"], font=font) / 2 + 26 * k, 34 * k
-        top, bot = (230 * k, H - 420 * k) if H > W * 1.5 else (h + 20, H - h - 20)
+        top, bot = (230 * k, H - 650 * k) if H > W * 1.5 else (h + 20, H - h - 20)
         if z <= 0 or a <= 0 or not (w + 20 < x < W - w - 20 and top < y < bot) or any(abs(x - u) < w + v and abs(y - t) < 2 * h + 8 for u, t, v in used):
             continue
         used.append((x, y, w))

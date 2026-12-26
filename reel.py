@@ -563,6 +563,8 @@ def story_html(sc, th, start, end, first_shot=None):
                  + "".join(f"<div>{unit(esc(x))}</div>" for x in sc["title"][:2]) + "</div>")
     tail = ('<div class="sdisc">정보 제공 목적 · 신청 전 입주자모집공고 원문 확인</div>' if blur else "")
     cls = "scene story" + (" sdimmed" if dim else "") + (" hasproof" if proof else "") + (" send" if blur else "")
+    if not proof and any("photos/place3d/" in str(x.get("img", "") if isinstance(x, dict) else x) for x in sc.get("shots") or []):
+        cls += " p3d"
     return f'''
 <section class="{cls}" data-dark="1" data-s="{start:.3f}" data-e="{end:.3f}" style="background:#0B0F1A">
   {back}
@@ -798,6 +800,8 @@ html,body{word-break:keep-all;width:1080px;height:1920px;overflow:hidden;backgro
  text-shadow:0 3px 0 #d9dde3,0 6px 0 #c3c8cf,0 9px 0 #aeb4bd,0 12px 0 #99a0aa,0 22px 26px rgba(0,0,0,.55)}
 .story .pf{top:330px;left:60px;right:60px}
 .story .pfimg{height:470px}
+.story.p3d .scap{top:1330px}  /* 2026-12-26: 3D 동네 화면은 가운데에 단지·역 이름이 있어 자막을 아래로 */
+.story.p3d .scred{font-size:22px;max-width:760px;white-space:nowrap}
 .story.hasproof .scap{top:960px}  /* 2026-11-16: 증거 카드(330~약 890px)와 자막이 겹쳐 카드 있는 장면만 자막을 카드 아래로 */
 .pf.facts{background:#fff;color:#0F1E3D;padding:34px 40px}
 .ffhead{font-size:44px;font-weight:900;margin-bottom:14px}
