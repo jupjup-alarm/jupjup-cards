@@ -7,6 +7,8 @@
 import json, re
 from pathlib import Path
 
+from guides import og_article
+
 D = Path(__file__).resolve().parent / "data"
 sq = lambda s: re.sub(r"\s", "", str(s or ""))
 
@@ -145,13 +147,13 @@ def build(E, write, common, today):
         return [x for x in ring if x["area"] == g["area"]][:3] + [x for x in ring if x["area"] != g["area"]]
     for g in out:
         title = f"{g['title']} · 줍줍알람"
-        h = E.get_template("analysis.html").render(g=g, more=others(g)[:4], **common, page_url=g["url"], title=title, desc=g["dek"], og="/og-default.jpg",
+        h = E.get_template("analysis.html").render(g=g, more=others(g)[:4], **common, page_url=g["url"], title=title, desc=g["dek"], og=og_article(g, "분양 그 후"),
                                                    crumb=[("홈", "/"), ("분양 그 후", "/after/"), (g["name"], "")], nav="analysis")
         write(g["url"], h, title, g["dek"], "page", g["updated"])
     title = "분양 그 후 — 청약 뒤 몇 세대가 다시 나왔나 · 줍줍알람"
     desc = "첫 분양 경쟁률부터 무순위·임의공급까지, 한 단지의 공고를 끝까지 이어서 기록해요."
     base = common.get("BASE", "https://jupjupalarm.com")
-    ld = [{"@type": "BlogPosting", "headline": g["title"], "url": base + g["url"], "datePublished": g["published"]} for g in out]
+    ld = [{"@type": "BlogPosting", "headline": g["title"], "url": base + g["url"], "datePublished": g["published"], "dateModified": g.get("updated") or g["published"]} for g in out]
     h = E.get_template("analysis_index.html").render(posts=out, blog_ld=ld, idx_h="분양 그 후",
         idx_p="경쟁률이 높았던 단지도 다시 나와요. 첫 분양부터 무순위·임의공급까지 한 단지의 공고를 이어서 기록해요.",
         **common, page_url="/after/", title=title, desc=desc, og="/og-default.jpg", crumb=[("홈", "/"), ("분양 그 후", "")], nav="analysis")

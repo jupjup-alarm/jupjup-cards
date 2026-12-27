@@ -30,9 +30,10 @@
 </main>
 {% endblock %}
 {% block after %}
+{% set bl = [] %}{% for p in blog_ld %}{% set _ = bl.append(dict(p, author=AUTHOR_LD, image=BASE ~ p.url|replace(BASE, "") ~ "og.jpg", mainEntityOfPage=p.url)) %}{% endfor %}
 <script type="application/ld+json">
 {{ {"@context": "https://schema.org", "@graph": [crumb_ld(crumb, idx_h or "줍줍 분석", page_url),
   {"@type": "Blog", "name": idx_h or "줍줍 분석", "url": BASE ~ page_url, "inLanguage": "ko",
-   "blogPost": blog_ld}]}|jsonld }}
+   "publisher": {"@type": "Organization", "@id": BASE ~ "/#org", "name": "줍줍알람", "url": BASE ~ "/"}, "blogPost": bl}]}|jsonld }}
 </script>
 {% endblock %}

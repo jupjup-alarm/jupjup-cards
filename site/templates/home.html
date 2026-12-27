@@ -127,8 +127,8 @@
 {% block after %}
 <script type="application/ld+json">
 {{ {"@context": "https://schema.org", "@graph": [
-  {"@type": "WebSite", "name": "줍줍알람", "url": BASE ~ "/", "inLanguage": "ko"},
-  {"@type": "Organization", "name": "줍줍알람", "url": BASE ~ "/", "logo": BASE ~ "/icon-512.png", "sameAs": [IG, THREADS, BLOG, YOUTUBE]},
+  {"@type": "WebSite", "@id": BASE ~ "/#website", "name": "줍줍알람", "alternateName": ["jupjupalarm", "jupjupalarm.com"], "url": BASE ~ "/", "inLanguage": "ko", "publisher": {"@id": BASE ~ "/#org"}},
+  {"@type": "Organization", "@id": BASE ~ "/#org", "name": "줍줍알람", "legalName": "98컴퍼니", "email": "contact@jupjupalarm.com", "url": BASE ~ "/", "logo": BASE ~ "/icon-512.png", "sameAs": [IG, THREADS, BLOG, YOUTUBE]},
   {"@type": "ItemList", "name": "이번 주 꼭 볼 청약 공고", "itemListElement": items_ld(home_picks or [])}]}|jsonld }}
 </script>
 {% endblock %}

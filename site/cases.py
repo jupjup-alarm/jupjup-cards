@@ -8,6 +8,8 @@
 import json
 from pathlib import Path
 
+from guides import og_article
+
 DIR = Path(__file__).resolve().parent / "data" / "cases"
 
 
@@ -31,11 +33,11 @@ def build(E, write, common, today):
     for g in posts:
         title = f"{g['title']} · 줍줍알람"
         h = E.get_template("analysis.html").render(g=g, more=[x for x in posts if x is not g][:4], **common, page_url=g["url"], title=title,
-            desc=g["dek"], og="/og-default.jpg", crumb=[("홈", "/"), ("상황별 풀이", "/case/"), (g["card"], "")], nav="guide")
+            desc=g["dek"], og=og_article(g, "상황별 풀이"), crumb=[("홈", "/"), ("상황별 풀이", "/case/"), (g["card"], "")], nav="guide")
         write(g["url"], h, title, g["dek"], "page", g.get("updated") or g["published"])
     title = "상황별 청약·임대 풀이 — 공고문으로 확인한 답 · 줍줍알람"
     desc = "임대주택 이사, 자동차 가액, 부모님 대신 신청처럼 자주 막히는 상황을 LH 공고문 원문으로 풀어요."
-    blog_ld = [{"@type": "BlogPosting", "headline": g["title"], "url": common.get("BASE", "https://jupjupalarm.com") + g["url"], "datePublished": g["published"]} for g in posts]
+    blog_ld = [{"@type": "BlogPosting", "headline": g["title"], "url": common.get("BASE", "https://jupjupalarm.com") + g["url"], "datePublished": g["published"], "dateModified": g.get("updated") or g["published"]} for g in posts]
     h = E.get_template("analysis_index.html").render(posts=posts, blog_ld=blog_ld, idx_h="상황별 풀이",
         idx_p="청약과 임대에서 자주 막히는 상황을 공고문 원문으로 풀어요. 어느 공고를 봤는지 글 끝에 적어 둬요.",
         **common, page_url="/case/", title=title, desc=desc, og="/og-default.jpg", crumb=[("홈", "/"), ("상황별 풀이", "")], nav="guide")

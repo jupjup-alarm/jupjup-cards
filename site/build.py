@@ -1905,6 +1905,11 @@ def main_text_len(html_text):
     return len(re.sub(r"\s+", " ", html.unescape(t)).strip())
 
 
+# 2026-12-27 SEO 점검: Cloudflare가 메일 주소를 /cdn-cgi/l/email-protection(404) 링크로 바꿔 모든 페이지에 깨진 내부 링크가 생겼음 → 바꾸지 않게 표시
+_MAILTO = re.compile(r'<a\b[^>]*href="mailto:[^>]*>.*?</a>', re.S)
+mail_off = lambda h: _MAILTO.sub(r"<!--email_off-->\g<0><!--/email_off-->", h)
+
+
 def write(url, html_text, title, desc, kind, lastmod=None, index=True):
     html_text, title, desc = no_estimate(html_text), no_estimate(title), no_estimate(desc)
     fm = fixed_meta(url, html_text) if kind == "list" or url == "/" else None
@@ -1969,7 +1974,7 @@ def nowrap_units(html_text):
         if not ok:
             continue
         parts[i] = _NW_TOKEN.sub(lambda mm: f'<span class="nw">{mm.group(0)}</span>' if len(mm.group(0)) > 2 else mm.group(0), part)
-    return "".join(parts)
+    return mail_off("".join(parts))
 
 
 def content_hash(n):
@@ -3016,7 +3021,7 @@ def main():
                                           desc="", og="/og-default.jpg", groups=home_groups[:2], **common)
     # 2026-12-11 404는 검색 제외(콘텐츠 없음) → 애드센스 코드 빼기
     h = _ADS_INS.sub("", _ADS_PUSH.sub("", _ADS_SCRIPT.sub("", h)))
-    (PUB / "404.html").write_text(h)
+    (PUB / "404.html").write_text(mail_off(h))
 
     # 단지 이름 → 페이지 주소 (시트 스크립트가 스레드 링크·DM에 씀). 공개는 되지만 사이트맵에는 넣지 않음.
     links = []
@@ -3138,6 +3143,7 @@ HEADERS = """/*
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: interest-cohort=()
+  Strict-Transport-Security: max-age=31536000
 /style.*.css
   Cache-Control: public, max-age=31536000, immutable
 /np.*.css
@@ -3203,6 +3209,15 @@ def write_llms():
     (PUB / "llms.txt").write_text("\n".join(out) + "\n")
 
 
+def sync_modified(url, lm):
+    """글의 구조화 데이터 dateModified를 사이트맵 lastmod와 같은 날로 (2026-12-27 SEO 점검 — 둘이 다르면 검색엔진이 수정일을 믿지 않는다)."""
+    f = PUB / url.lstrip("/") / "index.html"
+    s = f.read_text()
+    t = re.sub(r'("dateModified":\s*")[^"]*(")', lambda m: m.group(1) + lm + m.group(2), s)
+    if t != s:
+        f.write_text(t)
+
+
 def write_sitemaps(now):
     groups = {"apt": [], "list": [], "page": []}
     # 2026-12-11: 수정 날짜가 없는 페이지(소개·약관·허브)는 본문(<main>) 해시가 바뀐 날을 lastmod로 (data/page_lastmod.json)
@@ -3218,6 +3233,8 @@ def write_sitemaps(now):
                     seen[url] = [hsh, now.date().isoformat()]
                 lm = seen[url][1]
             groups[p["kind"]].append((url, lm))
+            if p["kind"] != "apt":
+                sync_modified(url, lm)
     lmf.write_text(json.dumps(seen, ensure_ascii=False, indent=1, sort_keys=True))
     files = {"apt": "sitemap-apt.xml", "list": "sitemap-list.xml", "page": "sitemap-guide.xml"}
     latest = {}
