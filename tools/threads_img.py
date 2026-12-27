@@ -78,7 +78,11 @@ def card(name, key):
     mid, last = rentcmp.facts(key, name)
     if not last:
         return None, "접수일이나 금액을 못 읽음"
-    rows = list(last["rows"])
+    rows = [list(r) for r in last["rows"]]
+    if last.get("span"):                 # 84A·84B·84C처럼 타입마다 값이 다르면 가장 싼 타입 값만 '최고'라고 쓰지 않는다
+        for r in rows:
+            if "분양가" in r[0]:
+                r[1] = "~".join(rentcmp.low(v) for v in last["span"]).replace("원~", "~")
     rows += [r for r in (mid or {}).get("rows", []) if r[0] in ("모집", "크기", "입주") and r[0] not in {x[0] for x in rows}][:1]
     cmp_, _ = rentcmp.reel(key)
     pic = photo(key)

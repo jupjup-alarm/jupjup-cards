@@ -41,6 +41,17 @@ assert big.size == (1080, plain[1] + t.PHOTO_H) and big.getpixel((500, 200))[1] 
 assert t.make("나") == (["cards/threads/b.jpg"], "숫자")
 assert t.make("다1")[0] == [] and t.make("라")[0] == [] and t.make("마")[0] == [] and t.make("없는 단지")[0] == []
 
+# 같은 면적인데 타입마다 분양가가 다르면 범위로 (12/27 문래 카드: 최고 18억2,700만원인데 17억7,500만원만 적힘)
+sale = lambda *m: {"title": "문래 무순위", "rcpt": ["2026-12-28", "2026-12-28"], "units": 128, "models": [{"type": t_, "max": v} for t_, v in m]}  # noqa: E731
+put("site/data/apt/m.json", sale(("084.9A", 1827000000), ("084.9C", 1775000000), ("059.9A", 1900000000)))
+put("site/data/apt/o.json", sale(("059.9A", 508010000), ("084.9A", 725150000)))
+seen = []
+low, rentcmp.low = rentcmp.low, lambda v: seen.append(v) or low(v)
+assert rentcmp.facts("m")[1]["span"] == [1775000000, 1827000000] and rentcmp.facts("o")[1]["span"] is None
+seen.clear()
+assert t.card("m", "m")[0] and seen[-2:] == [1775000000, 1827000000]
+rentcmp.low = low
+
 put("cards/threads/sets.json", {"SH": "cards/sh"})
 (T / "cards/sh").mkdir()
 for f in ("02.jpg", "01.jpg", "preview.jpg"):
