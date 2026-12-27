@@ -104,6 +104,14 @@ def _units(cands, text, must=False):
     return next((c for c in cands if c in said), None if said or must else (cands or [None])[0])
 
 
+def sale_prices(a, ah, price):
+    """분양 타입별 (최고 분양가, 전용면적) — 사이트 공고 → 청약홈 → 청약조사 순."""
+    ps = [(m["max"], re.sub(r"\D.*", "", m["type"])) for m in a.get("models") or [] if m.get("max")]
+    ps = ps or [(_won(m.groups()[1:]), m.group(1)) for m in re.finditer(r"(?m)^0*(\d+)[^:\n]*:.*?최고\s*" + MONEY, ah.get("주택형별 공급·최고 분양가") or "")]
+    ps = ps or [(_won(m.groups()[1:]), m.group(1)) for m in re.finditer(r"(?<![\d.,])(\d{2,3})(?:\.\d+)?(?:[A-Z]|㎡|형)[^·:]{0,14}?" + MONEY, price)]
+    return ps
+
+
 def facts(key, name="", text="", site=True):
     """(가운데 장면 카드, 마지막 장면 카드) — 깨알 공고문 캡처 대신 보증금·월세·접수일을 크게.
     자료: 사이트 공고(apt) → 없으면 '청약조사'·'청약홈API' 시트 값 (새 공고는 릴스가 사이트 글보다 먼저라 apt가 없음 — 12/26 양원 편).
@@ -132,7 +140,7 @@ def facts(key, name="", text="", site=True):
     n_sheet = re.match(r"[^\d(]{0,14}([\d,]+)\s*(?:호|세대|명)", row.get("공급세대") or "")
     n_sheet = int(n_sheet.group(1).replace(",", "")) if n_sheet else None
     units = _units([a.get("units"), n_sheet, int(ah["공급규모(세대)"]) if str(ah.get("공급규모(세대)") or "").isdigit() else None], text, must=not rent)
-    mid = []
+    mid, span = [], None
     if rent:
         ms = a.get("rent_models") or []
         so = a.get("rent_summary") or {}
@@ -166,10 +174,10 @@ def facts(key, name="", text="", site=True):
         follow = "싼 임대 나오면 바로 알려드려요 · 팔로우"
         note = " · 소득·자산 기준은 공고문 확인"
     else:
-        ps = [(m["max"], re.sub(r"\D.*", "", m["type"])) for m in a.get("models") or [] if m.get("max")]
-        ps = ps or [(_won(m.groups()[1:]), m.group(1)) for m in re.finditer(r"(?m)^0*(\d+)[^:\n]*:.*?최고\s*" + MONEY, ah.get("주택형별 공급·최고 분양가") or "")]
-        ps = ps or [(_won(m.groups()[1:]), m.group(1)) for m in re.finditer(r"(?<![\d.,])(\d{2,3})(?:\.\d+)?(?:[A-Z]|㎡|형)[^·:]{0,14}?" + MONEY, price)]
+        ps = sale_prices(a, ah, price)
         p = _pick(ps, spoken, lambda x: x[0])
+        same = [x[0] for x in ps if p and x[1] == p[1]]
+        span = [min(same), max(same)] if same and max(same) > min(same) else None   # 같은 면적인데 타입마다 다르면 (스레드 카드용)
         money = [[f"{p[1]}㎡ {a.get('price_label') or ('평균 분양가' if not ah and '평균 분양가' in price else '최고 분양가')}", low(p[0])]] if p else []
         live = re.search(r"(\d{4})년\s*(\d+)월", ah.get("입주 예정") or "") or re.search(r"입주(?:예정)?\s*(\d{4})년\s*(\d+)월", price)
         mid = list(money) + ([["모집", f"{units:,}세대"]] if units else []) + ([["입주", f"{live.group(1)}년 {int(live.group(2))}월"]] if live else [])
@@ -187,7 +195,7 @@ def facts(key, name="", text="", site=True):
     org = a.get("source_name") or ("청약홈" if ah else "LH 입주자모집공고" if key.startswith("lh") else "입주자모집공고")
     src = "언론 보도 기준" if not (a or ah) and re.search(r"기사 기준|보도", price) else f"{org} {d}".strip()
     return ({"kind": "facts", "at": 0.2, "head": "이런 집이에요", "rows": mid, "src": src + note} if len(mid) > 1 else None,
-            {"kind": "facts", "at": 0.1, "rows": [when] + money[:2], "follow": follow, "src": "신청 전 공고문 원문 확인"})
+            {"kind": "facts", "at": 0.1, "span": span, "rows": [when] + money[:2], "follow": follow, "src": "신청 전 공고문 원문 확인"})
 
 
 def reel(key):
