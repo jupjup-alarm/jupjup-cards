@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27 08:56:14",
+ "updated": "2026-12-27 09:26:36",
  "date": "2026-12-27",
  "items": [
   {
@@ -14,25 +14,6 @@
    "pid": "8853409687",
    "grade": "초특가",
    "img": "https://ads-partners.coupang.com/image1/lasP84k60r-yfJmylYduXeoFdD22OGfNHIxFZNlou7GgCdfUJeP_lL4NjtIipTX2TtDVvBoLhASQMgiYkL802XgZ1bChtDa2ZAhXOX8CyaLopgXEitc8QdUVfix0ovj_1hHdIkbMDRtYsww7qL-bKHkyf7lFue8ofbtxiJBYdNdjQyjuZVvDJ91Lgv8IGBdTMB5DqofdyRsNOsC_D5O1piImFWZ3jRZMlbgzg73Tz3HY0IQZXEpEObnn--3TOCMhVmcozqrHqRolFOohA5SzkvJEIfB8x9gF4BlHIHQX-gc3VkSTPfKu3c-0mMukiJYVl8IVxnIHv1vcOb5LvzAwKljMtsM9dreBn81ZJMjwRocaUUNFSo9ixj3bj2URHv5jrhdtqVBTS3W-2hJ9yjeHeSvDkLwrAoynw8yrS8eatCBXXj952GFJpSt8LyveS6UEG5x7-HBEAhd1nQgv4bJRCd0yViUJqmtAQBmcB31wxIp75RBroR8E6t8Glaws22ZqVAxWKtoo4Fq6_K2s8jc_KSU6QLI29Iqhz1eV1lwliINpI16unPkOek4jMd2Innx9mZ6GZg8c"
-  },
-  {
-   "id": "r6399",
-   "row": 6399,
-   "at": "2026-12-26 09:00",
-   "name": "롯데웰푸드 청포도 캔디, 323g, 3개",
-   "price": 6990,
-   "disc": 21,
-   "link": "https://link.coupang.com/a/jMDbUDC9Dw",
-   "tier": "역전",
-   "pid": "7070261132",
-   "pair": "2개 6,330원 → 3개 6,990원",
-   "pct": 26,
-   "unit": "개당 2,330원",
-   "ua": "개",
-   "per_a": 3165,
-   "per_b": 2330,
-   "grade": "초특가",
-   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/7070261132.jpg"
   }
  ]
 }
