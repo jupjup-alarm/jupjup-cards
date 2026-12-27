@@ -88,7 +88,7 @@ function stayPost_(sh, r) {
     return;
   }
   let id;
-  try { id = api_('post', TH + '/me/threads_publish', { creation_id: creation, access_token: t }).id; }
+  try { id = stayPublish_(TH + '/me/threads_publish', creation, t); }
   catch (e) {   // 올라갔는지 알 수 없으니 다시 올리지 않는다
     stayLog_(sh, r.row, '확인 필요', '발행 응답 오류(다시 올리지 않음): ' + e.message);
     stayMail_(r, e.message);
@@ -99,6 +99,17 @@ function stayPost_(sh, r) {
   sh.getRange(r.row, S.replyAt).setValue("'" + Utilities.formatDate(at, TZ, 'yyyy-MM-dd HH:mm'));
   stayLog_(sh, r.row, '댓글 대기', '글 올림');
   try { sh.getRange(r.row, S.link).setValue(api_('get', TH + '/' + id, { fields: 'permalink', access_token: t }).permalink); } catch (e) { console.log('링크 조회 실패 ' + e.message); }
+}
+
+// 준비가 끝났다고 해도 발행 쪽에서 아직 못 찾는 때가 있다(2026-12-27 07:30 기장 글). 그 오류는 아무것도 안 올라간 것이라 잠깐 뒤 다시 한다.
+function stayPublish_(url, creation, t) {
+  for (let i = 0; ; i++) {
+    try { return api_('post', url, { creation_id: creation, access_token: t }).id; }
+    catch (e) {
+      if (i >= 4 || !/^400 .*(media with id \d+ cannot be found|media id is not available)/i.test(e.message)) throw e;
+      Utilities.sleep(10000);
+    }
+  }
 }
 
 function stayIgPost_(sh, r) {
@@ -121,7 +132,7 @@ function stayIgPost_(sh, r) {
     }
   } catch (e) { stayFail_(sh, r, e); return; }
   let id;
-  try { id = api_('post', IG + '/' + uid + '/media_publish', { creation_id: creation, access_token: t }).id; }
+  try { id = stayPublish_(IG + '/' + uid + '/media_publish', creation, t); }
   catch (e) {   // 올라갔는지 알 수 없으니 다시 올리지 않는다
     stayLog_(sh, r.row, '확인 필요', '발행 응답 오류(다시 올리지 않음): ' + e.message);
     stayMail_(r, '인스타: ' + e.message);
@@ -146,7 +157,7 @@ function stayReply_(sh, r) {
   try {
     const c = api_('post', TH + '/me/threads', { media_type: 'TEXT', text: r.v[S.reply - 1].trim(), reply_to_id: r.v[S.postId - 1], access_token: t }).id;
     stayWait_(c, t);
-    const id = api_('post', TH + '/me/threads_publish', { creation_id: c, access_token: t }).id;
+    const id = stayPublish_(TH + '/me/threads_publish', c, t);
     sh.getRange(r.row, S.replyId).setValue("'" + id);
     stayLog_(sh, r.row, '완료', '링크 댓글 올림');
   } catch (e) {
