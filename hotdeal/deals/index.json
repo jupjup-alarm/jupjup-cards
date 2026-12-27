@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-27 07:22:08",
+ "updated": "2026-12-28 07:18:51",
  "items": [
   {
-   "id": "gd0b5aaf",
+   "id": "ga389222",
    "row": 0,
-   "created": "2026-12-27 07:22:07",
+   "created": "2026-12-28 07:18:50",
    "kind": "일반",
    "shop": "coupang",
    "name": "쿠팡 골드박스 오늘 하루 특가",
@@ -24,18 +24,6 @@
    "pair": "2개 6,330원 → 3개 6,990원",
    "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
    "partners": "https://link.coupang.com/a/jMDbUDC9Dw"
-  },
-  {
-   "id": "r603388d52b",
-   "row": 6033,
-   "created": "2026-12-25 11:32:24",
-   "kind": "역전",
-   "shop": "coupang",
-   "name": "치토스 매콤달콤한맛, 82g, 16개",
-   "priceLine": "1개당 1,017원 → 759원 (25% 더 쌈)",
-   "pair": "12개 12,200원 → 16개 12,140원",
-   "disclosure": "*쿠팡 파트너스를 통해 수수료를 받습니다.",
-   "partners": "https://link.coupang.com/a/jK88E0CNKn"
   }
  ]
 }
