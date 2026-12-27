@@ -139,31 +139,47 @@ def read_min(g):
     return max(3, round(n / 600))
 
 
-def og_image(g, out_path):
+def og_image(g, out_path, kicker=""):
     """1200×630 공유 이미지: 남색 바탕 + 분류 + 제목."""
     from PIL import Image, ImageDraw, ImageFont
     fonts = SITE.parent / "fonts"
     im = Image.new("RGB", (1200, 630), (15, 30, 61))
     dr = ImageDraw.Draw(im)
-    big = ImageFont.truetype(str(fonts / "Pretendard-Black.otf"), 76)
     mid = ImageFont.truetype(str(fonts / "Pretendard-Bold.otf"), 34)
     dr.rounded_rectangle((80, 84, 80 + 22, 84 + 22), 11, fill=(255, 82, 51))
-    dr.text((118, 74), f"{g.get('category', '')} 가이드", font=mid, fill=(255, 241, 236))
-    words, lines, cur = g["h1"].split(" "), [], ""
-    for w in words:
-        t = (cur + " " + w).strip()
-        if dr.textlength(t, font=big) > 1040 and cur:
-            lines.append(cur)
-            cur = w
-        else:
-            cur = t
-    lines.append(cur)
+    dr.text((118, 74), kicker or f"{g.get('category', '')} 가이드", font=mid, fill=(255, 241, 236))
+    for size in (76, 64, 54, 46):   # 긴 제목은 글자를 줄여 끝까지 보이게
+        big = ImageFont.truetype(str(fonts / "Pretendard-Black.otf"), size)
+        gap = round(size * 100 / 76)
+        lines, cur = [], ""
+        for w in (g.get("h1") or g["title"]).split(" "):
+            t = (cur + " " + w).strip()
+            if dr.textlength(t, font=big) > 1040 and cur:
+                lines.append(cur)
+                cur = w
+            else:
+                cur = t
+        lines.append(cur)
+        if len(lines) * gap <= 340:
+            break
     y = 170
-    for ln in lines[:3]:
+    for ln in lines:
         dr.text((80, y), ln, font=big, fill=(255, 255, 255))
-        y += 100
+        y += gap
     dr.text((80, 540), "줍줍알람 · jupjupalarm.com", font=mid, fill=(154, 163, 178))
     im.save(out_path, quality=88)
+
+
+def og_article(g, kicker):
+    """분석·분양 그 후·상황별 풀이 글의 공유 이미지 (2026-12-27 SEO 점검 — 43편이 모두 같은 기본 이미지였음). 글꼴이 없으면 기본 이미지."""
+    d = SITE / "public" / g["url"].strip("/")
+    d.mkdir(parents=True, exist_ok=True)
+    try:
+        og_image(g, d / "og.jpg", kicker)
+    except Exception as e:
+        print("og 이미지 실패", g["url"], e)
+        return "/og-default.jpg"
+    return f"{g['url']}og.jpg"
 
 
 def build(E, notices, write, common, pub, base, today, problems):

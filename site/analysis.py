@@ -10,6 +10,8 @@
 import hashlib, json
 from pathlib import Path
 
+from guides import og_article
+
 DIR = Path(__file__).resolve().parent / "data" / "analysis" / "posts"
 LOCK = DIR.parent / "lock.json"   # 발행본 해시 — 새 글은 처음 빌드 때 자동으로 잠김
 
@@ -53,12 +55,12 @@ def build(E, write, common, today):
     for i, g in enumerate(posts):
         more = [x for x in posts if x is not g][:4]
         title = f"{g['title']} · 줍줍알람"   # 2026-12-11 꼬리 줄임 (검색 결과에서 잘림)
-        h = tpl.render(g=g, more=more, **common, page_url=g["url"], title=title, desc=g["dek"], og="/og-default.jpg",
+        h = tpl.render(g=g, more=more, **common, page_url=g["url"], title=title, desc=g["dek"], og=og_article(g, "줍줍 분석"),
                        crumb=[("홈", "/"), ("줍줍 분석", "/analysis/"), (g["card"], "")], nav="analysis")
         write(g["url"], h, title, g["dek"], "page", g.get("updated") or g["published"])
     title = "줍줍 분석 | 청약홈 자료로 직접 집계한 청약 분석 · 줍줍알람"
     desc = "미달 단지 비율, 1순위 마감 뒤 줍줍, 당첨 가점 커트라인, 경쟁률 상위·하위 단지까지. 청약홈 공식 자료를 줍줍알람이 직접 집계해 정리해요."
-    blog_ld = [{"@type": "BlogPosting", "headline": g["title"], "url": common.get("BASE", "https://jupjupalarm.com") + g["url"], "datePublished": g["published"]} for g in posts]
+    blog_ld = [{"@type": "BlogPosting", "headline": g["title"], "url": common.get("BASE", "https://jupjupalarm.com") + g["url"], "datePublished": g["published"], "dateModified": g.get("updated") or g["published"]} for g in posts]
     h = E.get_template("analysis_index.html").render(posts=posts, blog_ld=blog_ld, **common, page_url="/analysis/", title=title, desc=desc, og="/og-default.jpg",
                                                      crumb=[("홈", "/"), ("줍줍 분석", "")], nav="analysis")
     write("/analysis/", h, title, desc, "list", posts[0]["published"])

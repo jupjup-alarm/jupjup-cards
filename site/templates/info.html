@@ -51,3 +51,9 @@
   </div>
 </main>
 {% endblock %}
+{% block after %}
+<script type="application/ld+json">
+{{ {"@context": "https://schema.org", "@graph": [crumb_ld(crumb, "청약 정보", page_url),
+  {"@type": "CollectionPage", "name": title, "url": BASE ~ page_url, "description": desc, "inLanguage": "ko"}]}|jsonld }}
+</script>
+{% endblock %}

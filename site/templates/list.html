@@ -13,8 +13,8 @@
       {% set g_open = groups|selectattr(0, 'equalto', '지금 접수 중')|list %}{% set g_up = groups|selectattr(0, 'in', ['접수 예정', '다가오는 접수'])|list %}
       {% if g_open or g_up %}
       <div class="lstat num">
-        <a href="#g-open"><span>접수 중</span><b class="c-g">{{ g_open[0][1]|length if g_open else 0 }}곳</b></a>
-        <a href="#g-up"><span>접수 예정</span><b class="c-b">{{ g_up[0][1]|length if g_up else 0 }}곳</b></a>
+        <{{ 'a href="#g-open"' if g_open else 'span' }}><span>접수 중</span><b class="c-g">{{ g_open[0][1]|length if g_open else 0 }}곳</b></{{ 'a' if g_open else 'span' }}>
+        <{{ 'a href="#g-up"' if g_up else 'span' }}><span>접수 예정</span><b class="c-b">{{ g_up[0][1]|length if g_up else 0 }}곳</b></{{ 'a' if g_up else 'span' }}>
         <span class="all"><span>이 목록 전체</span><b>{{ items|length }}곳</b></span>
       </div>
       {% endif %}
