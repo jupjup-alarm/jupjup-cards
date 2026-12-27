@@ -383,7 +383,7 @@ SPLIT_PUNCT = re.compile(r"[,，.?!…]$")
 SPLIT_GOOD = re.compile(r"(?:은|는|이|가|을|를|에|에서|도|고|며|면|서|요|데|죠|로|으로|랑|하고|까지|부터|만)$")
 
 
-GLUE_PREFIX = re.compile(r"^(월|연|약|총|최고|최저|최대|매달|매월)$")
+GLUE_PREFIX = re.compile(r"^(월|연|약|총|최고|최저|최대|최장|매달|매월|오전|오후)$")
 GLUE_UNIT = re.compile(r"(원|세대|채|명|건|호|대\s*1|평|층|개|곳|년|월|일)")
 GLUE_NUM = re.compile(r"[\d만억천]$|^(한|두|세|네|다섯|여섯|일곱|여덟|아홉|열|스무)$")
 
@@ -393,11 +393,76 @@ def glued(prev, nxt):
     '월'·'연'·'약'·'최고' 같은 말 + 금액·숫자 ("월 56만원", "약 40퍼센트"), 숫자 + 단위 ("27 채", "아홉 세대")."""
     if re.search(r"\d월$", prev) and re.match(r"\d+일", nxt):   # 날짜 '11월 16일'
         return True
-    if prev in ("안", "못", "꼭", "더") and nxt:   # '안 / 돌아왔습니다'처럼 끊지 않음 (2026-12-24)
+    if re.search(r"\d(억|만|천|시|에서)$", prev) and re.match(r"\d", nxt):   # '1억 2,400만', '46만 5,330원', '4시 10분', '30에서 40퍼센트' (2026-12-27)
+        return True
+    if re.search(r"\d개$", prev) and re.match(r"(구|시|군|동|단지|동네|지역)(에|를|가|에서|로|의|를)?$", nxt):   # '18개 구에서'
+        return True
+    if prev in ("안", "못", "꼭", "더", "딱", "새", "단") and nxt:   # '안 / 돌아왔습니다'처럼 끊지 않음 (2026-12-24)
         return True
     if GLUE_PREFIX.match(prev) and re.match(r"[\d한두세네다섯여섯일곱여덟아홉열스무]", nxt):
         return True
     return bool(GLUE_UNIT.match(nxt) and GLUE_NUM.search(prev))
+
+
+# 뒤에 오는 말을 꾸미는 말 — 여기서 끊으면 '…빌려주는 / 임대'처럼 말이 잘린다 (2026-12-27)
+MODIFIER = re.compile(r"(?:하|있|없|되|주|놓|짓|받|내|사|오|나|뽑|남|드)는$|(?:같|많|작|높|낮|넓|좋|받|남)은$|(?:[가-힣]인|[가-힣]한|할|될|던|큰|싼|이하|이상|의)$")
+CAP_MAX = 30     # 자막 한 덩이(두 줄) 최대 글자 수
+
+
+def cut_cost(prev, nxt):
+    """두 단어 사이에서 끊을 때 어색한 정도 — 낮을수록 끊기 좋은 자리. 자막 덩이와 두 줄 나누기에 같이 쓴다."""
+    if glued(prev, nxt):
+        return 1000
+    if SPLIT_PUNCT.search(prev):
+        return -4.5
+    if MODIFIER.search(prev):
+        return 3
+    return -1.5 if SPLIT_GOOD.search(prev) else 0
+
+
+def cap_chunks(words, maxw=8):
+    """숨 한 번에 읽는 말이 길 때 자막 덩이로 나눈다. 글자 수가 찰 때마다 자르지 않고, 덩이 수가 가장 적으면서
+    말이 자연스럽게 끊기는 자리를 전체에서 고른다 (2026-12-27: '월 46만 / 5,330원이래요'로 잘리던 문제)."""
+    size = lambda a, b: sum(len(w) for w in words[a:b]) + b - a - 1
+    n = len(words)
+    if size(0, n) <= 26 and n <= maxw or n < 2:
+        return [words]
+    best = [(0.0, 0)] + [(1e9, 0)] * n                 # best[b] = (0~b를 나눈 최소 비용, 마지막 덩이 시작)
+    for b in range(1, n + 1):
+        for a in range(b):
+            ln = size(a, b)
+            c = best[a][0] + 12 + max(0, ln - CAP_MAX) * 50 + max(0, ln - 26) * 1.5 + max(0, 8 - ln) * 1.5 + abs(ln - 18) * .2
+            if a:
+                c += 2 * cut_cost(words[a - 1], words[a])
+            if c < best[b][0]:
+                best[b] = (c, a)
+    out, b = [], n
+    while b:
+        a = best[b][1]
+        out.insert(0, words[a:b])
+        b = a
+    return out
+
+
+def own_caps(text, caps):
+    """원고가 직접 정한 자막 나누기(caps: ["첫 덩이", "둘째 덩이", …]) 검사. 반환: (단어 묶음 또는 None, 문제).
+    글자가 대본과 다르거나, 두 줄을 넘거나, 금액 중간에서 끊으면 쓰지 않는다."""
+    words, norm = str(text or "").split(), lambda t: re.sub(r"[\s,，]", "", str(t))
+    groups, i = [], 0
+    for c in caps:
+        got = []
+        while i < len(words) and len(norm("".join(got))) < len(norm(c)):
+            got.append(words[i]); i += 1
+        if not got or norm("".join(got)) != norm(c):
+            return None, f"'{c}'가 대본과 다름"
+        if len(shown(" ".join(got))) > CAP_MAX:
+            return None, f"'{c}'가 {CAP_MAX}자를 넘음"
+        if groups and glued(groups[-1][-1], got[0]):
+            return None, f"'{groups[-1][-1]} / {got[0]}'는 붙여야 함"
+        groups.append(got)
+    if i < len(words):
+        return None, f"'{' '.join(words[i:])}'가 빠짐"
+    return groups, ""
 
 
 def shown(text):
@@ -416,39 +481,35 @@ def line_break(words, one_line=15):
     for k in range(1, len(words)):
         left = sum(lens[:k]) + k - 1
         right = total - left - 1
-        cost = (abs(left - right) - (4.5 if SPLIT_PUNCT.search(words[k - 1]) else 1.5 if SPLIT_GOOD.search(words[k - 1]) else 0)
-                + (6 if min(left, right) <= 3 else 0) + (4 if max(left, right) > 17 else 0)
-                + (1000 if glued(words[k - 1], words[k]) else 0))   # '월 56만원'·숫자와 단위는 무조건 한 줄에
+        cost = (abs(left - right) + cut_cost(words[k - 1], words[k])      # '월 56만원'·숫자와 단위는 무조건 한 줄에
+                + (6 if min(left, right) <= 3 else 0) + (4 if max(left, right) > 17 else 0))
         if best is None or cost < best:
             best, bk = cost, k
-    return bk
+    return bk if best < 900 else None                  # 나눌 자리가 모두 붙여야 하는 자리면 한 줄로
 
 
-def phrases_of(text, t0, dur, spans=None, end=None, maxw=8):
-    """내레이션을 숨 단위 구절로 나누고 각 구절이 화면에 머무는 시간 [(a, b, [(단어, 켜지는 시각)…])]."""
+def phrases_of(text, t0, dur, spans=None, end=None, maxw=8, caps=None):
+    """내레이션을 숨 단위 구절로 나누고 각 구절이 화면에 머무는 시간 [(a, b, [(단어, 켜지는 시각)…])].
+    caps = 원고가 직접 정한 나누기 (own_caps 검사를 통과할 때만)."""
     words = str(text or "").split()
     if not words:
         return []
     times = word_times(words, t0, dur, spans)
-    out, cur = [], []
-    for i, (w, at) in enumerate(zip(words, times)):
-        if cur and sum(len(x) + 1 for x, _ in cur) + len(w) > 26 and not glued(cur[-1][0], w):   # 자막 두 줄(약 26자)을 넘기기 전에 끊음
-            out.append(cur); cur = []   # ('월 56만원'처럼 붙여야 하는 자리면 안 끊음)
-        cur.append((w, at))
-        nxt = words[i + 1] if i + 1 < len(words) else ""
-        if BREATH_END.search(w) or (len(cur) >= maxw and not (nxt and glued(w, nxt))):
-            out.append(cur); cur = []
-    if cur:
-        if out and len(cur) <= 2 and sum(len(x) + 1 for x, _ in out[-1] + cur) <= 30 and not BREATH_END.search(out[-1][-1][0]):
-            out[-1] += cur          # 꼬리 한두 단어는 앞 구절에 붙임 ("아홉 / 채 남아" 끊김 방지)
-        else:
-            out.append(cur)
-    k = 0
-    while k < len(out) - 1:          # 숨 표시 없이 maxw로 끊은 구절 뒤에 2단어 이하가 남으면 합침 (두 줄 안일 때만)
-        if len(out[k + 1]) <= 2 and not BREATH_END.search(out[k][-1][0]) and sum(len(x) + 1 for x, _ in out[k] + out[k + 1]) <= 30:
-            out[k] += out.pop(k + 1)
-        else:
-            k += 1
+    groups = None
+    if caps:
+        groups, why = own_caps(text, caps)
+        if why:
+            WARN.append(f"자막 나누기(caps) 안 씀: {why} → 자동으로 나눔")
+    if not groups:
+        groups, cur = [], []
+        for w in words:
+            cur.append(w)
+            if BREATH_END.search(w):
+                groups += cap_chunks(cur, maxw); cur = []
+        if cur:
+            groups += cap_chunks(cur, maxw)
+    it = iter(zip(words, times))
+    out = [[next(it) for _ in g] for g in groups]
     res = []
     for k, ph in enumerate(out):
         a = ph[0][1]
@@ -488,7 +549,7 @@ def story_html(sc, th, start, end, first_shot=None):
     vs, vd = sc.get("_vs"), sc.get("_vd")
     if vs is None:
         vs, vd = start + 0.1, max(0.8, (end - start) - 0.4)
-    phs = phrases_of(sc.get("say"), vs, vd, sc.get("_vspans"), end=end)
+    phs = phrases_of(sc.get("say"), vs, vd, sc.get("_vspans"), end=end, caps=sc.get("caps"))
     segs = [(start if k == 0 else a, end if k == len(phs) - 1 else b) for k, (a, b, _) in enumerate(phs)] or [(start, end)]
     cuts = []                        # 사진 컷: 구절마다 + 구절이 길면 약 2.2초마다 더 끊음
     for a, b in segs:
@@ -496,6 +557,9 @@ def story_html(sc, th, start, end, first_shot=None):
         cuts += [(a + (b - a) * j / n, a + (b - a) * (j + 1) / n) for j in range(n)]
     if len(shots) == 1 and sc["type"] != "end" and clip_id(shots[0].get("clip")) is not None:
         cuts = [(start, end)]        # 움직이는 컷 하나뿐인 장면은 끊지 않고 이어서
+    cutted = [f"{a[-1][0]} / {b[0][0]}" for (_, _, a), (_, _, b) in zip(phs, phs[1:]) if not BREATH_END.search(a[-1][0])]
+    if cutted and not sc.get("caps"):
+        WARN.append(f"자막 확인: 장면 {sc.get('_i', 0) + 1} 숨 없이 나눈 곳 '{', '.join(cutted)}' — 어색하면 그 장면에 caps로 직접 나눌 것")
     dim = bool(sc.get("dim"))
     dim_k = [k for k, (_, _, ph) in enumerate(phs) if ph[-1][0].rstrip("\"'”’)").endswith("?")] or [0]   # 어둡게: 질문 구절(없으면 첫 구절)만
     blur = sc["type"] == "end"
