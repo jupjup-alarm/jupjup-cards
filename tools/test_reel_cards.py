@@ -78,4 +78,23 @@ for c in (mid, last, r.facts("20269", "", "딱 3채")[1]):
     tree.feed(reel.proof_html(c, th, 0, 5))
     im = pil.proof_card(pil.proof_model(pil.find(tree.root, "facts")[0]), 9)
     assert im.width == 960 and 300 < im.height < 610, im.size      # 330~940px — 자막(960px)과 겹치지 않게
+# 2026-12-27 자막 나누기: 글자 수가 아니라 말이 끊기는 자리에서, 금액 중간은 절대 끊지 않음
+import reel  # noqa: E402
+
+caps = lambda say, **k: [reel.shown(" ".join(w for w, _ in p)) for _, _, p in reel.phrases_of(say, 0, 6, **k)]
+YW = "46형은 보증금 1억 2,400만 원대에 월 46만 5,330원이래요."
+assert caps(YW) == ["46형은 보증금 1억 2,400만 원대에", "월 46만 5,330원이래요."], caps(YW)
+assert reel.line_break("월 46만 5,330원이래요.".split()) is None and reel.line_break("39형은 최고 3억 977만 원".split()) == 1
+for say in (YW, "최고 분양가는 8억 2,383만 원이라고 합니다.", "서울에 시세의 30에서 40퍼센트만 내는 신혼 임대가 나왔대요.", "내일 오후 4시 10분이면 접수가 끝나요.", "서울 18개 구에서 모집해요."):
+    p = [x.split() for x in caps(say)]
+    assert [w for x in p for w in x] == reel.shown(say).split() and all(len(" ".join(x)) <= reel.CAP_MAX for x in p), p      # 빠지는 말 없이 두 줄 안
+    assert not any(reel.glued(a[-1], b[0]) for a, b in zip(p, p[1:])), p
+    assert not any((k := reel.line_break(x)) and reel.glued(x[k - 1], x[k]) for x in p), p
+own = ["46형은 보증금", "1억 2,400만 원대에", "월 46만 5,330원이래요."]
+assert caps(YW, caps=own) == own                                                            # 원고가 정한 나누기
+reel.WARN.clear()
+for bad in (["46형은 보증금 1억", "2,400만 원대에", "월 46만 5,330원이래요."], ["46형은 보증금", "월 46만 5,330원이래요."], own[:2]):
+    assert caps(YW, caps=bad) == caps(YW)                                                   # 틀린 나누기는 경고하고 자동으로
+assert len(reel.WARN) == 3, reel.WARN
+
 print("test_reel_cards OK")
