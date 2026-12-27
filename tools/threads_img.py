@@ -73,18 +73,41 @@ def photo(key):
                                           else "이미지: 분양 홈페이지 · 실제와 다를 수 있음")
 
 
-def card(name, key):
-    """숫자 카드 한 장 (RGB) 또는 (None, 이유)."""
-    mid, last = rentcmp.facts(key, name)
+def amounts(text):
+    """글에 나온 금액(원)들. '37만2천원'도 읽는다."""
+    t = re.sub(r"(\d)만\s*(\d)천\s*원", r"\g<1>만\g<2>000원", text)
+    return {rentcmp._won(m.groups()) for m in re.finditer(rentcmp.MONEY, t) if any(m.groups())}
+
+
+def differs(rows, text):
+    """카드의 접수일(시작 또는 마감)·금액이 글에도 있는지 → 다른 것 한 줄, 다 맞으면 '' (2026-12-27 사용자 "다음부터 잘못되지 않도록")."""
+    got = amounts(text)
+    for lab, val in rows:
+        if lab == "접수":
+            if not any(re.search(rf"(?<![\d/]){m}(?:/|월\s*){d}(?!\d)", text) for m, d in re.findall(r"(\d+)/(\d+)", val)):
+                return f"{lab} {val}"
+        elif "원" in val:
+            unit = 1000 if lab == "월세" else 10000
+            ends = amounts(re.sub(r"만~", "만원~", re.sub(r"억~", "억원~", val)))
+            if not any(e // unit == g // unit for e in ends for g in got):   # 범위(타입별 분양가)는 한쪽 끝이 글에 있으면 됨
+                return f"{lab} {val}"
+    return ""
+
+
+def card(name, key, text=""):
+    """숫자 카드 한 장 (RGB) 또는 (None, 이유). text = 스레드 글: 여러 면적 중 글이 말한 금액을 고르고, 글과 다르면 만들지 않는다."""
+    mid, last = rentcmp.facts(key, name, text)
     if not last:
         return None, "접수일이나 금액을 못 읽음"
     rows = [list(r) for r in last["rows"]]
-    if last.get("span"):                 # 84A·84B·84C처럼 타입마다 값이 다르면 가장 싼 타입 값만 '최고'라고 쓰지 않는다
-        for r in rows:
-            if "분양가" in r[0]:
-                r[1] = "~".join(rentcmp.low(v) for v in last["span"]).replace("원~", "~")
+    bad = differs(rows, text) if text else ""
+    if bad:
+        return None, f"글과 숫자가 다름: {bad}"
     rows += [r for r in (mid or {}).get("rows", []) if r[0] in ("모집", "크기", "입주") and r[0] not in {x[0] for x in rows}][:1]
     cmp_, _ = rentcmp.reel(key)
+    ours = rentcmp._json(f"site/data/nearby/{key}.json").get("ours") or {}
+    if cmp_ and not any(r[0] == "월세" and r[1].startswith(rentcmp.won_k(ours["monthly"])) for r in rows):
+        cmp_ = None                      # 비교에 쓴 월세가 카드의 월세와 다른 주택형이면 비교를 뺀다
     pic = photo(key)
     im = Image.new("RGB", (W, 2200), "white")
     d = ImageDraw.Draw(im)
@@ -135,7 +158,7 @@ def card(name, key):
     return im.crop((0, 0, W, y + 76)), ("사진+" if pic else "") + ("비교+" if cmp_ else "") + "숫자"
 
 
-def make(name, key=""):
+def make(name, key="", text=""):
     """→ ([저장소 안 경로…], 설명). 못 만들면 ([], 이유)."""
     sets = ROOT / "cards/threads/sets.json"
     got = json.loads(sets.read_text(encoding="utf-8")).get(name) if sets.exists() else None
@@ -150,7 +173,7 @@ def make(name, key=""):
             return [], "공고 하나에 단지가 여럿이라 숫자가 섞일 수 있음"
     if not re.fullmatch(r"[\w-]+", key or ""):
         return [], "단지 자료 없음"
-    im, why = card(name, key)
+    im, why = card(name, key, text)
     if im is None:
         return [], why
     out = ROOT / "cards/threads" / f"{key}.jpg"

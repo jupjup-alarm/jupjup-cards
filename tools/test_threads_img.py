@@ -43,14 +43,27 @@ assert t.make("다1")[0] == [] and t.make("라")[0] == [] and t.make("마")[0] =
 
 # 같은 면적인데 타입마다 분양가가 다르면 범위로 (12/27 문래 카드: 최고 18억2,700만원인데 17억7,500만원만 적힘)
 sale = lambda *m: {"title": "문래 무순위", "rcpt": ["2026-12-28", "2026-12-28"], "units": 128, "models": [{"type": t_, "max": v} for t_, v in m]}  # noqa: E731
-put("site/data/apt/m.json", sale(("084.9A", 1827000000), ("084.9C", 1775000000), ("059.9A", 1900000000)))
-put("site/data/apt/o.json", sale(("059.9A", 508010000), ("084.9A", 725150000)))
-seen = []
-low, rentcmp.low = rentcmp.low, lambda v: seen.append(v) or low(v)
-assert rentcmp.facts("m")[1]["span"] == [1775000000, 1827000000] and rentcmp.facts("o")[1]["span"] is None
-seen.clear()
-assert t.card("m", "m")[0] and seen[-2:] == [1775000000, 1827000000]
-rentcmp.low = low
+put("site/data/apt/m.json", sale(("84A", 1827000000), ("84C", 1775000000), ("59A", 1900000000)))
+put("site/data/apt/o.json", sale(("59A", 508010000), ("84A", 725150000)))
+row = lambda k: rentcmp.facts(k)[1]["rows"][1]  # noqa: E731
+assert row("m") == ["84㎡ 분양가", "17억 7,500만~18억 2,700만원"] and row("o") == ["59㎡ 최고 분양가", "5억 801만원"]
+
+# 글과 카드 숫자 대조 (2026-12-27): 다르면 그림을 안 만든다
+rent = "청년이면 월 12만6,190원\n보증금 3,365만원\n접수 1/4~6"
+ok = "수도권 무주택이면, 문래 84㎡\n12/28 하루 접수\n최고 18억2,700만원"
+assert t.card("m", "m", ok)[0]
+assert "글과 숫자가 다름: 접수" in t.card("m", "m", ok.replace("12/28", "12/29"))[1]
+assert "글과 숫자가 다름: 접수" in t.card("m", "m", ok.replace("12/28", "2/28"))[1]
+assert t.card("가", "a", rent.replace("1/4~6", "내일(1/6) 마감"))[0]           # 접수가 시작된 뒤엔 마감일만 적어도 됨
+assert "글과 숫자가 다름: 84㎡" in t.card("m", "m", ok.replace("18억2,700만원", "18억2,000만원"))[1]
+assert t.card("o", "o", "84㎡ 최고 7억2,515만원, 12월 28일 접수")[0]          # 여러 면적이면 글이 말한 면적으로
+assert t.card("가", "a", rent)[1] == "사진+비교+숫자"
+assert "월세" in t.card("가", "a", rent.replace("12만6,190원", "13만원"))[1]
+assert t.amounts("월 37만2천원, 2억9,460만원") == {372000, 294600000}
+near = json.loads((T / "site/data/nearby/a.json").read_text())
+near["ours"]["monthly"] = 200000
+put("site/data/nearby/a.json", near)
+assert t.card("가", "a", rent)[1] == "사진+숫자"                               # 다른 주택형 월세로 한 비교는 뺀다
 
 put("cards/threads/sets.json", {"SH": "cards/sh"})
 (T / "cards/sh").mkdir()

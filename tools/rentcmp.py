@@ -109,7 +109,7 @@ def sale_prices(a, ah, price):
     ps = [(m["max"], re.sub(r"\D.*", "", m["type"])) for m in a.get("models") or [] if m.get("max")]
     ps = ps or [(_won(m.groups()[1:]), m.group(1)) for m in re.finditer(r"(?m)^0*(\d+)[^:\n]*:.*?최고\s*" + MONEY, ah.get("주택형별 공급·최고 분양가") or "")]
     ps = ps or [(_won(m.groups()[1:]), m.group(1)) for m in re.finditer(r"(?<![\d.,])(\d{2,3})(?:\.\d+)?(?:[A-Z]|㎡|형)[^·:]{0,14}?" + MONEY, price)]
-    return ps
+    return [x for x in ps if x[0] >= 10**7]
 
 
 def facts(key, name="", text="", site=True):
@@ -159,7 +159,7 @@ def facts(key, name="", text="", site=True):
         else:
             free = bool(re.search(r"전세|월\s*임대료\s*없음", kind + title + price))
             deps = {so["deposit"]} if so.get("deposit") else set()
-            deps |= {_won(m.groups()) for m in re.finditer(MONEY, price)} if free else set()
+            deps |= {v for v in (_won(m.groups()) for m in re.finditer(MONEY, price)) if v >= 10**5} if free else set()   # '원' 글자만 잡힌 0은 빼기 (보증금 0만원부터)
             rate = re.search(r"(?:시세|시중\s*임대료|시중\s*전세금?)의\s*(?:약\s*)?(\d+(?:~\d+)?)\s*%", price)
             money = [["월세", "없음"]] if free and deps else [["임대료", f"시세의 {rate.group(1)}%"]] if rate else []
             if deps:
@@ -177,8 +177,8 @@ def facts(key, name="", text="", site=True):
         ps = sale_prices(a, ah, price)
         p = _pick(ps, spoken, lambda x: x[0])
         same = [x[0] for x in ps if p and x[1] == p[1]]
-        span = [min(same), max(same)] if same and max(same) > min(same) else None   # 같은 면적인데 타입마다 다르면 (스레드 카드용)
-        money = [[f"{p[1]}㎡ {a.get('price_label') or ('평균 분양가' if not ah and '평균 분양가' in price else '최고 분양가')}", low(p[0])]] if p else []
+        span = [min(same), max(same)] if same and max(same) > min(same) else None   # 같은 면적인데 타입(84A·84B)마다 다르면 범위로 — 한 타입 값만 '최고 분양가'라고 쓰지 않는다 (2026-12-27 문래 카드)
+        money = [[f"{p[1]}㎡ {'분양가' if span else a.get('price_label') or ('평균 분양가' if not ah and '평균 분양가' in price else '최고 분양가')}", f"{low(span[0])[:-1]}~{low(span[1])}" if span else low(p[0])]] if p else []
         live = re.search(r"(\d{4})년\s*(\d+)월", ah.get("입주 예정") or "") or re.search(r"입주(?:예정)?\s*(\d{4})년\s*(\d+)월", price)
         mid = list(money) + ([["모집", f"{units:,}세대"]] if units else []) + ([["입주", f"{live.group(1)}년 {int(live.group(2))}월"]] if live else [])
         money = money + ([["모집", f"{units:,}세대"]] if units else [])
@@ -195,7 +195,7 @@ def facts(key, name="", text="", site=True):
     org = a.get("source_name") or ("청약홈" if ah else "LH 입주자모집공고" if key.startswith("lh") else "입주자모집공고")
     src = "언론 보도 기준" if not (a or ah) and re.search(r"기사 기준|보도", price) else f"{org} {d}".strip()
     return ({"kind": "facts", "at": 0.2, "head": "이런 집이에요", "rows": mid, "src": src + note} if len(mid) > 1 else None,
-            {"kind": "facts", "at": 0.1, "span": span, "rows": [when] + money[:2], "follow": follow, "src": "신청 전 공고문 원문 확인"})
+            {"kind": "facts", "at": 0.1, "rows": [when] + money[:2], "follow": follow, "src": "신청 전 공고문 원문 확인"})
 
 
 def reel(key):
