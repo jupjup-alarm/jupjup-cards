@@ -595,25 +595,35 @@
   {
    "cat": "siteplan",
    "kind": "단지배치도",
-   "label": "",
+   "label": "단지 배치도",
    "file": "photos/site/2026910321/siteplan.jpg",
    "src": "https://www.arkone-prugio.com/resources/img/pages/dongho/map.v100.jpg",
    "crop": "",
    "w": 2000,
    "h": 1314,
    "md5": "677b726a441474d571bc96971192c3b6",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
-   "cat": "siteplan",
+   "cat": "community",
    "kind": "siteplan",
-   "label": "포레스트 북 가든",
+   "label": "조경 투시도",
    "file": "photos/site/2026910321/siteplan-auto-1.jpg",
    "src": "https://www.arkone-prugio.com/resources/img/pages/masterplan/04.v100.jpg",
    "w": 2400,
    "h": 1030,
    "photo": true,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -624,19 +634,29 @@
    "w": 733,
    "h": 508,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "dongho",
    "kind": "동호배치도",
-   "label": "",
+   "label": "동호수배치도",
    "file": "photos/site/2026910321/dongho.jpg",
    "src": "https://www.arkone-prugio.com/resources/img/pages/dongho/dongho.v100.jpg",
    "crop": "",
    "w": 2000,
    "h": 2102,
    "md5": "bb1aca400813c897e0042722103cec5d",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "dongho",
@@ -647,7 +667,12 @@
    "w": 2000,
    "h": 2324,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -659,7 +684,12 @@
    "w": 978,
    "h": 3000,
    "md5": "afd28fb010bdda64e1fc8787e0c8ef8d",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -671,7 +701,12 @@
    "w": 858,
    "h": 3000,
    "md5": "a402ff9a7d99e4507dea6a6ead0cc7b6",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -683,7 +718,12 @@
    "w": 917,
    "h": 3000,
    "md5": "c6e2657015542ddaa9e2a256873696a8",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -695,7 +735,12 @@
    "w": 849,
    "h": 3000,
    "md5": "b16fcc5113598ddcff31e65f61c88743",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -707,7 +752,12 @@
    "w": 694,
    "h": 3000,
    "md5": "965b27c2c791799823b7ef112c3b8052",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -719,7 +769,12 @@
    "w": 844,
    "h": 3000,
    "md5": "71ad344ce748e446b4c745e7097d56d3",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -731,7 +786,12 @@
    "w": 2600,
    "h": 1092,
    "md5": "afd28fb010bdda64e1fc8787e0c8ef8d",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -743,7 +803,12 @@
    "w": 2600,
    "h": 1299,
    "md5": "a402ff9a7d99e4507dea6a6ead0cc7b6",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -755,7 +820,12 @@
    "w": 2600,
    "h": 1106,
    "md5": "c6e2657015542ddaa9e2a256873696a8",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -767,7 +837,12 @@
    "w": 2600,
    "h": 1350,
    "md5": "b16fcc5113598ddcff31e65f61c88743",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -779,7 +854,12 @@
    "w": 2600,
    "h": 1237,
    "md5": "965b27c2c791799823b7ef112c3b8052",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -791,19 +871,28 @@
    "w": 2600,
    "h": 1405,
    "md5": "71ad344ce748e446b4c745e7097d56d3",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
    "kind": "plan",
-   "label": "plan",
+   "label": "못 씀",
    "file": "photos/site/2026910321/plan-auto-1.jpg",
    "src": "https://www.arkone-prugio.com/resources/img/pages/unit/info_bg.v100.jpg",
    "w": 1300,
    "h": 482,
    "photo": false,
    "from": "auto",
-   "ok": false
+   "ok": false,
+   "checked": "2026-12-28",
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -814,7 +903,12 @@
    "w": 1200,
    "h": 828,
    "photo": false,
-   "from": "auto"
+   "from": "auto",
+   "checked": "2026-12-28",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   }
  ],
  "links": [

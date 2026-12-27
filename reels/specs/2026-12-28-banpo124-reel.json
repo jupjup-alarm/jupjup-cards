@@ -1,0 +1,201 @@
+{
+ "slug": "2026-12-28-banpo124-reel",
+ "title": "반포 새 아파트 34억대 같은 동네 48억",
+ "series": "줍줍알람",
+ "style": "story",
+ "voice": "voices/e648e1dca0a0/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "반포 새 아파트 34억대",
+   "같은 동네 48억"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/2026000608/overview-auto-1-bldg.jpg",
+   "credit": "이미지: 사업주체 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/site/2026000608/birdseye-han.jpg",
+   "credit": "이미지: 사업주체 분양 홈페이지 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/place3d/banpo124/B.jpg",
+   "credit": "3D 그림 · 실제와 다를 수 있음 · © OpenStreetMap·Overture Maps"
+  },
+  {
+   "img": "photos/place3d/banpo124/C.jpg",
+   "credit": "3D 그림 · 실제와 다를 수 있음 · © OpenStreetMap·Overture Maps"
+  },
+  {
+   "img": "photos/site/2026000608/overview-auto-2.jpg",
+   "credit": "이미지: 사업주체 분양 홈페이지 · 실제와 다를 수 있음",
+   "fit": "contain"
+  },
+  {
+   "img": "photos/site/2026000608/community-auto-1.jpg",
+   "credit": "이미지: 사업주체 분양 홈페이지 · 실제와 다를 수 있음",
+   "fit": "contain"
+  },
+  {
+   "img": "photos/site/2026000608/community-auto-2.jpg",
+   "credit": "이미지: 사업주체 분양 홈페이지 · 실제와 다를 수 있음",
+   "fit": "contain"
+  },
+  {
+   "img": "photos/site/2026000608/dongho-auto-2.jpg",
+   "credit": "이미지: 사업주체 분양 홈페이지 · 실제와 다를 수 있음",
+   "fit": "contain"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "반포 한강 앞 주공 자리에 새 아파트가 온대요. 84㎡가 34억 원대라고 합니다.",
+   "word": "34억 원대",
+   "shots": [
+    {
+     "img": "photos/place3d/banpo124/A.jpg",
+     "credit": "3D 그림 · 실제와 다를 수 있음 · © OpenStreetMap·Overture Maps",
+     "clip": "photos/place3d/banpo124/A.mp4"
+    }
+   ],
+   "title": [
+    "반포 새 아파트 34억대",
+    "같은 동네 48억"
+   ]
+  },
+  {
+   "type": "story",
+   "say": "같은 반포동 2009년 아파트는, 48억 원에 거래됐대요.",
+   "word": "48억 원",
+   "shots": [
+    {
+     "img": "photos/site/2026000608/birdseye-han.jpg",
+     "credit": "이미지: 사업주체 분양 홈페이지 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/place3d/banpo124/C.jpg",
+     "credit": "3D 그림 · 실제와 다를 수 있음 · © OpenStreetMap·Overture Maps"
+    }
+   ],
+   "proof": {
+    "kind": "compare",
+    "head": "84㎡ 비교 (추정)",
+    "items": [
+     {
+      "label": "이 단지 84㎡ 최고 분양가",
+      "value": "34억7,710만원"
+     },
+     {
+      "label": "같은 반포동 2009년 아파트 84㎡ 실거래",
+      "value": "48억원"
+     }
+    ],
+    "src": "국토부 실거래가 2026.11"
+   }
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "photos/site/2026000608/overview-auto-1-bldg.jpg",
+     "credit": "이미지: 사업주체 분양 홈페이지 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/place3d/banpo124/B.jpg",
+     "credit": "3D 그림 · 실제와 다를 수 있음 · © OpenStreetMap·Overture Maps"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "분양가상한제 단지라고 합니다. 일반분양 1,801세대고, 특별공급은 1월 4일이래요.",
+   "word": "1,801세대",
+   "shots": [
+    {
+     "img": "photos/site/2026000608/overview-auto-2.jpg",
+     "credit": "이미지: 사업주체 분양 홈페이지 · 실제와 다를 수 있음",
+     "fit": "contain"
+    },
+    {
+     "img": "photos/site/2026000608/dongho-auto-1.jpg",
+     "credit": "이미지: 사업주체 분양 홈페이지 · 실제와 다를 수 있음",
+     "fit": "contain"
+    },
+    {
+     "img": "photos/site/2026000608/plan-auto-2.jpg",
+     "credit": "이미지: 사업주체 분양 홈페이지 · 실제와 다를 수 있음",
+     "fit": "contain"
+    }
+   ],
+   "proof": {
+    "kind": "facts",
+    "at": 0.2,
+    "head": "이런 집이에요",
+    "rows": [
+     [
+      "84㎡ 분양가",
+      "34억 5,020만~34억 7,710만원"
+     ],
+     [
+      "모집",
+      "1,801세대"
+     ],
+     [
+      "입주",
+      "2027년 12월"
+     ]
+    ],
+    "src": "청약홈 2026.12.24"
+   }
+  },
+  {
+   "type": "story",
+   "say": "단지 이름이랑 공고 정리는, 댓글에 '서초'라고 남겨 주세요.",
+   "word": "서초",
+   "shots": [
+    {
+     "img": "photos/site/2026000608/community-auto-1.jpg",
+     "credit": "이미지: 사업주체 분양 홈페이지 · 실제와 다를 수 있음",
+     "fit": "contain"
+    },
+    {
+     "img": "photos/site/2026000608/community-auto-2.jpg",
+     "credit": "이미지: 사업주체 분양 홈페이지 · 실제와 다를 수 있음",
+     "fit": "contain"
+    }
+   ],
+   "proof": {
+    "kind": "facts",
+    "at": 0.1,
+    "rows": [
+     [
+      "접수",
+      "1/4(월)~1/7(목)"
+     ],
+     [
+      "84㎡ 분양가",
+      "34억 5,020만~34억 7,710만원"
+     ],
+     [
+      "모집",
+      "1,801세대"
+     ]
+    ],
+    "follow": "새 청약 나오면 바로 알려드려요 · 팔로우",
+    "src": "신청 전 공고문 원문 확인"
+   }
+  }
+ ],
+ "_plan": {
+  "row": 598,
+  "date": "2026-12-28",
+  "name": "디에이치 반포124 1,801세대 · 1/4~1/7 접수",
+  "key": "2026000608"
+ }
+}

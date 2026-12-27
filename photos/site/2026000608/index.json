@@ -368,6 +368,30 @@
    "name_shown": false,
    "full": false,
    "checked_by": "정기 작업"
+  },
+  {
+   "file": "overview-auto-1-bldg.jpg",
+   "cat": "birdseye",
+   "ok": true,
+   "checked": "2026-12-28",
+   "photo": true,
+   "full": true,
+   "name_shown": false,
+   "w": 720,
+   "h": 381,
+   "label": "단지 낮 조감도(배너 잘라냄)"
+  },
+  {
+   "file": "birdseye-han.jpg",
+   "cat": "birdseye",
+   "ok": true,
+   "checked": "2026-12-28",
+   "photo": true,
+   "full": true,
+   "name_shown": false,
+   "w": 1920,
+   "h": 530,
+   "label": "한강 쪽 전경 조감도"
   }
  ],
  "links": [],
