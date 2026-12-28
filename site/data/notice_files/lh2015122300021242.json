@@ -1,0 +1,22 @@
+{
+ "key": "lh2015122300021242",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021242&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=09&mi=1026",
+ "checked": "2026-12-28 23:42",
+ "files": [
+  {
+   "fileid": "70145499",
+   "name": "군포시영구임대예비입주자모집공고문(2026.12.28.).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70145500",
+   "name": "군포시영구임대예비입주자모집공고문(2026.12.28.).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "005e14555fa95e89ab51925b65fe60b8",
+   "pages": 38,
+   "bytes": 858250
+  }
+ ],
+ "changed": true
+}
