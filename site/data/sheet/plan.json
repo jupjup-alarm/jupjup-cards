@@ -1,6 +1,6 @@
 {
  "tab": "오늘의 발행 플랜",
- "dumped_at": "2026-12-28 11:11",
+ "dumped_at": "2026-12-28 17:49",
  "rows": [
   {
    "_row": 559,
@@ -9,7 +9,7 @@
    "분류": "LH임대",
    "채널": "인스타",
    "포맷": "릴스",
-   "상태": "검수대기",
+   "상태": "발행완료",
    "인스타 카드뉴스 최종본(③)": "썸네일: 서울 월 12만원대 / 주변보다 40만원 싸게\n(영상 완성본 있음 — reels/specs/sample-seoul-compare-reel.json)",
    "예약 시각(선택)": "2026-12-28 17:00",
    "인스타 이미지 URL": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/sample-seoul-compare-reel/sample-seoul-compare-reel.mp4\nhttps://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/sample-seoul-compare-reel/sample-seoul-compare-reel_thumb.jpg",
@@ -24,7 +24,7 @@
    "분류": "강남3구 분양",
    "채널": "인스타",
    "포맷": "릴스",
-   "상태": "검수대기",
+   "상태": "발행완료",
    "인스타 카드뉴스 최종본(③)": "썸네일: 반포 새 아파트 34억대 / 같은 동네 48억\n장면1: 핵심어: 34억 원대 / 사진: 3D 동네(단지 자리·한강)\n장면2: 핵심어: 48억 원 / 사진: 3D 동네(반포동·구반포역·신반포역)\n장면3: 핵심어: (비움) / 사진: 조감도 / 어둡게: 예\n장면4: 핵심어: 1,801세대 / 사진: 조감도(다른 구도), 평면도, 배치도 / 증거: 그림 평면도\n장면5: 핵심어: 서초 / 사진: 커뮤니티, 조감도",
    "예약 시각(선택)": "2026-12-28 13:00",
    "인스타 이미지 URL": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-28-banpo124-reel/2026-12-28-banpo124-reel.mp4\nhttps://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-28-banpo124-reel/2026-12-28-banpo124-reel_thumb.jpg",
