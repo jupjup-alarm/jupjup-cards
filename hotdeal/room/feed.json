@@ -1,7 +1,28 @@
 {
- "updated": "2026-12-28 10:12:34",
+ "updated": "2026-12-28 10:47:52",
  "date": "2026-12-28",
  "items": [
+  {
+   "id": "r7170",
+   "row": 7170,
+   "at": "2026-12-28 10:47",
+   "name": "폰타나 프렌치 로스티드 어니언 크림 컵수프, 60g, 3개",
+   "price": 4720,
+   "disc": 55,
+   "link": "https://link.coupang.com/a/jP4EGofVam",
+   "tier": "역전",
+   "pid": "7680156221",
+   "pair": "1개 4,650원 → 3개 4,720원",
+   "pct": 66,
+   "unit": "개당 1,573원",
+   "ua": "개",
+   "per_a": 4650,
+   "per_b": 1573,
+   "grade": "초특가",
+   "list_price": 10440,
+   "list_pct": 55,
+   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/7680156221.jpg"
+  },
   {
    "id": "r6773",
    "row": 6773,
