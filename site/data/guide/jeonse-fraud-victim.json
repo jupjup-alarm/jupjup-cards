@@ -414,7 +414,8 @@
  "related": [
   "jeonse-guarantee-insurance",
   "lease-renewal",
-  "move-in-report"
+  "move-in-report",
+  "registry-read"
  ],
  "notice_kinds": [
   "rental"

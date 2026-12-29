@@ -47,15 +47,20 @@ def load(today=None):
     return out
 
 
-def build(E, write, common, today):
+def build(E, write, common, today, guides=None):
     posts = load(today)
     if not posts:
         return []
     tpl = E.get_template("analysis.html")
+    # 이 글을 가리키는 가이드로 돌아가는 링크 (2026-12-29) — 글 원고(json)는 그대로, 화면 아래 칸만
+    gby = {x["slug"]: x for x in guides.load()} if guides else {}
+    links = guides.load_links() if guides else {}
     for i, g in enumerate(posts):
+        had = {r["u"] for r in g.get("related", [])}
+        rg = [{"u": f"/guide/{k}/", "t": gby[k]["h1"]} for k, v in links.items() if g["slug"] in v["posts"] and k in gby and f"/guide/{k}/" not in had][:3]
         more = [x for x in posts if x is not g][:4]
         title = f"{g['title']} · 줍줍알람"   # 2026-12-11 꼬리 줄임 (검색 결과에서 잘림)
-        h = tpl.render(g=g, more=more, **common, page_url=g["url"], title=title, desc=g["dek"], og=og_article(g, "줍줍 분석"),
+        h = tpl.render(g=g, more=more, rguides=rg, **common, page_url=g["url"], title=title, desc=g["dek"], og=og_article(g, "줍줍 분석"),
                        crumb=[("홈", "/"), ("줍줍 분석", "/analysis/"), (g["card"], "")], nav="analysis")
         write(g["url"], h, title, g["dek"], "page", g.get("updated") or g["published"])
     title = "줍줍 분석 | 청약홈 자료로 직접 집계한 청약 분석 · 줍줍알람"

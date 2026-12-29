@@ -426,7 +426,8 @@
   "move-in-report",
   "jeonse-guarantee-insurance",
   "land-permit-zone",
-  "jeonse-fraud-victim"
+  "jeonse-fraud-victim",
+  "registry-read"
  ],
  "notice_kinds": [
   "rental"

@@ -386,7 +386,8 @@
   "youth-jeonse-loan",
   "lease-renewal",
   "jeonse-fraud-victim",
-  "monthly-rent-tax-credit"
+  "monthly-rent-tax-credit",
+  "registry-read"
  ],
  "notice_kinds": [
   "rental"

@@ -342,7 +342,7 @@ TOOLS = [
 
 # 검색 노출용 (2026-11-20 사용자 요청 "툴 페이지마다 메타태그 잘 넣어서 검색 노출")
 #  title: 사람들이 실제로 치는 검색어를 맨 앞에 (네이버·구글 제목은 한글 약 30자 안쪽이 다 보임)
-#  kw: 메타 keywords·본문 '이렇게도 찾아요'에 쓰는 검색어 / guides: 관련 가이드(양방향 링크)
+#  kw: 메타 keywords·본문 '이렇게도 찾아요'에 쓰는 검색어 / guides: 관련 가이드 (가이드 → 도구 방향은 data/guide_links.json)
 SEO = {
     "subscription-score": {"title": "청약 가점 계산기 2026 | 84점 만점 내 점수 바로 계산",
         "kw": ["청약 가점 계산기", "청약 가점 계산", "청약 가점표", "무주택 기간 점수", "부양가족 점수", "청약통장 가입기간 점수", "배우자 통장 가점"],
@@ -383,15 +383,6 @@ SEO = {
 }
 for _t in TOOLS:
     _t.update(SEO.get(_t["slug"], {}))
-
-
-def guide_tools():
-    """가이드 slug → 관련 도구 [(이름, 주소)] (가이드 페이지 '함께 쓰는 계산기' 상자용)."""
-    out = {}
-    for t in TOOLS:
-        for g in t.get("guides", []):
-            out.setdefault(g, []).append((t["name"], f"/tools/{t['slug']}/"))
-    return out
 
 
 def og_image(t, out_path):
@@ -466,10 +457,11 @@ def build(E, notices, write, common, pub, base, today, problems):
     js_url = f"/tools.js?v={v}"
     picks = picker_items(notices)
     live = [n for n in notices if n["status"] in ("open", "upcoming")]
-    gby = {}
+    gby, glinks = {}, {}
     try:
         import guides as G
         gby = {g["slug"]: g for g in G.load()}
+        glinks = G.load_links()
     except Exception:
         pass
     tpl = E.get_template("tool.html")
@@ -478,7 +470,8 @@ def build(E, notices, write, common, pub, base, today, problems):
         kinds = set(t.get("kinds") or [])
         lst = sorted([n for n in live if n["kind"] in kinds], key=lambda n: (n["rcpt"][1] or n["rcpt"][0]))[:4] if kinds else []
         rel = [dict(BY[s], url=f"/tools/{s}/") for s in t.get("related", []) if s in BY]
-        gl = [{"url": f"/guide/{s}/", "h1": gby[s]["h1"], "category": gby[s].get("category", "")} for s in t.get("guides", []) if s in gby]
+        gs = list(dict.fromkeys(t.get("guides", []) + [g for g, v in glinks.items() if t["slug"] in v["tools"]]))[:4]   # 이 도구를 가리키는 가이드도 (2026-12-29)
+        gl = [{"url": f"/guide/{s}/", "h1": gby[s]["h1"], "category": gby[s].get("category", "")} for s in gs if s in gby]
         faq_ld = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub(r"<[^>]+>", "", a)}} for q, a in t["faq"]]
         title = f"{t.get('title') or t['name']} · 줍줍알람"
         crumb = [("홈", "/"), ("계산기", "/tools/"), (t["group"], f"/tools/#{GROUPS.index(t['group'])}")]

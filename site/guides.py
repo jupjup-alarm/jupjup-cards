@@ -182,8 +182,17 @@ def og_article(g, kicker):
     return f"{g['url']}og.jpg"
 
 
-def build(E, notices, write, common, pub, base, today, problems):
+def load_links():
+    """가이드 → 주제가 맞는 계산기·분석 글 (site/data/guide_links.json, 2026-12-29 사용자 결정 '링크 넣기')."""
+    p = GDIR.parent / "guide_links.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def build(E, notices, write, common, pub, base, today, problems, posts=()):
     import live
+    import tools as TOOLS_
+    links, post_by = load_links(), {p["slug"]: p for p in posts}
+    known = {f.stem for f in (GDIR.parent / "analysis" / "posts").glob("*.json")}   # 아직 공개 전인 글은 조용히 건너뜀
     sp = GDIR.parent / "scores.json"
     scores = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
 
@@ -245,7 +254,15 @@ def build(E, notices, write, common, pub, base, today, problems):
         lst.sort(key=lambda n: n["rcpt"][0])
         g["notices"] = lst[:4]
         g["n_live"] = len(lst)   # 가이드 목록 '지금 접수 중·예정 N건' (2026-11-04 리디자인 5단계, 빌드가 날마다 채움)
-        g["rel"] = [by[s] for s in (g.get("related") or []) if s in by and s != g["slug"]][:3]
+        g["rel"] = [by[s] for s in (g.get("related") or []) if s in by and s != g["slug"]][:6]
+        lk = links.get(g["slug"])
+        if lk is None:
+            problems.append((g["slug"], "경고 — guide_links.json에 없음: 맞는 계산기·분석 글을 적을 것"))
+            lk = {}
+        g["calc"] = [(TOOLS_.BY[t]["name"], f"/tools/{t}/") for t in lk.get("tools", []) if t in TOOLS_.BY]
+        g["posts"] = [post_by[a] for a in lk.get("posts", []) if a in post_by]
+        for bad in [t for t in lk.get("tools", []) if t not in TOOLS_.BY] + [a for a in lk.get("posts", []) if a not in known]:
+            problems.append((g["slug"], f"경고 — guide_links.json: 없는 주소 {bad}"))
         if len(g["rel"]) < 2:
             g["rel"] += [x for x in guides if x is not g and x.get("category") == g.get("category") and x not in g["rel"]][:2 - len(g["rel"])]
         d = pub / "guide" / g["slug"]

@@ -34,6 +34,7 @@
       {% if g.caveat %}<p class="an-caveat">{{ g.caveat }}</p>{% endif %}
     </div>
     {% if g.related %}<nav class="an-rel" aria-label="관련 페이지"><h2>같이 보면 좋아요</h2><ul>{% for r in g.related %}<li><a href="{{ r.u }}">{{ r.t }} ›</a></li>{% endfor %}</ul></nav>{% endif %}
+    {% if rguides %}<nav class="an-rel" aria-label="관련 가이드"><h2>제도가 궁금하면</h2><ul>{% for r in rguides %}<li><a href="{{ r.u }}">{{ r.t }} ›</a></li>{% endfor %}</ul></nav>{% endif %}
     {% if more %}<section class="an-more"><h2>{{ g.more_h or '다른 분석' }}</h2><ul class="an-list">{% for p in more %}<li><a href="{{ p.url }}"><span class="an-mini"><b class="num">{{ p.stat.mini or p.stat.big }}</b><small>{{ p.stat.short or p.stat.label }}</small></span><span class="an-txt"><span class="an-tag">{{ p.tag }}</span><strong>{{ p.title }}</strong></span></a></li>{% endfor %}</ul></section>{% endif %}
   </article>
   {# 2026-11-23 사용자 결정: PC 오른쪽이 비지 않게 — 목차(읽는 장 표시) + 쿠팡 PC 배너, 목차 없는 글은 다른 분석 3편. 본문 폭은 그대로 #}
