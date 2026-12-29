@@ -1,7 +1,20 @@
 {
- "updated": "2026-12-28 21:02:14",
- "date": "2026-12-28",
+ "updated": "2026-12-29 10:48:04",
+ "date": "2026-12-29",
  "items": [
+  {
+   "id": "r7608",
+   "row": 7608,
+   "at": "2026-12-29 10:47",
+   "name": "바세린 립 테라피 립밤 (코코아버터 × 7g × 3개)",
+   "price": 5590,
+   "disc": 62,
+   "link": "https://link.coupang.com/a/jRJF1s95vU",
+   "tier": "단독",
+   "pid": "7673486",
+   "grade": "초특가",
+   "img": "https://ads-partners.coupang.com/image1/obGMIqsp-46yqytvoekEc_RrTs_Y_V_D7wy1-drMD2lZ2zA_68X7XoIxMDObyuoLIZXxWngtMxRHF8EgDz0lLS2Ot9Rhj0EIEh28iIFynaVNktw9tNG_kOum25ObvBjluRhfUEUN8mXqkLbbsjtPS0WWeviC4jopLsF1Hzwwe6b-rgDkvh54Si6Y4hDUe1mkrF22jIJ_cv8XBApKlEJ2zb3btsvoyVat3ZROA-g-7mSRXmAlsy5_eLzT2lnZxGJSFp1EqWe1gcTjM96gKUBiIgBZWo0V-LY0ofDySl2gdqFffg_Lhezhw--K3Sn8kmfKjFGIPNvnOTQjYx3HLx-lcVgcshZ3rulXQ-7EP7ke5tVldg41Rv8V9t49EytbddzxAgU7K8XIT39uhLEhhhRrnPJQ7T8qlkdeEzANgCEIo63dAsxrmjRD4rFqLbzdZFXU2H6sSbdBOhoQyUDYhfPLuPMQPekYBDd2GHJStiwBocDTcz_HhRHz8NpE63oSURL-vSWn4K3LL4P_e1svtfkAm2JKtuIX9S_ZPFhFBB9DiCEH7pc7iqUw2WnSHROtKlVsFQBN9ADyisk="
+  },
   {
    "id": "r7397",
    "row": 7397,
@@ -53,27 +66,6 @@
    "pid": "222511802",
    "grade": "초특가",
    "img": "https://thumbnail.coupangcdn.com/thumbnails/remote/640x640ex/image/retail/images/4192059531494178-f47b9145-1d8d-41f9-a630-d5183ae7753a.png"
-  },
-  {
-   "id": "r7170",
-   "row": 7170,
-   "at": "2026-12-28 10:47",
-   "name": "폰타나 프렌치 로스티드 어니언 크림 컵수프, 60g, 3개",
-   "price": 4720,
-   "disc": 55,
-   "link": "https://link.coupang.com/a/jP4EGofVam",
-   "tier": "역전",
-   "pid": "7680156221",
-   "pair": "1개 4,650원 → 3개 4,720원",
-   "pct": 66,
-   "unit": "개당 1,573원",
-   "ua": "개",
-   "per_a": 4650,
-   "per_b": 1573,
-   "grade": "초특가",
-   "list_price": 10440,
-   "list_pct": 55,
-   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/7680156221.jpg"
   }
  ]
 }
