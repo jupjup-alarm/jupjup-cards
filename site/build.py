@@ -1765,7 +1765,7 @@ def env():
         return out if len(out) >= 2 else []
     def days_to(iso):
         return (dt.date.fromisoformat(iso) - TODAY).days if iso else None
-    e.globals.update(editor=EDITOR, alarm_levels=ALARM_LEVELS, AUTHOR_LD=AUTHOR_LD, AFFILIATE_OFF=AFFILIATE_OFF, HOTDEAL_OFF=HOTDEAL_OFF, NP_ADS=NP_ADS, steps4=steps4, days_to=days_to, HAS_GUIDES=bool(GUIDES.load()), RENTAL_EXPLAIN=RENTAL_EXPLAIN, BASE=BASE, IG=IG, THREADS=THREADS, KAKAO=KAKAO, BLOG=BLOG, YOUTUBE=YOUTUBE, COUPANG=COUPANG, COUPANG_NOTE=COUPANG_NOTE, GOODS_API=GOODS_API, ADSENSE=ADSENSE, GA=GA, STATUS=STATUS, KINDS=KINDS, crumb_ld=crumb_ld, items_ld=items_ld, GUIDE_TOOLS=TOOLS_PAGES.guide_tools(),
+    e.globals.update(editor=EDITOR, alarm_levels=ALARM_LEVELS, AUTHOR_LD=AUTHOR_LD, AFFILIATE_OFF=AFFILIATE_OFF, HOTDEAL_OFF=HOTDEAL_OFF, NP_ADS=NP_ADS, steps4=steps4, days_to=days_to, HAS_GUIDES=bool(GUIDES.load()), RENTAL_EXPLAIN=RENTAL_EXPLAIN, BASE=BASE, IG=IG, THREADS=THREADS, KAKAO=KAKAO, BLOG=BLOG, YOUTUBE=YOUTUBE, COUPANG=COUPANG, COUPANG_NOTE=COUPANG_NOTE, GOODS_API=GOODS_API, ADSENSE=ADSENSE, GA=GA, STATUS=STATUS, KINDS=KINDS, crumb_ld=crumb_ld, items_ld=items_ld,
                      logo=Markup((SITE / "static/favicon.svg").read_text().replace('<svg xmlns="http://www.w3.org/2000/svg" ', '<svg class="mark" aria-hidden="true" focusable="false" ')))
     return e
 
@@ -2980,14 +2980,14 @@ def main():
     # 월간 청약 결산 (2026-11-20 사용자 요청)
     REPORTS = REPORT.build(E, notices, write, common, BASE, TODAY, won, KINDS, d)
     WEEKS = REPORT.build_weeks(E, notices, write, common, TODAY, d)        # /week/ — 주간 정리
-    ANALYSES = ANALYSIS.build(E, write, common, TODAY)                     # /analysis/ — 줍줍 분석 글 (2026-11-22)
+    ANALYSES = ANALYSIS.build(E, write, common, TODAY, GUIDES)                     # /analysis/ — 줍줍 분석 글 (2026-11-22)
     CASES.build(E, write, common, TODAY)                                   # /case/ — 상황별 풀이 (2026-12-25)
     AFTER.build(E, write, common, TODAY)                                   # /after/ — 분양 그 후 (2026-12-25)
     HAS_SCORES = REPORT.build_scores(E, notices, write, common, TODAY, d)   # /scores/ — 가점 데이터가 있을 때만
     HAS_WATCH = REPORT.build_watch(E, notices, write, common, TODAY, d, won)   # /mujeonwi-watch/ — 1순위 미달 단지 (2026-11-22)
 
     # 가이드 칼럼
-    GUIDES.build(E, notices, write, common, PUB, BASE, TODAY, problems)
+    GUIDES.build(E, notices, write, common, PUB, BASE, TODAY, problems, ANALYSES)
 
     # 도구 (/tools/) — 2026-11-20 사용자 요청 (realty.daangn.com/tools 참고)
     TOOLS_PAGES.build(E, notices, write, common, PUB, BASE, TODAY, problems)
