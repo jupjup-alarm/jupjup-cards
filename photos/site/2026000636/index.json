@@ -4,14 +4,19 @@
   {
    "cat": "birdseye",
    "kind": "조감도",
-   "label": "",
+   "label": "단지 조감도",
    "file": "photos/site/2026000636/birdseye.jpg",
    "src": "https://starhills-jinwi.com/assets/images/aerial.webp",
    "crop": "",
    "w": 1920,
    "h": 1440,
    "md5": "d45a24999c0f4643fc76afa0f93c3134",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "birdseye",
@@ -23,19 +28,29 @@
    "w": 1920,
    "h": 1023,
    "md5": "440c516969cf2cedb909a1e1582b8285",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
    "kind": "단지배치도",
-   "label": "",
+   "label": "단지 배치 조감도",
    "file": "photos/site/2026000636/siteplan.jpg",
    "src": "https://starhills-jinwi.com/assets/images/siteplan.webp",
    "crop": "",
    "w": 1920,
    "h": 1187,
    "md5": "6dce3102cf110e6acdd683888502d88c",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -47,7 +62,12 @@
    "w": 1120,
    "h": 965,
    "md5": "e441e084e70c249b705843df14605186",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -59,7 +79,12 @@
    "w": 1120,
    "h": 965,
    "md5": "99df64cb1f1378d0793edff638968445",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -71,7 +96,12 @@
    "w": 1120,
    "h": 954,
    "md5": "27139d03431ec1f3a71b76315be79ba6",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -83,7 +113,12 @@
    "w": 1120,
    "h": 954,
    "md5": "c0fa9ac312e21782f24447c82fc6d1f6",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -95,7 +130,12 @@
    "w": 1120,
    "h": 979,
    "md5": "6654fa3ca885a12d9619d2f7764d607d",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -107,7 +147,12 @@
    "w": 1120,
    "h": 979,
    "md5": "a1651fbeaa0c6bccacbd386f76aa88b3",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -119,7 +164,12 @@
    "w": 1120,
    "h": 965,
    "md5": "ae4e436991ed49db608f85ad3ea7f51a",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -131,7 +181,12 @@
    "w": 1120,
    "h": 965,
    "md5": "abcb079aa2ed21fbc6e3bed6ff78c56e",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -143,7 +198,12 @@
    "w": 1120,
    "h": 954,
    "md5": "ae5e5237de9a457130fc28b7229f95ba",
-   "photo": false
+   "photo": false,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "community",
@@ -155,7 +215,12 @@
    "w": 561,
    "h": 425,
    "md5": "8d2c1179e0a62c623ad034d9d4d11ebf",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "community",
@@ -167,7 +232,12 @@
    "w": 561,
    "h": 425,
    "md5": "189140c6e63e856d64e0e1a080eca9d0",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "community",
@@ -179,7 +249,12 @@
    "w": 561,
    "h": 425,
    "md5": "45c046b5416629057c7b6afbc036232f",
-   "photo": true
+   "photo": true,
+   "checked": "2026-12-30",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   }
  ],
  "links": [],
