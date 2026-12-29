@@ -1,0 +1,117 @@
+{
+ "key": "2026910322",
+ "images": [
+  {
+   "cat": "siteplan",
+   "kind": "단지배치도",
+   "label": "",
+   "file": "photos/site/2026910322/siteplan.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/place.jpg",
+   "crop": "",
+   "w": 1200,
+   "h": 826,
+   "md5": "4d506a01a1b8a377c4fc7d7aab721119",
+   "photo": true
+  },
+  {
+   "cat": "dongho",
+   "kind": "동호배치도",
+   "label": "",
+   "file": "photos/site/2026910322/dongho.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/architecture.jpg",
+   "crop": "",
+   "w": 1200,
+   "h": 2389,
+   "md5": "10e4ec6107299df3578845887b26d530",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "39",
+   "file": "photos/site/2026910322/plan-39.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/unit_39.jpg",
+   "crop": "",
+   "w": 1200,
+   "h": 2111,
+   "md5": "0d08add8fc426ca90c257104aada3761",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "59A",
+   "file": "photos/site/2026910322/plan-59a.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/unit_59a.jpg",
+   "crop": "",
+   "w": 1200,
+   "h": 1832,
+   "md5": "52fe1713bd631ee772385c8b6a767574",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "59B",
+   "file": "photos/site/2026910322/plan-59b.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/unit_59b.jpg",
+   "crop": "",
+   "w": 1200,
+   "h": 1765,
+   "md5": "6148633729b4b4e2a6a2f5d55bafba42",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "59C",
+   "file": "photos/site/2026910322/plan-59c.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/unit_59c.jpg",
+   "crop": "",
+   "w": 1200,
+   "h": 1765,
+   "md5": "36415736e85f68d9890fd22b1ec75426",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "59D",
+   "file": "photos/site/2026910322/plan-59d.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/unit_59d.jpg",
+   "crop": "",
+   "w": 1200,
+   "h": 1853,
+   "md5": "efdda0d508d6b12626039c8c91620923",
+   "photo": false
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "39",
+   "file": "photos/site/2026910322/interior-39.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/interior_39.png",
+   "crop": "",
+   "w": 749,
+   "h": 2400,
+   "md5": "919fd2019337b75a5acf80f7843aaf36",
+   "photo": true
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "59A",
+   "file": "photos/site/2026910322/interior-59a.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/interior_59a.png",
+   "crop": "",
+   "w": 447,
+   "h": 2400,
+   "md5": "b4ad9542124996d48237471ed982b683",
+   "photo": true
+  }
+ ],
+ "links": [],
+ "homepage": "https://청계노르웨이숲.com",
+ "owner": "황학동청계지역주택조합",
+ "updated": "2026-12-29 19:08"
+}
