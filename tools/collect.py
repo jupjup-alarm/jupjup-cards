@@ -170,7 +170,7 @@ def add_sheet_files(r, key, idx):
 
 def add_pamphlet(key, idx):
     folder = ROOT / "pamphlets" / key
-    have = {im["src"] for im in idx["images"]}
+    have = {im.get("src") for im in idx["images"]}
     n = 0
     # notice_import.py는 pamphlets/<key>/<번호>/, 공고문 그림은 notice/, 홈페이지 PDF는 hp/ 아래에 둔다 (2026-11-11 — 예전엔 바로 아래만 봐서 하나도 안 들어감)
     files = sorted(folder.glob("cand-*.jpg")) + sorted(folder.glob("*/cand-*.jpg")) if folder.exists() else []
@@ -251,7 +251,7 @@ def auto_site(key, url, idx):
     if man.get("blocked"):
         idx["auto_site"] = {"date": today(), "url": url, "tries": 9, "result": f"홈페이지 차단: {str(man['blocked'])[:120]}"}   # 차단은 다시 시도하지 않음
         return 0
-    have = {im["src"] for im in idx["images"]}
+    have = {im.get("src") for im in idx["images"]}
     used = {Path(im["file"]).name for im in idx["images"]}
     cnt, n, n_junk = {}, 0, 0
     # 파일 이름에 단서가 없어 '기타'로 빠진 큰 사진 — 조감도가 부족할 때만 '검수 대기'로 (2026-12-24 고덕 블록 조감도 3장이 버려졌음)
