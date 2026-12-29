@@ -1,4 +1,5 @@
 {
+ "jeonse-deposit-return": {"tools": ["jeonse-monthly", "loan-interest"], "posts": []},
  "acquisition-tax": {"tools": ["acquisition-tax", "payment-plan"], "posts": []},
  "after-winning-money": {"tools": ["payment-plan", "loan-interest", "loan-limit"], "posts": ["2026-contract-before-win", "2026-subscription-calendar"]},
  "applyhome-guide": {"tools": ["area-converter", "price-per-pyeong", "subscription-priority"], "posts": ["2026-subscription-calendar", "2026-metro-competition-top-bottom", "2026-metro-presale-vs-market"]},
