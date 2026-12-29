@@ -2,6 +2,85 @@
  "key": "2026910322",
  "images": [
   {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026910322/overview-auto-1.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/overview.jpg",
+   "w": 1200,
+   "h": 1148,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026910322/location-auto-1.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/main/location2-bg-img.png",
+   "w": 1202,
+   "h": 820,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026910322/location-auto-2.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/environment.jpg",
+   "w": 838,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "location",
+   "kind": "location",
+   "label": "location",
+   "file": "photos/site/2026910322/location-auto-3.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/premium.jpg",
+   "w": 1200,
+   "h": 2267,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "39",
+   "file": "photos/site/2026910322/interior-39.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/interior_39.png",
+   "crop": "",
+   "w": 749,
+   "h": 2400,
+   "md5": "919fd2019337b75a5acf80f7843aaf36",
+   "photo": true
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "59A",
+   "file": "photos/site/2026910322/interior-59a.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/interior_59a.png",
+   "crop": "",
+   "w": 447,
+   "h": 2400,
+   "md5": "b4ad9542124996d48237471ed982b683",
+   "photo": true
+  },
+  {
+   "cat": "interior",
+   "kind": "interior",
+   "label": "interior",
+   "file": "photos/site/2026910322/interior-auto-1.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/element.jpg",
+   "w": 1200,
+   "h": 484,
+   "photo": false,
+   "from": "auto"
+  },
+  {
    "cat": "siteplan",
    "kind": "단지배치도",
    "label": "",
@@ -86,32 +165,76 @@
    "photo": false
   },
   {
-   "cat": "interior",
-   "kind": "인테리어",
-   "label": "39",
-   "file": "photos/site/2026910322/interior-39.jpg",
-   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/interior_39.png",
-   "crop": "",
-   "w": 749,
-   "h": 2400,
-   "md5": "919fd2019337b75a5acf80f7843aaf36",
-   "photo": true
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-01",
+   "file": "pamphlets/2026910322/notice/cand-01.jpg",
+   "src": "pamphlet:notice/cand-01.jpg",
+   "w": 1082,
+   "h": 1600,
+   "photo": false,
+   "from": "pamphlet"
   },
   {
-   "cat": "interior",
-   "kind": "인테리어",
-   "label": "59A",
-   "file": "photos/site/2026910322/interior-59a.jpg",
-   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/sub/interior_59a.png",
-   "crop": "",
-   "w": 447,
-   "h": 2400,
-   "md5": "b4ad9542124996d48237471ed982b683",
-   "photo": true
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-02",
+   "file": "pamphlets/2026910322/notice/cand-02.jpg",
+   "src": "pamphlet:notice/cand-02.jpg",
+   "w": 1270,
+   "h": 1600,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "pamphlet",
+   "kind": "팸플릿",
+   "label": "팸플릿 cand-03",
+   "file": "pamphlets/2026910322/notice/cand-03.jpg",
+   "src": "pamphlet:notice/cand-03.jpg",
+   "w": 1091,
+   "h": 1600,
+   "photo": false,
+   "from": "pamphlet"
+  },
+  {
+   "cat": "etc",
+   "kind": "etc",
+   "label": "etc",
+   "file": "photos/site/2026910322/etc-auto-1.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/main/visual-bg-new-01.jpg",
+   "w": 1920,
+   "h": 970,
+   "photo": true,
+   "from": "auto",
+   "ok": false,
+   "pending": true
+  },
+  {
+   "cat": "etc",
+   "kind": "etc",
+   "label": "etc",
+   "file": "photos/site/2026910322/etc-auto-2.jpg",
+   "src": "https://xn--989a62gh9h1mjj1f9xaj1y.com/assets/images/main/visual-bg-01.jpg",
+   "w": 1920,
+   "h": 970,
+   "photo": true,
+   "from": "auto",
+   "ok": false,
+   "pending": true
   }
  ],
  "links": [],
  "homepage": "https://청계노르웨이숲.com",
  "owner": "황학동청계지역주택조합",
- "updated": "2026-12-29 19:08"
+ "updated": "2026-12-29 16:50",
+ "name": "청계 노르웨이숲(15차) 무순위 39㎡ 10세대 · 1/4~1/5 접수",
+ "row": 295,
+ "auto_site": {
+  "date": "2026-12-29",
+  "url": "https://청계노르웨이숲.com",
+  "tries": 1,
+  "v": 2,
+  "result": "5장 (overview 1, interior 1, etc 2, location 3) · 못 쓰는 그림 2장 거름"
+ }
 }

@@ -1648,5 +1648,38 @@
   "pending": 0,
   "photos": 2,
   "checked": 23
+ },
+ "청계 노르웨이숲(15차) 무순위 39㎡ 10세대 · 1/4~1/5 접수": {
+  "key": "2026910322",
+  "row": 295,
+  "count": 19,
+  "usable": 14,
+  "pics": 14,
+  "unchecked": 14,
+  "pending": 5,
+  "photos": 5,
+  "checked": 0
+ },
+ "진위역 서희스타힐스 더 파크뷰(조합원 취소분) 52세대 · 1/7~1/11 접수": {
+  "key": "2026000636",
+  "row": 294,
+  "count": 25,
+  "usable": 20,
+  "pics": 20,
+  "unchecked": 20,
+  "pending": 5,
+  "photos": 11,
+  "checked": 0
+ },
+ "군포 산본매화1·산본가야2 영구임대 예비입주자 170명 · 1/25~1/29 접수": {
+  "key": "lh2015122300021242",
+  "row": 293,
+  "count": 9,
+  "usable": 7,
+  "pics": 4,
+  "unchecked": 0,
+  "pending": 0,
+  "photos": 1,
+  "checked": 6
  }
 }
