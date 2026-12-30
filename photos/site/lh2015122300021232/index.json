@@ -1,0 +1,54 @@
+{
+ "key": "lh2015122300021232",
+ "images": [
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 공급금액 (p.3)",
+   "file": "photos/site/lh2015122300021232/notice-price.jpg",
+   "src": "70188775.pdf#p3",
+   "crop": "",
+   "w": 1155,
+   "h": 701,
+   "md5": "0a99b809f0e6f41c01caa75a8dc3b167",
+   "photo": false,
+   "full": false,
+   "page": 3,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청일정 (p.6)",
+   "file": "photos/site/lh2015122300021232/notice-schedule.jpg",
+   "src": "70188775.pdf#p6",
+   "crop": "",
+   "w": 1154,
+   "h": 701,
+   "md5": "7d2c235bd56e1db75ba8e5fac5e05cfd",
+   "photo": false,
+   "full": false,
+   "page": 6,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청자격 (p.1)",
+   "file": "photos/site/lh2015122300021232/notice-qual.jpg",
+   "src": "70188775.pdf#p1",
+   "crop": "",
+   "w": 1148,
+   "h": 701,
+   "md5": "f11e8f1f756ea94a5a2d3680887c4ead",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  }
+ ],
+ "links": [],
+ "owner": "LH",
+ "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
+ "updated": "2026-12-30 16:55"
+}

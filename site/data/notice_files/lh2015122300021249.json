@@ -1,0 +1,61 @@
+{
+ "key": "lh2015122300021249",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021249&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=48&mi=1026",
+ "checked": "2026-12-30 16:55",
+ "files": [
+  {
+   "fileid": "70220790",
+   "name": "의왕초평A-4블록통합공공임대입주자모집공고문.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70220793",
+   "name": "의왕초평A-4블록통합공공임대입주자모집공고문.pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "66b13160f9100e53741d508ccd805012",
+   "pages": 58,
+   "bytes": 1457100
+  },
+  {
+   "fileid": "70215608",
+   "name": "의왕초평A-4블록통합공공임대팸플릿.pdf",
+   "kind": "pamphlet",
+   "got": "ok",
+   "md5": "a98628a711db12ce0c642e87e2124499",
+   "pages": 14,
+   "bytes": 20999034
+  },
+  {
+   "fileid": "70220462",
+   "name": "[양식1]개인정보수집이용및제3자제공동의서(필수).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70220467",
+   "name": "[양식2]금융정보등제공동의서(필수).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70220472",
+   "name": "[양식3]자산보유사실확인서(필수).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70221328",
+   "name": "[양식4]예비입주자중복선정불가사항확인서(필수).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70220478",
+   "name": "[양식5]예비신혼부부신청확인서및세대구성확인서(해당자).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70216080",
+   "name": "위임장(양식).hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

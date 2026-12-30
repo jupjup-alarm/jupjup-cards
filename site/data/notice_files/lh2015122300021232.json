@@ -1,0 +1,32 @@
+{
+ "key": "lh2015122300021232",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021232&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=08&mi=1026",
+ "checked": "2026-12-30 16:55",
+ "files": [
+  {
+   "fileid": "70188773",
+   "name": "2026000663문산당동1단지50년공공임대주택예비입주자모집입주자모집공고문.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70188775",
+   "name": "2026000663문산당동1단지50년공공임대주택예비입주자모집입주자모집공고문.pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "134415a1d1ae2fff7a7391f8c681acdc",
+   "pages": 25,
+   "bytes": 677629
+  },
+  {
+   "fileid": "70054395",
+   "name": "39.64(평면도).pdf",
+   "kind": "other"
+  },
+  {
+   "fileid": "70054396",
+   "name": "39.94(평면도).pdf",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

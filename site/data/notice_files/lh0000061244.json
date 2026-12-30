@@ -1,0 +1,46 @@
+{
+ "key": "lh0000061244",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061244&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+ "checked": "2026-12-30 17:07",
+ "files": [
+  {
+   "fileid": "70220457",
+   "name": "고양창릉S-2블록공공분양주택입주자모집공고문(261230).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70220456",
+   "name": "고양창릉S-2블록공공분양주택입주자모집공고문(261230).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "59cb4438ecab65a146b5c84844e929be",
+   "pages": 46,
+   "bytes": 1422645
+  },
+  {
+   "fileid": "70219723",
+   "name": "고양창릉S-2블록공공분양주택팸플릿.pdf",
+   "kind": "pamphlet",
+   "got": "ok",
+   "md5": "886675c24ffeb3a5a369cb6feb68e487",
+   "pages": 26,
+   "bytes": 25146539
+  },
+  {
+   "fileid": "70219760",
+   "name": "1.위임장.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70219804",
+   "name": "2.개인정보수집이용및제3자제공동의서.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70219810",
+   "name": "3.주택취득자금조달및입주계획서.hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}
