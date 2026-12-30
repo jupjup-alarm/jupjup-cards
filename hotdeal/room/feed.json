@@ -1,7 +1,28 @@
 {
- "updated": "2026-12-30 10:53:53",
+ "updated": "2026-12-30 11:04:35",
  "date": "2026-12-30",
  "items": [
+  {
+   "id": "r8071",
+   "row": 8071,
+   "at": "2026-12-30 11:04",
+   "name": "불곰하사 포켓형 핫핸드 손난로 핫팩 100g 30",
+   "price": 8570,
+   "disc": 34,
+   "link": "https://link.coupang.com/a/jTpJd3bmw1",
+   "tier": "역전",
+   "pid": "8990153687",
+   "pair": "20개 7,180원 → 30개 8,570원",
+   "pct": 20,
+   "unit": "개당 286원",
+   "ua": "개",
+   "per_a": 359,
+   "per_b": 286,
+   "grade": "초특가",
+   "list_price": 12900,
+   "list_pct": 34,
+   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/8990153687.jpg"
+  },
   {
    "id": "r8031",
    "row": 8031,
