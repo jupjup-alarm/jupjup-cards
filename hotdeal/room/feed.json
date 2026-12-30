@@ -1,7 +1,28 @@
 {
- "updated": "2026-12-30 14:34:04",
+ "updated": "2026-12-30 14:58:00",
  "date": "2026-12-30",
  "items": [
+  {
+   "id": "r8189",
+   "row": 8189,
+   "at": "2026-12-30 14:57",
+   "name": "조지아 저당라떼 커피",
+   "price": 26900,
+   "disc": 42,
+   "link": "https://link.coupang.com/a/jTGoI2tOMK",
+   "tier": "역전",
+   "pid": "7320179472",
+   "pair": "6개 13,700원 → 24개 26,900원",
+   "pct": 51,
+   "unit": "개당 1,121원",
+   "ua": "개",
+   "per_a": 2283,
+   "per_b": 1121,
+   "grade": "초특가",
+   "list_price": 46000,
+   "list_pct": 42,
+   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/7320179472.jpg"
+  },
   {
    "id": "r8177",
    "row": 8177,
