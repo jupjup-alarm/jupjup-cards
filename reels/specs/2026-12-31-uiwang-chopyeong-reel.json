@@ -1,0 +1,192 @@
+{
+ "slug": "2026-12-31-uiwang-chopyeong-reel",
+ "title": "의왕 월 14만원대부터 새 임대 191호",
+ "series": "임대알람",
+ "style": "story",
+ "voice": "voices/5d69ef4c351a/",
+ "voice_speed": 1.0,
+ "bgm": "music/beat-one.mp3",
+ "thumb": {
+  "lines": [
+   "의왕 월 14만원대부터",
+   "새 임대 191호"
+  ]
+ },
+ "pool": [
+  {
+   "img": "photos/site/lh2015122300021249/birdseye-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "photos/place3d/lh2015122300021249/near.jpg",
+   "credit": "3D 그림 · 실제와 다를 수 있음 · © OpenStreetMap·Overture Maps"
+  },
+  {
+   "img": "photos/place3d/lh2015122300021249/side.jpg",
+   "credit": "3D 그림 · 실제와 다를 수 있음 · © OpenStreetMap·Overture Maps"
+  },
+  {
+   "img": "photos/site/lh2015122300021249/siteplan-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+  },
+  {
+   "img": "maps/3c560cc905eb.png"
+  },
+  {
+   "img": "photos/site/lh2015122300021249/interior-b1-26a.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "fit": "contain"
+  },
+  {
+   "img": "photos/site/lh2015122300021249/interior-b1-26as.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "fit": "contain"
+  },
+  {
+   "img": "photos/site/lh2015122300021249/plan-b1-26a.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "fit": "contain"
+  },
+  {
+   "img": "photos/site/lh2015122300021249/plan-b1-26as.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "fit": "contain"
+  },
+  {
+   "img": "photos/site/lh2015122300021249/dongho-b1.jpg",
+   "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+   "fit": "contain"
+  }
+ ],
+ "scenes": [
+  {
+   "type": "story",
+   "say": "의왕역 바로 옆 새 임대가 월 14만 원대부터래요. 191호를 뽑는대요.",
+   "word": "14만 원대",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021249/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+    },
+    {
+     "img": "photos/place3d/lh2015122300021249/near.jpg",
+     "credit": "3D 그림 · 실제와 다를 수 있음 · © OpenStreetMap·Overture Maps"
+    }
+   ],
+   "title": [
+    "의왕 월 14만원대부터",
+    "새 임대 191호"
+   ]
+  },
+  {
+   "type": "story",
+   "say": "심지어, 첫 입주자 모집이래요.",
+   "word": "첫 입주자",
+   "shots": [
+    {
+     "img": "photos/place3d/lh2015122300021249/side.jpg",
+     "credit": "3D 그림 · 실제와 다를 수 있음 · © OpenStreetMap·Overture Maps"
+    },
+    {
+     "img": "photos/site/lh2015122300021249/siteplan-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "이게 어떻게 가능할까요?",
+   "dim": true,
+   "shots": [
+    {
+     "img": "maps/3c560cc905eb.png"
+    },
+    {
+     "img": "photos/site/lh2015122300021249/plan-b1-26a.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain"
+    }
+   ]
+  },
+  {
+   "type": "story",
+   "say": "통합공공임대라 소득에 따라 월세가 다르거든요. 무주택에 소득 기준이 맞으면 된대요.",
+   "word": "소득",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021249/interior-b1-26a.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain"
+    },
+    {
+     "img": "photos/site/lh2015122300021249/plan-b1-26as.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain"
+    },
+    {
+     "img": "photos/site/lh2015122300021249/interior-b1-26as.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain"
+    }
+   ],
+   "proof": {
+    "kind": "facts",
+    "at": 0.2,
+    "head": "이런 집이에요",
+    "rows": [
+     [
+      "보증금",
+      "1,908만원부터"
+     ],
+     [
+      "모집",
+      "191호"
+     ]
+    ],
+    "src": "LH 입주자모집공고 2026.12.30 · 소득·자산 기준은 공고문 확인"
+   }
+  },
+  {
+   "type": "story",
+   "say": "접수는 1월 11일부터 13일까지래요. 단지 이름이랑 공고 정리는, 댓글에 '의왕'이라고 남겨 주세요.",
+   "word": "13일",
+   "shots": [
+    {
+     "img": "photos/site/lh2015122300021249/dongho-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음",
+     "fit": "contain"
+    },
+    {
+     "img": "photos/site/lh2015122300021249/birdseye-b1.jpg",
+     "credit": "이미지: LH 공고 단지정보 · 실제와 다를 수 있음"
+    }
+   ],
+   "proof": {
+    "kind": "facts",
+    "at": 0.1,
+    "rows": [
+     [
+      "접수",
+      "1/11(월)~1/13(수)"
+     ],
+     [
+      "월세",
+      "14만4천원부터"
+     ],
+     [
+      "보증금",
+      "1,908만원부터"
+     ]
+    ],
+    "follow": "싼 임대 나오면 바로 알려드려요 · 팔로우",
+    "src": "신청 전 공고문 원문 확인"
+   }
+  }
+ ],
+ "_plan": {
+  "row": 620,
+  "date": "2026-12-31",
+  "name": "의왕초평 A-4블록 통합공공임대 191호 첫 입주자 모집 · 1/11~13 접수",
+  "key": "lh2015122300021249"
+ }
+}
