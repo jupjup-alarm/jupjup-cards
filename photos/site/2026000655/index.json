@@ -1,0 +1,129 @@
+{
+ "key": "2026000655",
+ "images": [
+  {
+   "cat": "birdseye",
+   "kind": "조감도",
+   "label": "전경",
+   "file": "photos/site/2026000655/birdseye.jpg",
+   "src": "https://lh-gcs2.co.kr/resources/images/02_01.png",
+   "crop": "",
+   "w": 1400,
+   "h": 1359,
+   "md5": "3bdc289ce74b0e06cb3b866eafbec181",
+   "photo": true
+  },
+  {
+   "cat": "siteplan",
+   "kind": "단지배치도",
+   "label": "",
+   "file": "photos/site/2026000655/siteplan.jpg",
+   "src": "https://lh-gcs2.co.kr/resources/images/02_02.png",
+   "crop": "",
+   "w": 1400,
+   "h": 1682,
+   "md5": "d2950e5bbd2cbd4535c4021573cc75ac",
+   "photo": true
+  },
+  {
+   "cat": "dongho",
+   "kind": "동호배치도",
+   "label": "",
+   "file": "photos/site/2026000655/dongho.jpg",
+   "src": "https://lh-gcs2.co.kr/resources/images/02_03.png",
+   "crop": "",
+   "w": 1400,
+   "h": 1883,
+   "md5": "43fb6b14df81ec7915882f4530fbc1f8",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "59A·59D",
+   "file": "photos/site/2026000655/plan-59a-59d.jpg",
+   "src": "https://lh-gcs2.co.kr/resources/images/03_01_a.png",
+   "crop": "0,0,1,0.16",
+   "w": 1400,
+   "h": 1086,
+   "md5": "e6089797c3ec9a5b3eda387938cd2d43",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "59B·59E",
+   "file": "photos/site/2026000655/plan-59b-59e.jpg",
+   "src": "https://lh-gcs2.co.kr/resources/images/03_01_b.png",
+   "crop": "0,0,1,0.163",
+   "w": 1400,
+   "h": 1087,
+   "md5": "d56a84364a2346b58792680caac0df17",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "59C",
+   "file": "photos/site/2026000655/plan-59c.jpg",
+   "src": "https://lh-gcs2.co.kr/resources/images/03_01_c.png",
+   "crop": "0,0,1,0.163",
+   "w": 1400,
+   "h": 1083,
+   "md5": "7f6075e42659afefab353ce8f875a221",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "84A·84D",
+   "file": "photos/site/2026000655/plan-84a-84d.jpg",
+   "src": "https://lh-gcs2.co.kr/resources/images/03_01_d.png",
+   "crop": "0,0,1,0.165",
+   "w": 1400,
+   "h": 1085,
+   "md5": "fb3e5cadff4fc7502a8bb8f95d0486ba",
+   "photo": false
+  },
+  {
+   "cat": "community",
+   "kind": "커뮤니티",
+   "label": "",
+   "file": "photos/site/2026000655/community.jpg",
+   "src": "https://lh-gcs2.co.kr/resources/images/02_05.png",
+   "crop": "",
+   "w": 509,
+   "h": 2400,
+   "md5": "4b0bd86fdfb4fa63014c700a5ab83797",
+   "photo": false
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "1",
+   "file": "photos/site/2026000655/interior-1.jpg",
+   "src": "https://lh-gcs2.co.kr/resources/images/int/1.png",
+   "crop": "",
+   "w": 1055,
+   "h": 2400,
+   "md5": "4c67ea66754131ee423e3d8edb0c02bb",
+   "photo": true
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "2",
+   "file": "photos/site/2026000655/interior-2.jpg",
+   "src": "https://lh-gcs2.co.kr/resources/images/int/2.png",
+   "crop": "",
+   "w": 1055,
+   "h": 2400,
+   "md5": "d9b1f7674a5ead0779691e836592ea72",
+   "photo": true
+  }
+ ],
+ "links": [],
+ "homepage": "https://lh-gcs2.co.kr/",
+ "owner": "한국토지주택공사",
+ "updated": "2026-12-31 19:11"
+}

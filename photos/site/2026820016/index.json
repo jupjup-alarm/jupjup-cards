@@ -1,0 +1,129 @@
+{
+ "key": "2026820016",
+ "images": [
+  {
+   "cat": "birdseye",
+   "kind": "조감도",
+   "label": "전경",
+   "file": "photos/site/2026820016/birdseye.jpg",
+   "src": "https://www.lhsg2-a1.co.kr/overview/img/01.jpg",
+   "crop": "",
+   "w": 1560,
+   "h": 1304,
+   "md5": "ee64ffe13951fb71950a280d09e035a0",
+   "photo": true
+  },
+  {
+   "cat": "siteplan",
+   "kind": "단지배치도",
+   "label": "",
+   "file": "photos/site/2026820016/siteplan.jpg",
+   "src": "https://www.lhsg2-a1.co.kr/overview/img/03-1.jpg",
+   "crop": "",
+   "w": 1560,
+   "h": 1376,
+   "md5": "27d9775c6328eef720f7dcb4ab00fb6f",
+   "photo": true
+  },
+  {
+   "cat": "dongho",
+   "kind": "동호배치도",
+   "label": "",
+   "file": "photos/site/2026820016/dongho.jpg",
+   "src": "https://www.lhsg2-a1.co.kr/overview/img/04.jpg",
+   "crop": "",
+   "w": 1560,
+   "h": 1950,
+   "md5": "3ab1be2926b532fd44a8c4f924f79e71",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "55A1·55A3",
+   "file": "photos/site/2026820016/plan-55a1-55a3.jpg",
+   "src": "https://www.lhsg2-a1.co.kr/unit/img/01-2.jpg",
+   "crop": "",
+   "w": 1053,
+   "h": 812,
+   "md5": "92dcd824ae6cb1ca7da2c3774c1c11f2",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "55A2",
+   "file": "photos/site/2026820016/plan-55a2.jpg",
+   "src": "https://www.lhsg2-a1.co.kr/unit/img/01-6.jpg",
+   "crop": "",
+   "w": 1053,
+   "h": 812,
+   "md5": "4d93b6a68532fa8ad030e323751fa689",
+   "photo": false
+  },
+  {
+   "cat": "plan",
+   "kind": "평면도",
+   "label": "55B1·55B2",
+   "file": "photos/site/2026820016/plan-55b1-55b2.jpg",
+   "src": "https://www.lhsg2-a1.co.kr/unit/img/01-10.jpg",
+   "crop": "",
+   "w": 1053,
+   "h": 812,
+   "md5": "277cda3647ac9ce81e61dfc44e400175",
+   "photo": false
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "55A 거실·주방",
+   "file": "photos/site/2026820016/interior-55a.jpg",
+   "src": "https://www.lhsg2-a1.co.kr/unit/img/02-1.jpg",
+   "crop": "",
+   "w": 1560,
+   "h": 1656,
+   "md5": "926f5dbdeaeb1e676cbfead6d0c48dca",
+   "photo": true
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "55A 침실",
+   "file": "photos/site/2026820016/interior-55a-2.jpg",
+   "src": "https://www.lhsg2-a1.co.kr/unit/img/02-2.jpg",
+   "crop": "",
+   "w": 1560,
+   "h": 1982,
+   "md5": "5cfd1041463f0ef224704a7d9c9cd19d",
+   "photo": true
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "55B 거실·주방",
+   "file": "photos/site/2026820016/interior-55b.jpg",
+   "src": "https://www.lhsg2-a1.co.kr/unit/img/02-3.jpg",
+   "crop": "",
+   "w": 1560,
+   "h": 1656,
+   "md5": "9041cd30e85c774312943d80073d1c1c",
+   "photo": false
+  },
+  {
+   "cat": "interior",
+   "kind": "인테리어",
+   "label": "55B 침실",
+   "file": "photos/site/2026820016/interior-55b-2.jpg",
+   "src": "https://www.lhsg2-a1.co.kr/unit/img/02-4.jpg",
+   "crop": "",
+   "w": 1560,
+   "h": 1957,
+   "md5": "cb3e5d4826351ca90f21822d0704957f",
+   "photo": true
+  }
+ ],
+ "links": [],
+ "homepage": "https://www.lhsg2-a1.co.kr/",
+ "owner": "한국토지주택공사",
+ "updated": "2026-12-31 19:11"
+}
