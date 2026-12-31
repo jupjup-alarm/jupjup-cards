@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 14:34:04",
+ "updated": "2026-12-31 15:04:30",
  "date": "2026-12-31",
  "items": [
   {
@@ -66,25 +66,6 @@
    "pid": "8878911821",
    "grade": "초특가",
    "img": "https://ads-partners.coupang.com/image1/RmkGf8i15t2sSpewRt4miAUtUAk4IQ1ancAVkygH3nvdei9g5m8fDsbq8Re9xlI2FcJNj13NEX_iJo6Kvg7eDyOZOZg231uzJIIlaQpUIyfjjiLS35ewgedZP_oxY5OZvnCU_shJqnOQZmOkLazh9lPxrGV9pDFhuP7b_yUesoX0zWeH1fiLnIn0yH8Xx1dvgrk7yNyZrEON4RcF8shtfP4LsoQFifKwjqFOSR9vaM9AU51HAXabxFY0Ffbh_tnsOqM-dGVc4FrtewNnjtrWlI6w9hrqSsS7hXMNGkrCEtEEWK6dePDe76H0YyjdrLJUs75Atz9O1Fe1MCcCpNX4ElRwoMtd81iuPKaojiWFatAGMLRcHr_Z-qOXjDsDCT6YpoCACMroxuvg_9PLl3sxmRJ95nzL1Xx6FGuii6rHe8t6rwjh8XV-L0dA3mtoQp67vM9IikcBVT1ATfcU17gik7auNU_72ckqKP4NSqhDWBJ0RF1TC5lttkaXUbCsuTFfp0xOXtXegKE41HiRi1xg5Yap791GRyDFprKUVy4-LyCmCM0NAXqyhOqQXM6623gGAW9gvoxwfeFwD1-tHU8wxzj03r57ooK5_Q=="
-  },
-  {
-   "id": "r8189",
-   "row": 8189,
-   "at": "2026-12-30 14:57",
-   "name": "조지아 저당라떼 커피",
-   "price": 26900,
-   "disc": 42,
-   "link": "https://link.coupang.com/a/jTGoI2tOMK",
-   "tier": "역전",
-   "pid": "7320179472",
-   "pair": "6개 13,700원 → 24개 26,900원",
-   "pct": 51,
-   "unit": "개당 1,121원",
-   "ua": "개",
-   "per_a": 2283,
-   "per_b": 1121,
-   "grade": "초특가",
-   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/7320179472.jpg"
   }
  ]
 }
