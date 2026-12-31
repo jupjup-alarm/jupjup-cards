@@ -1,6 +1,6 @@
 {
  "tab": "유튜브",
- "dumped_at": "2026-12-31 08:50",
+ "dumped_at": "2026-12-31 17:33",
  "rows": [
   {
    "_row": 2,
@@ -1369,9 +1369,14 @@
    "고정 댓글": "월 14만원대 의왕 새 임대, 넣어볼 분은 어떤 면적을 고르실래요? 26㎡ vs 36㎡\n공고별 자격·일정 정리는 jupjupalarm.com",
    "영상 파일": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-31-uiwang-chopyeong-reel/2026-12-31-uiwang-chopyeong-reel.mp4",
    "표지(썸네일)": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-31-uiwang-chopyeong-reel/2026-12-31-uiwang-chopyeong-reel_thumb.jpg",
-   "상태": "대기",
+   "상태": "게시됨",
+   "유튜브 링크": "https://www.youtube.com/shorts/0YaqLkzwrzk",
    "길이": "22초",
+   "조회수(7일)": "0",
    "훅 유형": "[훅:금액]",
+   "좋아요": "0",
+   "댓글": "0",
+   "수치 기준일": "2026-12-31 (공개 수치)",
    "접수 마감": "2027-01-13",
    "목표 검색어 3개": "의왕초평 통합공공임대 / 의왕 임대주택 / 통합공공임대 자격"
   }

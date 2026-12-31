@@ -1,6 +1,6 @@
 {
  "tab": "오늘의 발행 플랜",
- "dumped_at": "2026-12-31 11:46",
+ "dumped_at": "2026-12-31 17:33",
  "rows": [
   {
    "_row": 620,
@@ -9,7 +9,7 @@
    "분류": "LH임대",
    "채널": "인스타",
    "포맷": "릴스",
-   "상태": "검수대기",
+   "상태": "발행완료",
    "인스타 카드뉴스 최종본(③)": "썸네일: 의왕 월 14만원대부터 / 새 임대 191호\n장면1: 핵심어: 14만 원대 / 사진: 조감도\n장면2: 핵심어: 첫 입주자 / 사진: 3D 동네(단지 자리·의왕역), 단지배치도\n장면3: 핵심어: (비움) / 사진: 단지배치도 / 어둡게: 예\n장면4: 핵심어: 소득 / 사진: 인테리어, 평면도 / 증거: 그림 평면도\n장면5: 핵심어: 13일 / 사진: 동호배치도, 조감도",
    "예약 시각(선택)": "2026-12-31 17:00",
    "인스타 이미지 URL": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-31-uiwang-chopyeong-reel/2026-12-31-uiwang-chopyeong-reel.mp4\nhttps://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/reels/2026-12-31-uiwang-chopyeong-reel/2026-12-31-uiwang-chopyeong-reel_thumb.jpg",
