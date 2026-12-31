@@ -1,0 +1,19 @@
+{
+ "key": "2026000647",
+ "source": "분양 홈페이지 (tools/notice_home.py)",
+ "files": [
+  {
+   "name": "2026000647.pdf",
+   "kind": "notice",
+   "md5": "d4dfac851c346a41985b2ab019b76965",
+   "bytes": 1404141,
+   "got": "ok",
+   "text_by": "pdftotext",
+   "url": "https://gg1.lynn.co.kr/fileview/1983/%EA%B5%AC%EB%A6%AC%EA%B0%88%EB%A7%A4%EC%97%AD%EC%84%B8%EA%B6%8C_%EC%9E%85%EC%A3%BC%EC%9E%90%EB%AA%A8%EC%A7%91%EA%B3%B5%EA%B3%A0.pdf",
+   "match": "주택관리번호",
+   "date": "2026-12-31"
+  }
+ ],
+ "changed": true,
+ "checked": "2026-12-31 10:42"
+}
