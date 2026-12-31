@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 10:10:14",
+ "updated": "2026-12-31 11:00:27",
  "date": "2026-12-31",
  "items": [
   {
@@ -103,8 +103,6 @@
    "per_a": 359,
    "per_b": 286,
    "grade": "초특가",
-   "list_price": 12900,
-   "list_pct": 34,
    "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/8990153687.jpg"
   }
  ]
