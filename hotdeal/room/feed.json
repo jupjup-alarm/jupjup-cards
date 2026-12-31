@@ -1,7 +1,20 @@
 {
- "updated": "2026-12-31 11:00:27",
+ "updated": "2026-12-31 11:10:47",
  "date": "2026-12-31",
  "items": [
+  {
+   "id": "r8545",
+   "row": 8545,
+   "at": "2026-12-31 11:10",
+   "name": "청정원 고소한 마요네즈, 300g, 2개",
+   "price": 3980,
+   "disc": 50,
+   "link": "https://link.coupang.com/a/jU46oJ4aSO",
+   "tier": "단독",
+   "pid": "428791",
+   "grade": "초특가",
+   "img": "https://ads-partners.coupang.com/image1/19xhYQRbOosDe0pV1-a9yUcnLEHBHwum4NLKLHRtWmCVqhJ2e_0TqSiftLi8U82H0ZZPVWgaOrPhcDpEmjEzCE1oKh5Oy4RKnF1Sugk004-CwU1EEg1firzrdiebq6S6vztZ6h07rmDiLpgecXqbrn13jA0yQhD7h_7vXbHH2-xF6pYZtRQaEtqfquwlAci43gFuEvBmCdMjRo88hKeXWMJOBdLOgjHMLT-zxN4V62GG_hsC0hbckn5tFUeF1Ws0WaHfN1uRpd3jIfDIOLXnds_Euc6swBmU3j_PhEunO1VZgscfU0eBrvsF2VxVW1yqNVFWIu6dTMWWBohre64fI8dtYi-tw4o1GAOZgPFhNJ9HbmGbnsU8xahtBU6mS6N5nvj0liLpdRhpvUmUR-TYtWpCmsJOx_H6eZ7P4DJJYzp16KPxObvYfulAvpVYmF1UXdg3a8jBtqquYZbIxk-D5YeU3sJEAquRbRIS424TUYmcqkncfItONHOl9HfVNASAxHsq7Cr13Z-zBZOe4zcPwgQ9POLbZDJJxedZk8DuWb_Jn7T4Ur6RujXA1XGLkTYvCw=="
+  },
   {
    "id": "r8513",
    "row": 8513,
@@ -85,25 +98,6 @@
    "pid": "145350023",
    "grade": "초특가",
    "img": "https://ads-partners.coupang.com/image1/zkk_GED8qA5XL95fzkOZxDqp8ix_4dzkx4UvLg87mdEaEgMurGGzjtxJ479WZSai-pln2rIaCrlQ0RUy1P6pJ5NRA-Dcg3MmxoBhJEdM-XItgHK0e99a9ukxSWjULqGwRRIJu03xRJldUi32XUgPXGV7zbiaQH7N_EyM6aZ68YlKyJZyoKt2gseU3zGy1OCPVa2eaj577xYhIabaj65oHnZoS1je3WxYTH1FtYZuRdLvOENFug6mu6Pev2_kn1EAps9UYq6ZRQbTm8YACoEIqsd0TJ4xQ2E4kID6tpvIORlYIOJFOQQwhujb7MBnE0FDNPcUW-Cl_K-J5uWMuIrtCLPkdhWetT3r1_hXr_n8muSl6-HVlsR7tvJ7Tl-Rt4-Ysgnj4_I0UwnD9yLnRNqqgI1CVFMvWQa7yN7DKi6Gzjr9zD7KGBwkldLnaEVRL6zOc2NmKFjNuoAGU1on_LzUq3cLTgV2h_2lusA_jAeEVTqXC5X-vqlWk64mwzM0Gg_WSqh1FBgYDpLsz15aQPnX1tQeCKs--3BQLA7TpFYfExCKQVW9HEMmu71v2mtg6UarcUkqFw=="
-  },
-  {
-   "id": "r8071",
-   "row": 8071,
-   "at": "2026-12-30 11:04",
-   "name": "불곰하사 포켓형 핫핸드 손난로 핫팩 100g 30",
-   "price": 8570,
-   "disc": 34,
-   "link": "https://link.coupang.com/a/jTpJd3bmw1",
-   "tier": "역전",
-   "pid": "8990153687",
-   "pair": "20개 7,180원 → 30개 8,570원",
-   "pct": 20,
-   "unit": "개당 286원",
-   "ua": "개",
-   "per_a": 359,
-   "per_b": 286,
-   "grade": "초특가",
-   "img": "https://raw.githubusercontent.com/jupjup-alarm/jupjup-cards/main/hotdeal/room/img/8990153687.jpg"
   }
  ]
 }
