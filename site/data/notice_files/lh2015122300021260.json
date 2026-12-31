@@ -1,0 +1,32 @@
+{
+ "key": "lh2015122300021260",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021260&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+ "checked": "2026-12-30 23:54",
+ "files": [
+  {
+   "fileid": "70209261",
+   "name": "26년3차경기남부지역본부기숙사형청년주택예비입주자모집공고문.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70209262",
+   "name": "26년3차경기남부지역본부기숙사형청년주택예비입주자모집공고문.pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "195191363c247f0f8525d5999799a876",
+   "pages": 23,
+   "bytes": 683366
+  },
+  {
+   "fileid": "70209319",
+   "name": "26년3차기숙사형공고주택내역_게시용.xlsx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70205476",
+   "name": "기숙사형청년주택_QnA.hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

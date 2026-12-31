@@ -1,0 +1,27 @@
+{
+ "key": "lh2015122300021252",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021252&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+ "checked": "2026-12-30 23:54",
+ "files": [
+  {
+   "fileid": "70209417",
+   "name": "해남군일반매입임대주택예비입주자모집공고문(20261230).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70209424",
+   "name": "해남군일반매입임대주택예비입주자모집공고문(20261230).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "73201a868ecba739c83973ba9c3ab851",
+   "pages": 24,
+   "bytes": 802658
+  },
+  {
+   "fileid": "70209438",
+   "name": "해남군일반매입임대주택공급대상주택목록.xlsx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

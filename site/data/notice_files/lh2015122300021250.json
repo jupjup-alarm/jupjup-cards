@@ -1,0 +1,32 @@
+{
+ "key": "lh2015122300021250",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021250&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+ "checked": "2026-12-30 23:54",
+ "files": [
+  {
+   "fileid": "70207829",
+   "name": "경기남부지역본부수원시청년매입임대주택예비입주자모집공고문.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70207830",
+   "name": "경기남부지역본부수원시청년매입임대주택예비입주자모집공고문.pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "4ca4d0dee737a4e75d2b4620f55904af",
+   "pages": 31,
+   "bytes": 920931
+  },
+  {
+   "fileid": "70209227",
+   "name": "'26년수원시청년매입임대공고주택내역_게시용.xlsx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70207831",
+   "name": "청년매입임대_QnA.hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

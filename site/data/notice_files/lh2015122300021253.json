@@ -1,0 +1,22 @@
+{
+ "key": "lh2015122300021253",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021253&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+ "checked": "2026-12-30 23:54",
+ "files": [
+  {
+   "fileid": "70202141",
+   "name": "함양군다자녀매입임대예비입주자모집공고문(261230).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70202142",
+   "name": "함양군다자녀매입임대예비입주자모집공고문(261230).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "f6b5ce09acc0e62e28649d6c4e8ef250",
+   "pages": 23,
+   "bytes": 699463
+  }
+ ],
+ "changed": true
+}

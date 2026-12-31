@@ -1,0 +1,27 @@
+{
+ "key": "lh2015122300021248",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021248&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=37&mi=1026",
+ "checked": "2026-12-30 23:54",
+ "files": [
+  {
+   "fileid": "70200164",
+   "name": "집주인임대주택(매입형)_예비입주자_모집공고문_서울지역본부.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70200166",
+   "name": "집주인임대주택(매입형)_예비입주자_모집공고문_서울지역본부.pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "6f36f15f4365bd7c5a5880b5f62f5628",
+   "pages": 10,
+   "bytes": 410214
+  },
+  {
+   "fileid": "70212671",
+   "name": "강서구화곡동_평면도.pdf",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

@@ -1,0 +1,51 @@
+{
+ "key": "lh0000061235",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061235&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+ "checked": "2026-12-30 23:54",
+ "files": [
+  {
+   "fileid": "70031998",
+   "name": "★수원당수B-3블록_공공분양_입주자모집공고문(최종).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70032000",
+   "name": "★수원당수B-3블록_공공분양_입주자모집공고문(최종).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "fd6c434da8b7ce875ae02c2c776a2e7a",
+   "pages": 46,
+   "bytes": 1467054
+  },
+  {
+   "fileid": "70022983",
+   "name": "★수원당수B-3블록_팸플릿(최종).pdf",
+   "kind": "pamphlet",
+   "got": "ok",
+   "md5": "cb8af1c445a9a6b7ebe5e4b507687900",
+   "pages": 17,
+   "bytes": 45703938
+  },
+  {
+   "fileid": "70022974",
+   "name": "1.위임장.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70022976",
+   "name": "2-1.개인정보수집이용및제3자제공동의서(특별공급).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70022977",
+   "name": "2-2.개인정보수집이용및제3자제공동의서(일반공급).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70022981",
+   "name": "3.주택취득자금조달및입주계획서.hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

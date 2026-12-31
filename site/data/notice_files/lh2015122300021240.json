@@ -1,0 +1,32 @@
+{
+ "key": "lh2015122300021240",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021240&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+ "checked": "2026-12-30 23:54",
+ "files": [
+  {
+   "fileid": "70214846",
+   "name": "26-8차청년매입임대예비입주자모집공고문.hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70214843",
+   "name": "26-8차청년매입임대예비입주자모집공고문.pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "1dd4661f6c0a2e1f51049aef035bbf8f",
+   "pages": 29,
+   "bytes": 914368
+  },
+  {
+   "fileid": "70214786",
+   "name": "26-8차청년매입임대_공급주택목록_게시용.xlsx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70214804",
+   "name": "청년매입임대_QnA.hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

@@ -1,0 +1,36 @@
+{
+ "key": "lh0000061241",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061241&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+ "checked": "2026-12-30 23:54",
+ "files": [
+  {
+   "fileid": "70221832",
+   "name": "☆병점복합타운_주복1블록_오피스텔_분양광고문(최종).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70221837",
+   "name": "☆병점복합타운_주복1블록_오피스텔_분양광고문(최종).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "0581fbe21a05fd5e0f15e72d0a302c1c",
+   "pages": 12,
+   "bytes": 404139
+  },
+  {
+   "fileid": "70221848",
+   "name": "☆병점복합타운_주복1블록_오피스텔_팸플릿(최종).pdf",
+   "kind": "pamphlet",
+   "got": "ok",
+   "md5": "f96058c0d79b184afa4e22af4f209b6c",
+   "pages": 10,
+   "bytes": 27131799
+  },
+  {
+   "fileid": "70221852",
+   "name": "(양식)위임장(병점복합타운주복1블록오피스텔).hwpx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}

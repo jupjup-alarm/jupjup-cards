@@ -1,0 +1,32 @@
+{
+ "key": "lh2015122300021245",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021245&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=26&mi=1026",
+ "checked": "2026-12-30 23:55",
+ "files": [
+  {
+   "fileid": "70221982",
+   "name": "1.신혼·신생아Ⅰ입주자모집공고문(2026.12.30공고).hwpx",
+   "kind": "other"
+  },
+  {
+   "fileid": "70221985",
+   "name": "2.신혼·신생아Ⅰ입주자모집공고문(2026.12.30공고).pdf",
+   "kind": "notice",
+   "got": "ok",
+   "md5": "56dbe3d3e87bd91ad9bb3d7af829ddf8",
+   "pages": 26,
+   "bytes": 856653
+  },
+  {
+   "fileid": "70222491",
+   "name": "3.신혼신생아매입임대Ⅰ_QnA.pdf",
+   "kind": "form"
+  },
+  {
+   "fileid": "70221995",
+   "name": "(게시용)신혼·신생아Ⅰ주택목록(2026.12.30.공고).xlsx",
+   "kind": "other"
+  }
+ ],
+ "changed": true
+}
