@@ -11,7 +11,12 @@
    "w": 1400,
    "h": 1359,
    "md5": "3bdc289ce74b0e06cb3b866eafbec181",
-   "photo": true
+   "photo": true,
+   "checked": "2027-01-01",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "siteplan",
@@ -23,7 +28,12 @@
    "w": 1400,
    "h": 1682,
    "md5": "d2950e5bbd2cbd4535c4021573cc75ac",
-   "photo": true
+   "photo": true,
+   "checked": "2027-01-01",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "dongho",
@@ -35,7 +45,12 @@
    "w": 1400,
    "h": 1883,
    "md5": "43fb6b14df81ec7915882f4530fbc1f8",
-   "photo": false
+   "photo": false,
+   "checked": "2027-01-01",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -47,7 +62,12 @@
    "w": 1400,
    "h": 1086,
    "md5": "e6089797c3ec9a5b3eda387938cd2d43",
-   "photo": false
+   "photo": false,
+   "checked": "2027-01-01",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -59,7 +79,12 @@
    "w": 1400,
    "h": 1087,
    "md5": "d56a84364a2346b58792680caac0df17",
-   "photo": false
+   "photo": false,
+   "checked": "2027-01-01",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -71,7 +96,12 @@
    "w": 1400,
    "h": 1085,
    "md5": "fb3e5cadff4fc7502a8bb8f95d0486ba",
-   "photo": false
+   "photo": false,
+   "checked": "2027-01-01",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -83,7 +113,12 @@
    "w": 1400,
    "h": 1086,
    "md5": "df626dfae1d64bfec01db1ebb5df00f9",
-   "photo": false
+   "photo": false,
+   "checked": "2027-01-01",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "plan",
@@ -95,7 +130,12 @@
    "w": 1400,
    "h": 1626,
    "md5": "50bd61251987e4689f76dfd13cc5475d",
-   "photo": false
+   "photo": false,
+   "checked": "2027-01-01",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "community",
@@ -107,7 +147,12 @@
    "w": 509,
    "h": 2400,
    "md5": "4b0bd86fdfb4fa63014c700a5ab83797",
-   "photo": false
+   "photo": false,
+   "checked": "2027-01-01",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -119,7 +164,12 @@
    "w": 1055,
    "h": 2400,
    "md5": "4c67ea66754131ee423e3d8edb0c02bb",
-   "photo": true
+   "photo": true,
+   "checked": "2027-01-01",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   },
   {
    "cat": "interior",
@@ -131,7 +181,12 @@
    "w": 1055,
    "h": 2400,
    "md5": "d9b1f7674a5ead0779691e836592ea72",
-   "photo": true
+   "photo": true,
+   "checked": "2027-01-01",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
   }
  ],
  "links": [],

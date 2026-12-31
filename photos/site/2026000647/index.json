@@ -11,7 +11,12 @@
    "w": 1100,
    "h": 652,
    "md5": "3ea8352340977976e476c5e96f464ed8",
-   "photo": true
+   "photo": true,
+   "checked": "2027-01-01",
+   "ok": true,
+   "name_shown": false,
+   "full": true,
+   "checked_by": "정기 작업"
   }
  ],
  "links": [],
