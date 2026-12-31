@@ -1895,6 +1895,8 @@ def no_estimate(s):
 
 
 THIN_HUB = re.compile(r"/(region|type|week|report|schedule)/")
+# 2026-12-31 사용자 결정: 구글이 이미 색인한 마감 공고·지역 페이지는 얇은 페이지 규칙에 걸려도 검색에 남긴다 (광고 코드는 계속 뺌)
+KEEP_INDEXED = set(json.loads((DATA / "keep_indexed.json").read_text(encoding="utf-8"))["urls"])
 
 
 def main_text_len(html_text):
@@ -1920,6 +1922,9 @@ def write(url, html_text, title, desc, kind, lastmod=None, index=True):
     #   얇은 페이지로 보고 검색 제외(noindex·사이트맵 제외). 페이지는 그대로 열림. 글이 늘면 다음 빌드에서 자동으로 다시 색인.
     if index and THIN_HUB.match(url) and url != "/schedule/this-week/" and main_text_len(html_text) < 1500:
         index = False
+    if url in KEEP_INDEXED:
+        index = True
+        html_text = html_text.replace('<meta name="robots" content="noindex">', '<meta name="robots" content="max-image-preview:large">', 1)
     if not index and 'content="noindex"' not in html_text:
         if 'name="robots"' in html_text:
             html_text = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex">', html_text, count=1)
@@ -2367,6 +2372,8 @@ def main():
         #   분석을 채우면 다음 빌드에서 자동으로 다시 색인 대상. 공고 전 페이지(pre·moved)는 그대로.
         if n["status"] in ("waiting", "announced") and not n.get("is_pre") and not n.get("moved") and not n.get("analysis"):
             thin_apt = True
+        if n["url"] in KEEP_INDEXED:
+            thin_apt = False
         n["noindex"] = thin_apt
         n["after_url"] = AFTER_LINKS.get(n["key"])
         h = apt_tpl.render(n=n, **common, page_url=n["url"], title=title, desc=desc, og=n["imgs"]["og"], noindex=thin_apt)
@@ -3173,6 +3180,8 @@ def finalize_pages():
     cut_links = cut_ads = 0
     for url, p in PAGES.items():
         h0 = h = p["html"]
+        if url in KEEP_INDEXED:
+            h = _ADS_INS.sub("", _ADS_PUSH.sub("", _ADS_SCRIPT.sub("", h)))
         if not p["index"] or 'name="robots" content="noindex"' in h:
             h = _ADS_INS.sub("", _ADS_PUSH.sub("", _ADS_SCRIPT.sub("", h)))
             cut_ads += h != h0
