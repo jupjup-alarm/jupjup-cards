@@ -181,7 +181,7 @@ def save_images(key, page, s):
     idx = json.loads(idx_path.read_text()) if idx_path.exists() else {"key": key, "images": [], "links": []}
     idx.setdefault("owner", "LH")
     idx.setdefault("source", "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭")
-    have = {im["src"] for im in idx["images"]}
+    have = {im.get("src", "") for im in idx["images"]}
     used = {Path(im["file"]).name for im in idx["images"]}
     new, warn, done = 0, [], set()
     for it in items:
@@ -250,7 +250,7 @@ def save_pamphlet_zip(key, atts, s):
     if not idx_path.exists():
         return {"pamphlet_zip": 0}
     idx = json.loads(idx_path.read_text())
-    have = {im["src"] for im in idx["images"]}
+    have = {im.get("src", "") for im in idx["images"]}
     used = {Path(im["file"]).name for im in idx["images"]}
     new, warn = 0, []
     for a in atts:

@@ -165,7 +165,7 @@ def main():
     idx.update({k: v for k, v in meta.items() if k in ("homepage", "owner")})
     if note and not items:
         idx["note"] = note
-    have = {im["src"] + "#" + im.get("crop", ""): im for im in idx["images"]}
+    have = {im.get("src", "") + "#" + im.get("crop", ""): im for im in idx["images"]}
     s = requests.Session()
     s.headers["User-Agent"] = "Mozilla/5.0 (compatible; jupjup-alarm/1.0; +https://jupjupalarm.com)"
     ref = (meta.get("homepage") or "").encode("ascii", "ignore").decode()

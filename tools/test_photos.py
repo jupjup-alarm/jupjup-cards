@@ -69,6 +69,15 @@ with tempfile.TemporaryDirectory() as td:
     assert c.pic_counts(idx) == {"pics": 1, "unchecked": 1, "pending": 2}, c.pic_counts(idx)
     wait[0].update(ok=True, checked="2026-12-24", cat="birdseye")             # 검수에서 맞다고 하면 바로 씀
     assert c.pic_counts(idx) == {"pics": 2, "unchecked": 1, "pending": 1}
+    # 손으로 넣은 그림(src 없음)이 섞여 있어도 수집이 멈추지 않아야 함 (2027-01-01: KeyError 'src'로 ⓪ 자료 전체가 죽음)
+    hand = {"cat": "birdseye", "file": "photos/site/k/hand.jpg"}
+    (T / "pamphlets/k/1").mkdir(parents=True)
+    photo("pamphlets/k/1/cand-01.jpg")
+    idx = {"images": [dict(hand)]}
+    assert c.add_pamphlet("k", idx) == 1 and c.add_pamphlet("k", idx) == 0, idx
+    idx = {"images": [dict(hand)]}
+    c.auto_site("k", "https://x", idx)
+    assert len(idx["images"]) > 1, idx
 import site_assets as sa   # robots.txt 읽기 (2026-12-24 xi.co.kr: BOM + 'Disallow: /' + 단지 폴더만 허용)
 rb = lambda t, *u: [sa.Robots(t).can_fetch("*", "https://x.kr" + p) for p in u]
 assert rb("\ufeffUser-agent: *\r\nDisallow: /\r\nAllow: \r\nAllow: /YIS/\r\n", "/", "/apt", "/YIS/view?c=1") == [False, False, True]
