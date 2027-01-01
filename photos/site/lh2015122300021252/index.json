@@ -1,0 +1,57 @@
+{
+ "key": "lh2015122300021252",
+ "images": [
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 공급금액 (p.1)",
+   "file": "photos/site/lh2015122300021252/notice-price.jpg",
+   "src": "70209424.pdf#p1",
+   "crop": "",
+   "w": 1094,
+   "h": 701,
+   "md5": "5dfaaf0c556346fd6802cf350f021c4f",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청일정 (p.7)",
+   "file": "photos/site/lh2015122300021252/notice-schedule.jpg",
+   "src": "70209424.pdf#p7",
+   "crop": "",
+   "w": 1110,
+   "h": 701,
+   "md5": "ed51c2f729e61d305f5b542c4e5332df",
+   "photo": false,
+   "full": false,
+   "page": 7,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청자격 (p.1)",
+   "file": "photos/site/lh2015122300021252/notice-qual.jpg",
+   "src": "70209424.pdf#p1",
+   "crop": "",
+   "w": 1120,
+   "h": 701,
+   "md5": "94a07881ad683f2088544be0f8da1eb6",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  }
+ ],
+ "links": [],
+ "owner": "LH",
+ "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
+ "updated": "2027-01-01 09:14",
+ "name": "전남광주통합특별시 해남군 일반 매입임대 예비입주자",
+ "row": 309,
+ "lh_checked": "2027-01-01"
+}

@@ -1,0 +1,57 @@
+{
+ "key": "lh2015122300021250",
+ "images": [
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 공급금액 (p.2)",
+   "file": "photos/site/lh2015122300021250/notice-price.jpg",
+   "src": "70207830.pdf#p2",
+   "crop": "",
+   "w": 1132,
+   "h": 701,
+   "md5": "3b2050c8817e7138d036cc4e76cc9833",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청일정 (p.1)",
+   "file": "photos/site/lh2015122300021250/notice-schedule.jpg",
+   "src": "70207830.pdf#p1",
+   "crop": "",
+   "w": 1128,
+   "h": 701,
+   "md5": "cfe655650847337cc724975082f4eceb",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청자격 (p.1)",
+   "file": "photos/site/lh2015122300021250/notice-qual.jpg",
+   "src": "70207830.pdf#p1",
+   "crop": "",
+   "w": 1091,
+   "h": 701,
+   "md5": "e857652feb08bc90f545602fab1a7421",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  }
+ ],
+ "links": [],
+ "owner": "LH",
+ "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
+ "updated": "2027-01-01 09:14",
+ "name": "LH 수원 평동 청년 매입임대 168호 · 1/11~13 접수",
+ "row": 304,
+ "lh_checked": "2027-01-01"
+}

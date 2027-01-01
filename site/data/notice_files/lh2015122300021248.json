@@ -1,25 +1,55 @@
 {
  "key": "lh2015122300021248",
- "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021248&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=37&mi=1026",
- "checked": "2026-12-30 23:54",
+ "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021247&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=36&mi=1026",
+ "checked": "2027-01-01 09:13",
  "files": [
   {
-   "fileid": "70200164",
-   "name": "집주인임대주택(매입형)_예비입주자_모집공고문_서울지역본부.hwpx",
+   "fileid": "70200187",
+   "name": "집주인임대주택(건설개량형)_예비입주자_모집공고문_서울지역본부.hwpx",
    "kind": "other"
   },
   {
-   "fileid": "70200166",
-   "name": "집주인임대주택(매입형)_예비입주자_모집공고문_서울지역본부.pdf",
+   "fileid": "70200188",
+   "name": "집주인임대주택(건설개량형)_예비입주자_모집공고문_서울지역본부.pdf",
    "kind": "notice",
    "got": "ok",
-   "md5": "6f36f15f4365bd7c5a5880b5f62f5628",
-   "pages": 10,
-   "bytes": 410214
+   "md5": "272c4a7024c3ddeea6ff156ea1ccbe51",
+   "pages": 12,
+   "bytes": 465535
   },
   {
-   "fileid": "70212671",
-   "name": "강서구화곡동_평면도.pdf",
+   "fileid": "70205624",
+   "name": "1.강동구암사동_주택사진및위치도.pdf",
+   "kind": "other"
+  },
+  {
+   "fileid": "70205625",
+   "name": "2.서대문구홍은동_주택사진및위치도.pdf",
+   "kind": "other"
+  },
+  {
+   "fileid": "70205626",
+   "name": "3.서대문구연희동_주택사진및위치도.pdf",
+   "kind": "other"
+  },
+  {
+   "fileid": "70205627",
+   "name": "4.은평구대조동_주택사진및위치도.pdf",
+   "kind": "other"
+  },
+  {
+   "fileid": "70205628",
+   "name": "5.은평구불광동_주택사진및위치도.pdf",
+   "kind": "other"
+  },
+  {
+   "fileid": "70205629",
+   "name": "6.중구예장동_주택사진및위치도.pdf",
+   "kind": "other"
+  },
+  {
+   "fileid": "70216986",
+   "name": "집주인임대주택(건설개량형)_공급대상_주택목록_서울지역본부.xlsx",
    "kind": "other"
   }
  ],

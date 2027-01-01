@@ -1,0 +1,42 @@
+{
+ "key": "lh2015122300021253",
+ "images": [
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 공급금액 (p.1)",
+   "file": "photos/site/lh2015122300021253/notice-price.jpg",
+   "src": "70202142.pdf#p1",
+   "crop": "",
+   "w": 1121,
+   "h": 701,
+   "md5": "1cbc178ba69b0659c657d85f029778d2",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청자격 (p.1)",
+   "file": "photos/site/lh2015122300021253/notice-qual.jpg",
+   "src": "70202142.pdf#p1",
+   "crop": "",
+   "w": 1114,
+   "h": 702,
+   "md5": "a603106160bc4e9201c82d3d5e7a75c8",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  }
+ ],
+ "links": [],
+ "owner": "LH",
+ "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
+ "updated": "2027-01-01 09:14",
+ "name": "경남 함양군 서하면 다자녀 매입임대 예비입주자",
+ "row": 308,
+ "lh_checked": "2027-01-01"
+}

@@ -1,0 +1,57 @@
+{
+ "key": "lh2015122300021260",
+ "images": [
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 공급금액 (p.2)",
+   "file": "photos/site/lh2015122300021260/notice-price.jpg",
+   "src": "70209262.pdf#p2",
+   "crop": "",
+   "w": 1126,
+   "h": 701,
+   "md5": "069edf4eee6ad346b45418009a8934a0",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청일정 (p.2)",
+   "file": "photos/site/lh2015122300021260/notice-schedule.jpg",
+   "src": "70209262.pdf#p2",
+   "crop": "",
+   "w": 1128,
+   "h": 701,
+   "md5": "dcb93cf505823683b3e994b974b4b864",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청자격 (p.1)",
+   "file": "photos/site/lh2015122300021260/notice-qual.jpg",
+   "src": "70209262.pdf#p1",
+   "crop": "",
+   "w": 1091,
+   "h": 701,
+   "md5": "7cd1cb0c0e31ede2a96d91864382a395",
+   "photo": false,
+   "full": false,
+   "page": 1,
+   "marked": []
+  }
+ ],
+ "links": [],
+ "owner": "LH",
+ "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
+ "updated": "2027-01-01 09:14",
+ "name": "LH 군포·안산 3차 기숙사형 청년주택 · 1/11~13 접수",
+ "row": 307,
+ "lh_checked": "2027-01-01"
+}

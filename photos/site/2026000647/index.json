@@ -17,10 +17,25 @@
    "name_shown": false,
    "full": true,
    "checked_by": "정기 작업"
+  },
+  {
+   "cat": "birdseye",
+   "kind": "조감도",
+   "label": "낮 전경",
+   "file": "photos/site/2026000647/birdseye-2.jpg",
+   "src": "https://gg1.lynn.co.kr/upload/datacenter/82b367d921e143ef95041c11b50dada3.jpg",
+   "crop": "0,0,1,0.39",
+   "w": 1100,
+   "h": 620,
+   "md5": "3ea8352340977976e476c5e96f464ed8",
+   "photo": true
   }
  ],
  "links": [],
  "homepage": "https://gg1.lynn.co.kr/",
- "owner": "구리갈매에스원피에프브이 주식회사",
- "updated": "2026-12-31 19:11"
+ "owner": "우미건설",
+ "updated": "2027-01-01 09:11",
+ "name": "구리갈매역세권 S-1블록 우미 린 더 시그니처 734세대 · 1/11~1/13 접수",
+ "row": 315,
+ "ai_hash": "deab8e5c2f5503130139b0190bbd527a"
 }

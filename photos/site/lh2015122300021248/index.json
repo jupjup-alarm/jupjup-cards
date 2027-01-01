@@ -1,0 +1,57 @@
+{
+ "key": "lh2015122300021248",
+ "images": [
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 공급금액 (p.2)",
+   "file": "photos/site/lh2015122300021248/notice-price.jpg",
+   "src": "70200188.pdf#p2",
+   "crop": "",
+   "w": 1098,
+   "h": 701,
+   "md5": "a1ca54f76fe1edb266389b02dc72138a",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청일정 (p.3)",
+   "file": "photos/site/lh2015122300021248/notice-schedule.jpg",
+   "src": "70200188.pdf#p3",
+   "crop": "",
+   "w": 1097,
+   "h": 701,
+   "md5": "881938f920afd92f41e4a5e3e3d0d0a7",
+   "photo": false,
+   "full": false,
+   "page": 3,
+   "marked": []
+  },
+  {
+   "cat": "notice",
+   "kind": "공고문",
+   "label": "공고문 신청자격 (p.2)",
+   "file": "photos/site/lh2015122300021248/notice-qual.jpg",
+   "src": "70200188.pdf#p2",
+   "crop": "",
+   "w": 1075,
+   "h": 701,
+   "md5": "59649d6f11f6b7cd6388143e1fee8bb0",
+   "photo": false,
+   "full": false,
+   "page": 2,
+   "marked": []
+  }
+ ],
+ "links": [],
+ "owner": "LH",
+ "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
+ "updated": "2027-01-01 09:13",
+ "name": "LH 서울 집주인 임대주택(매입형) 예비입주자",
+ "row": 311,
+ "lh_checked": "2027-01-01"
+}
