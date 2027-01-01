@@ -1,15 +1,6 @@
 {
  "items": [
   {
-   "id": "notice-202701010715-c52704",
-   "row": 0,
-   "room": "줍줍알람 | 무순위·로또청약 알림방",
-   "created": "2027-01-01 07:16:23",
-   "kind": "공지",
-   "link": "",
-   "message": "☀️ 1/1(금) 오늘의 청약 알림\n\n🔥 서울 서초구, 시세보다 4억~13억 싸게\n디에이치 반포124 일반분양 1,801세대 (반포주공1단지 재건축)\n최고 분양가 48억780만원 · 1/4 월 접수 시작\n👉 https://jupjupalarm.com/apt/2026000608/?utm_source=kakao_am\n\n📅 이번 주 청약 일정 · 접수 중·예정 13곳 (싸게 나온 곳 3곳)\nhttps://jupjupalarm.com/schedule/this-week/?utm_source=kakao_am\n\n🛒 쿠팡 초특가 핫딜방\nhttps://autodm.jupjupalarm.com/room?from=jj\n\n※ 신청 전 모집공고 원문 확인"
-  },
-  {
    "id": "gbgroup-20270101",
    "row": 0,
    "room": "특가반장 초특가 알림!!",
@@ -104,7 +95,17 @@
    "kind": "공지",
    "link": "",
    "message": "☀️ 1/2(토) 오늘의 청약 알림\n\n🔥 서울 서초구, 시세보다 4억~13억 싸게\n디에이치 반포124 일반분양 1,801세대 (반포주공1단지 재건축)\n최고 분양가 48억780만원 · 1/4 월 접수 시작\n👉 https://jupjupalarm.com/apt/2026000608/?utm_source=kakao_am\n\n📅 이번 주 청약 일정 · 접수 중·예정 13곳 (싸게 나온 곳 3곳)\nhttps://jupjupalarm.com/schedule/this-week/?utm_source=kakao_am\n\n🛒 쿠팡 초특가 핫딜방\nhttps://autodm.jupjupalarm.com/room?from=jj\n\n※ 신청 전 모집공고 원문 확인"
+  },
+  {
+   "id": "gbgroup-20270102",
+   "row": 0,
+   "room": "특가반장 초특가 알림!!",
+   "created": "2027-01-02 07:17:55",
+   "kind": "골드박스",
+   "link": "https://autodm.jupjupalarm.com/d/g1259ef7",
+   "message": "(광고) 🔥 쿠팡 골드박스, 오늘 하루 특가!\n\n└ 생필품·먹거리 등 인기상품 특가 모음\n└ 최대 43% 할인\n\nhttps://autodm.jupjupalarm.com/d/g1259ef7",
+   "followup": "골드박스 열렸어!!! 🔥🔥\n오늘 43%까지 빠진 것도 있으니까 여기부터 스윽 체크해봐;;;\n가격 제대로 내려온 건 따로 골라서 알려줄게 🤫"
   }
  ],
- "updated": "2027-01-02 07:16:17"
+ "updated": "2027-01-02 07:17:56"
 }
