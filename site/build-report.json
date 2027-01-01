@@ -1,8 +1,8 @@
 {
- "built_at": "2027-01-01T08:51:58+09:00",
- "today": "2027-01-01",
- "pages": 472,
- "notices": 274,
+ "built_at": "2027-01-02T08:48:06+09:00",
+ "today": "2027-01-02",
+ "pages": 473,
+ "notices": 275,
  "problems": [],
  "errors": [],
  "seo_gaps": {
@@ -100,6 +100,11 @@
   "lh2015122300021121": "청약조사 96행 (사진·배치도)"
  },
  "plan_untyped": {
+  "2026000655": [
+   "pamphlets/2026000655/1/cand-30.jpg",
+   "pamphlets/2026000655/1/cand-31.jpg",
+   "pamphlets/2026000655/1/cand-32.jpg"
+  ],
   "2026910276": [
    "photos/site/2026910276/plan-auto-1.jpg",
    "photos/site/2026910276/plan-auto-2.jpg",
