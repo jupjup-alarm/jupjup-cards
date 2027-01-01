@@ -354,6 +354,8 @@ def run(key, s, pamphlet=False, url=None, images=False):
         imgs["pamphlet_zip"] = save_pamphlet_zip(key, atts, s)
     old_p = OUT_F / f"{key}.json"
     old = json.loads(old_p.read_text()) if old_p.exists() else {}
+    if any("fileid" not in a for a in old.get("files", [])):   # 다른 경로(ego lite·분양 홈페이지)로 받아 둔 공고문은 덮어쓰지 않고 그림만
+        return {"key": key, "skip": "공고문은 다른 경로로 받은 것이 있어 그대로 둠", **({"images": imgs} if imgs is not None else {})}
     old_md5 = {a["fileid"]: a.get("md5") for a in old.get("files", [])}
     folder = CACHE / key
     folder.mkdir(parents=True, exist_ok=True)

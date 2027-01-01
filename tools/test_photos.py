@@ -78,6 +78,15 @@ with tempfile.TemporaryDirectory() as td:
     idx = {"images": [dict(hand)]}
     c.auto_site("k", "https://x", idx)
     assert len(idx["images"]) > 1, idx
+    # ego lite·홈페이지로 받은 공고문 기록(fileid 없음)이 있어도 LH 수집이 실패하지 않고, 그 기록을 덮어쓰지 않아야 함
+    import lh_files as lf
+    lf.OUT_F, lf.OUT_T, lf.attachments = T / "notice_files", T / "notice_text", lambda html: []
+    lf.OUT_F.mkdir()
+    rec = json.dumps({"key": "k", "source": "ego lite", "files": [{"name": "k.pdf", "kind": "notice"}]})
+    (lf.OUT_F / "k.json").write_text(rec)
+    page = types.SimpleNamespace(get=lambda *a, **k: types.SimpleNamespace(status_code=200, text="fileDownLoad"))
+    res = lf.run("k", page, url="https://apply.lh.or.kr/x")
+    assert "skip" in res and (lf.OUT_F / "k.json").read_text() == rec and not lf.OUT_T.exists(), res
 import site_assets as sa   # robots.txt 읽기 (2026-12-24 xi.co.kr: BOM + 'Disallow: /' + 단지 폴더만 허용)
 rb = lambda t, *u: [sa.Robots(t).can_fetch("*", "https://x.kr" + p) for p in u]
 assert rb("\ufeffUser-agent: *\r\nDisallow: /\r\nAllow: \r\nAllow: /YIS/\r\n", "/", "/apt", "/YIS/view?c=1") == [False, False, True]
