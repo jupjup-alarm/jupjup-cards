@@ -1,6 +1,6 @@
 {
  "slug": "2026-12-31-uiwang-chopyeong-reel",
- "status": "예약됨",
+ "status": "게시됨",
  "created": "2026-12-31 12:05",
  "row": 65,
  "date": "2026-12-31",
@@ -22,5 +22,7 @@
  "publish_at": "2026-12-31T17:00+09:00",
  "url": "https://www.youtube.com/shorts/0YaqLkzwrzk",
  "video_id": "0YaqLkzwrzk",
- "updated": "2026-12-31 12:05"
+ "updated": "2027-01-01 12:05",
+ "channel_ok": true,
+ "commented": "2027-01-01 12:05"
 }
