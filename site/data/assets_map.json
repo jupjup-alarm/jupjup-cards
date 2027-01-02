@@ -1664,23 +1664,23 @@
   "key": "2026000636",
   "row": 294,
   "count": 25,
-  "usable": 20,
-  "pics": 20,
-  "unchecked": 5,
-  "pending": 5,
+  "usable": 18,
+  "pics": 18,
+  "unchecked": 0,
+  "pending": 0,
   "photos": 11,
-  "checked": 15
+  "checked": 25
  },
  "청계 노르웨이숲(15차) 무순위 39㎡ 10세대 · 1/4~1/5 접수": {
   "key": "2026910322",
   "row": 295,
   "count": 19,
-  "usable": 10,
-  "pics": 10,
-  "unchecked": 5,
-  "pending": 5,
+  "usable": 8,
+  "pics": 8,
+  "unchecked": 0,
+  "pending": 0,
   "photos": 5,
-  "checked": 9
+  "checked": 19
  },
  "파주 문산당동1단지 50년 공공임대 예비입주자 30명 · 1/13~1/14 접수": {
   "key": "lh2015122300021232",
@@ -1719,12 +1719,12 @@
   "key": "lh2015122300021249",
   "row": 303,
   "count": 24,
-  "usable": 10,
-  "pics": 7,
+  "usable": 24,
+  "pics": 21,
   "unchecked": 0,
-  "pending": 14,
+  "pending": 0,
   "photos": 4,
-  "checked": 7
+  "checked": 21
  },
  "LH 수원 평동 청년 매입임대 168호 · 1/11~13 접수": {
   "key": "lh2015122300021250",
@@ -1829,33 +1829,33 @@
   "key": "lh0000061241",
   "row": 313,
   "count": 16,
-  "usable": 6,
-  "pics": 3,
-  "unchecked": 3,
-  "pending": 10,
+  "usable": 7,
+  "pics": 4,
+  "unchecked": 0,
+  "pending": 0,
   "photos": 3,
-  "checked": 0
+  "checked": 13
  },
  "고양창릉 S-2블록 지분적립형 분양주택 284세대 · 1/25~1/27 접수": {
   "key": "2026000655",
   "row": 314,
   "count": 54,
-  "usable": 14,
-  "pics": 14,
-  "unchecked": 4,
-  "pending": 40,
+  "usable": 41,
+  "pics": 41,
+  "unchecked": 0,
+  "pending": 8,
   "photos": 26,
-  "checked": 10
+  "checked": 46
  },
  "구리갈매역세권 S-1블록 우미 린 더 시그니처 734세대 · 1/11~1/13 접수": {
   "key": "2026000647",
   "row": 315,
-  "count": 2,
-  "usable": 2,
-  "pics": 2,
-  "unchecked": 1,
+  "count": 7,
+  "usable": 7,
+  "pics": 7,
+  "unchecked": 5,
   "pending": 0,
-  "photos": 2,
-  "checked": 1
+  "photos": 3,
+  "checked": 2
  }
 }

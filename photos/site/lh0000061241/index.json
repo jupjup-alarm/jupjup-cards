@@ -62,6 +62,22 @@
    "checked_by": "정기 작업"
   },
   {
+   "cat": "dongho",
+   "kind": "팸플릿",
+   "label": "동호 배치도",
+   "file": "pamphlets/lh0000061241/lh/cand-10.jpg",
+   "src": "pamphlet:lh/cand-10.jpg",
+   "w": 1600,
+   "h": 1067,
+   "photo": false,
+   "from": "pamphlet",
+   "checked": "2027-01-02",
+   "ok": true,
+   "name_shown": false,
+   "full": false,
+   "checked_by": "정기 작업"
+  },
+  {
    "cat": "pamphlet",
    "kind": "팸플릿",
    "label": "팸플릿 글 페이지",
@@ -206,22 +222,6 @@
    "checked_by": "정기 작업"
   },
   {
-   "cat": "dongho",
-   "kind": "팸플릿",
-   "label": "동호 배치도",
-   "file": "pamphlets/lh0000061241/lh/cand-10.jpg",
-   "src": "pamphlet:lh/cand-10.jpg",
-   "w": 1600,
-   "h": 1067,
-   "photo": false,
-   "from": "pamphlet",
-   "checked": "2027-01-02",
-   "ok": true,
-   "name_shown": false,
-   "full": false,
-   "checked_by": "정기 작업"
-  },
-  {
    "cat": "notice",
    "kind": "공고문",
    "label": "공고문 공급금액 (p.1)",
@@ -270,10 +270,10 @@
  "links": [],
  "owner": "LH",
  "source": "LH청약플러스 공고 상세 '단지 관련 이미지 정보'·평면도 탭",
- "updated": "2027-01-01 09:13",
+ "updated": "2027-01-02 11:39",
  "name": "병점복합타운 주복1블록 오피스텔 54호 분양",
  "row": 313,
- "lh_checked": "2027-01-01",
+ "lh_checked": "2027-01-02",
  "lh_pdf": {
   "done": [
    "70221848"

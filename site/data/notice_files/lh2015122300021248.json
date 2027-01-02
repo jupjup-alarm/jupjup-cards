@@ -1,7 +1,7 @@
 {
  "key": "lh2015122300021248",
  "source_url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300021248&ccrCnntSysDsCd=03&uppAisTpCd=13&aisTpCd=37&mi=1026",
- "checked": "2027-01-01 23:41",
+ "checked": "2027-01-02 11:39",
  "files": [
   {
    "fileid": "70200164",
@@ -23,5 +23,5 @@
    "kind": "other"
   }
  ],
- "changed": true
+ "changed": false
 }

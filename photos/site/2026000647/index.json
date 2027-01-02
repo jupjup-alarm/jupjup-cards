@@ -34,13 +34,75 @@
    "name_shown": false,
    "full": true,
    "checked_by": "정기 작업"
+  },
+  {
+   "cat": "overview",
+   "kind": "overview",
+   "label": "overview",
+   "file": "photos/site/2026000647/overview-auto-1.jpg",
+   "src": "https://gg1.lynn.co.kr/upload/datacenter/7e149b71a96e4849ab4ad129de0cd981.jpg",
+   "w": 473,
+   "h": 2400,
+   "photo": true,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026000647/community-auto-1.jpg",
+   "src": "https://gg1.lynn.co.kr/resources/assets/v4/images/main/community_inner_img01.jpg",
+   "w": 970,
+   "h": 729,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "community",
+   "kind": "community",
+   "label": "community",
+   "file": "photos/site/2026000647/community-auto-2.jpg",
+   "src": "https://gg1.lynn.co.kr/resources/assets/v4/images/main/community_inner_img02.jpg",
+   "w": 970,
+   "h": 729,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026000647/siteplan-auto-1.jpg",
+   "src": "https://gg1.lynn.co.kr/upload/editor/b34c25be07dd457d805c550908eeeb03.png",
+   "w": 729,
+   "h": 2400,
+   "photo": false,
+   "from": "auto"
+  },
+  {
+   "cat": "siteplan",
+   "kind": "siteplan",
+   "label": "siteplan",
+   "file": "photos/site/2026000647/siteplan-auto-2.jpg",
+   "src": "https://gg1.lynn.co.kr/upload/editor/8d3a393d6f6742168485ed0890ad4012.png",
+   "w": 1100,
+   "h": 720,
+   "photo": false,
+   "from": "auto"
   }
  ],
  "links": [],
  "homepage": "https://gg1.lynn.co.kr/",
  "owner": "우미건설",
- "updated": "2027-01-01 09:11",
+ "updated": "2027-01-02 11:38",
  "name": "구리갈매역세권 S-1블록 우미 린 더 시그니처 734세대 · 1/11~1/13 접수",
  "row": 315,
- "ai_hash": "deab8e5c2f5503130139b0190bbd527a"
+ "ai_hash": "deab8e5c2f5503130139b0190bbd527a",
+ "auto_site": {
+  "date": "2027-01-02",
+  "url": "https://gg1.lynn.co.kr/",
+  "tries": 1,
+  "v": 2,
+  "result": "5장 (overview 1, siteplan 2, community 2) · 못 쓰는 그림 2장 거름"
+ }
 }
