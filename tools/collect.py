@@ -33,6 +33,7 @@ import json
 import re
 import sys
 import time
+import traceback
 from pathlib import Path
 
 import requests
@@ -48,6 +49,7 @@ MAP = ROOT / "site" / "data" / "assets_map.json"
 SITE = ROOT / "photos" / "site"
 CACHE = ROOT / ".cache" / "site_assets"
 SKIP_TYPES = ("부동산뉴스", "청약상식")
+NEED_RENT, NEED_SALE = 6, 8   # 릴스에 필요한 단지 그림 (jupjup-runner digest.py와 같은 값 — 운영요약 ② 기획)
 # 홈페이지 자동 수집 → index 분류 (site_assets.py 분류 → 우리 분류, 분류마다 최대 장수)
 AUTO = {"birdseye": ("birdseye", 6), "overview": ("overview", 3), "site_plan": ("siteplan", 2), "dongho": ("dongho", 2),
         "unit_plan": ("plan", 6), "community": ("community", 8), "interior": ("interior", 6), "location": ("location", 3)}
@@ -93,11 +95,51 @@ def key_of(r, apply_rows):
     m = re.search(r"houseManageNo=(\d+)", url)
     if m:
         return m.group(1), ""
+    # SH·GH 공고 (2027-01-02): 상세 주소의 공고 번호로 key — 사이트(site/data/apt/sh<seq>.json)·sh_notice.py와 같은 이름
+    m = re.search(r"i-sh\.co\.kr\S*[?&]seq=(\d+)", url)
+    if m:
+        return "sh" + m.group(1), ""
+    m = re.search(r"apply\.gh\.or\.kr\S*[?&]pbancNo=(\d+)", url)
+    if m:
+        return "gh" + m.group(1), ""
     name = re.sub(r"\(.*?\)|\s", "", r.get("단지명", ""))[:8]
     for a in apply_rows:
         if name and name in re.sub(r"\s", "", a.get("주택명", "")):
             return str(a.get("주택관리번호", "")), ""
     return "", ""
+
+
+def no_id_reason(r):
+    """key를 못 만든 SH·GH 행의 이유 (2027-01-02 — 출처가 게시판 목록 주소라 수집기가 말없이 건너뛰어 '그림 아직 안 받음'으로만 보였음)."""
+    url = r.get("출처 URL", "") + " " + r.get("공식 홈페이지", "")
+    if "i-sh.co.kr" in url or re.search(r"^SH|\bSH\b", r.get("단지명", "")):
+        return "SH 공고 번호 없음(출처가 목록 주소) — 그림 자동 수집 안 됨, 분양 홈페이지·위성사진은 손으로"
+    if "gh.or.kr" in url or re.search(r"^GH|\bGH\b", r.get("단지명", "")):
+        return "GH 공고 번호 없음(출처가 목록 주소) — 그림 자동 수집 안 됨, 분양 홈페이지·위성사진은 손으로"
+    return ""
+
+
+def rows_from_file(path):
+    """--rows 파일 → 행 목록. 시트 연결 도구가 준 그대로 붙여 넣은 것:
+      {"header": [[머리글…]], "range": "'청약조사'!A316:AJ318", "values": [[…], …]}
+      떨어진 행 여러 곳이면 {"header": [[…]], "ranges": [{"range": …, "values": …}, …]}
+      또는 [{"_row": 316, "단지명": …}, …]."""
+    d = json.loads(Path(path).read_text())
+    if isinstance(d, list):
+        return [r for r in d if r.get("_row")]
+    head = d.get("header") or []
+    head = [str(h).strip() for h in (head[0] if head and isinstance(head[0], list) else head)]
+    out = []
+    for blk in d.get("ranges") or [d]:
+        m = re.search(r"![A-Z]+(\d+)", blk.get("range", ""))
+        if not m:
+            raise SystemExit("--rows: range에서 시작 행 번호를 못 읽음 (예: '청약조사'!A316:AJ318)")
+        for k, v in enumerate(blk.get("values", [])):
+            rec = {h: (v[j] if j < len(v) else "") for j, h in enumerate(head) if h}
+            rec = {kk: vv for kk, vv in rec.items() if vv != ""}
+            if rec:
+                out.append({"_row": int(m.group(1)) + k, **rec})
+    return out
 
 
 def _lh_title(t):
@@ -551,9 +593,19 @@ def main():
     ap.add_argument("--max-sites", type=int, default=12)   # 2026-11-13 6→12 (사진 없는 공고 줄이기)
     ap.add_argument("--max-lh", type=int, default=12)
     ap.add_argument("--force-lh", action="store_true", help="오늘 이미 LH를 확인한 단지도 쓸 그림이 8장 미만이면 다시 (2026-12-24 주소 고침 뒤 재수집)")
+    ap.add_argument("--rows", help="② 기획 직전: 시트 연결 도구로 읽은 '청약조사' 새 행 JSON ({header, range, values} 또는 행 목록) — 그 행만 수집")
     ap.add_argument("--zero-only", action="store_true", help="쓸 그림이 0장인 단지만 (⑦ 직전 재수집, 2026-11-11)")
     a = ap.parse_args()
     rows = json.loads(SHEET.read_text())["rows"]
+    if a.rows:
+        # ② 기획 직전 수집 (2027-01-02 사용자 결정): ① 조사가 방금 넣은 행은 시트 내보내기(research.json)에 아직 없음 →
+        # 시트 연결 도구로 읽은 그 행들을 받아 덮어쓰고, 그 행만 수집한다.
+        extra = rows_from_file(a.rows)
+        by = {r["_row"]: r for r in rows}
+        for r in extra:
+            by[r["_row"]] = {**by.get(r["_row"], {}), **r}
+        rows = list(by.values())
+        a.only = sorted({*(a.only or []), *(r["_row"] for r in extra)})
     apply_rows = json.loads(APPLY.read_text()).get("rows", []) if APPLY.exists() else []
     amap = json.loads(MAP.read_text()) if MAP.exists() else {}
     lh_rows = json.loads(LH_LIST.read_text()).get("rows", []) if LH_LIST.exists() else []
@@ -561,100 +613,122 @@ def main():
     s = requests.Session()
     s.headers["User-Agent"] = "jupjup-alarm/1.0 (+https://jupjupalarm.com)"
     import lh_files
-    sites = lh = 0
+    sites = lh = errors = 0
     report = []
+    picked = {}      # --rows로 받은 행: ② 기획이 바로 볼 그림 수 (2027-01-02)
     # 새로 들어온 행(아래쪽)부터 — 홈페이지 수집 칸(max-sites)을 오래된 행이 먼저 다 쓰지 않게 (2026-11-11)
     for r in sorted(rows, key=lambda x: -x["_row"]):
-        if a.only and r["_row"] not in a.only:
-            continue
-        if r.get("분류") in SKIP_TYPES or (r.get("접수 마감") and r["접수 마감"] < t0):
-            continue
-        key, lh_url = key_of(r, apply_rows)
-        if not key:
-            continue
-        idx = load_idx(key)
-        skip = a.zero_only and usable(idx) > 0     # --zero-only: 그림 있는 단지는 새로 받지 않고 지도(assets_map)만 갱신
-        idx.setdefault("name", r.get("단지명", ""))
-        idx["row"] = r["_row"]
-        before = len(idx["images"])
-        note = []
-        urls = lh_urls(r, lh_url, lh_rows)
-        if not skip and urls and lh < a.max_lh and (idx.get("lh_checked") != t0 or (a.force_lh and usable(idx) < 8)):
-            res = {}
-            for u in urls[:3]:
-                try:
-                    res = lh_files.run(key, s, url=u, images=True)
-                except Exception as e:  # noqa: BLE001
-                    res = {"skip": f"실패 {str(e)[:60]}"}
-                if res.get("images", {}).get("total", 0):
-                    break
-            idx = load_idx(key)          # lh_files가 index를 썼음
-            idx.setdefault("name", r.get("단지명", ""))
-            idx["row"] = r["_row"]
-            idx["lh_checked"] = t0
-            note.append(f"LH {res.get('images', {}).get('new', 0)}장" if "images" in res else f"LH {res.get('skip', '')}")
-            if "images" in res:
-                npdf = lh_pamphlet_pdf(key, idx)
-                if npdf:
-                    note.append(f"LH 팸플릿PDF {npdf}")
-            lh += 1
-        ai = r.get("홈페이지 자료", "")
-        if not skip and re.search(r"^\s*key\s*[:：]", ai, re.M) and "|" in ai and idx.get("ai_hash") != hashlib.md5(ai.encode()).hexdigest():
-            import subprocess
-            p = subprocess.run([sys.executable, str(ROOT / "tools" / "site_photos.py"), "--text", ai], capture_output=True, text=True, timeout=600)
+        try:
+            if a.only and r["_row"] not in a.only:
+                continue
+            if r.get("분류") in SKIP_TYPES or (r.get("접수 마감") and r["접수 마감"] < t0):
+                continue
+            key, lh_url = key_of(r, apply_rows)
+            if not key:
+                why = no_id_reason(r)
+                if why and r.get("단지명"):
+                    amap[r["단지명"]] = {"key": "", "row": r["_row"], "count": 0, "usable": 0, "pics": 0, "unchecked": 0, "pending": 0, "why": why}
+                    if a.rows:
+                        picked[r["_row"]] = {"name": r["단지명"], "key": "", "pics": 0, "unchecked": 0, "pending": 0, "need": NEED_RENT, "reel": "릴스 X(" + why.split(" —")[0] + ")"}
+                continue
             idx = load_idx(key)
+            skip = a.zero_only and usable(idx) > 0     # --zero-only: 그림 있는 단지는 새로 받지 않고 지도(assets_map)만 갱신
             idx.setdefault("name", r.get("단지명", ""))
             idx["row"] = r["_row"]
-            idx["ai_hash"] = hashlib.md5(ai.encode()).hexdigest()
-            note.append("AI열 " + ("받음" if p.returncode == 0 else f"실패 {p.stderr[-80:]}"))
-            m2 = re.search(r"key\s*[:：]\s*([0-9A-Za-z_-]+)", ai)
-            if m2 and m2.group(1) != key:   # LH 공고 + 분양 홈페이지(AI열 key가 다름) → 한 단지 index로 합침 (파일은 그 폴더에 둔 채 경로만)
-                other = load_idx(m2.group(1))
-                have = {im["file"] for im in idx["images"]}
-                for im in other.get("images", []):
-                    if im["file"] not in have:
-                        idx["images"].append({**im, "from": im.get("from", "ai")})
-                idx.setdefault("owner_site", other.get("owner", ""))
-                idx.setdefault("links", []).extend(l for l in other.get("links", []) if l not in idx.get("links", []))
-        else:
-            hp = homepage_of(r, key, apply_rows)
-            if not skip and hp and not lh_url and need_site(idx, hp) and sites < a.max_sites:
-                note.append("홈페이지 " + str(auto_site(key, hp, idx)) + "장")
-                sites += 1
-        if not skip and usable(idx) == 0 and idx.get("commons_checked") != r.get("단지명", ""):
-            # 2026-11-13 사용자 결정: 사진 없는 단지는 공개 라이선스(상업 이용·변경 허용) 실사를 위키미디어 커먼즈에서 찾아봄
-            try:
-                import official_photos
-                save_idx(key, idx)
-                res = official_photos.run(key, r.get("단지명", ""))
+            before = len(idx["images"])
+            note = []
+            urls = lh_urls(r, lh_url, lh_rows)
+            if not skip and urls and lh < a.max_lh and (idx.get("lh_checked") != t0 or (a.force_lh and usable(idx) < 8)):
+                res = {}
+                for u in urls[:3]:
+                    try:
+                        res = lh_files.run(key, s, url=u, images=True)
+                    except Exception as e:  # noqa: BLE001
+                        res = {"skip": f"실패 {str(e)[:60]}"}
+                    if res.get("images", {}).get("total", 0):
+                        break
+                idx = load_idx(key)          # lh_files가 index를 썼음
+                idx.setdefault("name", r.get("단지명", ""))
+                idx["row"] = r["_row"]
+                idx["lh_checked"] = t0
+                note.append(f"LH {res.get('images', {}).get('new', 0)}장" if "images" in res else f"LH {res.get('skip', '')}")
+                if "images" in res:
+                    npdf = lh_pamphlet_pdf(key, idx)
+                    if npdf:
+                        note.append(f"LH 팸플릿PDF {npdf}")
+                lh += 1
+            ai = r.get("홈페이지 자료", "")
+            if not skip and re.search(r"^\s*key\s*[:：]", ai, re.M) and "|" in ai and idx.get("ai_hash") != hashlib.md5(ai.encode()).hexdigest():
+                import subprocess
+                p = subprocess.run([sys.executable, str(ROOT / "tools" / "site_photos.py"), "--text", ai], capture_output=True, text=True, timeout=600)
                 idx = load_idx(key)
-                if res.get("commons"):
-                    note.append(f"커먼즈 {len(res['commons'])}")
-            except Exception as e:  # noqa: BLE001
-                note.append(f"커먼즈 실패 {str(e)[:40]}")
-        if add_satellite(r, idx):
-            note.append("위성 1")
-        n_sheet = add_sheet_files(r, key, idx)
-        n_pam = add_pamphlet(key, idx)
-        if n_sheet:
-            note.append(f"시트 {n_sheet}")
-        if n_pam:
-            note.append(f"팸플릿 {n_pam}")
-        if len(idx["images"]) != before or note:
-            save_idx(key, idx)
-        ims = idx["images"]
-        why = ""
-        if not usable(idx):   # ① 조사가 '작업대상'에서 보고 손으로 채우게 (2026-11-11)
-            asite = idx.get("auto_site") or {}
-            why = ("홈페이지 없음" if not homepage_of(r, key, apply_rows) and not lh_url else
-                   asite.get("result", "") if asite else "LH 그림 없음" if lh_url else "아직 안 훑음")[:80]
-        amap[r.get("단지명", "")] = {"key": key, "row": r["_row"], "count": len(ims), "usable": usable(idx), **pic_counts(idx), "photos": sum(1 for x in ims if x.get("photo")),
-                                    "checked": sum(1 for x in ims if x.get("checked")), **({"why": why} if why else {})}
-        if note:
-            report.append(f"{r['_row']}행 {r.get('단지명', '')[:18]} → {key}: {' · '.join(note)} (총 {len(ims)})")
+                idx.setdefault("name", r.get("단지명", ""))
+                idx["row"] = r["_row"]
+                idx["ai_hash"] = hashlib.md5(ai.encode()).hexdigest()
+                note.append("AI열 " + ("받음" if p.returncode == 0 else f"실패 {p.stderr[-80:]}"))
+                m2 = re.search(r"key\s*[:：]\s*([0-9A-Za-z_-]+)", ai)
+                if m2 and m2.group(1) != key:   # LH 공고 + 분양 홈페이지(AI열 key가 다름) → 한 단지 index로 합침 (파일은 그 폴더에 둔 채 경로만)
+                    other = load_idx(m2.group(1))
+                    have = {im["file"] for im in idx["images"]}
+                    for im in other.get("images", []):
+                        if im["file"] not in have:
+                            idx["images"].append({**im, "from": im.get("from", "ai")})
+                    idx.setdefault("owner_site", other.get("owner", ""))
+                    idx.setdefault("links", []).extend(l for l in other.get("links", []) if l not in idx.get("links", []))
+            else:
+                hp = homepage_of(r, key, apply_rows)
+                # LH 공고라도 전용 분양 홈페이지가 있고 LH 그림이 모자라면 같이 훑음 (2027-01-02 — 고양창릉 S-2 773세대가 LH 그림 4장뿐이었음)
+                if not skip and hp and (not lh_url or usable(idx) < NEED_SALE) and need_site(idx, hp) and sites < a.max_sites:
+                    note.append("홈페이지 " + str(auto_site(key, hp, idx)) + "장")
+                    sites += 1
+            if not skip and usable(idx) == 0 and idx.get("commons_checked") != r.get("단지명", ""):
+                # 2026-11-13 사용자 결정: 사진 없는 단지는 공개 라이선스(상업 이용·변경 허용) 실사를 위키미디어 커먼즈에서 찾아봄
+                try:
+                    import official_photos
+                    save_idx(key, idx)
+                    res = official_photos.run(key, r.get("단지명", ""))
+                    idx = load_idx(key)
+                    if res.get("commons"):
+                        note.append(f"커먼즈 {len(res['commons'])}")
+                except Exception as e:  # noqa: BLE001
+                    note.append(f"커먼즈 실패 {str(e)[:40]}")
+            if add_satellite(r, idx):
+                note.append("위성 1")
+            n_sheet = add_sheet_files(r, key, idx)
+            n_pam = add_pamphlet(key, idx)
+            if n_sheet:
+                note.append(f"시트 {n_sheet}")
+            if n_pam:
+                note.append(f"팸플릿 {n_pam}")
+            if len(idx["images"]) != before or note:
+                save_idx(key, idx)
+            ims = idx["images"]
+            why = ""
+            if not usable(idx):   # ① 조사가 '작업대상'에서 보고 손으로 채우게 (2026-11-11)
+                asite = idx.get("auto_site") or {}
+                why = ("홈페이지 없음" if not homepage_of(r, key, apply_rows) and not lh_url else
+                       asite.get("result", "") if asite else "LH 그림 없음" if lh_url else "아직 안 훑음")[:80]
+            amap[r.get("단지명", "")] = {"key": key, "row": r["_row"], "count": len(ims), "usable": usable(idx), **pic_counts(idx), "photos": sum(1 for x in ims if x.get("photo")),
+                                        "checked": sum(1 for x in ims if x.get("checked")), **({"why": why} if why else {})}
+            if a.rows:
+                need = NEED_RENT if "임대" in (r.get("분류") or "") else NEED_SALE
+                pc = pic_counts(idx)
+                picked[r["_row"]] = {"name": r.get("단지명", ""), "key": key, **pc, "need": need,
+                                     "reel": "릴스 가능" if pc["pics"] - pc["unchecked"] >= need else
+                                     "검수하면 릴스 가능" if pc["pics"] + pc["pending"] >= need else f"릴스 X(그림 {need}장 미만)"}
+            if note:
+                report.append(f"{r['_row']}행 {r.get('단지명', '')[:18]} → {key}: {' · '.join(note)} (총 {len(ims)})")
+        except Exception as e:  # noqa: BLE001
+            # 2027-01-02: 한 행 오류(12/28~1/1 KeyError)로 그날 수집이 통째로 멈추던 것 — 그 행만 건너뛰고 기록
+            errors += 1
+            report.append(f"{r.get('_row')}행 {r.get('단지명', '')[:18]} → 오류(건너뜀): {type(e).__name__} {str(e)[:80]}")
+            log(traceback.format_exc()[-600:])
     MAP.write_text(json.dumps(amap, ensure_ascii=False, indent=1))
     print("\n".join(report) or "새로 받은 것 없음")
-    print(json.dumps({"lh": lh, "sites": sites, "keys": len(amap)}, ensure_ascii=False))
+    if a.rows:
+        for row, v in sorted(picked.items()):
+            print(f"{row}행 {v['name'][:24]} · 그림 {v['pics']}장(미검수 {v['unchecked']})+검수대기 {v['pending']} → {v['reel']}")
+    print(json.dumps({"lh": lh, "sites": sites, "keys": len(amap), "errors": errors, **({"rows": picked} if a.rows else {})}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
