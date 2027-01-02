@@ -471,7 +471,7 @@ def lh_pamphlet_pdf(key, idx):
         return 0
     files = json.loads(meta.read_text(encoding="utf-8")).get("files", [])
     pdfs = {str(a["fileid"]): ROOT / ".cache" / "lh" / key / f"{a['fileid']}.pdf" for a in files
-            if a.get("kind") == "pamphlet" and a.get("got") == "ok"}
+            if a.get("kind") == "pamphlet" and a.get("got") == "ok" and a.get("fileid")}   # ego lite·홈페이지로 받은 팸플릿은 fileid가 없음 (2027-01-02 KeyError로 ⓪ 전체 중단)
     pdfs = {k: p for k, p in pdfs.items() if p.exists()}
     if not pdfs:
         return 0
