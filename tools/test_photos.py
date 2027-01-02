@@ -96,4 +96,18 @@ import site_assets as sa   # robots.txt 읽기 (2026-12-24 xi.co.kr: BOM + 'Disa
 rb = lambda t, *u: [sa.Robots(t).can_fetch("*", "https://x.kr" + p) for p in u]
 assert rb("\ufeffUser-agent: *\r\nDisallow: /\r\nAllow: \r\nAllow: /YIS/\r\n", "/", "/apt", "/YIS/view?c=1") == [False, False, True]
 assert rb("", "/a") == rb("User-agent: *\nDisallow:\n", "/a") == [True] and rb("User-agent: Yeti\nDisallow: /\n", "/a") == [True]
+# SH·GH key, 공고 번호 없는 SH 행의 이유, ② 기획 직전 --rows 파일 읽기 (2027-01-02)
+SHV = "https://www.i-sh.co.kr/app/lay2/program/S48T1581C563/www/brd/m_247/view.do?multi_itm_seq=2"
+assert c.key_of({"출처 URL": SHV + "&seq=315491"}, []) == ("sh315491", "")
+assert c.key_of({"출처 URL": "https://apply.gh.or.kr/sb/sr/sr7155/selectPbancDetailView.do?pbancNo=863"}, []) == ("gh863", "")
+assert c.key_of({"출처 URL": SHV, "단지명": "SH 제52차 장기전세주택"}, []) == ("", "") and c.no_id_reason({"출처 URL": SHV}).startswith("SH 공고 번호 없음")
+assert c.no_id_reason({"출처 URL": "https://example.com", "단지명": "검단 라비에"}) == ""
+with tempfile.TemporaryDirectory() as td:
+    f = Path(td) / "rows.json"
+    f.write_text(json.dumps({"header": [["날짜", "분류", "단지명"]], "range": "'청약조사'!A316:AJ317", "values": [["2027-01-02", "GH임대", "GH 신혼"], []]}, ensure_ascii=False))
+    assert c.rows_from_file(f) == [{"_row": 316, "날짜": "2027-01-02", "분류": "GH임대", "단지명": "GH 신혼"}]
+    f.write_text(json.dumps([{"_row": 5, "단지명": "가"}, {"단지명": "번호 없음"}], ensure_ascii=False))
+    assert c.rows_from_file(f) == [{"_row": 5, "단지명": "가"}]
+    f.write_text(json.dumps({"header": [["단지명"]], "ranges": [{"range": "'청약조사'!A3:AJ3", "values": [["가"]]}, {"range": "'청약조사'!A9:AJ10", "values": [["나"], ["다"]]}]}, ensure_ascii=False))
+    assert [(r["_row"], r["단지명"]) for r in c.rows_from_file(f)] == [(3, "가"), (9, "나"), (10, "다")]
 print("test_photos OK")
